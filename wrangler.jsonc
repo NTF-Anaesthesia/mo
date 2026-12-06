@@ -18,6 +18,8 @@
   "preview_urls": false,
   "workers_dev": false,
   "keep_vars": true,
+  // the shared anantf sign-in (id.anantf.com): worker/ntf.js asks it for Baby MO faculty's Firebase token
+  "services": [{ "binding": "ID", "service": "ntf-id" }],
   // one address per host in worker/routes.js SITES
   "routes": [{ "pattern": "mo.anantf.com", "custom_domain": true }]
 }

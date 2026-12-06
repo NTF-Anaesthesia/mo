@@ -31,6 +31,10 @@ let listeners = [];
 const facultyUser = () => (read(FACULTY) === '1' ? { uid: 'demo-faculty', email: 'demo@example.com', anonymous: false, name: 'Demo faculty' } : null);
 export async function watchUser(cb) { listeners.push(cb); cb(facultyUser()); }
 export async function facultySignIn() { write(FACULTY, '1'); listeners.forEach(f => f(facultyUser())); }
+// the anantf sign-in needs the real site (cloud.js); this browser-only mode has none
+export const anantfAvailable = false;
+export const anantfSignInUrl = () => '';
+export async function anantfSignIn() { return { error: 'off' }; }
 export async function signOut() { drop(FACULTY); drop(SESSION); listeners.forEach(f => f(null)); }
 export async function memberRole(email) { const m = load().members.find(x => x.email === String(email).toLowerCase()); return m ? m.role : null; }
 

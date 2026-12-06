@@ -48,7 +48,8 @@ jobs:
         run: bash babymo/test/run-rules.sh
 
   browser-suite:
-    runs-on: ubuntu-latest
+    # pinned: ubuntu-latest is 26.04 since Dec 2026, which Playwright 1.56 cannot install a browser on
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false

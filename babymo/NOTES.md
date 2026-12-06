@@ -33,6 +33,17 @@ The department's MCQ test for new MOs (every few months a new group rotates in):
 - **Faculty**: Google sign-in; the email must be in `members` (role `editor`, shown as "Faculty", or `admin`). Anyone
   signs in and asks for access; any faculty member approves. Admins also change the settings, the passphrase and
   roles, remove people and delete results.
+- **Faculty through the anantf sign-in** (id.anantf.com, Dec 2026): a person signed in at anantf who holds the
+  "Baby MO faculty" tag there is signed in here on page load without a second sign-in. The page asks this site's
+  Worker (`GET /ntf/firebase-token`, `worker/ntf.js`), which passes the anantf cookie to the `ntf-id` Worker over a
+  service binding; `ntf-id` finds the person's existing Firebase user by email and returns a one-hour custom token;
+  the page calls `signInWithCustomToken`. Same Firebase user, same email in the ID token, so the rules and the
+  `members` rows decide exactly as before (rules unchanged; `test/rules.emulator.mjs` checks a `custom` sign-in).
+  The "Sign in with anantf" button does the same, or sends a signed-out person to id.anantf.com and back. After a
+  sign-out here the silent try is skipped on that device (a localStorage flag, no token) until a sign-in button is
+  used. The Google button and the request-and-approve flow stay as they were; MOs never touch this (no cookie, the
+  Worker answers "signed out" without calling ntf-id). The `members` rows are still the access list: the tag only
+  brings the token (ntf-id can also write and delete the rows when its `FIREBASE_SYNC` includes `babymo`).
 - Security is deliberately light ("security isn't that important"). The answer key is public anyway (the bank is in
   this repo).
 

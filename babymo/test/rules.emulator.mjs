@@ -299,6 +299,25 @@ await t('after rotation: new passphrase works', assertSucceeds(setDoc(doc(anon('
 await t('after rotation: new session reads the test settings', assertSucceeds(getDoc(doc(anon('mo-r2'), 'config', 'test'))));
 await t('after rotation: owner still reads own attempt', assertSucceeds(getDoc(doc(moOther, 'attempts', 'a-other'))));
 
+// the anantf sign-in: a Firebase custom-token sign-in for the person's existing user. Its ID token carries the user
+// record's email and email_verified and sign_in_provider 'custom' (checked live on the real project, 6 Dec 2026), so
+// the same rules give the same answers as for the Google button: admin, editor, no member row, unverified.
+const viaAnantf = (email, verified = true) => env.authenticatedContext('g-' + email, { email, email_verified: verified, firebase: { sign_in_provider: 'custom' } }).firestore();
+const cAdm = viaAnantf(ADMIN), cEdi = viaAnantf(EDITOR), cStranger = viaAnantf('someone@example.com'), cUnv = viaAnantf(EDITOR, false);
+await t('anantf admin reads the passphrase', assertSucceeds(getDoc(doc(cAdm, 'config', 'access'))));
+await t('anantf admin saves settings', assertSucceeds(setDoc(doc(cAdm, 'config', 'test'), settings(ADMIN, { count: 25 }))));
+await t('anantf admin lists members', assertSucceeds(getDocs(collection(cAdm, 'members'))));
+await t('anantf editor lists attempts', assertSucceeds(getDocs(collection(cEdi, 'attempts'))));
+await t('anantf editor lists sessions', assertSucceeds(getDocs(collection(cEdi, 'sessions'))));
+await t('anantf editor cannot read the passphrase', assertFails(getDoc(doc(cEdi, 'config', 'access'))));
+await t('anantf editor cannot save settings', assertFails(setDoc(doc(cEdi, 'config', 'test'), settings(EDITOR))));
+await t('anantf editor cannot make an admin', assertFails(setDoc(doc(cEdi, 'members', 'new@example.com'), { role: 'admin', name: 'N' })));
+await t('anantf, no member row: no attempts', assertFails(getDocs(collection(cStranger, 'attempts'))));
+await t('anantf, no member row: no settings', assertFails(getDoc(doc(cStranger, 'config', 'test'))));
+await t('anantf, no member row: reads own (missing) member entry', assertSucceeds(getDoc(doc(cStranger, 'members', 'someone@example.com'))));
+await t('anantf, unverified email: not faculty', assertFails(getDocs(collection(cUnv, 'attempts'))));
+await t('anantf user cannot make an MO session', assertFails(setDoc(doc(cEdi, 'sessions', 'g-' + EDITOR), { name: 'X', pass: 'new-passphrase-9', at: 1 })));
+
 // no passphrase document: nobody gets in
 await env.withSecurityRulesDisabled(ctx => deleteDoc(doc(ctx.firestore(), 'config', 'access')));
 await t('no config/access: session refused', assertFails(setDoc(doc(anon('mo-z'), 'sessions', 'mo-z'), { name: 'Z', pass: '', at: 1 })));

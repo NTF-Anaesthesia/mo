@@ -141,6 +141,7 @@ async function ready() {
 export async function facultySignIn() {
   return guard(async () => {
     const { auth, A } = await sdk();
+    store.set(ANANTF_OFF, null);   // a sign-in again: the silent anantf try may run on later visits
     if (EMU && window.__moTestEmail) { await window.__moTestSignIn(window.__moTestEmail); return; } // TEST ONLY: no popup
     const provider = new A.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
@@ -148,9 +149,45 @@ export async function facultySignIn() {
   });
 }
 
+// ---- the anantf sign-in (id.anantf.com, shared by the anantf apps) ----
+// Faculty signed in at anantf with the Baby MO faculty tag get a one-hour Firebase token from this site's Worker
+// (GET /ntf/firebase-token, worker/ntf.js) for their existing Firebase user (found by their email), so nothing in the
+// rules or their data changes. The page tries it once on load (silent); the Google button above stays as it was.
+// After a sign-out here the silent try is skipped on this device until they choose a sign-in again (a flag, no token).
+const ANANTF_OFF = 'babymo-anantf-off';
+const ANANTF_ID = 'https://id.anantf.com';
+// on localhost and in the emulator test there is no sign-in service; a real anantf host only
+const ANANTF_HOST = /(^|\.)anantf\.com$/.test(location.hostname);
+export const anantfAvailable = enabled && !EMU && ANANTF_HOST;
+export const anantfSignInUrl = () => `${ANANTF_ID}/signin?return=${encodeURIComponent(location.origin + location.pathname + '#/faculty')}`;
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private mode */ } } };
+
+// -> { ok: true } | { error: 'off' | 'signed-in' | 'signed-out' | 'no-tag' | 'offline' | 'error' | ... }
+// silent: only when nobody is signed in on this page and the person did not sign out here.
+export async function anantfSignIn({ silent = false } = {}) {
+  if (!anantfAvailable) return { error: 'off' };
+  if (silent && store.get(ANANTF_OFF)) return { error: 'off' };
+  if (!silent) store.set(ANANTF_OFF, null);
+  if (silent) { const { auth } = await ready(); if (auth.currentUser) return { error: 'signed-in' }; }
+  let res, body = {};
+  try { res = await fetch('/ntf/firebase-token', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } }); }
+  catch { return { error: 'offline' }; }
+  try { body = await res.json(); } catch { /* not JSON: an error page */ }
+  if (!body || !body.token) return { error: (body && body.error) || 'error' };
+  return guard(async () => {
+    const { auth, A } = await ready();
+    // an MO's login or a Google sign-in that happened meanwhile is never replaced by the silent try
+    if (silent && auth.currentUser) return { error: 'signed-in' };
+    await A.signInWithCustomToken(auth, body.token);
+    return { ok: true };
+  });
+}
+
 export async function signOut() {
   return guard(async () => {
     const { auth, A } = await sdk();
+    if (auth.currentUser && !auth.currentUser.isAnonymous) store.set(ANANTF_OFF, '1');
     await A.signOut(auth);
   });
 }

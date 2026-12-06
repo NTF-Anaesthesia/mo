@@ -476,10 +476,19 @@ async function viewFacultyGate() {
     setScreen({
       head, title: 'Faculty',
       body: `${top}<p class="app-large-sub">Sign in to see the results, the paper and the faculty list.</p>
-      <div class="app-btn-stack"><button type="button" class="app-btn app-btn--primary app-btn--block" id="in">${mode === 'local' ? 'Open the demo as faculty' : 'Sign in with Google'}</button></div>
+      <div class="app-btn-stack">${api.anantfAvailable ? '<button type="button" class="app-btn app-btn--primary app-btn--block" id="in-anantf">Sign in with anantf</button>' : ''}<button type="button" class="app-btn ${api.anantfAvailable ? 'app-btn--outline' : 'app-btn--primary'} app-btn--block" id="in">${mode === 'local' ? 'Open the demo as faculty' : 'Sign in with Google'}</button></div>
       <p id="gate-err" class="app-field-error" role="alert" hidden></p>
-      <p class="app-small app-muted">On an iPhone, sign in from the browser rather than the home-screen app: Google's sign-in window can fail there.</p>`,
+      ${api.anantfAvailable ? '<p class="app-small app-muted">anantf is the one sign-in for the anantf apps (guides, SAQ marker, Baby MO faculty). The Google button works as before.</p>' : ''}
+      <p class="app-small app-muted">With Google on an iPhone, sign in from the browser rather than the home-screen app: its sign-in window can fail there.</p>`,
     });
+    $('#in-anantf')?.addEventListener('click', ev => busy(ev.currentTarget, async () => {
+      const el = $('#gate-err'), r = await api.anantfSignIn().catch(e => ({ error: e && e.code === 'offline' ? 'offline' : 'error' }));
+      if (r.ok) return;   // the sign-in listener redraws the page
+      if (r.error === 'signed-out') { location.assign(api.anantfSignInUrl()); return; }
+      el.textContent = r.error === 'no-tag' ? 'Your anantf account is not Baby MO faculty yet. A faculty member can add it on the anantf People page (id.anantf.com/people), or sign in with Google below.'
+        : r.error === 'offline' ? 'No connection: please try again.' : 'anantf sign-in is not answering just now. Sign in with Google below.';
+      el.hidden = false;
+    }));
     $('#in').addEventListener('click', ev => busy(ev.currentTarget, async () => {
       try { await api.facultySignIn(); } catch (e) { const el = $('#gate-err'); el.textContent = e.code === 'offline' ? errText(e) : e.code === 'cancelled' ? 'Sign-in was closed before it finished. Try again.' : 'Sign-in did not finish. Try again.'; el.hidden = false; }
     }));
@@ -868,6 +877,9 @@ function paintInstall() {
     S.user = u; S.role = null;
     if (u && !u.anonymous) { try { S.role = await api.memberRole(u.email); } catch { S.role = null; } }
     S.loaded = {};
+    // nobody signed in on this page yet: faculty signed in at anantf come in without a second sign-in (silent; MOs and
+    // everyone else get "signed out" from the Worker at once and see the page as before)
+    if (first && !u) api.anantfSignIn({ silent: true }).catch(() => {});
     if (first) { first = false; userReady(); }
     // an MO's own anonymous login appearing must not redraw the page they are on; faculty signing in or out must
     else if (wasFaculty !== !!S.role || (u && !u.anonymous && prevId !== u.uid) || (!u && wasFaculty)) { if (location.hash.startsWith('#/faculty')) route(); }
