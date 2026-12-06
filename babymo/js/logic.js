@@ -183,3 +183,34 @@ export const fmtDay = ms => (ms ? new Date(ms).toLocaleDateString('en-SG', { day
 export function anantfSignedOut({ provider, anonymous, status, body }) {
   return provider === 'custom' && !anonymous && status === 401 && !!body && body.error === 'signed-out';
 }
+
+// The whole follow verdict for an anantf (custom) sign-in: 'signed-out' (a clear 401 signed-out, as above); 'changed'
+// when the anantf sign-in on this browser now stands for someone else (a token for another Firebase user) or for an
+// account without the Baby MO faculty tag (403 no-tag); 'keep' for everything else (offline, service down, odd
+// answers, Google sign-ins, MO logins). uid: the Firebase user signed in here now.
+export function anantfFollowVerdict({ provider, anonymous, status, body, uid }) {
+  if (provider !== 'custom' || anonymous || !body) return 'keep';
+  if (anantfSignedOut({ provider, anonymous, status, body })) return 'signed-out';
+  if (status === 403 && body.error === 'no-tag') return 'changed';
+  if (status === 200 && uid && typeof body.token === 'string') {
+    const other = tokenUid(body.token);
+    return other && other !== uid ? 'changed' : 'keep';
+  }
+  return 'keep';
+}
+
+// The uid a Firebase custom token is for (read from its payload; Firebase itself checks the token).
+export function tokenUid(token) {
+  try {
+    const p = String(token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const uid = JSON.parse(atob(p + '='.repeat((4 - (p.length % 4)) % 4))).uid;
+    return typeof uid === 'string' ? uid : null;
+  } catch { return null; }
+}
+
+// What the page says after the follow step signed a faculty member out (never a silent sign-out).
+export function anantfFollowMessage(verdict) {
+  if (verdict === 'signed-out') return 'You signed out of anantf.com, so Baby MO signed you out too.';
+  if (verdict === 'changed') return 'The anantf.com sign-in on this browser is now a different account, or one without Baby MO faculty, so Baby MO signed you out.';
+  return '';
+}

@@ -41,6 +41,8 @@ const shot = async name => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true 
 const axe = async label => {
   if (!fs.existsSync(AXE)) return;
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ path: AXE });
+  // let fades finish first: a scroll can start the bar title fading in, and axe then reads a half-faded colour
+  await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 2000))]));
   const r = await page.evaluate(() => window.axe.run(document, { preload: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
   const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));

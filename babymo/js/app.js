@@ -704,7 +704,7 @@ async function viewPeople() {
     head, tabs: 'people', title: 'People', keep: true,
     body: `${top}<p class="app-large-sub">Faculty see every result. Anyone with a Google account can ask for access from the Faculty sign-in page; any faculty member can approve.</p>
     ${reqs.length ? section(`Waiting for approval (${reqs.length})`, reqs.map(reqRow).join(''), { id: 'reqs' }) : `<section class="app-section"><h2 class="app-section-header">Waiting for approval</h2><p class="app-small app-muted" style="padding:0 16px">Nobody is waiting.</p></section>`}
-    ${section(`Faculty (${members.length})`, members.map(memRow).join(''), { id: 'mem', footer: 'Faculty can approve new faculty. Only admins can make someone an admin, remove a person, or change the settings and passphrase.' })}
+    ${section(`Faculty (${members.length})`, members.map(memRow).join(''), { id: 'mem', footer: 'Faculty can approve new faculty. Only admins can make someone an admin, remove a person, or change the settings and passphrase. Someone given Baby MO faculty on the anantf People page (id.anantf.com/people) keeps that tag after a Remove here: take it off there too.' })}
     ${admin ? `<section class="app-section"><h2 class="app-section-header">Add someone yourself</h2><form id="mf" class="app-card" novalidate><label class="app-field"><span class="app-field-label">Google email</span><input class="app-input" id="m-email" type="email" required placeholder="name@example.com" autocomplete="off"></label><label class="app-field"><span class="app-field-label">Name</span><input class="app-input" id="m-name" placeholder="Dr Tan" autocomplete="off"></label>
       ${U.seg('m-role', 'Role', [['editor', 'Faculty'], ['admin', 'Admin']], 'editor')}<p id="mf-err" class="app-field-error" role="alert" hidden></p><button class="app-btn app-btn--secondary app-btn--block" type="submit">Add</button></form></section>` : ''}`,
   });
@@ -881,7 +881,9 @@ function paintInstall() {
     // everyone else get "signed out" from the Worker at once and see the page as before)
     if (first && !u) api.anantfSignIn({ silent: true }).catch(() => {});
     // a faculty member who came in through anantf and has since signed out there is signed out here too (once a load)
-    if (first && u && !u.anonymous) api.anantfFollow().catch(() => {});
+    if (first && u && !u.anonymous) {
+      api.anantfFollow().then(r => { if (r && r.signedOut) U.toast(L.anantfFollowMessage(r.verdict), { ms: 8000 }); }).catch(() => {});
+    }
     if (first) { first = false; userReady(); }
     // an MO's own anonymous login appearing must not redraw the page they are on; faculty signing in or out must
     else if (wasFaculty !== !!S.role || (u && !u.anonymous && prevId !== u.uid) || (!u && wasFaculty)) { if (location.hash.startsWith('#/faculty')) route(); }
