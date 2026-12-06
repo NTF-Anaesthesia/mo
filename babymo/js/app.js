@@ -83,6 +83,7 @@ const passBadge = pass => `<span class="app-badge ${pass ? 'app-badge--ok' : 'ap
 // Draw a screen: the bar, the main content, and at the bottom either the faculty tab bar or a toolbar.
 // keep: redraw the same screen in place (no jump to the top, no focus move).
 function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = '', keep = false, focus = 'h1', savebar = '' }) {
+  if (!L.facultyPaintAllowed(tabs, S.role)) return;   // signed out while this faculty screen loaded: the gate stays
   clearInterval(timer); timer = null;
   const y = window.scrollY;
   $('#view').innerHTML = `${head}<main class="app-main" id="app" tabindex="-1">${body}</main>`;

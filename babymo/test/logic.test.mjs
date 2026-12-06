@@ -162,4 +162,10 @@ t('anantf follow: a different person (or no tag) at anantf signs out an anantf-m
   assert.match(L.anantfFollowMessage('changed'), /different account/);
   assert.equal(L.anantfFollowMessage('keep'), '');
 });
+t('facultyPaintAllowed: a faculty screen (it has the faculty tabs) never paints once signed out', () => {
+  assert.equal(L.facultyPaintAllowed(null, null), true);          // MO screens and the faculty gate
+  assert.equal(L.facultyPaintAllowed('results', 'editor'), true);
+  assert.equal(L.facultyPaintAllowed('results', null), false);    // results fetched before an anantf follow sign-out
+  assert.equal(L.facultyPaintAllowed('people', ''), false);
+});
 console.log(`logic: ${n} tests ok`);
