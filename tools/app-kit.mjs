@@ -9,9 +9,9 @@ export const KIT = 'https://design.anantf.com/v1/';
 export const KIT_FONTS = ['fonts/inter.woff2', 'fonts/jetbrains-mono.woff2', 'fonts/literata.woff2'].map((f) => KIT + f);
 // The app core's theme (app-ui, pinned to one exact version; a page loads it through its kit.js, which names the same
 // version: test/kit.test.mjs in each app compares them). Files are listed because a worker caches the import closure.
-export const CORE = 'https://core.anawj.com/ui/1.0.0-rc.35/';
+export const CORE = 'https://core.anawj.com/ui/1.0.0-rc.148/';
 export const CORE_FILES = ['theme/choice.js', 'theme/colour.js', 'theme/grid.js', 'theme/guard.js', 'theme/index.js', 'theme/looks.js',
-  'theme/looks/a.js', 'theme/looks/b.js', 'theme/looks/c.js', 'theme/looks/d.js', 'theme/looks/e.js', 'theme/motion.js',
+  'theme/looks/a.js', 'theme/looks/b.js', 'theme/looks/c.js', 'theme/looks/d.js', 'theme/looks/e.js', 'theme/looks/ios.js', 'theme/looks/m.js', 'theme/m3.js', 'theme/motion.js',
   'theme/palette-css.js', 'theme/presets.js', 'theme/schema.js', 'theme/switch.js'].map((f) => CORE + f);
 export const isKit = (f) => f.startsWith(KIT) || f.startsWith(CORE);
 // The kit URLs a page or stylesheet links (href=, src=), plus the fonts app.css loads when it links app.css and the core theme's files when the page loads kit.js.
