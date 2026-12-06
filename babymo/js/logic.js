@@ -211,7 +211,7 @@ export function tokenUid(token) {
 // What the page says after the follow step signed a faculty member out (never a silent sign-out).
 export function anantfFollowMessage(verdict) {
   if (verdict === 'signed-out') return 'You signed out of anantf.com, so Baby MO signed you out too.';
-  if (verdict === 'changed') return 'The anantf.com sign-in on this browser is now a different account, or one without Baby MO faculty, so Baby MO signed you out. To come back, tap Sign in with anantf with the account that has Baby MO faculty, or Sign in with Google below.';
+  if (verdict === 'changed') return 'The anantf.com sign-in on this browser is now a different account, or one without Baby MO faculty, so Baby MO signed you out. To come back, open the Faculty page and sign in again.';
   return '';
 }
 
