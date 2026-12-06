@@ -196,7 +196,7 @@ export async function anantfFollow() {
   if (provider !== 'custom') return { kept: 'not-anantf' };
   let status = 0, body = null;
   try {
-    const res = await fetch('/ntf/firebase-token', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
+    const res = await fetch('/ntf/firebase-token', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(8000) : undefined });
     status = res.status;
     body = await res.json().catch(() => null);
   } catch { /* offline: keep */ }

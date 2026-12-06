@@ -84,6 +84,7 @@ const passBadge = pass => `<span class="app-badge ${pass ? 'app-badge--ok' : 'ap
 // keep: redraw the same screen in place (no jump to the top, no focus move).
 function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = '', keep = false, focus = 'h1', savebar = '' }) {
   if (!L.facultyPaintAllowed(tabs, S.role)) return;   // signed out while this faculty screen loaded: the gate stays
+  if (tabs && !(location.hash || '').startsWith('#/faculty')) return;   // they left the faculty pages while it loaded
   clearInterval(timer); timer = null;
   const y = window.scrollY;
   $('#view').innerHTML = `${head}<main class="app-main" id="app" tabindex="-1">${body}</main>`;
@@ -137,7 +138,9 @@ window.addEventListener('hashchange', ev => {
 });
 window.addEventListener('beforeunload', ev => { if (S.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
+let routeSeq = 0;   // each route() takes a number; a screen still loading for an older one never paints over the newer
 async function route() {
+  const my = ++routeSeq;
   U.closeAllSheets();
   const h = (location.hash || '#/').replace(/^#/, '');
   const [path, qs] = h.split('?'), p = path.split('/').filter(Boolean), q = new URLSearchParams(qs || '');
@@ -164,6 +167,7 @@ async function route() {
     return go('#/faculty/results');
   } catch (e) {
     console.error(e);
+    if (my !== routeSeq) return;   // they moved on while this screen loaded: leave the newer screen alone
     // signed out while a faculty screen loaded (or failed): the gate, never an error painted over it
     if (p[0] === 'faculty' && !S.role) return viewFacultyGate();
     setScreen({ head: bar({ title: 'Something went wrong', back: { href: '#/', label: 'Start' } }), body: `<h1 class="app-large-title">Something went wrong</h1>${errorPanel(e)}`, title: 'Error' });
