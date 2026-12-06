@@ -292,6 +292,52 @@ try {
     assert.match(await text('#app'), /demo@example.com/);
     await page.click('#signout'); await page.locator('#in').waitFor(); assert.equal(await page.locator('#tabs').isHidden(), true);
   });
+  await step('a save that ends after they moved to another tab never paints the old screen over it (Approve, Give another attempt, Settings Save)', async () => {
+    // its own browser: the demo store waits localStorage T_SLOW_<call> ms in a call, so the save ends after the tab tap
+    const sctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await sctx.route(/^https:\/\/(www\.)?anantf\.com\//, async r => {
+      if (!r.request().url().endsWith('/babymo/js/local.js')) return ctx._serve(r);
+      let src = fs.readFileSync(path.join(root, 'babymo/js/local.js'), 'utf8');
+      for (const n of ['approveRequest', 'grantAttempt', 'saveSettings']) {
+        const at = src.indexOf(`export async function ${n}(`), open = src.indexOf('{', src.indexOf(')', at)) + 1;
+        assert.ok(at >= 0, n + ' not in local.js');
+        src = src.slice(0, open) + ` const ms = +(localStorage.getItem('T_SLOW_${n}') || 0); if (ms) await new Promise(r => setTimeout(r, ms));` + src.slice(open);
+      }
+      await r.fulfill({ status: 200, contentType: 'text/javascript', body: src });
+    });
+    await sctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    const p = await sctx.newPage(); watch(p);
+    const on = async (h1, hash, tab) => {
+      await p.waitForTimeout(1500);   // the slow save has ended
+      const s = await p.evaluate(() => ({ h1: document.querySelector('#app h1')?.textContent, hash: location.hash, tab: document.querySelector('#tabs [aria-current]')?.textContent }));
+      assert.match(s.h1, h1, JSON.stringify(s)); assert.equal(s.hash, hash); assert.match(s.tab, tab);
+    };
+    try {
+      await p.goto(BASE + '?demo#/');
+      await p.evaluate(() => {   // invented people only
+        localStorage.setItem('mo-local-v2', JSON.stringify({
+          attempts: [{ id: 'att-x', uid: 'local', name: 'Alex Example', cohort: 'C1', startedAt: 1, submittedAt: Date.now(), durationSec: 60, attemptNo: 1, items: [{ qid: 'qx', stem: 'An invented question', options: ['A', 'B', 'C', 'D'], answer: 0, picked: 1, topic: 'Airway', explain: '' }], settings: { count: 1, passMark: 80, minutes: 5 } }],
+          attemptCounts: { c1__alexexample: 1 }, passphrase: 'demo', settings: { review: 'full', cohort: 'C1' },
+          members: [{ email: 'demo@example.com', role: 'admin', name: 'Demo faculty' }], requests: [{ email: 'dr.wait@example.com', name: 'Dr Wait', requestedAt: Date.now() }],
+        }));
+        localStorage.setItem('mo-local-faculty', '1');
+        localStorage.setItem('T_SLOW_approveRequest', '800'); localStorage.setItem('T_SLOW_grantAttempt', '800'); localStorage.setItem('T_SLOW_saveSettings', '800');
+      });
+      await p.goto(BASE + '?demo#/faculty/results'); await p.reload(); await p.locator('#byperson').waitFor();
+      await p.click('#tabs .app-tab:has-text("People")'); await p.locator('[data-ap]').waitFor();
+      await p.click('[data-ap]'); await p.click('#tabs .app-tab:has-text("Results")');
+      await on(/^Results/, '#/faculty/results', /Results/);
+      assert.ok((await p.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).members)).some(m => m.email === 'dr.wait@example.com'), 'approved');
+      await p.click('#byperson .app-row'); await p.locator('#grant').waitFor();
+      await p.click('#grant'); await p.click('dialog.app-sheet [data-yes]'); await p.locator('dialog.app-sheet').waitFor({ state: 'detached' }); await p.click('#tabs .app-tab:has-text("People")');
+      await on(/^People/, '#/faculty/people', /People/);
+      await p.click('#tabs .app-tab:has-text("Settings")'); await p.locator('#sf').waitFor();
+      await p.fill('#s-cohort', 'C2'); await p.click('#save'); await p.click('#tabs .app-tab:has-text("Results")');
+      await p.click('dialog.app-sheet [data-yes]');   // Leave without saving? (the save is still on its way)
+      await on(/^Results/, '#/faculty/results', /Results/);
+      assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).settings.cohort), 'C2', 'saved');
+    } finally { await sctx.close(); }
+  });
   await step('a small real phone (320px, mobile viewport): sliding screens never zoom the page out; the test toolbar fits', async () => {
     // a mobile browser widens the layout to fit anything that sticks out (the pushed-in screen does, mid-slide) and stays zoomed out
     const mctx = await b.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
