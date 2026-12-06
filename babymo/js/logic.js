@@ -214,3 +214,10 @@ export function anantfFollowMessage(verdict) {
   if (verdict === 'changed') return 'The anantf.com sign-in on this browser is now a different account, or one without Baby MO faculty, so Baby MO signed you out.';
   return '';
 }
+
+// A faculty screen (the only screens with the faculty tab bar) may paint only while the person is faculty. A screen
+// still loading when the once-a-load anantf check signs them out would otherwise paint its results over the sign-in
+// gate (seen live 7 Dec 2026, 1 load in 5).
+export function facultyPaintAllowed(tabs, role) {
+  return !tabs || !!role;
+}
