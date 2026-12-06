@@ -247,6 +247,11 @@ function parse() {
   const dec = x => { try { return decodeURIComponent(x); } catch { return x; } };
   return { parts: path.split('/').filter(Boolean).map(dec), q: new URLSearchParams(qs || '') };
 }
+// each screen's scroll position, so going back (browser Back, or the bar's back button to a parent screen) returns to it
+const scrollAt = new Map();
+let viaHistory = false;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('popstate', () => { viaHistory = true; });
 const depthOf = hash => hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).length;
 const CAN_TRANSITION = 'startViewTransition' in document && !navigator.webdriver && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -321,6 +326,9 @@ function route(keepFocus = false, focusSel = null) {
   const hash = location.hash;
   const y = window.scrollY;
   const dir = !current || same ? null : depthOf(hash) > depthOf(current) ? 'push' : depthOf(hash) < depthOf(current) ? 'pop' : 'tab';
+  if (current && !same) scrollAt.set(current, y);
+  const restoreY = !same && (viaHistory || dir === 'pop') ? scrollAt.get(hash) : undefined;
+  viaHistory = false;
   current = hash;
 
   const commit = () => {
@@ -340,7 +348,7 @@ function route(keepFocus = false, focusSel = null) {
       const f = (focusSel && app.querySelector(focusSel)) || (!same || focusSel ? h1 : null);
       if (f) { if (!f.hasAttribute('tabindex') && f.tabIndex < 0) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo(0, restoreY || 0);
       if (a !== 'search') h1?.focus({ preventScroll: true });
     }
     watchTitle();   // after the scroll has settled, so the bar starts in the right state
