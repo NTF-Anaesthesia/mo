@@ -160,6 +160,7 @@ t('anantf follow: a different person (or no tag) at anantf signs out an anantf-m
   assert.equal(v(403, { error: 'no-tag' }, { anonymous: true }), 'keep', 'an MO login');
   assert.match(L.anantfFollowMessage('signed-out'), /signed out of anantf\.com/);
   assert.match(L.anantfFollowMessage('changed'), /different account/);
+  assert.match(L.anantfFollowMessage('changed'), /To come back/);   // a next step (review round 4)
   assert.equal(L.anantfFollowMessage('keep'), '');
 });
 t('facultyPaintAllowed: a faculty screen (it has the faculty tabs) never paints once signed out', () => {
