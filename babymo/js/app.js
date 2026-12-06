@@ -880,6 +880,8 @@ function paintInstall() {
     // nobody signed in on this page yet: faculty signed in at anantf come in without a second sign-in (silent; MOs and
     // everyone else get "signed out" from the Worker at once and see the page as before)
     if (first && !u) api.anantfSignIn({ silent: true }).catch(() => {});
+    // a faculty member who came in through anantf and has since signed out there is signed out here too (once a load)
+    if (first && u && !u.anonymous) api.anantfFollow().catch(() => {});
     if (first) { first = false; userReady(); }
     // an MO's own anonymous login appearing must not redraw the page they are on; faculty signing in or out must
     else if (wasFaculty !== !!S.role || (u && !u.anonymous && prevId !== u.uid) || (!u && wasFaculty)) { if (location.hash.startsWith('#/faculty')) route(); }

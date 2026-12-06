@@ -176,3 +176,10 @@ export function fmtDate(ms) {
   return new Date(ms).toLocaleString('en-SG', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 export const fmtDay = ms => (ms ? new Date(ms).toLocaleDateString('en-SG', { day: 'numeric', month: 'short' }) : '');
+
+// A faculty member who came in through the anantf sign-in (Firebase provider 'custom') and has since signed out at
+// id.anantf.com is signed out here too. Only a clear 401 'signed-out' from /ntf/firebase-token counts: offline (status
+// 0), no tag, the service down, or anything else keeps them. MO logins (anonymous) and Google sign-ins never count.
+export function anantfSignedOut({ provider, anonymous, status, body }) {
+  return provider === 'custom' && !anonymous && status === 401 && !!body && body.error === 'signed-out';
+}
