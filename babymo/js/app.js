@@ -482,7 +482,7 @@ async function viewFacultyGate() {
       <p class="app-small app-muted">With Google on an iPhone, sign in from the browser rather than the home-screen app: its sign-in window can fail there.</p>`,
     });
     $('#in-anantf')?.addEventListener('click', ev => busy(ev.currentTarget, async () => {
-      const el = $('#gate-err'), r = await api.anantfSignIn().catch(() => ({ error: 'error' }));
+      const el = $('#gate-err'), r = await api.anantfSignIn().catch(e => ({ error: e && e.code === 'offline' ? 'offline' : 'error' }));
       if (r.ok) return;   // the sign-in listener redraws the page
       if (r.error === 'signed-out') { location.assign(api.anantfSignInUrl()); return; }
       el.textContent = r.error === 'no-tag' ? 'Your anantf account is not Baby MO faculty yet. A faculty member can add it on the anantf People page (id.anantf.com/people), or sign in with Google below.'

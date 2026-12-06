@@ -15,16 +15,17 @@ const STATUS = { 'signed-out': 401, 'no-tag': 403, 'cross-site': 403, 'not-confi
 export async function firebaseToken(request, env) {
   if (request.method !== 'GET') return json({ error: 'method' }, 405, null, { Allow: 'GET' });
   if (!sameOrigin(request)) return json({ error: 'cross-site' }, 403);
-  const cookie = request.headers.get('Cookie') || '';
+  // only the anantf session cookie goes on to ntf-id, never the site's other cookies
+  const cookie = (request.headers.get('Cookie') || '').split(/;\s*/).find(c => c.startsWith(SESSION_COOKIE + '='));
   // no anantf session cookie at all (most visitors, every MO): answer at once, no call to ntf-id
-  if (!cookie.split(/;\s*/).some(c => c.startsWith(SESSION_COOKIE + '='))) return json({ error: 'signed-out' }, 401);
+  if (!cookie) return json({ error: 'signed-out' }, 401);
   if (!env.ID || typeof env.ID.firebaseToken !== 'function') return json({ error: 'not-configured' }, 503);
   let out;
   try { out = await env.ID.firebaseToken(cookie, APP); }
   catch { return json({ error: 'firebase-unavailable' }, 503); }
   out = out || {};
   if (out.token) return json({ token: String(out.token) }, 200, out.setCookie);
-  const error = typeof out.error === 'string' && STATUS[out.error] ? out.error : 'firebase-unavailable';
+  const error = typeof out.error === 'string' && Object.hasOwn(STATUS, out.error) ? out.error : 'firebase-unavailable';
   return json({ error }, STATUS[error], out.setCookie);
 }
 

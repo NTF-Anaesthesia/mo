@@ -34,6 +34,12 @@ test('a renewed session cookie from ntf-id is passed on', async () => {
   assert.equal(r2.headers.get('Set-Cookie'), set);
 });
 
+test('only the anantf session cookie is passed to ntf-id', async () => {
+  const ID = idWith({ token: 't' });
+  await ask({ ID }, { headers: { 'Sec-Fetch-Site': 'same-origin', Cookie: 'a=1; ' + SID + '; b=2' } });
+  assert.deepEqual(ID.calls, [{ cookie: SID, app: 'babymo' }]);
+});
+
 test('no anantf cookie: signed out at once, ntf-id not called', async () => {
   const ID = idWith({ token: 't' });
   const r = await ask({ ID }, { headers: { 'Sec-Fetch-Site': 'same-origin', Cookie: 'other=1' } });
@@ -49,8 +55,11 @@ test('ntf-id refusals keep their reason; unknown answers become firebase-unavail
     assert.equal(r.status, status, error);
     assert.deepEqual(await r.json(), { error });
   }
-  const odd = await ask({ ID: idWith({ error: '<script>' }) });
-  assert.deepEqual(await odd.json(), { error: 'firebase-unavailable' });
+  for (const error of ['<script>', 'constructor', 'toString', '__proto__']) {
+    const odd = await ask({ ID: idWith({ error }) });
+    assert.equal(odd.status, 503, error);
+    assert.deepEqual(await odd.json(), { error: 'firebase-unavailable' });
+  }
   assert.equal((await ask({ ID: idWith(null) })).status, 503);
 });
 

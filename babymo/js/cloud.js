@@ -141,6 +141,7 @@ async function ready() {
 export async function facultySignIn() {
   return guard(async () => {
     const { auth, A } = await sdk();
+    store.set(ANANTF_OFF, null);   // a sign-in again: the silent anantf try may run on later visits
     if (EMU && window.__moTestEmail) { await window.__moTestSignIn(window.__moTestEmail); return; } // TEST ONLY: no popup
     const provider = new A.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
