@@ -18,7 +18,7 @@
 // (closed to everyone since the owner pasted the 15 Oct 2026 rules).
 
 import { FIREBASE_CONFIG } from './firebase-config.js';
-import { anantfSignedOut } from './logic.js';
+import { anantfFollowVerdict } from './logic.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 // TEST ONLY (test/cloud.e2e.mjs): on localhost with ?emu=1 the page talks to the local Firebase emulators with a dummy
@@ -185,8 +185,8 @@ export async function anantfSignIn({ silent = false } = {}) {
   });
 }
 
-// Once on load, for a faculty member signed in through anantf: signed out at id.anantf.com means signed out here too
-// (logic.js anantfSignedOut). Google sign-ins and MO logins are never touched; offline keeps everyone signed in.
+// Once on load, for a faculty member signed in through anantf: signed out at id.anantf.com, or that browser's anantf
+// sign-in now someone else's, means signed out here too (logic.js anantfFollowVerdict). Google sign-ins and MO logins are never touched; offline keeps everyone signed in.
 export async function anantfFollow() {
   if (!anantfAvailable) return { kept: 'off' };
   const { auth, A } = await ready();
@@ -200,9 +200,10 @@ export async function anantfFollow() {
     status = res.status;
     body = await res.json().catch(() => null);
   } catch { /* offline: keep */ }
-  if (!anantfSignedOut({ provider, anonymous: u.isAnonymous, status, body })) return { kept: 'signed-in' };
+  const verdict = anantfFollowVerdict({ provider, anonymous: u.isAnonymous, status, body, uid: u.uid });
+  if (verdict === 'keep') return { kept: 'signed-in' };
   if (auth.currentUser && auth.currentUser.uid === u.uid) await A.signOut(auth);
-  return { signedOut: true };
+  return { signedOut: true, verdict };
 }
 
 export async function signOut() {

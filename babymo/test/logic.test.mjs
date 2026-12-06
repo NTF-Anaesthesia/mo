@@ -144,4 +144,22 @@ t('anantf sign-out is followed only for anantf (custom) sign-ins and only on a c
     assert.equal(L.anantfSignedOut({ provider: 'custom', anonymous: false, status, body }), false, `${status}`);
   }
 });
+t('anantf follow: a different person (or no tag) at anantf signs out an anantf-made sign-in; nothing else does', () => {
+  const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const tok = uid => `${b64({ alg: 'RS256' })}.${b64({ uid })}.sig`;
+  const v = (status, body, extra = {}) => L.anantfFollowVerdict({ provider: 'custom', anonymous: false, uid: 'u-ana', status, body, ...extra });
+  assert.equal(L.tokenUid(tok('u-ana')), 'u-ana');
+  assert.equal(v(401, { error: 'signed-out' }), 'signed-out');
+  assert.equal(v(200, { token: tok('u-ana') }), 'keep');
+  assert.equal(v(200, { token: tok('u-ben') }), 'changed');
+  assert.equal(v(403, { error: 'no-tag' }), 'changed');
+  assert.equal(v(403, { error: 'cross-site' }), 'keep');
+  assert.equal(v(0, null), 'keep');
+  assert.equal(v(503, { error: 'firebase-unavailable' }), 'keep');
+  assert.equal(v(200, { token: tok('u-ben') }, { provider: 'google.com' }), 'keep');
+  assert.equal(v(403, { error: 'no-tag' }, { anonymous: true }), 'keep', 'an MO login');
+  assert.match(L.anantfFollowMessage('signed-out'), /signed out of anantf\.com/);
+  assert.match(L.anantfFollowMessage('changed'), /different account/);
+  assert.equal(L.anantfFollowMessage('keep'), '');
+});
 console.log(`logic: ${n} tests ok`);
