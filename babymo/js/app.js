@@ -478,6 +478,7 @@ function choicesReadOnly(it, { showPick = true } = {}) {
 
 // ========== faculty ==========
 async function viewFacultyGate() {
+  const seq = routeSeq;   // a newer route() while the request loads makes this screen stale
   const signedIn = S.user && !S.user.anonymous;
   const head = bar({ title: 'Faculty', back: { href: '#/', label: 'Test' } });
   const top = `${pills({ outbox: false })}<h1 class="app-large-title">Faculty</h1>`;
@@ -505,7 +506,8 @@ async function viewFacultyGate() {
   }
   setScreen({ head, title: 'Faculty', body: top + U.skeleton(2), keep: true });
   const req = await api.myRequest().catch(() => null);
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head, title: 'Faculty', keep: true,
     body: `${top}
     <p class="app-large-sub">Signed in as <b>${esc(S.user.email)}</b>. This account is not faculty yet.</p>
@@ -601,10 +603,10 @@ async function viewPerson(key) {
   key = decodeURIComponent(key || '');
   await loadResults(); await loadPaper().catch(() => null);
   const p = L.people(S.attempts, S.counts, maxNow()).find(x => x.key === key);
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   if (!p) return go('#/faculty/results');
   const max = maxNow(), used = (S.counts.find(c => c.key === key) || {}).n || 0;
   const missed = (p.last.items || []).filter(it => it.picked !== it.answer);
-  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   setScreen({ seq,
     head: bar({ title: p.name, back: { href: '#/faculty/results', label: 'Results' } }), tabs: 'results', title: p.name,
     body: `<p class="app-kicker" style="margin-top:8px">${esc(p.cohort || 'No cohort')}</p>
@@ -619,9 +621,9 @@ async function viewPerson(key) {
     if (!await U.confirmSheet({ title: 'Give another attempt?', body: `<p>${esc(p.name)} will be able to sit the test once more.</p>`, ok: 'Give another attempt' })) return;
     await busy(btn, async () => {
       try {
-        const before = used, n = await api.grantAttempt(key);
-        S.loaded.a = false; await viewPerson(key);
-        U.toast(`${p.name} can sit the test again (${n} of ${max} used).`, { action: { label: 'Undo', fn: async () => { try { await api.setAttemptCount(key, before); S.loaded.a = false; viewPerson(key); U.toast('Undone.'); } catch (e) { U.toast(errText(e)); } } } });
+        const before = used, n = await api.grantAttempt(key), here = '#/faculty/person/' + encodeURIComponent(key);   // repaint only if they are still on this person
+        S.loaded.a = false; if (location.hash === here) await viewPerson(key);
+        U.toast(`${p.name} can sit the test again (${n} of ${max} used).`, { action: { label: 'Undo', fn: async () => { try { await api.setAttemptCount(key, before); S.loaded.a = false; if (location.hash === here) viewPerson(key); U.toast('Undone.'); } catch (e) { U.toast(errText(e)); } } } });
       } catch (e) { U.toast(errText(e)); }
     });
   });
@@ -632,9 +634,9 @@ async function viewAttempt(id) {
   id = decodeURIComponent(id || '');
   await loadResults();
   const a = S.attempts.find(x => x.id === id);
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   if (!a) return go('#/faculty/results');
   const s = L.summarise(a), key = L.attemptKey(a.cohort, a.name);
-  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   setScreen({ seq,
     head: bar({ title: a.name, back: { href: '#/faculty/person/' + encodeURIComponent(key), label: a.name } }), tabs: 'results', title: a.name,
     body: `<p class="app-kicker" style="margin-top:8px">${a.attemptNo ? `Attempt ${a.attemptNo} · ` : ''}${esc(L.fmtDate(a.submittedAt))}</p>
@@ -654,9 +656,9 @@ async function viewQuestionStats(qid) {
   qid = decodeURIComponent(qid || '');
   await loadResults(); await loadPaper().catch(() => null);
   const s = L.questionStats(S.attempts).find(x => x.qid === qid);
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   if (!s) return go('#/faculty/results?by=question');
   const inBank = S.paper?.byId.get(qid), max = Math.max(1, ...s.picks);
-  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   setScreen({ seq,
     head: bar({ title: 'Question', back: { href: '#/faculty/results?by=question', label: 'Results' } }), tabs: 'results', title: 'Question', focus: '#stem',
     body: `<p class="app-kicker" style="margin-top:12px">${plural(s.n, 'answer')} · ${s.pct}% right${L.isDifficult(s) ? ' · difficult' : ''}</p>
@@ -692,9 +694,9 @@ async function viewPaperQuestion(id) {
   id = decodeURIComponent(id || '');
   const P = await loadPaper();
   const q = P.byId.get(id);
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   if (!q) return go('#/faculty/paper');
   const ready = P.pool.includes(q);
-  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   setScreen({ seq,
     head: bar({ title: 'Question', back: { href: '#/faculty/paper', label: 'Paper' } }), tabs: 'paper', title: 'Question', focus: '#stem',
     body: `<p class="app-kicker" style="margin-top:12px">${esc(q.topics.join(' · ') || 'No topic')}</p>
@@ -731,7 +733,7 @@ async function viewPeople() {
     ${admin ? `<section class="app-section"><h2 class="app-section-header">Add someone yourself</h2><form id="mf" class="app-card" novalidate><label class="app-field"><span class="app-field-label">Google email</span><input class="app-input" id="m-email" type="email" required placeholder="name@example.com" autocomplete="off"></label><label class="app-field"><span class="app-field-label">Name</span><input class="app-input" id="m-name" placeholder="Dr Tan" autocomplete="off"></label>
       ${U.seg('m-role', 'Role', [['editor', 'Faculty'], ['admin', 'Admin']], 'editor')}<p id="mf-err" class="app-field-error" role="alert" hidden></p><button class="app-btn app-btn--secondary app-btn--block" type="submit">Add</button></form></section>` : ''}`,
   });
-  const again = () => viewPeople();
+  const again = () => { if (location.hash === '#/faculty/people') viewPeople(); };   // they may have left People while it saved
   $$('[data-ap]').forEach(b => b.addEventListener('click', () => busy(b, async () => {
     try { await api.approveRequest(b.dataset.ap, 'editor'); U.toast('Approved.'); } catch (e) { U.toast(e.code === 'not-found' ? 'That request is gone (already handled?).' : errText(e)); }
     again();
@@ -820,7 +822,7 @@ async function viewSettings() {
         if (p !== pass) await api.setPassphrase(p);
         S.stored = { ...n }; S.dirty = false; S.loaded.a = false;
         U.toast('Settings saved.');
-        viewSettings();
+        if (location.hash === '#/faculty/settings') viewSettings();   // they may have left Settings while it saved
       } catch (e) { err.textContent = 'Not saved: ' + errText(e); err.hidden = false; }
     });
   });
