@@ -82,7 +82,8 @@ const passBadge = pass => `<span class="app-badge ${pass ? 'app-badge--ok' : 'ap
 
 // Draw a screen: the bar, the main content, and at the bottom either the faculty tab bar or a toolbar.
 // keep: redraw the same screen in place (no jump to the top, no focus move).
-function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = '', keep = false, focus = 'h1', savebar = '' }) {
+function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = '', keep = false, focus = 'h1', savebar = '', seq = null }) {
+  if (seq != null && seq !== routeSeq) return;   // loaded for an older route(): they have moved to another screen since
   if (!L.facultyPaintAllowed(tabs, S.role)) return;   // signed out while this faculty screen loaded: the gate stays
   if (tabs && !(location.hash || '').startsWith('#/faculty')) return;   // they left the faculty pages while it loaded
   clearInterval(timer); timer = null;
@@ -146,6 +147,7 @@ async function route() {
   const [path, qs] = h.split('?'), p = path.split('/').filter(Boolean), q = new URLSearchParams(qs || '');
   try {
     await userKnown;
+    if (my !== routeSeq) return;   // a newer route() started while the user was being found
     if (p[0] !== 'faculty') {
       // back (Android, the iOS swipe) from a test lands on Ready: return to the test without piling up history
       if (S.attempt?.items && p[0] && p[0] !== 'test') return location.replace('#/test');
@@ -552,6 +554,7 @@ const maxNow = () => L.effectiveSettings(S.paper?.settings || {}, S.stored).maxA
 
 // ---- Results ----
 async function viewResults(by) {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   const tab = ['question', 'topic'].includes(by) ? by : 'person';
   const f = viewResults.f ||= { cohort: '' };
   const head = bar({ title: 'Results' });
@@ -578,7 +581,8 @@ async function viewResults(by) {
     const st = L.topicStats(rows);
     body = section('Weakest first', st.map(s => row({ title: esc(s.topic), sub: `${plural(s.n, 'answer')}<span class="bm-bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span>`, trail: `<span class="app-row-value">${s.pct}% right</span>` })).join(''), { id: 'bytopic', footer: 'Across the sittings shown: useful for deciding what to teach.' });
   }
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head, tabs: 'results', title: 'Results', keep: viewResults.shown === tab,
     body: `${pills({ outbox: false })}<div class="bm-title-row"><h1 class="app-large-title">Results</h1>${cohorts.length ? `<label class="app-sr" for="cohort">Cohort</label><select id="cohort" class="bm-cohort">${['', ...cohorts].map(c => `<option value="${esc(c)}"${f.cohort === c ? ' selected' : ''}>${c ? esc(c) : 'All cohorts'}</option>`).join('')}</select>` : ''}</div>
     ${U.seg('by', 'Show results', [['person', 'By person'], ['question', 'By question'], ['topic', 'By topic']], tab)}
@@ -593,13 +597,15 @@ async function viewResults(by) {
 }
 
 async function viewPerson(key) {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   key = decodeURIComponent(key || '');
   await loadResults(); await loadPaper().catch(() => null);
   const p = L.people(S.attempts, S.counts, maxNow()).find(x => x.key === key);
   if (!p) return go('#/faculty/results');
   const max = maxNow(), used = (S.counts.find(c => c.key === key) || {}).n || 0;
   const missed = (p.last.items || []).filter(it => it.picked !== it.answer);
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head: bar({ title: p.name, back: { href: '#/faculty/results', label: 'Results' } }), tabs: 'results', title: p.name,
     body: `<p class="app-kicker" style="margin-top:8px">${esc(p.cohort || 'No cohort')}</p>
     <h1 class="app-large-title">${esc(p.name)}</h1>
@@ -622,12 +628,14 @@ async function viewPerson(key) {
 }
 
 async function viewAttempt(id) {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   id = decodeURIComponent(id || '');
   await loadResults();
   const a = S.attempts.find(x => x.id === id);
   if (!a) return go('#/faculty/results');
   const s = L.summarise(a), key = L.attemptKey(a.cohort, a.name);
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head: bar({ title: a.name, back: { href: '#/faculty/person/' + encodeURIComponent(key), label: a.name } }), tabs: 'results', title: a.name,
     body: `<p class="app-kicker" style="margin-top:8px">${a.attemptNo ? `Attempt ${a.attemptNo} · ` : ''}${esc(L.fmtDate(a.submittedAt))}</p>
     <h1 class="app-large-title">${esc(a.name)}</h1>
@@ -642,12 +650,14 @@ async function viewAttempt(id) {
 }
 
 async function viewQuestionStats(qid) {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   qid = decodeURIComponent(qid || '');
   await loadResults(); await loadPaper().catch(() => null);
   const s = L.questionStats(S.attempts).find(x => x.qid === qid);
   if (!s) return go('#/faculty/results?by=question');
   const inBank = S.paper?.byId.get(qid), max = Math.max(1, ...s.picks);
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head: bar({ title: 'Question', back: { href: '#/faculty/results?by=question', label: 'Results' } }), tabs: 'results', title: 'Question', focus: '#stem',
     body: `<p class="app-kicker" style="margin-top:12px">${plural(s.n, 'answer')} · ${s.pct}% right${L.isDifficult(s) ? ' · difficult' : ''}</p>
     <h1 class="bm-stem" id="stem">${nl(s.stem)}</h1>
@@ -658,14 +668,16 @@ async function viewQuestionStats(qid) {
 
 // ---- Paper (read-only) ----
 async function viewPaper() {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   const head = bar({ title: 'Paper' });
   if (!S.paper) setScreen({ head, tabs: 'paper', title: 'Paper', body: `${pills({ outbox: false })}<h1 class="app-large-title">Paper</h1>${U.skeleton(6)}` });
   let P;
-  try { P = await loadPaper(); } catch (e) { setScreen({ head, tabs: 'paper', title: 'Paper', body: `<h1 class="app-large-title">Paper</h1>${errorPanel(e)}` }); $('#retry-route')?.addEventListener('click', () => viewPaper()); return; }
+  try { P = await loadPaper(); } catch (e) { if (seq !== routeSeq) return; setScreen({ seq, head, tabs: 'paper', title: 'Paper', body: `<h1 class="app-large-title">Paper</h1>${errorPanel(e)}` }); $('#retry-route')?.addEventListener('click', () => viewPaper()); return; }
   if (!S.loaded.s) { S.stored = await api.getSettings().catch(() => null); S.loaded.s = true; }
   const st = settingsNow(), sum = L.paperSummary(P.pool, st), drafts = P.all.filter(q => !P.pool.includes(q));
   const qrow = q => row({ href: `#/faculty/paper/${encodeURIComponent(q.id)}`, title: esc(q.stem), clamp: true, sub: esc(q.topics.join(', ') || 'No topic'), trail: `${q.must ? '<span class="app-badge bm-must">Must</span>' : ''}${q.level === 'hard' ? '<span class="app-badge app-badge--ink bm-hard">Hard</span>' : ''}${!P.pool.includes(q) ? `<span class="app-badge app-badge--warn">${esc(STATUS_LABEL[q.status] || 'Draft')}</span>` : ''}` });
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head, tabs: 'paper', title: 'Paper',
     body: `${pills({ outbox: false })}<h1 class="app-large-title">${esc(P.paper.title || 'Paper')}</h1>
     ${P.paper.about ? `<p class="app-large-sub">${esc(P.paper.about)}</p>` : ''}
@@ -676,12 +688,14 @@ async function viewPaper() {
   });
 }
 async function viewPaperQuestion(id) {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   id = decodeURIComponent(id || '');
   const P = await loadPaper();
   const q = P.byId.get(id);
   if (!q) return go('#/faculty/paper');
   const ready = P.pool.includes(q);
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head: bar({ title: 'Question', back: { href: '#/faculty/paper', label: 'Paper' } }), tabs: 'paper', title: 'Question', focus: '#stem',
     body: `<p class="app-kicker" style="margin-top:12px">${esc(q.topics.join(' · ') || 'No topic')}</p>
     <div class="bm-badges">${q.must ? '<span class="app-badge">Must</span>' : ''}${q.level === 'hard' ? '<span class="app-badge app-badge--ink">Hard</span>' : ''}${ready ? '' : `<span class="app-badge app-badge--warn">${esc(STATUS_LABEL[q.status] || 'Draft')}: not given to MOs</span>`}</div>
@@ -697,6 +711,7 @@ async function viewPaperQuestion(id) {
 
 // ---- People ----
 async function viewPeople() {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   const head = bar({ title: 'People' }), top = `${pills({ outbox: false })}<h1 class="app-large-title">People</h1>`;
   if (!viewPeople.seen) setScreen({ head, tabs: 'people', title: 'People', body: top + U.skeleton(4) });
   viewPeople.seen = true;
@@ -707,7 +722,8 @@ async function viewPeople() {
     <div class="app-btn-row"><button type="button" class="app-btn app-btn--outline app-btn--compact" data-dec="${esc(r.email)}">Decline</button><button type="button" class="app-btn app-btn--primary app-btn--compact" data-ap="${esc(r.email)}">Approve</button></div></div></li>`;
   const memRow = (m, i) => `<li><div class="app-row bm-wrap"><span class="app-row-body"><span class="app-row-title">${esc(m.name || m.email)}</span><span class="app-row-sub">${esc(m.email)}${m.email === S.user.email ? ' · you' : ''}</span></span>
     ${admin && m.email !== S.user.email ? `<div class="bm-member-tools">${U.seg('role' + i, 'Role for ' + (m.name || m.email), [['editor', 'Faculty'], ['admin', 'Admin']], m.role, { attrs: ` data-member="${esc(m.email)}"` })}<button type="button" class="app-btn app-btn--plain app-btn--compact" data-rm="${esc(m.email)}">Remove</button></div>` : `<span class="app-row-value">${m.role === 'admin' ? 'Admin' : 'Faculty'}</span>`}</div></li>`;
-  setScreen({
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head, tabs: 'people', title: 'People', keep: true,
     body: `${top}<p class="app-large-sub">Faculty see every result. Anyone with a Google account can ask for access from the Faculty sign-in page; any faculty member can approve.</p>
     ${reqs.length ? section(`Waiting for approval (${reqs.length})`, reqs.map(reqRow).join(''), { id: 'reqs' }) : `<section class="app-section"><h2 class="app-section-header">Waiting for approval</h2><p class="app-small app-muted" style="padding:0 16px">Nobody is waiting.</p></section>`}
@@ -744,6 +760,7 @@ async function viewPeople() {
 
 // ---- Settings ----
 async function viewSettings() {
+  const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   const admin = S.role === 'admin';
   S.dirty = false;
   const head = bar({ title: 'Settings' }), top = `${pills({ outbox: false })}<h1 class="app-large-title">Settings</h1>`;
@@ -756,8 +773,9 @@ async function viewSettings() {
     + row({ href: '#/', title: 'Open the test as an MO', lead: tile(icon.play) }));
   const help = `<section class="app-section"><h2 class="app-section-header">For each new intake</h2><div class="app-card"><ol class="app-small" style="margin:0;padding-left:20px"><li>Change the <b>passphrase</b> and the <b>cohort</b> here (admins).</li><li>Send the MOs the link and the passphrase.</li><li>Results appear under <b>Results</b>. Download them as a spreadsheet.</li></ol></div>
     <p class="app-section-footer">The questions come from the department's question bank (the paper "${esc(S.paper?.paper?.title || 'Baby MO test')}"). To change one, open it under Paper and tap Suggest a change.</p></section>`;
-  if (!admin) { setScreen({ head, tabs: 'settings', title: 'Settings', keep: true, body: `${top}<p class="app-large-sub">Only admins change the test settings and the passphrase.</p>${account}${help}${U.versionLine()}` }); wireAccount(); U.paintVersion('babymo-'); return; }
-  setScreen({
+  if (!admin) { if (seq !== routeSeq) return; setScreen({ seq, head, tabs: 'settings', title: 'Settings', keep: true, body: `${top}<p class="app-large-sub">Only admins change the test settings and the passphrase.</p>${account}${help}${U.versionLine()}` }); wireAccount(); U.paintVersion('babymo-'); return; }
+  if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
+  setScreen({ seq,
     head, tabs: 'settings', title: 'Settings', keep: true,
     savebar: '<button type="submit" form="sf" class="app-btn app-btn--primary app-btn--block" id="save">Save settings</button>',
     body: `${top}<form id="sf" novalidate>
@@ -889,7 +907,7 @@ function paintInstall() {
     if (first && !u) api.anantfSignIn({ silent: true }).catch(() => {});
     // a faculty member who came in through anantf and has since signed out there is signed out here too (once a load)
     if (first && u && !u.anonymous) {
-      api.anantfFollow().then(r => { if (r && r.signedOut) U.toast(L.anantfFollowMessage(r.verdict), { ms: 8000 }); }).catch(() => {});
+      api.anantfFollow().then(r => { if (r && r.signedOut) U.toast(L.anantfFollowMessage(r.verdict), { ms: 12000 }); }).catch(() => {});
     }
     if (first) { first = false; userReady(); }
     // an MO's own anonymous login appearing must not redraw the page they are on; faculty signing in or out must

@@ -161,6 +161,9 @@ t('anantf follow: a different person (or no tag) at anantf signs out an anantf-m
   assert.match(L.anantfFollowMessage('signed-out'), /signed out of anantf\.com/);
   assert.match(L.anantfFollowMessage('changed'), /different account/);
   assert.match(L.anantfFollowMessage('changed'), /To come back/);   // a next step (review round 4)
+  assert.doesNotMatch(L.anantfFollowMessage('changed'), /below/);   // the toast can show on screens with no buttons (review round 5)
+  assert.match(L.anantfFollowMessage('changed'), /Faculty page/);
+  assert.ok(L.anantfFollowMessage('changed').split(/\s+/).length <= 32);   // short enough to read in the toast
   assert.equal(L.anantfFollowMessage('keep'), '');
 });
 t('facultyPaintAllowed: a faculty screen (it has the faculty tabs) never paints once signed out', () => {
