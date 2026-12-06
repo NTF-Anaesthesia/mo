@@ -149,21 +149,23 @@ async function route() {
       if (p[0] === 'test') return S.attempt?.items ? viewTest() : go('#/');
       if (p[0] === 'ready') return S.attempt && !S.attempt.items ? viewReady() : go('#/');
       if (p[0] === 'result') return p[1] != null ? viewReviewItem(+p[1]) : viewResult();
-      return viewStart();
+      return await viewStart();
     }
-    if (!S.role) return viewFacultyGate();
+    if (!S.role) return await viewFacultyGate();
     refreshPending();
     const [, sub, arg] = p;
-    if (!sub || sub === 'results') return viewResults(q.get('by'));
-    if (sub === 'person') return viewPerson(arg);
-    if (sub === 'attempt') return viewAttempt(arg);
-    if (sub === 'question') return viewQuestionStats(arg);
-    if (sub === 'paper') return arg ? viewPaperQuestion(arg) : viewPaper();
-    if (sub === 'people') return viewPeople();
-    if (sub === 'settings') return viewSettings();
+    if (!sub || sub === 'results') return await viewResults(q.get('by'));
+    if (sub === 'person') return await viewPerson(arg);
+    if (sub === 'attempt') return await viewAttempt(arg);
+    if (sub === 'question') return await viewQuestionStats(arg);
+    if (sub === 'paper') return await (arg ? viewPaperQuestion(arg) : viewPaper());
+    if (sub === 'people') return await viewPeople();
+    if (sub === 'settings') return await viewSettings();
     return go('#/faculty/results');
   } catch (e) {
     console.error(e);
+    // signed out while a faculty screen loaded (or failed): the gate, never an error painted over it
+    if (p[0] === 'faculty' && !S.role) return viewFacultyGate();
     setScreen({ head: bar({ title: 'Something went wrong', back: { href: '#/', label: 'Start' } }), body: `<h1 class="app-large-title">Something went wrong</h1>${errorPanel(e)}`, title: 'Error' });
     $('#retry-route')?.addEventListener('click', () => route());
   } finally { applyUpdate(); }
