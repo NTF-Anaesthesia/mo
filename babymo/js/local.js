@@ -35,6 +35,7 @@ export async function facultySignIn() { write(FACULTY, '1'); listeners.forEach(f
 export const anantfAvailable = false;
 export const anantfSignInUrl = () => '';
 export async function anantfSignIn() { return { error: 'off' }; }
+export async function anantfFollow() { return { kept: 'off' }; }
 export async function signOut() { drop(FACULTY); drop(SESSION); listeners.forEach(f => f(null)); }
 export async function memberRole(email) { const m = load().members.find(x => x.email === String(email).toLowerCase()); return m ? m.role : null; }
 

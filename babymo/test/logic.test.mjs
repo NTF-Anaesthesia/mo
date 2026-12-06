@@ -134,4 +134,14 @@ t('attempt CSV guards formulas in names and has the attempt number', () => {
 });
 t('newId makes distinct ids', () => assert.equal(new Set(Array.from({ length: 200 }, L.newId)).size, 200));
 t('letters go up to F', () => assert.deepEqual(L.LETTERS, ['A', 'B', 'C', 'D', 'E', 'F']));
+t('anantf sign-out is followed only for anantf (custom) sign-ins and only on a clear signed-out answer', () => {
+  assert.equal(L.anantfSignedOut({ provider: 'custom', anonymous: false, status: 401, body: { error: 'signed-out' } }), true);
+  for (const provider of ['google.com', 'anonymous', 'password', undefined]) {
+    assert.equal(L.anantfSignedOut({ provider, anonymous: false, status: 401, body: { error: 'signed-out' } }), false, String(provider));
+  }
+  assert.equal(L.anantfSignedOut({ provider: 'custom', anonymous: true, status: 401, body: { error: 'signed-out' } }), false, 'an MO login');
+  for (const [status, body] of [[0, null], [403, { error: 'no-tag' }], [503, { error: 'firebase-unavailable' }], [401, null], [200, { token: 't' }]]) {
+    assert.equal(L.anantfSignedOut({ provider: 'custom', anonymous: false, status, body }), false, `${status}`);
+  }
+});
 console.log(`logic: ${n} tests ok`);

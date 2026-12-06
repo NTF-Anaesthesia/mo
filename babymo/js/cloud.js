@@ -18,6 +18,7 @@
 // (closed to everyone since the owner pasted the 15 Oct 2026 rules).
 
 import { FIREBASE_CONFIG } from './firebase-config.js';
+import { anantfSignedOut } from './logic.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 // TEST ONLY (test/cloud.e2e.mjs): on localhost with ?emu=1 the page talks to the local Firebase emulators with a dummy
@@ -182,6 +183,26 @@ export async function anantfSignIn({ silent = false } = {}) {
     await A.signInWithCustomToken(auth, body.token);
     return { ok: true };
   });
+}
+
+// Once on load, for a faculty member signed in through anantf: signed out at id.anantf.com means signed out here too
+// (logic.js anantfSignedOut). Google sign-ins and MO logins are never touched; offline keeps everyone signed in.
+export async function anantfFollow() {
+  if (!anantfAvailable) return { kept: 'off' };
+  const { auth, A } = await ready();
+  const u = auth.currentUser;
+  if (!u || u.isAnonymous) return { kept: 'not-faculty' };
+  const provider = await u.getIdTokenResult().then(t => t.signInProvider, () => null);
+  if (provider !== 'custom') return { kept: 'not-anantf' };
+  let status = 0, body = null;
+  try {
+    const res = await fetch('/ntf/firebase-token', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
+    status = res.status;
+    body = await res.json().catch(() => null);
+  } catch { /* offline: keep */ }
+  if (!anantfSignedOut({ provider, anonymous: u.isAnonymous, status, body })) return { kept: 'signed-in' };
+  if (auth.currentUser && auth.currentUser.uid === u.uid) await A.signOut(auth);
+  return { signedOut: true };
 }
 
 export async function signOut() {
