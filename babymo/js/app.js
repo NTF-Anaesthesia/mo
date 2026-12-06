@@ -479,7 +479,7 @@ async function viewFacultyGate() {
       <div class="app-btn-stack">${api.anantfAvailable ? '<button type="button" class="app-btn app-btn--primary app-btn--block" id="in-anantf">Sign in with anantf</button>' : ''}<button type="button" class="app-btn ${api.anantfAvailable ? 'app-btn--outline' : 'app-btn--primary'} app-btn--block" id="in">${mode === 'local' ? 'Open the demo as faculty' : 'Sign in with Google'}</button></div>
       <p id="gate-err" class="app-field-error" role="alert" hidden></p>
       ${api.anantfAvailable ? '<p class="app-small app-muted">anantf is the one sign-in for the anantf apps (guides, SAQ marker, Baby MO faculty). The Google button works as before.</p>' : ''}
-      <p class="app-small app-muted">On an iPhone, sign in from the browser rather than the home-screen app: Google's sign-in window can fail there.</p>`,
+      <p class="app-small app-muted">With Google on an iPhone, sign in from the browser rather than the home-screen app: its sign-in window can fail there.</p>`,
     });
     $('#in-anantf')?.addEventListener('click', ev => busy(ev.currentTarget, async () => {
       const el = $('#gate-err'), r = await api.anantfSignIn().catch(() => ({ error: 'error' }));
