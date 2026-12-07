@@ -1,29 +1,48 @@
 /* qbank app: only what the shared phone-app kit (https://design.anantf.com/v1/app.css, DESIGN-APP.md) doesn't have. Kit tokens only;
    every class starts with qb-. */
 
-/* ---------- shell ---------- */
+/* ---------- shell (app core's bar, tab bar, screens and sheets, in the NTF look) ---------- */
 /* clip anything that sticks out sideways (a sliding screen, a long word), so phone browsers never widen the layout and
    zoom the page out (Baby MO needed the same) */
 .app-main{overflow-x:clip}
-.qb-pushed{padding-top:var(--app-s4)}
-.qb-focus #offline{display:none}
-.qb-bar-mid{display:flex;justify-content:center;min-width:0}
+.qb .app-main.ui-screens{padding-left:0;padding-right:0}
+.qb .ui-screen{background:var(--app-ground);padding:0 calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l))}
+.qb .ui-screen>*:first-child{margin-top:0}
+.qb .ui-screen.qb-pushed{padding-top:var(--app-s4)}
+.qb .ui-swipe-shade{background:var(--app-backdrop)}
+/* one height on every screen (a back button or the session's pill must not make it taller): a bar that changed height
+   on Back moved the list under it, and the place it came back to with it */
+.qb .ui-bar{box-sizing:border-box;height:calc(var(--tap,44px) + env(safe-area-inset-top,0px));min-height:0;padding:env(safe-area-inset-top,0px) calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l));background:var(--app-ground)}
+.qb .ui-bar-title{max-width:44vw;font-family:var(--app-sans)}
+.qb .ui-back{display:inline-flex;align-items:center;max-width:36vw;min-height:44px;overflow:hidden;white-space:nowrap;justify-content:flex-start;color:var(--app-wine);text-decoration:none;padding:0}
+.qb .ui-back>span{overflow:hidden;text-overflow:ellipsis}
+.qb .ui-bar-side{min-width:0}
+.qb-bar-mid{flex:1;display:flex;justify-content:center;min-width:0}
 .qb-bar-end{display:flex;align-items:center;gap:var(--app-s1)}
-.app-bar-trail{min-width:0}
+.qb-bar-extra{position:absolute;left:0;right:0;bottom:0;line-height:0}
+.qb-bar-extra:empty{display:none}
+.qb-focus #offline{display:none}
 #offline{margin-right:var(--app-s1)}
-h1.app-bar-title:focus{outline:none}
-.app-large-title:focus{outline:none}
+.app-large-title:focus,.ui-screen h1:focus{outline:none}
 .qb-sk-title{margin:var(--app-s2) var(--app-s1) var(--app-s5)}
-/* the bar and the tab bar stay put while a screen slides (iOS: only the content moves; the bar cross-fades) */
-@media (prefers-reduced-motion:no-preference){
-  #bar{view-transition-name:qb-bar}
-  .app-tabbar{view-transition-name:qb-tabbar}
-  .app-toolbar{view-transition-name:qb-toolbar}
-  ::view-transition-old(qb-bar),::view-transition-new(qb-bar){animation-duration:var(--app-d-fast)}
-}
+.qb-boot{padding:0 var(--app-gutter)}
+/* the kit's tab bar along the bottom edge (the look marks html data-tabbar="float" once the theme loads, so the page
+   says it from the start) */
+.qb .ui-tabbar{left:0;right:0;bottom:0;transform:none;max-width:none;justify-content:center;padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px);
+  border-radius:0;border:0;border-top:1px solid var(--app-line);background:var(--app-surface);box-shadow:none}
+.qb .ui-tab{flex:1;max-width:10rem}
+.qb .ui-tab svg{fill:none}
+/* the tab bar stays along the bottom at every width, and app core's screens make room for it (::after): the kit's side
+   rail padding and its own room under the content go */
+body.qb.app-has-tabbar{padding-left:0}
+.qb.app-has-tabbar .app-main{padding-bottom:var(--app-s8)}
+/* Settings: app core's settings screen on the kit's grouped lists */
+.qb-settings .ui-settings-part{padding:0}
+.qb-settings .ui-list{margin:0;border:0;border-radius:var(--app-r-lg);overflow:hidden;background:var(--app-surface)}
+.qb-switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--app-s3);width:100%}
+.qb-switch-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 
 /* session bar: leave, the question pill in the middle, timer and flag; progress along its foot */
-.qb-session .app-bar-row{grid-template-columns:auto 1fr auto}
 .qb-qpill{border:0;cursor:pointer;font-family:var(--app-mono);min-height:44px;padding:0 14px;gap:8px;white-space:nowrap}
 .qb-qpill svg{width:18px;height:18px;color:var(--app-wine)}
 .qb-qpill:active{background:var(--app-pressed-ground)}
@@ -63,13 +82,8 @@ ul.qb-ro{list-style:none}
 .qb-verdict svg{flex:none;width:22px;height:22px}
 .qb-verdict.is-ok{color:var(--app-ok)}
 .qb-verdict.is-bad{color:var(--app-bad)}
-.app-sheet-title .qb-verdict{margin:0;padding:0;font-size:inherit}
-
-/* feedback sheet: the verdict reads from the left edge, like an iOS alert sheet title */
-.qb-feedback .app-sheet-head{grid-template-columns:1fr auto;padding-left:var(--app-gutter)}
-.qb-feedback .app-sheet-head>span:first-child{display:none}
-.qb-feedback .app-sheet-title{grid-column:1;text-align:left}
-.qb-feedback .app-sheet-body .app-text{margin-bottom:0}
+.ui-sheet-head .qb-verdict{margin:0;padding:0;font-size:inherit}
+.qb-feedback .ui-sheet-body .app-text{margin-bottom:0}
 
 /* ---------- rows, lists and small pieces ---------- */
 .qb-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -135,21 +149,23 @@ ul.qb-ro{list-style:none}
 @media (max-width:340px){.qb-result{gap:var(--app-s4);padding-inline:var(--app-s3)}.qb-result .app-ring{--app-ring-size:96px}}
 
 /* ---------- sheets ---------- */
-.qb-sheet-grip{flex:none;touch-action:none;cursor:grab}
-.app-sheet{padding-bottom:var(--qb-kb,0px)}
+.qb .ui-sheet-head button{border:0;background:none;box-shadow:none;color:var(--app-wine);font-weight:600;min-height:44px}
+.qb .ui-sheet-head h2:focus{outline:none}
+.qb-sheet-large{min-height:85dvh}
+.qb-sheet-foot{position:sticky;bottom:0;margin:var(--app-s4) calc(-1 * var(--app-gutter)) 0;padding:var(--app-s3) var(--app-gutter) calc(var(--app-s3) + env(safe-area-inset-bottom,0px));background:inherit;border-top:1px solid var(--app-line)}
 .qb-sheet-h{padding-top:var(--app-s4)}
 .qb-sheet-h:first-child{padding-top:0}
 .qb-sheet-intro{margin:0 0 var(--app-s3);padding:0 var(--app-s1)}
 .qb-sheet-list{margin:var(--app-s3) 0;background:var(--app-ground)}
-.app-sheet .app-chips{margin-top:0;margin-bottom:0}
+.ui-sheet .app-chips{margin-top:0;margin-bottom:0}
 .qb-chips-foot{padding-top:2px}
 .qb-live{margin:0 0 var(--app-s2);font-size:var(--app-t-subhead);color:var(--app-muted);text-align:center}
 .qb-foot-row{margin:0}
-.app-sheet-foot .app-btn-row{margin:var(--app-s2) 0 0}
-.app-sheet-foot>.qb-foot-row:first-child{margin-top:0}
+.qb-sheet-foot .app-btn-row{margin:var(--app-s2) 0 0}
+.qb-sheet-foot>.qb-foot-row:first-child{margin-top:0}
 .qb-check-line{margin:0 0 var(--app-s4);font-weight:600;font-size:calc(20rem/17)}
 .qb-hint{display:block;margin-top:6px;padding:0 var(--app-s1);font-size:var(--app-t-subhead);color:var(--app-muted)}
-.app-sheet textarea.app-input{min-height:50px;resize:none;overflow:hidden}
+.ui-sheet textarea.app-input{min-height:50px;resize:none;overflow:hidden}
 
 /* stepper (− value +) at the end of a grouped row */
 .qb-stepper-row{min-height:56px;padding-block:6px}
@@ -190,6 +206,6 @@ ul.qb-ro{list-style:none}
 /* small phones (320px): a pushed screen's title gets a little more room (the back label stays short), and four
    segments keep whole words */
 @media (max-width:360px){
-  .app-bar--solid:not(.qb-session) .app-bar-title{max-width:40vw}
+  .ui-bar:not(.qb-session) .ui-bar-title{max-width:40vw}
   .app-seg span{padding:0 4px}
 }

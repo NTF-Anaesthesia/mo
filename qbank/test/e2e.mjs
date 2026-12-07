@@ -30,10 +30,24 @@ const byId = new Map(ready.map(q => [q.id, q]));
 const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromium') && !fs.statSync('/opt/pw-browsers/chromium').isDirectory() ? '/opt/pw-browsers/chromium' : null);
 const b = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', reducedMotion: 'reduce', hasTouch: true, isMobile: true });
-const page = await ctx.newPage();
 const errors = [];
-page.on('pageerror', e => errors.push(e.message));
-page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+// The screen showing. App core's router keeps the screens under the top one in the page (hidden, for an instant Back),
+// so every in-screen selector looks only inside the top screen (#main on the old shell); the bar, the tab bar, sheets
+// and toasts are once per page. patch() makes a page's selector methods do that.
+const TOP = ':is(.ui-screen.is-top, #main)';
+const GLOBAL = /^(dialog|body|html|:is|#(navpill|flag|timer|leave|bar|bar-[\w-]+|tabbar|offline|fnext|fsuggest|stay|goaway|cstart|match|ematch|estart|submit|rdo|rcancel|mode-hint|s-[\w-]+)(?![\w-])|\.ui-|\[data-(stepper|seg|goto)|\[data-chips="e?topics"\]|\.qb-(dot|opt-row))/;
+const Q = sel => sel.split(/,(?![^(]*\))/).map(x => x.trim()).map(x => x === 'main' ? TOP : x.startsWith('main ') ? TOP + x.slice(4) : GLOBAL.test(x) ? x : `${TOP} ${x}`).join(', ');
+function patch(p) {
+  p.setDefaultTimeout(10_000);   // a stuck step fails in seconds, not 30
+  for (const k of ['click', 'dblclick', 'fill', 'getAttribute', 'inputValue', 'textContent', 'locator', 'isVisible', 'waitForSelector']) { const f = p[k].bind(p); p[k] = (sel, ...a) => f(Q(sel), ...a); }
+  p.on('pageerror', e => errors.push(e.message));
+  p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  return p;
+}
+const page = patch(await ctx.newPage());
+let own = null;
+const freshPage = async () => { await own?.close(); own = patch(await ctx.newPage()); return own; };
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;   // ONLY=<regex> runs the matching steps alone
 
 const shot = async name => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.waitForTimeout(150); await page.screenshot({ path: path.join(SHOTS, `qbank-${name}.png`) }); } };
 const axe = async label => {
@@ -42,10 +56,12 @@ const axe = async label => {
   const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));
 };
-const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); await shot('fail-' + name.replace(/\W+/g, '-')); process.exitCode = 1; throw e; } };
+// a step stops the run when it fails (the next ones carry on from it), unless it runs in a page of its own (own: true)
+const step = async (name, fn, { own = false } = {}) => { if (ONLY && !ONLY.test(name)) return; try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); await shot('fail-' + name.replace(/\W+/g, '-')); process.exitCode = 1; if (!own) throw e; } };
 // every visible direct child of the matching elements sits on one line: rows of buttons must not wrap on a phone
 const oneRow = async sel => {
   const found = await page.locator(sel).count();
+  sel = Q(sel);
   assert.ok(found > 0, 'nothing matches ' + sel);
   const bad = await page.evaluate(s => [...document.querySelectorAll(s)].filter(el => { const k = [...el.children].filter(c => c.offsetParent && getComputedStyle(c).position !== 'absolute'); if (k.length < 2) return false; const m = k.map(c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2; }); return Math.max(...m) - Math.min(...m) > 12; }).map(el => el.className || el.id), sel);
   assert.deepEqual(bad, [], `wraps onto a second line at phone width: ${sel}`);
@@ -67,9 +83,9 @@ try {
     assert.equal(await text('main h1'), 'Practise');
     assert.match(await text('#quick'), /Start 10 questions/);
     assert.equal(await text('#ready-count'), `${ready.length} questions ready`, 'the count is the ready questions in the bank (active and complete), never drafts');
-    assert.equal(await page.locator('.app-tab[aria-current=page]').innerText(), 'Practise');
+    assert.equal(await page.locator('.ui-tab[aria-current=page]').innerText(), 'Practise');
     assert.equal(await page.locator('#offline').isVisible(), false, 'no offline pill when online');
-    await screen('practise', ['.app-tabbar-inner']);
+    await screen('practise', ['#tabbar']);
   });
 
   let firstId;
@@ -77,7 +93,7 @@ try {
     await page.click('#quick'); await page.locator('#navpill').waitFor();
     assert.equal(await text('#navpill'), 'Q 1/10');
     assert.equal(await page.locator('#tabbar').isVisible(), false, 'tab bar hidden in a session');
-    await screen('session', ['#bar .app-bar-row']);
+    await screen('session', ['#bar']);
     const s = await sess(); firstId = s.items[0].q.id;
     const wrong = (s.items[0].q.answer + 1) % s.items[0].q.options.length;
     await page.locator('.app-choice').nth(wrong).click();
@@ -153,9 +169,9 @@ try {
     await page.locator('#rnext').waitFor();
     assert.match(await text('.qb-verdict'), /Incorrect/);
     await screen('review', ['.app-toolbar-inner']);
-    await page.click('#rnext'); await page.waitForFunction(() => document.querySelector('#bar h1')?.textContent === '2 of 10');
+    await page.click('#rnext'); await page.waitForFunction(() => document.querySelector('#bar-mid')?.textContent === '2 of 10');
     assert.match(await text('.qb-verdict'), /Correct/);
-    await page.click('#bar .app-back'); await page.locator('#score').waitFor();
+    await page.click('#bar .ui-back'); await page.locator('#score').waitFor();
   });
 
   await step('retry wrong and flagged, leave, resume card, discard with undo', async () => {
@@ -163,13 +179,13 @@ try {
     await page.click('#retry'); await page.locator('#navpill').waitFor();
     assert.equal(await text('#navpill'), 'Q 1/2');
     await page.click('#leave'); await sheet().waitFor();
-    await screen('leave', ['.app-sheet-foot .app-btn-row']);
+    await screen('leave', ['dialog[open] .qb-sheet-foot .app-btn-row']);
     await page.click('#goaway'); await page.locator('#resume-card').waitFor();
     assert.match(await text('#resume-card'), /^Resume\s+Q 1 of 2 · Retry/i);
     await screen('resume');
-    await page.click('#discard'); await page.locator('#toast.is-visible').waitFor();
+    await page.click('#discard'); await page.locator('.ui-toasts .ui-toast').waitFor();
     assert.equal(await page.locator('#resume-card').count(), 0);
-    await page.locator('#toast.is-visible .app-toast-action', { hasText: 'Undo' }).click();
+    await page.locator('.ui-toasts .ui-toast-action', { hasText: 'Undo' }).click();
     await page.locator('#resume-card').waitFor();
     await page.click('#resume'); await page.locator('#navpill').waitFor();
     await page.click('#leave'); await page.click('#goaway'); await page.locator('#resume-card').waitFor();
@@ -184,7 +200,7 @@ try {
     await page.click('#estart'); await page.locator('#navpill').waitFor();
     assert.equal(await text('#navpill'), 'Q 1/5');
     assert.match(await text('#timer'), /^[45]:\d\d$/);
-    await screen('exam', ['.app-toolbar-inner', '#bar .app-bar-row']);
+    await screen('exam', ['.app-toolbar-inner', '#bar']);
     await page.locator('.app-choice').nth(0).click(); await page.locator('.app-choice').nth(1).click();
     assert.equal(await page.locator('.app-choice[aria-pressed=true]').count(), 1);
     assert.equal(await page.locator('.app-choice').nth(1).getAttribute('aria-pressed'), 'true');
@@ -194,13 +210,13 @@ try {
     for (let k = 1; k < 5; k++) await page.click('#next');
     assert.equal(await text('#next'), 'Finish');
     await page.click('#next'); await sheet().waitFor();
-    assert.match(await text('dialog[open] .app-sheet-body'), /4 unanswered, 1 flagged/);
+    assert.match(await text('dialog[open] .ui-sheet-body'), /4 unanswered, 1 flagged/);
     await screen('check');
     await page.click('[data-goto]:has-text("unanswered")'); await sheetGone();
     assert.equal(await text('#navpill'), 'Q 2/5');
     const s = await sess();
     for (let k = 1; k < 5; k++) { await page.locator('.app-choice').nth(s.items[k].q.answer).click(); await page.click('#next'); }
-    await sheet().waitFor(); assert.match(await text('dialog[open] .app-sheet-body'), /1 flagged/);
+    await sheet().waitFor(); assert.match(await text('dialog[open] .ui-sheet-body'), /1 flagged/);
     await page.click('#submit'); await page.locator('#score').waitFor();
     assert.match(await text('#score'), /of 5/); assert.match(await text('#score'), /Exam/);
   });
@@ -245,28 +261,28 @@ try {
   await step('topics list and missed list', async () => {
     await page.click('a[href="#/topics"]'); await page.locator('[data-topic]').first().waitFor();
     await screen('topics');
-    await page.click('#bar .app-back'); await page.locator('#quick').waitFor();
+    await page.click('#bar .ui-back'); await page.locator('#quick').waitFor();
     // the exam above draws at random, so it may have put the one missed question right again
     const pr = await store('progress'), missed = ready.filter(q => pr[q.id] && !pr[q.id].h.at(-1)[1]).length;
     await page.click('a[href="#/list/missed"]');
     if (missed) { await page.locator('#go').waitFor(); assert.equal(await text('#go'), `Practise these (${missed})`); }
     else { await page.locator('.app-empty').waitFor(); assert.match(await text('.app-empty'), /Nothing missed yet/); }
     await screen('missed');
-    await page.click('#bar .app-back'); await page.locator('#quick').waitFor();
+    await page.click('#bar .ui-back'); await page.locator('#quick').waitFor();
   });
 
   let detailId;
   await step('browse: search, topic chips, topic list, question detail', async () => {
-    await page.click('.app-tab[data-tab=browse]'); await page.locator('#find').waitFor();
+    await page.click('.ui-tab[data-route-tab=browse]'); await page.locator('#find').waitFor();
     assert.equal(await text('main h1'), 'Browse');
-    await screen('browse', ['[data-chips="btopic"]', '.app-tabbar-inner']);
+    await screen('browse', ['[data-chips="btopic"]', '#tabbar']);
     const word = 'laryngeal', want = ready.filter(q => B.matchesQuery(q, word)).length;
     await page.fill('#find', word);
-    await page.waitForFunction(w => new RegExp(`^${w} question`).test(document.querySelector('#blist .qb-count')?.textContent || ''), want);
+    await page.waitForFunction(w => new RegExp(`^${w} question`).test(document.querySelector('.ui-screen.is-top #blist .qb-count')?.textContent || ''), want);
     await shot('search');
     await page.fill('#find', ''); await page.locator('#blist a[href^="#/browse/t/"]').first().waitFor();
     await page.locator('#blist a[href="#/browse/t/Airway"]').click(); await page.locator('#pt').waitFor();
-    assert.equal(await text('#bar h1'), 'Airway');
+    assert.equal(await text('#bar-mid'), 'Airway');
     await screen('browse-topic');
     detailId = (await page.locator('main a.app-row[href^="#/q/"]').first().getAttribute('href')).split('/').pop();
     await page.locator('main a.app-row[href^="#/q/"]').first().click(); await page.locator('#show').waitFor();
@@ -278,8 +294,8 @@ try {
     await screen('question-answer');
     // an earlier random session may already have flagged this question: a tap toggles it either way
     const was = await page.getAttribute('#qflag', 'aria-pressed');
-    await page.click('#qflag'); await page.waitForFunction(w => document.querySelector('#qflag')?.getAttribute('aria-pressed') === w, String(was !== 'true'));
-    if (was === 'true') { await page.click('#qflag'); await page.waitForFunction(() => document.querySelector('#qflag')?.getAttribute('aria-pressed') === 'true'); }
+    await page.click('#qflag'); await page.waitForFunction(w => document.querySelector('.ui-screen.is-top #qflag')?.getAttribute('aria-pressed') === w, String(was !== 'true'));
+    if (was === 'true') { await page.click('#qflag'); await page.waitForFunction(() => document.querySelector('.ui-screen.is-top #qflag')?.getAttribute('aria-pressed') === 'true'); }
   });
 
   // Back returns to the list where they left it: scroll a list, open a row (it opens at the top), go back by the browser
@@ -287,23 +303,23 @@ try {
   const backKeepsPlace = async (label, { list, rows, n, opened }) => {
     for (const how of ['browser Back', 'the back button']) {
       await page.waitForTimeout(400);   // the screen's slide-in has ended
-      await page.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [rows, n]);
+      await page.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [Q(rows), n]);
       await page.waitForTimeout(100);
       const y = await page.evaluate(() => window.scrollY);
       assert.ok(y > 200, `${label}: the list is long enough to scroll (${y})`);
       await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
       assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
-      if (how === 'browser Back') await page.goBack(); else await page.click('#bar .app-back');
+      if (how === 'browser Back') await page.goBack(); else await page.click('#bar .ui-back');
       await page.locator(list).waitFor(); await page.waitForTimeout(400);
       const now = await page.evaluate(() => window.scrollY);
       assert.ok(Math.abs(now - y) <= 2, `${label}, by ${how}: back at ${y}, not ${now}`);
     }
   };
   await step('back keeps the place: the questions of a topic, and the Browse list drawn after the screen', async () => {
-    await page.click('#bar .app-back'); await page.locator('#pt').waitFor();
+    await page.click('#bar .ui-back'); await page.locator('#pt').waitFor();
     await backKeepsPlace('topic list', { list: '#pt', rows: 'main a.app-row[href^="#/q/"]', n: 10, opened: '#show' });
-    await page.click('#bar .app-back'); await page.locator('#blist a[href^="#/browse/t/"]').first().waitFor();
-    await page.fill('#find', 'the'); await page.waitForFunction(() => /^\d+ questions/.test(document.querySelector('#blist .qb-count')?.textContent || ''));
+    await page.click('#bar .ui-back'); await page.locator('#blist a[href^="#/browse/t/"]').first().waitFor();
+    await page.fill('#find', 'the'); await page.waitForFunction(() => /^\d+ questions/.test(document.querySelector('.ui-screen.is-top #blist .qb-count')?.textContent || ''));
     await backKeepsPlace('browse search', { list: '#blist .qb-count', rows: '#blist a.app-row[href^="#/q/"]', n: 15, opened: '#show' });
     await page.fill('#find', ''); await page.locator('#blist a[href^="#/browse/t/"]').first().waitFor();
     await page.locator('#blist a[href="#/browse/t/Airway"]').click(); await page.locator('#pt').waitFor();
@@ -322,36 +338,36 @@ try {
     assert.equal(await page.locator('[data-seg="sanswer"] input:checked').getAttribute('value'), String(newAns));
     await page.fill('#s-comment', 'The key looks wrong; see the guideline.');
     await page.fill('#s-name', 'Dr Test');
-    await screen('suggest-edit', ['.qb-opt-row', '.app-sheet-foot .app-btn-row']);
+    await screen('suggest-edit', ['.qb-opt-row', 'dialog[open] .qb-sheet-foot .app-btn-row']);
     await page.click('#s-issue'); await sheetGone();
     const url = (await page.evaluate(() => window.__opened))[0];
     const change = { comment: 'The key looks wrong; see the guideline.', question: { stem: q.stem, options: q.options, answer: newAns, explain: q.explain } };
     assert.equal(url, B.suggestionIssueUrl(q, change, 'Dr Test'));
     assert.match(decodeURIComponent(url), new RegExp(`Question edit: ${q.id} \\(Dr Test\\)`));
-    assert.match(await text('#toast.is-visible .app-toast-text'), /Opened in GitHub/);
+    assert.match(await text('.ui-toasts .ui-toast'), /Opened in GitHub/);
     // copy text, comment only; the name is remembered
     await page.click('#qsuggest'); await sheet().waitFor();
     assert.equal(await page.inputValue('#s-name'), 'Dr Test');
     assert.equal(await page.inputValue('#s-comment'), '', 'the sent draft was cleared');
-    await page.click('#s-copy'); assert.match(await text('#toast.is-visible .app-toast-text'), /Write a comment first/);
+    await page.click('#s-copy'); assert.match(await text('.ui-toasts .ui-toast'), /Write a comment first/);
     await page.fill('#s-comment', 'Please add an explanation.');
     await page.click('#s-copy'); await sheetGone();
     assert.equal((await page.evaluate(() => window.__copied))[0], B.suggestionText(q, { comment: 'Please add an explanation.' }, 'Dr Test'));
-    assert.match(await text('#toast.is-visible .app-toast-text'), /Copied\. Send it to the owner/);
+    assert.match(await text('.ui-toasts .ui-toast'), /Copied\. Send it to the owner/);
   });
 
   await step('a suggestion draft survives closing the sheet; ?suggest opens it directly', async () => {
     await page.goto(BASE + `#/q/${detailId}?suggest`); await sheet().waitFor();
     await page.fill('#s-comment', 'half typed');
     await page.goBack(); await sheetGone();
-    assert.equal(await text('#bar h1'), 'Question');
+    assert.equal(await text('#bar-mid'), 'Question');
     await page.click('#qsuggest'); await sheet().waitFor();
     assert.equal(await page.inputValue('#s-comment'), 'half typed');
-    await page.click('dialog[open] [data-sheet-close]'); await sheetGone();
+    await page.click('dialog[open] [data-close]'); await sheetGone();
   });
 
   await step('papers: list, paper screen, a sitting with a pass line', async () => {
-    await page.click('.app-tab[data-tab=papers]'); await page.locator('main a.app-row[href^="#/paper/"]').first().waitFor();
+    await page.click('.ui-tab[data-route-tab=papers]'); await page.locator('main a.app-row[href^="#/paper/"]').first().waitFor();
     await screen('papers');
     await page.locator('main a.app-row[href="#/paper/babymo"]').click(); await page.locator('#pstart').waitFor();
     await screen('paper');
@@ -366,34 +382,39 @@ try {
     await page.click('#done');
   });
 
-  await step('progress: week, totals, topics, history, reset with undo, version line', async () => {
-    await page.click('.app-tab[data-tab=progress]'); await page.locator('#reset').waitFor();
+  await step('progress: week, totals, topics, history; Settings: reset with undo, version', async () => {
+    await page.click('.ui-tab[data-route-tab=progress]'); await page.locator('#settings').waitFor();
     assert.equal(await page.locator('.qb-day.is-on').count(), 1);
     assert.equal(await page.locator('.qb-day').count(), 7);
     assert.ok(await page.locator('main a.app-row[href*="?from=progress"]').count() >= 3);
     await screen('progress', ['.qb-week', '.qb-stats']);
     await page.locator('main a.app-row[href*="?from=progress"]').first().click(); await page.locator('#score').waitFor();
-    assert.equal(await text('#bar .app-back'), 'Progress');
-    await page.click('#bar .app-back'); await page.locator('#reset').waitFor();
-    await page.click('#reset'); await sheet().waitFor(); await oneRow('.app-sheet-foot .app-btn-row');
-    await page.click('#rdo'); await page.locator('#toast.is-visible').waitFor();
-    assert.equal(await page.locator('main a.app-row[href*="?from=progress"]').count(), 0);
+    assert.equal(await text('#bar .ui-back'), 'Progress');
+    await page.click('#bar .ui-back'); await page.locator('#settings').waitFor();
+    await page.click('#settings'); await page.locator('#reset').waitFor();
+    assert.equal(await text('#bar-mid'), 'Settings');
+    await page.locator('.ui-about-row').waitFor();
+    assert.equal(await text('.ui-about-row'), 'Get latest');
+    await screen('settings');
+    await page.click('#reset'); await sheet().waitFor(); await oneRow('dialog[open] .qb-sheet-foot .app-btn-row');
+    await page.click('#rdo'); await page.locator('.ui-toasts .ui-toast').waitFor();
     assert.equal(await store('progress'), null);
-    await page.locator('#toast.is-visible .app-toast-action', { hasText: 'Undo' }).click();
-    await page.waitForFunction(() => document.querySelectorAll('main a.app-row[href*="?from=progress"]').length >= 3);
-    assert.equal(await text('#getlatest'), 'Not updating? Get the latest version');
+    await page.goBack(); await page.locator('#settings').waitFor();
+    assert.equal(await page.locator('main a.app-row[href*="?from=progress"]').count(), 0, 'Progress drawn again, empty');
+    await page.locator('.ui-toasts .ui-toast-action', { hasText: 'Undo' }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.ui-screen.is-top a.app-row[href*="?from=progress"]').length >= 3);
   });
 
   if (essays.length) await step('essays: list, guide, mark yourself, flag', async () => {
     await page.goto(BASE + '#/practise'); await page.locator('#quick').waitFor();
     assert.equal(await page.locator('a[href="#/written/essay"]').count(), 0, 'essays are hidden until turned on');
-    await page.goto(BASE + '#/progress'); await page.locator('#written').check();
+    await page.goto(BASE + '#/settings'); await page.locator('#written').check();
     assert.equal(await store('showWritten'), true);
     await page.goto(BASE + '#/practise'); await page.locator('#quick').waitFor();
     const before = await page.evaluate(() => [localStorage.getItem('qbank.v1.progress'), localStorage.getItem('qbank.v1.flags')]);
     await page.locator('a[href="#/written/essay"]').click();
     await page.locator('#wlist .app-row').first().waitFor();
-    assert.equal(await text('#bar h1'), 'Essays');
+    assert.equal(await text('#bar-mid'), 'Essays');
     assert.equal(await page.locator('#wlist .app-row').count(), essays.length);
     await screen('essays');
     const withLink = essays.find(q => q.link);
@@ -403,12 +424,12 @@ try {
     await page.locator('#show').click(); await page.locator('#wgot').waitFor();
     assert.equal(await page.locator('#after a[href]').getAttribute('href'), withLink.link);
     await screen('essay-guide', ['.qb-foot-row']);
-    await page.locator('#wgot').click(); await page.waitForFunction(() => document.querySelector('#wgot')?.getAttribute('aria-pressed') === 'true');
+    await page.locator('#wgot').click(); await page.waitForFunction(() => document.querySelector('.ui-screen.is-top #wgot')?.getAttribute('aria-pressed') === 'true');
     assert.equal((await store('progress'))[withLink.id].c, 1);
-    await page.locator('#qflag').click(); await page.waitForFunction(() => document.querySelector('#qflag')?.getAttribute('aria-pressed') === 'true');
+    await page.locator('#qflag').click(); await page.waitForFunction(() => document.querySelector('.ui-screen.is-top #qflag')?.getAttribute('aria-pressed') === 'true');
     await page.goto(BASE + '#/list/flagged'); await page.locator(`a[href="#/w/${withLink.id}"]`).waitFor();
     await page.goto(BASE + '#/w/' + withLink.id); await page.locator('#qflag').click();
-    await page.goto(BASE + '#/progress'); await page.locator('#written').uncheck();
+    await page.goto(BASE + '#/settings'); await page.locator('#written').uncheck();
     await page.evaluate(([p, f]) => { for (const [k, v] of [['progress', p], ['flags', f]]) v == null ? localStorage.removeItem('qbank.v1.' + k) : localStorage.setItem('qbank.v1.' + k, v); }, before);
   });
   await step('progress for questions that left the bank is ignored', async () => {
@@ -416,7 +437,7 @@ try {
       const p = JSON.parse(localStorage.getItem('qbank.v1.progress')); p.qgone001 = { n: 5, c: 0, h: [[1, 0]] }; localStorage.setItem('qbank.v1.progress', JSON.stringify(p));
       const f = JSON.parse(localStorage.getItem('qbank.v1.flags')); f.qgone001 = 1; localStorage.setItem('qbank.v1.flags', JSON.stringify(f));
     });
-    await page.click('.app-tab[data-tab=practise]'); await page.locator('#quick').waitFor();
+    await page.click('.ui-tab[data-route-tab=practise]'); await page.locator('#quick').waitFor();
     const fl = await store('flags'), want = Object.keys(fl).filter(id => byId.has(id)).length;
     assert.equal(await text('#row-flagged .app-row-value'), String(want));
     await page.goto(BASE + '#/q/qgone001'); await page.locator('.app-empty').waitFor();
@@ -426,15 +447,15 @@ try {
   await step('a session keeps its own copy of each question', async () => {
     await page.goto(BASE); await page.locator('#quick').waitFor(); await page.click('#quick'); await page.locator('#navpill').waitFor();
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('qbank.v1.session')); s.items[0].q.stem = 'Snapshot stem from when the session started'; localStorage.setItem('qbank.v1.session', JSON.stringify(s)); });
-    await page.reload(); await page.locator('#stem').waitFor();
-    assert.equal(await text('#stem'), 'Snapshot stem from when the session started');
+    await page.reload(); await page.locator('.qb-stem').waitFor();
+    assert.equal(await text('.qb-stem'), 'Snapshot stem from when the session started');
     await page.click('#leave'); await page.click('#goaway'); await page.locator('#discard').click();
   });
 
   await step('desktop width: centred column, axe clean', async () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(BASE); await page.locator('#quick').waitFor();
-    const w = await page.evaluate(() => { const r = document.querySelector('main').getBoundingClientRect(), side = document.querySelector('#tabbar').getBoundingClientRect().right; return { w: r.width, left: r.left - side, right: innerWidth - r.right }; });
+    const w = await page.evaluate(() => { const r = document.querySelector('.ui-screen.is-top').getBoundingClientRect(); return { w: r.width, left: r.left, right: innerWidth - r.right }; });
     assert.ok(w.w <= 680 && Math.abs(w.left - w.right) <= 2, 'a centred column: ' + JSON.stringify(w));
     await axe('desktop practise');
     await page.goto(BASE + '#/browse'); await page.locator('#find').waitFor(); await axe('desktop browse');
@@ -457,6 +478,102 @@ try {
     await cz.close();
   });
 
+  // Back, Forward, tabs, reload, a shared link and the edge swipe (app core's router, from 7 Dec 2026). Every one of
+  // these failed on the question bank's own router first. Each starts in a tab of its own (Chromium ignores history
+  // writes past about 200 in 10 seconds); bar buttons are pressed in place (Playwright's click scrolls first).
+  const airway = ready.filter(q => q.topics.includes('Airway'));
+  const y = p => p.evaluate(() => Math.round(window.scrollY));
+  const settle = p => p.waitForTimeout(250);
+  const barBack = p => p.evaluate(() => document.querySelector('.ui-back, .app-back').click());
+  const openTopic = async p => {
+    await p.goto(BASE + '#/browse/t/Airway'); await p.locator('#pt').waitFor(); await settle(p);
+    await p.evaluate(sel => { const el = document.querySelectorAll(sel)[10]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, Q('main a.app-row[href^="#/q/"]'));
+    await settle(p);
+    const y1 = await y(p);
+    assert.ok(y1 > 200, `the topic list is long enough to scroll (${y1})`);
+    const href = await p.locator('main a.app-row[href^="#/q/"]').nth(10).getAttribute('href');
+    await p.evaluate(sel => document.querySelectorAll(sel)[10].click(), Q('main a.app-row[href^="#/q/"]')); await p.locator('#show').waitFor(); await settle(p);
+    return { y1, href };
+  };
+  await step('Back and Forward return to each screen at its place, across a reload too; opened again, a screen starts at the top', async () => {
+    const p = await freshPage();
+    const { y1, href } = await openTopic(p);
+    assert.equal(await y(p), 0, 'an opened question starts at the top');
+    await p.evaluate(() => window.scrollTo(0, 250)); await settle(p);
+    const y2 = await y(p);
+    assert.ok(y2 > 100, `the question is long enough to scroll (${y2})`);
+    await p.goBack(); await p.locator('#pt').waitFor(); await settle(p);
+    assert.equal(await y(p), y1, 'Back: the list where it was');
+    await p.reload(); await p.locator('#pt').waitFor(); await settle(p);
+    assert.equal(await y(p), y1, 'reloaded: the list where it was');
+    await p.goForward(); await p.locator('#show').waitFor(); await settle(p);
+    assert.equal(new URL(p.url()).hash, href, 'Forward: the question again');
+    assert.equal(await y(p), y2, 'Forward: the question where it was');
+    await barBack(p); await p.locator('#pt').waitFor(); await settle(p);
+    assert.equal(await y(p), y1, 'the back button: the list where it was');
+    await p.evaluate(sel => document.querySelectorAll(sel)[10].click(), Q('main a.app-row[href^="#/q/"]')); await p.locator('#show').waitFor(); await settle(p);
+    assert.equal(await y(p), 0, 'opened forward again, so at the top');
+  }, { own: true });
+
+  await step('a tab opens where it was left, and tapped again goes to the top', async () => {
+    const p = await freshPage();
+    await p.goto(BASE + '#/browse'); await p.locator('#find').waitFor();
+    await p.fill('#find', 'the'); await p.waitForFunction(() => /^\d+ questions/.test(document.querySelector('#blist .qb-count')?.textContent || ''));
+    await p.evaluate(() => window.scrollTo(0, 1200)); await settle(p);
+    const y1 = await y(p);
+    assert.ok(y1 > 500, `the search results are long enough to scroll (${y1})`);
+    await p.click(':is(.ui-tab, .app-tab)[href="#/papers"]'); await p.locator('main a.app-row[href^="#/paper/"]').first().waitFor(); await settle(p);
+    await p.click(':is(.ui-tab, .app-tab)[href="#/browse"]'); await p.locator('#find').waitFor(); await settle(p);
+    assert.equal(await y(p), y1, 'the Browse tab where it was left');
+    await p.click(':is(.ui-tab, .app-tab)[href="#/browse"]'); await p.waitForTimeout(700);
+    assert.equal(await y(p), 0, 'tapped again: the top');
+  }, { own: true });
+
+  await step('a shared link to a question: Back walks up the app instead of leaving it', async () => {
+    const p = await freshPage();
+    await p.goto('about:blank');
+    await p.goto(BASE + `#/q/${airway[0].id}`); await p.locator('#show').waitFor(); await settle(p);
+    await p.goBack(); await settle(p);
+    assert.equal(new URL(p.url()).hash, '#/browse', 'Back: Browse');
+    assert.equal(await p.locator('main h1').first().innerText(), 'Browse');
+  }, { own: true });
+
+  await step("a reload keeps the place; Back after it shows the list at its place, with the question's new flag", async () => {
+    const p = await freshPage();
+    const { y1, href } = await openTopic(p);
+    const id = href.split('/').pop();
+    await p.evaluate(id => { const f = JSON.parse(localStorage.getItem('qbank.v1.flags') || '{}'); delete f[id]; localStorage.setItem('qbank.v1.flags', JSON.stringify(f)); }, id);
+    await p.reload(); await p.locator('#qflag').waitFor();
+    await p.locator('#qflag').click(); await p.waitForFunction(s => document.querySelector(s)?.getAttribute('aria-pressed') === 'true', Q('#qflag'));
+    await p.evaluate(() => window.scrollTo(0, 250)); await settle(p);
+    const y2 = await y(p);
+    await p.reload(); await p.locator('#qflag').waitFor(); await settle(p);
+    assert.equal(await y(p), y2, 'reloaded where it was');
+    await p.goBack(); await p.locator('#pt').waitFor(); await settle(p);
+    assert.equal(await y(p), y1, 'Back after the reload: the list where it was');
+    assert.match(await p.locator(`main a.app-row[href="${href}"]`).innerText(), /flagged/i, 'the row says flagged');
+    await p.evaluate(id => { const f = JSON.parse(localStorage.getItem('qbank.v1.flags') || '{}'); delete f[id]; localStorage.setItem('qbank.v1.flags', JSON.stringify(f)); }, id);
+  }, { own: true });
+
+  await step('the edge swipe goes back to the list at its place', async () => {
+    const tctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    // the iPhone home-screen app's rule, on any phone (set as soon as <html> exists, before the router starts)
+    await tctx.addInitScript(() => new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-edge-back', 'always'); o.disconnect(); } }).observe(document, { childList: true }));
+    const p = patch(await tctx.newPage());
+    try {
+      const { y1 } = await openTopic(p);
+      const cdp = await tctx.newCDPSession(p);
+      const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+      await touch('touchStart', 4);
+      for (let x = 14; x <= 334; x += 20) { await touch('touchMove', x); await p.waitForTimeout(16); }
+      const moved = await p.evaluate(() => getComputedStyle(document.querySelector('.ui-screen.is-top') || document.body).transform);
+      assert.notEqual(moved, 'none', 'the screen follows the finger');
+      await touch('touchEnd', 334); await p.waitForTimeout(700);
+      assert.equal(new URL(p.url()).hash, '#/browse/t/Airway', 'swiped back to the topic');
+      assert.equal(await y(p), y1, 'the list where it was');
+    } finally { await tctx.close(); }
+  }, { own: true });
+
   assert.deepEqual(errors, [], 'page errors: ' + errors.join(' | '));
 
   await step('offline after the first visit', async () => {
@@ -468,7 +585,10 @@ try {
     await c2.setOffline(true);
     await p2.reload(); await p2.locator('#quick').waitFor();
     assert.equal(await p2.locator('#offline').isVisible(), true, 'offline pill shows');
-    await p2.click('#quick'); await p2.locator('#navpill').waitFor();
+    assert.equal(await p2.evaluate(() => getComputedStyle(document.querySelector('.ui-tabbar')).position), 'fixed', "app core's shell styles missing offline");
+    await p2.goto(BASE + '#/settings'); await p2.locator('.ui-screen.is-top .ui-version').waitFor();   // loaded on first use: from the cache too
+    await p2.goto(BASE + '#/practise'); await p2.locator('.ui-screen.is-top #quick').waitFor();
+    await p2.click('.ui-screen.is-top #quick'); await p2.locator('#navpill').waitFor();
     assert.equal(await p2.locator('#navpill').innerText(), 'Q 1/10');
     await p2.locator('.app-choice').first().click(); await p2.locator('dialog[open]').waitFor();
     await p2.goto(BASE + '#/papers'); await p2.locator('main a.app-row[href="#/paper/babymo"]').waitFor();
@@ -477,5 +597,5 @@ try {
     await c2.setOffline(false); await c2.close();
     assert.deepEqual(errs, []);
   });
-  console.log('qbank e2e: all steps ok');
+  console.log(process.exitCode ? 'qbank e2e: some steps failed (above)' : 'qbank e2e: all steps ok');
 } catch { /* reported above */ } finally { await b.close(); server.close(); }
