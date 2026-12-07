@@ -15,12 +15,16 @@ function load() {
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode or full: progress just isn't kept */ }
 }
+// A count that goes up whenever progress or the patient changes (not the "carry on" place), so a screen drawn before it
+// can tell it is out of date when Back shows it again (app.js draws it again then).
+let V = 0;
+export const dataVersion = () => V;
 // Change progress: read the latest copy first, so two tabs (or the installed app and a browser tab) don't overwrite each other.
-function change(fn) { S = load(); fn(S); save(); }
+function change(fn, quiet = false) { S = load(); fn(S); save(); if (!quiet) V++; }
 // the phone's own calendar date (not UTC), so "due today" turns over at local midnight
 const localDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const today = () => localDate(new Date());
-if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key === KEY) S = load(); });
+if (typeof window !== 'undefined') window.addEventListener('storage', e => { if (e.key === KEY) { S = load(); V++; } });
 
 export const progress = () => S;
 
@@ -29,7 +33,7 @@ export function markRead(key, on = true) {
 }
 export const isRead = key => !!S.read[key];
 
-export function setLast(route, title) { change(S => { S.last = { route, title, at: Date.now() }; }); }
+export function setLast(route, title) { change(S => { S.last = { route, title, at: Date.now() }; }, true); }
 
 export function getChecks(id) { return S.checks[id] || []; }
 export function setCheck(id, i, on) {
@@ -68,7 +72,7 @@ export function setScenario(id, result) {
 }
 export const getScenario = id => S.scen[id] || null;
 
-export function resetAll() { S = blank(); save(); }
+export function resetAll() { S = blank(); save(); V++; }
 
 // ---------------------------------------------------------------- the patient (this tab only)
 let P = loadPatient();
@@ -84,6 +88,7 @@ const expired = p => p.at && Date.now() - p.at >= PATIENT_TTL;
 export function patient() {
   if (expired(P)) {
     P = { weight: null, height: null, sex: null, at: 0 };
+    V++;
     try { sessionStorage.removeItem(PKEY); } catch { /* blocked */ }
   }
   return P;
@@ -92,6 +97,7 @@ export function patient() {
 export const patientExpired = () => !!expired(P);
 export function setPatient(p) {
   P = { weight: p.weight ?? null, height: p.height ?? null, sex: p.sex ?? null, at: Date.now() };
+  V++;
   try { sessionStorage.setItem(PKEY, JSON.stringify(P)); } catch { /* blocked */ }
   window.dispatchEvent(new CustomEvent('patientchange'));
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" class="app" data-theme="light">
+<html lang="en-GB" class="app" data-theme="light" data-tabbar="float">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,24 +16,42 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MO guide">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- the NTF kit's tokens, then app core's theme and the shell parts it draws (bar, tab bar, screens, sheets, toasts,
+     Settings), app-tokens.css to give those parts the kit's type, corners and spacing, then the kit's own app.css for
+     the content, and this app's style.css last -->
 <link rel="stylesheet" href="https://design.anantf.com/v1/tokens.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/theme/theme.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/ui.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/bar.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/tabbar.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/sheet.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/screens.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/list.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/content.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/settings.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/theme/app-tokens.css">
 <link rel="stylesheet" href="https://design.anantf.com/v1/app.css">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": {
+  "@core/ui/router": "https://core.anawj.com/ui/1.0.0-rc.149/ui/router.js",
+  "@core/ui/large-title": "https://core.anawj.com/ui/1.0.0-rc.149/ui/large-title.js",
+  "@core/ui/tab-bar": "https://core.anawj.com/ui/1.0.0-rc.149/ui/tab-bar.js",
+  "@core/ui/toast": "https://core.anawj.com/ui/1.0.0-rc.149/ui/toast.js",
+  "@core/ui/pop-sheet": "https://core.anawj.com/ui/1.0.0-rc.149/ui/pop-sheet.js",
+  "@core/ui/settings-screen": "https://core.anawj.com/ui/1.0.0-rc.149/ui/settings-screen.js"
+} }</script>
 </head>
 <body class="app-body app-has-tabbar mo">
 <a class="app-skip" href="#app">Skip to content</a>
-<header class="app-bar" id="bar">
-  <div class="app-bar-row">
-    <div class="app-bar-lead" id="bar-lead"></div>
-    <p class="app-bar-title" id="bar-title" aria-hidden="true"></p>
-    <div class="app-bar-trail"><a class="app-bar-btn" href="#/search" aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></div>
-  </div>
+<header class="ui-bar" id="bar">
+  <span class="ui-bar-side" id="bar-lead"></span>
+  <p class="ui-bar-title" id="bar-title" aria-hidden="true"></p>
+  <span class="ui-bar-side ui-bar-end"><a class="ui-bar-btn" href="#/search" aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></span>
 </header>
-<main class="app-main" id="app" tabindex="-1"><p class="app-muted">Loading…</p></main>
+<main class="app-main ui-screens" id="app" tabindex="-1"></main>
 <p id="announce" class="app-sr" role="status" aria-live="polite"></p>
 <noscript><p class="app-main">This guide needs JavaScript.</p></noscript>
-<nav class="app-tabbar" id="tabbar" aria-label="MO guide"><div class="app-tabbar-inner" id="nav"></div></nav>
-<div class="app-toast" id="toast" role="status"><span class="app-toast-text" id="toast-text"></span></div>
+<nav class="ui-tabbar" id="tabbar" aria-label="MO guide"></nav>
 <script type="module" src="kit.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>

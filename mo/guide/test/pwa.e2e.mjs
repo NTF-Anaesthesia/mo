@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../../../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../../../', import.meta.url));
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
 let swVersion = null, swExtra = '', swDown = false;
 const server = http.createServer((req, res) => {
@@ -36,6 +37,8 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
+// the screen showing (app-ui's router keeps the screens under it in the page, hidden)
+const TOP = '.ui-screen.is-top';
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); process.exitCode = 1; throw e; } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const versions = () => page.evaluate(async () => (await caches.keys()).filter(k => k.startsWith('mo-')).sort());
@@ -72,37 +75,43 @@ try {
     const hrefs = await page.evaluate(async v => (await (await caches.open(v)).keys()).map(r => r.url), SW0);
     for (const f of list('SITE')) assert.ok(hrefs.includes(new URL(f, BASE).href), 'not cached: ' + f);
   });
-  await step('start page shows the app version and "Get the latest version"', async () => {
+  // Settings (app core's settings screen): the version, Check for updates and "Get the latest version"
+  const LATEST = `${TOP} .ui-about-row`, VERSION_VALUE = `${TOP} .ui-version .ui-setting-value`;
+  await step('Settings show the app version, Check for updates and "Get the latest version"', async () => {
     const [, d, h] = SW0.match(/^mo-(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
-    await page.reload(); await page.locator('#appver:not([hidden])').waitFor();
-    assert.equal(await page.textContent('#appver'), `App version ${d} (${h})`);
-    assert.equal(await page.textContent('#getlatest'), 'Not updating? Get the latest version');
-    await page.goto(BASE + '#/about'); await page.locator('#appver:not([hidden])').waitFor();
+    await page.goto(BASE + '#/settings'); await ready();
+    await page.waitForFunction(s => document.querySelector(s)?.textContent.includes('('), VERSION_VALUE);
+    assert.equal(await page.textContent(VERSION_VALUE), `${d} (${h})`);
+    assert.equal(await page.textContent(LATEST), 'Get latest');
+    await page.click(`${TOP} .ui-check-update`);
+    await page.waitForFunction(() => /newest version/.test(document.querySelector('.ui-screen.is-top')?.textContent));
   });
   await step('offline: the guide opens from the cache with the app kit styled and the fonts loaded', async () => {
     await page.goto(BASE); await ready();
     await ctx.setOffline(true);
     const failed = []; const onFail = r => failed.push(r.url()); page.on('requestfailed', onFail);
     await page.reload(); await ready();
-    await page.goto(BASE + '#/drugs'); await page.waitForSelector('#drug-list');
-    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.app-tabbar')).position), 'fixed', 'app kit styles missing offline');
+    await page.goto(BASE + '#/drugs'); await page.waitForSelector(`${TOP} #drug-list`);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ui-tabbar')).position), 'fixed', 'app kit styles missing offline');
     assert.ok(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "NTF Sans"'); }), 'font missing offline');
+    // Settings load app core's settings screen on first use: from the cache too
+    await page.goto(BASE + '#/settings'); await page.waitForSelector(`${TOP} .ui-version`);
     page.off('requestfailed', onFail);
-    assert.deepEqual(failed.filter(u => u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/')), [], 'files that failed to load offline');
+    assert.deepEqual(failed.filter(u => u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/') || u.startsWith('https://core.anawj.com/')), [], 'files that failed to load offline');
     await ctx.setOffline(false);
   });
   await step('"Get the latest version" with no signal changes nothing', async () => {
-    await page.goto(BASE); await ready(); await page.locator('#appver:not([hidden])').waitFor();
+    await page.goto(BASE + '#/settings'); await ready(); await page.locator(LATEST).waitFor();
     swDown = true; await page.evaluate(() => { window.__marker = 6; });
-    await page.click('#getlatest');
-    await page.waitForFunction(() => /No signal/.test(document.querySelector('#appver-msg')?.textContent));
+    await page.click(LATEST);
+    await page.waitForFunction(() => /No signal/.test(document.querySelector('.ui-toasts')?.textContent));
     swDown = false;
     assert.equal(await page.evaluate(() => window.__marker), 6, 'the page reloaded');
     assert.deepEqual(await versions(), [SW0]);
   });
   await step('"Get the latest version" with a signal clears only mo- caches and keeps progress', async () => {
     await page.evaluate(async () => { localStorage.setItem('mo-keep', 'yes'); await caches.open('mo-old'); await caches.open('other-app'); window.__marker = 5; });
-    await page.click('#getlatest');
+    await page.click(LATEST);
     await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 });
     await ready();
     const keys = await page.evaluate(() => caches.keys());
@@ -121,15 +130,15 @@ try {
   });
   await step('an update never reloads the page with a calculator half filled', async () => {
     await page.goto(BASE + '#/tools/fluids'); await ready();
-    await page.fill('form.tool input[type=number] >> nth=0', '70');
+    await page.fill(`${TOP} form.tool input[type=number] >> nth=0`, '70');
     await page.evaluate(() => { window.__marker = 2; });
     swVersion = 'mo-update1'; await update(); await activeVersion('mo-update1'); await sleep(1500);
     assert.equal(await page.evaluate(() => window.__marker), 2, 'reloaded with a half-filled form');
-    assert.equal(await page.inputValue('form.tool input[type=number] >> nth=0'), '70');
+    assert.equal(await page.inputValue(`${TOP} form.tool input[type=number] >> nth=0`), '70');
   });
   await step('an update never reloads the page with boxes ticked in a score', async () => {
     await page.goto(BASE + '#/tools/stopbang'); await ready();
-    await page.locator('form.tool label.app-row').first().click();
+    await page.locator(`${TOP} form.tool label.app-row`).first().click();
     await page.evaluate(() => { window.__marker = 7; });
     swVersion = 'mo-update1b'; await update(); await activeVersion('mo-update1b'); await sleep(1500);
     assert.equal(await page.evaluate(() => window.__marker), 7, 'reloaded with boxes ticked');

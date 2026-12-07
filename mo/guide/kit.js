@@ -2,7 +2,7 @@
 // The same file sits in mo/, mo/guide/, babymo/ and qbank/ (tools/check.mjs compares them); tools/app-kit.mjs lists
 // the version's files for the service workers. The NTF look comes from https://design.anantf.com/v1/tokens.css (linked
 // first by each page); app.css still draws the screens, so the palette goes in the cascade layer `kit`, below it.
-const CORE = 'https://core.anawj.com/ui/1.0.0-rc.148/';
+const CORE = 'https://core.anawj.com/ui/1.0.0-rc.149/';
 
 export async function startKit() {
   try {
