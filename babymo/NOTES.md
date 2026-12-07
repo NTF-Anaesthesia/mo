@@ -103,8 +103,8 @@ The app stays in its light look when the phone is set to dark (checked with `COL
   that ends later bumps the data stamp and redraws the screen only if it is still on top, the others when they next
   show. Faculty routes have a gate: until someone with a faculty role is signed in, the sign-in is drawn in their place.
   During a test, Back is held (Leave in the bar is the way out) and the edge swipe is off; Settings with unsaved
-  changes asks before a tab, a link or Back leaves it. Known: app core rc.149 brings a list back short of its place
-  when Back comes during the push's slide (the browser test waits it out; app core's to fix).
+  changes asks before a tab, a link or Back leaves it. Back pressed during the push's slide returns the list at its
+  place (app core rc.150; the browser test presses it mid-slide).
 - Every button row and segmented control fits on one line at 390px (the browser test checks this with `oneRow`), and
   axe is clean on every screen, phone and desktop.
 

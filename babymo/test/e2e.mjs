@@ -92,9 +92,9 @@ const backKeepsPlace = async (label, { list, rows, n, opened }) => {
     assert.ok(y > 200, `${label}: the list is long enough to scroll (${y})`);
     await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
     assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
-    // Back once the slide-in has ended: app core rc.149 brings the list back short of its place when Back comes in the
-    // middle of the push (the screen under is still lifted out of the page when the scroll is set; app core's to fix)
-    await page.waitForTimeout(500);
+    // Back while the screen is still sliding in: the list comes back at its place all the same (app core rc.150)
+    const sliding = await page.evaluate(() => document.getAnimations().some(a => a.playState === 'running'));
+    assert.ok(sliding, `${label}: Back comes while the screen still slides in`);
     if (how === 'browser Back') await page.goBack(); else await page.evaluate(() => document.querySelector('.ui-bar .ui-back').click());   // in place (a click scrolls first)
     await page.locator(list).waitFor(); await page.waitForTimeout(100);
     const now = await page.evaluate(() => window.scrollY);
@@ -366,7 +366,9 @@ try {
     }
   });
   await step('sign out from Settings returns to the faculty sign-in', async () => {
-    await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#signout').waitFor();
+    // a fresh load: the same address again only re-routes, and the old Settings stays on top (with its own #signout)
+    // until the new one has drawn (app core rc.151 on), so a click could land on the screen about to go
+    await page.goto('about:blank'); await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#signout').waitFor();
     assert.match(await text('#app'), /demo@example.com/);
     await page.click('#signout'); await page.locator('#in').waitFor(); assert.equal(await page.locator('#tabbar').isHidden(), true);
   });

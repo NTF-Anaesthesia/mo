@@ -137,7 +137,7 @@ test and the MO guide (see "Design" below).
 - `index.html` loads `https://design.anantf.com/v1/app.css` (the kit, `DESIGN-APP.md`, binding for installable apps) and then
   `ui/qbank.css`. Use the kit's classes and tokens; add to `qbank.css` only what the kit lacks, from kit tokens, with
   `qb-` names. Fonts come from the kit's `@font-face`. It matches the Baby MO test and the MO guide.
-- Shell (app core since 7 Dec 2026, app-ui 1.0.0-rc.149 from `core.anawj.com`, the same pin as the MO guide): core's
+- Shell (app core since 7 Dec 2026, app-ui 1.0.0-rc.152 from `core.anawj.com`, the same pin as the MO guide): core's
   router (`@core/ui/router`) keeps every screen drawn under the top one in `main.ui-screens`, so Back, Forward, the edge
   swipe and a reload return each screen at its place, and each tab of `nav.ui-tabbar` opens where it was left (tapped
   again: to the top). `header.ui-bar` is the app's: `frame` gives a screen its parts (back link, title, end buttons,

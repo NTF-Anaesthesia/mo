@@ -12,7 +12,7 @@ export const KIT_FONTS = ['fonts/inter.woff2', 'fonts/jetbrains-mono.woff2', 'fo
 // below are the closures (update/closure.js's coreClosure) over the version's file manifest, CORE + 'files.json';
 // node tools/app-kit.mjs --check compares them with it. After a bump: update CORE here and in every kit.js and page,
 // write the lists again from the check's output, run every app's stamp.
-export const CORE = 'https://core.anawj.com/ui/1.0.0-rc.149/';
+export const CORE = 'https://core.anawj.com/ui/1.0.0-rc.152/';
 // kit.js: theme/index.js
 export const CORE_THEME = ['icons/lucide.js', 'theme/choice.js', 'theme/colour.js', 'theme/grid.js', 'theme/guard.js', 'theme/index.js', 'theme/looks.js',
   'theme/looks/a.js', 'theme/looks/b.js', 'theme/looks/c.js', 'theme/looks/d.js', 'theme/looks/e.js', 'theme/looks/ios.js', 'theme/looks/m.js', 'theme/m3.js',
