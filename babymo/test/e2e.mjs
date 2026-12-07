@@ -60,6 +60,23 @@ const text = sel => page.locator(sel).first().innerText();
 const sheetGone = () => page.locator('dialog.app-sheet').waitFor({ state: 'detached' });
 const stem = async () => (await text('#stem')).trim();
 const startAs = async (name, pass) => { await page.goto(BASE + '?demo'); await page.locator('#f-name').waitFor(); await page.fill('#f-name', name); await page.fill('#f-pass', pass); await page.click('#start-go'); };
+// Back returns to the list where they left it: scroll a list, open a row (it opens at the top), go back by the browser
+// (Android's back gesture is the same) and by the bar's back button; the list is where it was both times.
+const backKeepsPlace = async (label, { list, rows, n, opened }) => {
+  for (const how of ['browser Back', 'the back button']) {
+    await page.waitForTimeout(400);   // the screen's slide-in has ended
+    await page.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [rows, n]);
+    await page.waitForTimeout(100);
+    const y = await page.evaluate(() => window.scrollY);
+    assert.ok(y > 200, `${label}: the list is long enough to scroll (${y})`);
+    await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
+    assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
+    if (how === 'browser Back') await page.goBack(); else await page.click('.app-bar .app-back');
+    await page.locator(list).waitFor(); await page.waitForTimeout(100);
+    const now = await page.evaluate(() => window.scrollY);
+    assert.ok(Math.abs(now - y) <= 2, `${label}, by ${how}: back at ${y}, not ${now}`);
+  }
+};
 const submitNow = async () => { await page.click('#qpill'); await page.click('#nav-finish'); await page.locator('#submit').waitFor(); await page.click('#submit'); await page.locator('#score').waitFor(); };
 
 try {
@@ -150,6 +167,9 @@ try {
     await page.click('.app-toolbar a:has-text("Next")'); await page.locator('.app-kicker:has-text("Question 2 of")').waitFor();
     await page.goto(BASE + '?demo#/result'); await page.locator('#score').waitFor();
   });
+  await step('back from a reviewed question keeps the place in the answers list', async () => {
+    await backKeepsPlace('result', { list: '#answers', rows: '#answers a.app-row', n: 12, opened: '#stem' });
+  });
   await step('the timer running out submits by itself', async () => {
     await page.click('#done'); await page.locator('#f-name').waitFor();
     await page.fill('#f-name', 'Slow Person'); await page.fill('#f-pass', 'demo'); await page.click('#start-go');
@@ -178,6 +198,7 @@ try {
     assert.ok(seen >= N && seen <= POOL.length, `distinct questions ${seen}`);
     assert.equal(await page.locator('#byquestion li').count(), seen);
     await shot('11-results-question'); await axe('results by question');
+    await backKeepsPlace('results by question', { list: '#byquestion', rows: '#byquestion a.app-row', n: Math.min(12, seen - 1), opened: '#picks' });
     await page.click('#byquestion .app-row >> nth=0'); await page.locator('#picks').waitFor();
     assert.match(await text('#picks'), /Answer/i); assert.match(await text('#picks'), /chose/);
     await shot('12-question-stats'); await axe('question stats');
@@ -210,6 +231,9 @@ try {
     assert.equal(await page.getAttribute('#suggest', 'href'), `https://anantf.com/qbank/#/q/${q.id}?suggest`);
     await shot('16-paper-question'); await axe('paper question');
     await page.goBack(); await page.locator('#paper-ready').waitFor();
+  });
+  await step('back from a paper question keeps the place in the paper', async () => {
+    await backKeepsPlace('paper', { list: '#paper-ready', rows: '#paper-ready a.app-row', n: Math.min(15, POOL.length - 1), opened: '#suggest' });
   });
   await step('Settings: steppers, review mode, unsaved-changes guard, save', async () => {
     await page.click('#tabs .app-tab:has-text("Settings")'); await page.locator('#sf').waitFor();

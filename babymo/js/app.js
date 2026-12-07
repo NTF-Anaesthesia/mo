@@ -82,12 +82,15 @@ const passBadge = pass => `<span class="app-badge ${pass ? 'app-badge--ok' : 'ap
 
 // Draw a screen: the bar, the main content, and at the bottom either the faculty tab bar or a toolbar.
 // keep: redraw the same screen in place (no jump to the top, no focus move).
-function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = '', keep = false, focus = 'h1', savebar = '', seq = null }) {
+// loading: a placeholder (skeleton) painted while the screen's data loads; a pending scroll restore waits for the real one.
+function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = '', keep = false, focus = 'h1', savebar = '', seq = null, loading = false }) {
   if (seq != null && seq !== routeSeq) return;   // loaded for an older route(): they have moved to another screen since
   if (!L.facultyPaintAllowed(tabs, S.role)) return;   // signed out while this faculty screen loaded: the gate stays
   if (tabs && !(location.hash || '').startsWith('#/faculty')) return;   // they left the faculty pages while it loaded
   clearInterval(timer); timer = null;
-  const y = window.scrollY;
+  const y = window.scrollY, key = spot(location.hash);
+  keep = keep && key === paintedKey;   // keep is for redrawing the same screen; another screen opens at the top
+  paintedKey = key;
   $('#view').innerHTML = `${head}<main class="app-main" id="app" tabindex="-1">${body}</main>`;
   curTab = tabs;
   const bar = $('#view .app-bar');   // the kit: no title fade from the old screen's state
@@ -98,8 +101,13 @@ function setScreen({ head = '', body = '', toolbar = '', tabs = null, title = ''
   document.body.classList.toggle('bm-has-savebar', !!savebar);
   document.title = (title ? title + ' · ' : '') + 'Baby MO test';
   U.watchLargeTitle();
-  if (keep) { window.scrollTo(0, y); return; }
-  window.scrollTo(0, 0);
+  // going back: the place they left this screen at, once its content is in (skeletons wait for the real paint)
+  const back = restoreAt && restoreAt.seq === routeSeq ? restoreAt.y : null;
+  if (back != null && !loading) restoreAt = null;
+  // and again once the view has finished drawing (status lines it adds above the list would shift the place otherwise)
+  if (back != null) { const seqNow = routeSeq; queueMicrotask(() => { if (seqNow === routeSeq && paintedKey === key) window.scrollTo(0, back); }); }
+  if (keep) { window.scrollTo(0, back ?? y); return; }
+  window.scrollTo(0, back ?? 0);
   const anim = pendingAnim; pendingAnim = null;
   if (anim && !firstPaint && !U.reducedMotion()) $('#app').classList.add(anim);
   const h = focus && $('#app').querySelector(focus);
@@ -124,9 +132,29 @@ function repaintPills() { const el = $('#app .bm-pills'); if (el) el.outerHTML =
 const errorPanel = (e, retry = true) => `<div class="app-panel" role="alert"><p class="app-text">${esc(errText(e))}</p>${retry ? '<button type="button" class="app-btn app-btn--secondary app-btn--compact" id="retry-route">Try again</button>' : ''}</div>`;
 
 // ---------- routing ----------
-const depthOf = h => (h || '#/').replace(/^#/, '').split('?')[0].split('/').filter(Boolean).length;
+// Each screen's scroll position, so going back (browser or Android Back, or the bar's back button to a parent screen)
+// lands where they left it; a screen opened forward starts at the top. One key per screen: the start answers to '',
+// '#' and '#/'; the faculty results to '#/faculty', '#/faculty/results' and '?by=person'.
+const spot = h => {
+  const [path, qs = ''] = (h || '').replace(/^#\/?/, '').split('?');
+  const p = path.replace(/\/+$/, '');
+  if (p === 'faculty' || p === 'faculty/results') return 'faculty/results' + (['question', 'topic'].includes(new URLSearchParams(qs).get('by')) ? '?by=' + new URLSearchParams(qs).get('by') : '');
+  return p + (qs ? '?' + qs : '');
+};
+const depthOf = h => spot(h).split('?')[0].split('/').filter(Boolean).length;
+const scrollAt = new Map();
+let restoreAt = null, paintedKey = null;   // restoreAt: { seq (the route() it is for), y }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// Every history entry of ours carries its place (idx), so a hashchange can tell Back/Forward (a traversal) from a new
+// screen: browsers fire popstate for both.
+if (typeof history.state?.idx !== 'number') history.replaceState({ ...(history.state || {}), idx: 0 }, '');
+let lastIdx = history.state.idx;
 window.addEventListener('hashchange', ev => {
   const from = new URL(ev.oldURL).hash || '#/', to = location.hash || '#/';
+  const st = history.state;
+  let traversal = false;
+  if (typeof st?.idx === 'number') { traversal = st.idx !== lastIdx; lastIdx = st.idx; }
+  else { lastIdx += 1; history.replaceState({ ...(st || {}), idx: lastIdx }, ''); }
   if (S.dirty && from.startsWith('#/faculty/settings') && !to.startsWith('#/faculty/settings')) {
     history.replaceState(history.state, '', from);   // stay on Settings until they choose (no hashchange from this)
     U.confirmSheet({ title: 'Leave without saving?', body: '<p>Your changes to the settings are not saved yet.</p>', ok: 'Leave', cancel: 'Keep editing', danger: true })
@@ -135,6 +163,8 @@ window.addEventListener('hashchange', ev => {
   }
   const a = depthOf(from), b = depthOf(to);
   pendingAnim = b > a ? 'bm-push' : b < a ? 'bm-pop' : 'bm-fade';
+  scrollAt.set(spot(from), window.scrollY);
+  restoreAt = (traversal || b < a) && scrollAt.has(spot(to)) ? { seq: routeSeq + 1, y: scrollAt.get(spot(to)) } : null;
   route();
 });
 window.addEventListener('beforeunload', ev => { if (S.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
@@ -504,7 +534,7 @@ async function viewFacultyGate() {
     }));
     return;
   }
-  setScreen({ head, title: 'Faculty', body: top + U.skeleton(2), keep: true });
+  setScreen({ head, title: 'Faculty', body: top + U.skeleton(2), keep: true, loading: true });
   const req = await api.myRequest().catch(() => null);
   if (seq !== routeSeq) return;   // stale: no paint, no handlers wired onto the newer screen
   setScreen({ seq,
@@ -560,7 +590,7 @@ async function viewResults(by) {
   const tab = ['question', 'topic'].includes(by) ? by : 'person';
   const f = viewResults.f ||= { cohort: '' };
   const head = bar({ title: 'Results' });
-  if (!S.loaded.a) setScreen({ head, tabs: 'results', title: 'Results', body: `${pills({ outbox: false })}<h1 class="app-large-title">Results</h1>${U.skeleton(5)}` });
+  if (!S.loaded.a) setScreen({ head, tabs: 'results', title: 'Results', body: `${pills({ outbox: false })}<h1 class="app-large-title">Results</h1>${U.skeleton(5)}`, loading: true });
   await loadResults(!S.loaded.a);
   await loadPaper().catch(() => null);
   const all = S.attempts;
@@ -593,7 +623,7 @@ async function viewResults(by) {
     ${rows.length ? section('', row({ button: true, id: 'csv', title: 'Download as a spreadsheet', sub: 'Every sitting shown, for Excel or Google Sheets', lead: tile(icon.download) })) : ''}`,
   });
   viewResults.shown = tab;
-  $$('input[name=by]').forEach(r => r.addEventListener('change', () => { history.replaceState(null, '', '#/faculty/results' + (r.value === 'person' ? '' : '?by=' + r.value)); pendingAnim = 'bm-fade'; viewResults.shown = null; viewResults(r.value); }));
+  $$('input[name=by]').forEach(r => r.addEventListener('change', () => { history.replaceState(history.state, '', '#/faculty/results' + (r.value === 'person' ? '' : '?by=' + r.value)); pendingAnim = 'bm-fade'; viewResults.shown = null; viewResults(r.value); }));
   $('#cohort')?.addEventListener('change', ev => { f.cohort = ev.target.value; viewResults(tab); });
   $('#csv')?.addEventListener('click', () => download(`baby-mo-results-${today()}.csv`, L.attemptsToCSV(rows)));
 }
@@ -672,7 +702,7 @@ async function viewQuestionStats(qid) {
 async function viewPaper() {
   const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   const head = bar({ title: 'Paper' });
-  if (!S.paper) setScreen({ head, tabs: 'paper', title: 'Paper', body: `${pills({ outbox: false })}<h1 class="app-large-title">Paper</h1>${U.skeleton(6)}` });
+  if (!S.paper) setScreen({ head, tabs: 'paper', title: 'Paper', body: `${pills({ outbox: false })}<h1 class="app-large-title">Paper</h1>${U.skeleton(6)}`, loading: true });
   let P;
   try { P = await loadPaper(); } catch (e) { if (seq !== routeSeq) return; setScreen({ seq, head, tabs: 'paper', title: 'Paper', body: `<h1 class="app-large-title">Paper</h1>${errorPanel(e)}` }); $('#retry-route')?.addEventListener('click', () => viewPaper()); return; }
   if (!S.loaded.s) { S.stored = await api.getSettings().catch(() => null); S.loaded.s = true; }
@@ -715,7 +745,7 @@ async function viewPaperQuestion(id) {
 async function viewPeople() {
   const seq = routeSeq;   // a newer route() makes this screen stale: setScreen then leaves the newer one alone
   const head = bar({ title: 'People' }), top = `${pills({ outbox: false })}<h1 class="app-large-title">People</h1>`;
-  if (!viewPeople.seen) setScreen({ head, tabs: 'people', title: 'People', body: top + U.skeleton(4) });
+  if (!viewPeople.seen) setScreen({ head, tabs: 'people', title: 'People', body: top + U.skeleton(4), loading: true });
   viewPeople.seen = true;
   const [members, reqs] = await Promise.all([api.listMembers().catch(() => []), api.listRequests().catch(() => [])]);
   S.pending = reqs.length;
@@ -766,7 +796,7 @@ async function viewSettings() {
   const admin = S.role === 'admin';
   S.dirty = false;
   const head = bar({ title: 'Settings' }), top = `${pills({ outbox: false })}<h1 class="app-large-title">Settings</h1>`;
-  setScreen({ head, tabs: 'settings', title: 'Settings', body: top + U.skeleton(5) });
+  setScreen({ head, tabs: 'settings', title: 'Settings', body: top + U.skeleton(5), loading: true });
   await loadPaper().catch(() => null);
   S.stored = await api.getSettings().catch(() => null); S.loaded.s = true;
   const st = settingsNow(), paperSt = L.effectiveSettings({ ...(S.paper?.settings || {}) }, null);
