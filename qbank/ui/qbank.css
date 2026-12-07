@@ -13,6 +13,9 @@
 /* one height on every screen (a back button or the session's pill must not make it taller): a bar that changed height
    on Back moved the list under it, and the place it came back to with it */
 .qb .ui-bar{box-sizing:border-box;height:calc(var(--tap,44px) + env(safe-area-inset-top,0px));min-height:0;padding:env(safe-area-inset-top,0px) calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l));background:var(--app-ground)}
+/* collapsed over the content: the kit's frosted bar (app core's glass look leaves it clear, so the text scrolled under it
+   showed through under the title) */
+.qb .ui-bar.is-collapsed{background:var(--app-bar)}
 .qb .ui-bar-title{max-width:44vw;font-family:var(--app-sans)}
 .qb .ui-back{display:inline-flex;align-items:center;max-width:36vw;min-height:44px;overflow:hidden;white-space:nowrap;justify-content:flex-start;color:var(--app-wine);text-decoration:none;padding:0}
 .qb .ui-back>span{overflow:hidden;text-overflow:ellipsis}

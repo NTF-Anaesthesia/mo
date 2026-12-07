@@ -59,6 +59,19 @@ const axe = async label => {
   const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));
 };
+// collapsed over the content, the bar is the kit's frosted --app-bar, never clear (app core's glass look left it clear,
+// so the text scrolled under it showed through under the title)
+const barIsFrosted = async p => {
+  // with the glass look on (core's guard turns it off on a slow machine, as headless runs can be), once fades end
+  const bg = await p.evaluate(async () => {
+    document.documentElement.classList.add('glass');
+    const bar = document.querySelector('.ui-bar.is-collapsed');
+    await Promise.all(bar.getAnimations().map(a => a.finished.catch(() => {})));
+    return getComputedStyle(bar).backgroundColor;
+  });
+  const a = /rgba?\(([^)]+)\)/.exec(bg)?.[1].split(/[\s,/]+/).filter(Boolean)[3];
+  assert.ok(Number(a ?? 1) >= 0.8, `the collapsed bar is see-through (${bg})`);
+};
 const step = async (name, fn) => { if (ONLY && !ONLY.test(name)) return; try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); await shot('fail-' + name.replace(/\W+/g, '-')); process.exitCode = 1; } };
 const go = async hash => { await page.goto(BASE + hash); await page.waitForSelector('body[data-ready]'); await page.waitForTimeout(50); };
 // The screen showing. App-ui's router keeps the screens under the top one in the page (hidden, for an instant Back), so
@@ -409,6 +422,7 @@ try {
     assert.equal(await page.locator('.ui-bar.is-collapsed').count(), 0, 'bar collapsed at the top');
     await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForFunction(() => document.querySelector('.ui-bar.is-collapsed'));
     assert.equal(await page.locator('.ui-bar-title').innerText(), t.title);
+    await barIsFrosted(page);
     await page.evaluate(() => window.scrollTo(0, 0));
     if (!(await S('#markread[aria-pressed=true]').count())) await S('#markread').first().click();
     await go('#/progress');
