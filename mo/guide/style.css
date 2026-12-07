@@ -183,6 +183,9 @@ pre.built{white-space:pre-wrap;font-family:var(--app-mono);font-size:var(--app-t
    kit.js makes from the kit's accent): the top bar on the kit's ground, the edge tab bar, the large title in the kit's
    own style (app.css, which draws .app-large-title, wins over core's margin and size) */
 .mo .ui-bar{background:var(--app-ground);padding-left:calc(var(--app-gutter) + var(--app-safe-l));padding-right:calc(var(--app-gutter) + var(--app-safe-r))}
+/* collapsed over the content: the kit's frosted bar (app core's glass look leaves it clear, so the text scrolled under it
+   showed through under the title) */
+.mo .ui-bar.is-collapsed{background:var(--app-bar)}
 /* the bar title is only there once the large title has scrolled away: hidden outright (not just faded) until then */
 .mo .ui-bar:not(.is-collapsed) .ui-bar-title{visibility:hidden;transition:opacity var(--app-d-fast) linear,visibility 0s linear var(--app-d-fast)}
 .mo .ui-bar-btn{display:inline-grid;place-items:center;min-width:44px;min-height:44px;color:var(--app-wine)}

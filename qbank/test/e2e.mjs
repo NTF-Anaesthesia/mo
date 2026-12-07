@@ -57,6 +57,19 @@ const axe = async label => {
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));
 };
 // a step stops the run when it fails (the next ones carry on from it), unless it runs in a page of its own (own: true)
+// collapsed over the content, the bar is the kit's frosted --app-bar, never clear (app core's glass look left it clear,
+// so the text scrolled under it showed through under the title)
+const barIsFrosted = async p => {
+  // with the glass look on (core's guard turns it off on a slow machine, as headless runs can be), once fades end
+  const bg = await p.evaluate(async () => {
+    document.documentElement.classList.add('glass');
+    const bar = document.querySelector('.ui-bar.is-collapsed');
+    await Promise.all(bar.getAnimations().map(a => a.finished.catch(() => {})));
+    return getComputedStyle(bar).backgroundColor;
+  });
+  const a = /rgba?\(([^)]+)\)/.exec(bg)?.[1].split(/[\s,/]+/).filter(Boolean)[3];
+  assert.ok(Number(a ?? 1) >= 0.8, `the collapsed bar is see-through (${bg})`);
+};
 const step = async (name, fn, { own = false } = {}) => { if (ONLY && !ONLY.test(name)) return; try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); await shot('fail-' + name.replace(/\W+/g, '-')); process.exitCode = 1; if (!own) throw e; } };
 // every visible direct child of the matching elements sits on one line: rows of buttons must not wrap on a phone
 const oneRow = async sel => {
@@ -261,6 +274,9 @@ try {
   await step('topics list and missed list', async () => {
     await page.click('a[href="#/topics"]'); await page.locator('[data-topic]').first().waitFor();
     await screen('topics');
+    await page.evaluate(() => window.scrollTo(0, document.scrollingElement.scrollHeight)); await page.waitForFunction(() => document.querySelector('.ui-bar.is-collapsed'));
+    await barIsFrosted(page);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.click('#bar .ui-back'); await page.locator('#quick').waitFor();
     // the exam above draws at random, so it may have put the one missed question right again
     const pr = await store('progress'), missed = ready.filter(q => pr[q.id] && !pr[q.id].h.at(-1)[1]).length;
