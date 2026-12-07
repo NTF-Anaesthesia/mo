@@ -429,6 +429,7 @@ try {
     await S('.ui-version').waitFor();
     const st = await text('main');
     for (const w of ['Clear my progress', 'Version', 'Check for updates', 'Not updating?', 'About this app']) assert.ok(st.includes(w), `Settings lack "${w}"`);
+    assert.ok(!st.includes('Install this app'), 'no install button (AGENTS.md: installable, never prompted)');
     await noSideScroll('settings'); await shot('settings'); await axe('settings');
   });
 

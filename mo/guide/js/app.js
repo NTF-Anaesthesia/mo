@@ -103,7 +103,7 @@ function learnHome() {
     const ms = MODULES.filter(m => m.group === g); if (!ms.length) return '';
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
   }).join('')}
-  ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/settings', title: 'Settings', sub: 'Version, updates, install' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}`;
+  ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/settings', title: 'Settings', sub: 'Version and updates' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}`;
 }
 
 function moduleScreen(m) {
@@ -287,7 +287,10 @@ const SCREENS = {
     },
   },
   '/about': { tab: 'learn', parent: LEARN_UP, title: () => 'About', html: () => about() },
-  '/settings': { tab: 'learn', parent: LEARN_UP, title: () => 'Settings', html: () => title('Settings'), after: (root, p, signal) => mountSettings(root, signal) },
+  '/settings': { tab: 'learn', parent: LEARN_UP, title: () => 'Settings', html: () => title('Settings'), after: (root, p, signal) => mountSettings(root, signal).catch(e => {
+    console.error(e);
+    if (root.isConnected) root.insertAdjacentHTML('beforeend', '<p class="app-text">Settings could not load. Try again with signal.</p>');
+  }) },
   // anything else: Not found (an address with no screen; '#/' and no address at all go to Learn)
   '/:x': { parent: LEARN_UP, ...notFoundScreen() },
   '/:x/*rest': { parent: LEARN_UP, ...notFoundScreen() },
@@ -306,8 +309,9 @@ function notFoundScreen() { return { title: () => 'Not found', html: () => notFo
 function render(screen, m, { how, signal }) {
   const r = m.route;
   if (r.session) leaveSessions(r.path);
-  screen.innerHTML = r.html(m.params, m.query);
-  r.after?.(screen, m.params, signal);
+  // a screen that fails to draw (a content slip) shows Not found, never a blank screen under its title
+  try { screen.innerHTML = r.html(m.params, m.query); r.after?.(screen, m.params, signal); }
+  catch (e) { console.error(e); screen.innerHTML = notFound(); }
   screen.dataset.v = stampOf(r);
   screen.querySelector('h1')?.setAttribute('tabindex', '-1');
   if (how === 'start' || how === 'back' || how === 'forward') return laidOut();
@@ -416,8 +420,8 @@ async function setupPwa() {
 }
 
 // ---------------------------------------------------------------- Settings (app core's settings screen)
-// The guide keeps no options of its own; its Settings are app core's About group (Install this app, the Version, Check
-// for updates, the About sheet), "Get the latest version" and clearing progress. The screen's code loads on first use.
+// The guide keeps no options of its own; its Settings are app core's About group (the Version, Check for updates, the
+// About sheet; no Install row: AGENTS.md), "Get latest" and clearing progress. The screen's code loads on first use.
 const NO_OPTIONS = { get: () => undefined, set: async () => {}, watch: () => () => {}, activeProfile: () => null, profile: async () => {},
   isCustom: () => false, profiles: () => [], exportFile: () => '{}', importFile: async () => ({ changed: [], dropped: [] }), addable: () => null };
 async function mountSettings(root, signal) {
@@ -432,8 +436,7 @@ async function mountSettings(root, signal) {
       part.innerHTML = '<ul class="ui-list"><li><button type="button" class="ui-row ui-danger mo-clear">Clear my progress</button></li></ul><p class="ui-small small">Removes topics read, ticks, answers and flashcard boxes from this phone.</p>';
       part.querySelector('.mo-clear').addEventListener('click', clearProgress);
     } }],
-    about: { name: 'MO guide', update: updateApi, labels: {}, rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not your progress', value: 'Get latest', run: getLatest }] },
-    labels: { installSub: 'Opens from your home screen and works with no signal' },
+    about: { name: 'MO guide', update: updateApi, install: false, rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not your progress', value: 'Get latest', run: getLatest }] },
   });
   signal?.addEventListener('abort', stop, { once: true });   // the screen was dropped or drawn again
 }
@@ -482,9 +485,8 @@ async function getLatest() {
   }
 }
 
-// the browser's install prompt is kept for app core's Install this app row (never shown unasked)
-window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); globalThis.coreInstallPrompt = ev; });
-window.addEventListener('appinstalled', () => { globalThis.coreInstallPrompt = null; });
+// installable, never prompted, no install button (AGENTS.md): the browser's own prompt is cancelled
+window.addEventListener('beforeinstallprompt', ev => ev.preventDefault());
 
 router.start();   // last: the first screen's render and onShow use everything above
 setupPwa();

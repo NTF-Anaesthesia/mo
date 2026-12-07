@@ -35,7 +35,7 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
 - **App core's shell** (app-ui, one pinned version at core.anawj.com/ui/, named in `index.html` and `kit.js`): the
   router (screens, Back, Forward, each screen's scroll, tab places, a shared link's parent trail, the edge swipe), the
   top bar with the collapsing large title, the tab bar, toasts, the confirm sheet (Back closes it) and Settings
-  (Install, Version, Check for updates, "Not updating? Get latest", Clear my progress). Its stylesheets come first,
+  (Version, Check for updates, "Not updating? Get latest", Clear my progress; no Install row: installable, never prompted). Its stylesheets come first,
   then `theme/app-tokens.css` (the kit's type, corners and spacing on core's parts), then the kit's `app.css` and
   `style.css`. The tab bar is drawn along the bottom edge in `style.css` (the theme's look marks it float).
 - **Doses:** adults unless a page says otherwise. The patient's weight (and optional height and sex, for ideal, lean and
