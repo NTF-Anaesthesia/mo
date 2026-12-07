@@ -111,11 +111,25 @@ function paint(v, cfg) {
   if (v.signal.aborted || !v.screen.isConnected) return false;
   if (!L.facultyPaintAllowed(cfg.tabs, S.role)) return false;
   const { body = '', toolbar = '', savebar = '' } = cfg;
-  v.screen.innerHTML = body + (savebar ? `<div class="bm-savebar">${savebar}</div>` : '') + (toolbar ? `<div class="app-toolbar"><div class="app-toolbar-inner">${toolbar}</div></div>` : '');
+  v.screen.innerHTML = body + (savebar && savebar !== true ? `<div class="bm-savebar">${savebar}</div>` : '') + (toolbar ? `<div class="app-toolbar"><div class="app-toolbar-inner">${toolbar}</div></div>` : '');
+  localRefs(v.screen);
   v.screen.classList.toggle('bm-pushed', !v.screen.querySelector('.app-large-title'));
   v.screen.bm = cfg;
   if (top() === v.screen) chrome(v.screen);
   return true;
+}
+// Ids repeat across the kept screens, and an id reference (aria-labelledby, aria-describedby) finds the first one in the
+// page: an older screen's. Point them at this screen's own elements instead (element references; a browser without
+// them keeps the id, as before).
+const REFS = [['aria-labelledby', 'ariaLabelledByElements'], ['aria-describedby', 'ariaDescribedByElements']];
+function localRefs(screen) {
+  for (const [attr, prop] of REFS) {
+    if (!(prop in Element.prototype)) continue;
+    for (const el of screen.querySelectorAll(`[${attr}]`)) {
+      const els = el.getAttribute(attr).split(/\s+/).filter(Boolean).map(id => screen.querySelector('#' + CSS.escape(id))).filter(Boolean);
+      if (els.length) el[prop] = els;
+    }
+  }
 }
 const barTitle = largeTitle(bar, null);
 function chrome(screen) {
@@ -671,7 +685,7 @@ async function viewResults(v, by) {
     body = section('Weakest first', st.map(s => row({ title: esc(s.topic), sub: `${plural(s.n, 'answer')}<span class="bm-bar" aria-hidden="true"><i style="width:${s.pct}%"></i></span>`, trail: `<span class="app-row-value">${s.pct}% right</span>` })).join(''), { id: 'bytopic', footer: 'Across the sittings shown: useful for deciding what to teach.' });
   }
   if (!paint(v, { ...head,
-    body: `${pills({ outbox: false })}<div class="bm-title-row"><h1 class="app-large-title">Results</h1>${cohorts.length ? `<label class="app-sr" for="cohort">Cohort</label><select id="cohort" class="bm-cohort">${['', ...cohorts].map(c => `<option value="${esc(c)}"${S.cohort === c ? ' selected' : ''}>${c ? esc(c) : 'All cohorts'}</option>`).join('')}</select>` : ''}</div>
+    body: `${pills({ outbox: false })}<div class="bm-title-row"><h1 class="app-large-title">Results</h1>${cohorts.length ? `<select id="cohort" class="bm-cohort" aria-label="Cohort">${['', ...cohorts].map(c => `<option value="${esc(c)}"${S.cohort === c ? ' selected' : ''}>${c ? esc(c) : 'All cohorts'}</option>`).join('')}</select>` : ''}</div>
     ${U.seg('by-' + v.place, 'Show results', [['person', 'By person'], ['question', 'By question'], ['topic', 'By topic']], tab)}
     <p class="app-small app-muted" id="res-sum" style="padding:0 4px">${plural(rows.length, 'sitting')}${rows.length ? ` · ${passN} passed (${Math.round(passN / rows.length * 100)}%)` : ''}</p>
     ${body}
@@ -851,7 +865,7 @@ async function viewSettings(v) {
   if (!admin) { if (paint(v, { ...head, body: `${top}<p class="app-large-sub">Only admins change the test settings and the passphrase.</p>${account}${help}<div class="bm-settings"></div>` })) wireAccount(); return; }
   const review = 'review-' + v.place;
   if (!paint(v, { ...head,
-    savebar: '<button type="submit" form="sf" class="app-btn app-btn--primary app-btn--block" id="save">Save settings</button>',
+    savebar: true,   // inside the form (a form="sf" button would find an older Settings screen's form first)
     body: `${top}<form id="sf" novalidate>
       <section class="app-section"><h2 class="app-section-header">This intake</h2><div class="app-card">
       <label class="app-field"><span class="app-field-label">Cohort</span><input class="app-input" id="s-cohort" value="${esc(st.cohort)}" maxlength="60" placeholder="e.g. Oct 2026 intake" autocomplete="off" aria-describedby="s-cohort-h"><span class="app-small app-muted" id="s-cohort-h" style="display:block;margin-top:6px;padding:0 4px">Stamped on every result. A new cohort name starts everyone's attempts afresh.</span></label>
@@ -868,6 +882,7 @@ async function viewSettings(v) {
         ${row({ button: true, id: 'd-pm', title: `Use paper default (${paperSt.passMark}%)`, cls: 'app-row--action' })}
       </ul><p class="app-section-footer">Must-ask and hard questions come from the paper (${S.paper ? `${S.paper.pool.filter(q => q.must).length} must-ask, ${st.hardCount} hard in each sitting` : 'not loaded'}).</p></section>
       <p id="serr" class="app-field-error" role="alert" hidden></p>
+      <div class="bm-savebar"><button type="submit" class="app-btn app-btn--primary app-btn--block" id="save">Save settings</button></div>
     </form>${account}${help}<div class="bm-settings"></div>`,
   })) return;   // stale: no handlers wired onto a newer screen
   wireAccount();
@@ -908,7 +923,8 @@ async function viewSettings(v) {
 const NO_OPTIONS = { get: () => undefined, set: async () => {}, watch: () => () => {}, activeProfile: () => null, profile: async () => {},
   isCustom: () => false, profiles: () => [], exportFile: () => '{}', importFile: async () => ({ changed: [], dropped: [] }), addable: () => null };
 async function mountAbout(v) {
-  const { settingsScreen } = await import('@core/ui/settings-screen');
+  let settingsScreen;
+  try { ({ settingsScreen } = await import('@core/ui/settings-screen')); } catch (e) { console.warn('About group not loaded', e); return; }
   const box = v.screen.querySelector('.bm-settings');
   if (v.signal.aborted || !box?.isConnected) return;
   const stop = settingsScreen(box, { settings: NO_OPTIONS, file: false, sections: [],

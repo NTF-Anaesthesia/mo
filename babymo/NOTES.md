@@ -96,7 +96,9 @@ The app stays in its light look when the phone is set to dark (checked with `COL
   were. The router keeps each screen's scroll (across a reload too), each faculty tab's place (a tab opens where it was
   left; tapped again, its top), a shared link's parent trail (Back from `#/faculty/paper/<id>` opened cold goes to the
   paper, not out of the app) and the edge swipe. Ids repeat across the kept screens, so every lookup is inside one
-  screen (`viewOf`), then the bar. A view that loads (Firebase) paints only into its own screen, and only while that
+  screen (`viewOf`), then the bar. Id references follow the same rule: `paint` points `aria-labelledby` and
+  `aria-describedby` at the screen's own elements, Settings' Save sits inside its form (no `form="sf"`), and the
+  cohort picker is named by `aria-label`. A view that loads (Firebase) paints only into its own screen, and only while that
   screen is still current (`paint` returns false once the router has dropped or redrawn it: the old seq guard); a save
   that ends later bumps the data stamp and redraws the screen only if it is still on top, the others when they next
   show. Faculty routes have a gate: until someone with a faculty role is signed in, the sign-in is drawn in their place.

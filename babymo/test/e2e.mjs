@@ -348,6 +348,23 @@ try {
     await page.reload(); await page.locator('#f-name').waitFor();
     await page.waitForFunction(b => JSON.parse(localStorage.getItem('mo-local-v2')).attempts.length === b + 1 && !JSON.parse(localStorage.getItem('mo-outbox') || '[]').length, before, { timeout: 10000 });
   });
+  // App core keeps the screens under the one showing, so a tab opened again draws a second Settings with the same ids:
+  // Save must send the values on the screen showing, not an older kept screen's form.
+  await step('Settings opened a second time saves what it shows, not the older kept screen', async () => {
+    await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#sf').waitFor();
+    await page.click('#tabbar .ui-tab:has-text("People")'); await page.locator('#reqs, #mem').first().waitFor();
+    await page.click('#tabbar .ui-tab:has-text("Settings")'); await page.locator('#sf').waitFor();
+    assert.ok(await page.evaluate(() => document.querySelectorAll('form#sf').length) >= 2, 'the older Settings screen is still kept (the case under test)');
+    const was = await page.inputValue('#s-cohort');
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).settings.cohort);
+    for (const c of ['Second screen', was]) {
+      await page.fill('#s-cohort', c); await page.evaluate(() => document.querySelector('.ui-screen.is-top #save').click());   // in place (a click scrolls first)
+      await page.locator('.ui-toast:has-text("Settings saved")').last().waitFor();
+      await page.waitForFunction(c => JSON.parse(localStorage.getItem('mo-local-v2')).settings.cohort === c, c, { timeout: 3000 }).catch(() => {});
+      assert.equal(await saved(), c, 'Save sent the values on the screen showing');
+      await page.evaluate(() => document.querySelector('.ui-toasts')?.replaceChildren());
+    }
+  });
   await step('sign out from Settings returns to the faculty sign-in', async () => {
     await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#signout').waitFor();
     assert.match(await text('#app'), /demo@example.com/);
