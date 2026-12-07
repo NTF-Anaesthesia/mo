@@ -29,6 +29,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://localhost:${server.address().port}/qbank/`;
+const TOP = '.ui-screen.is-top';   // the screen in view (app core keeps the screens under it)
 
 const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromium') && !fs.statSync('/opt/pw-browsers/chromium').isDirectory() ? '/opt/pw-browsers/chromium' : null);
 const b = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
@@ -60,7 +61,7 @@ try {
     for (const re of [/rel="manifest"/, /apple-touch-icon/, /noindex, nofollow/, /viewport-fit=cover/, /apple-mobile-web-app-capable/, /data-theme="light"/]) assert.match(html, re);
   });
   await step('first visit: the worker installs and takes over without reloading the page', async () => {
-    await page.goto(BASE); await page.locator('#quick').waitFor();
+    await page.goto(BASE); await page.locator(`${TOP} #quick`).waitFor();
     await page.evaluate(() => { window.__marker = 1; });
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 });
     await sleep(1500);
@@ -75,24 +76,29 @@ try {
     assert.ok(list('DATA').includes('bank/questions.json') && list('DATA').includes('papers/babymo.json'));
     assert.ok(list('SITE').includes('https://design.anantf.com/v1/app.css') && list('SITE').includes('https://design.anantf.com/v1/fonts/inter.woff2'), 'the app kit and its fonts are in the offline copy');
   });
-  await step('Progress shows the app version and "Get the latest version"', async () => {
+  // Settings (app core's settings screen, under Progress): the version, Check for updates and "Get the latest version"
+  const LATEST = `${TOP} .ui-about-row`, VERSION_VALUE = `${TOP} .ui-version .ui-setting-value`;
+  await step('Settings show the app version, Check for updates and "Get the latest version"', async () => {
     const [, d, h] = SW0.match(/^qbank-(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
-    await page.click('.app-tab[data-tab=progress]'); await page.locator('#appver:not([hidden])').waitFor();
-    assert.equal(await page.textContent('#appver'), `App version ${d} (${h})`);
-    assert.equal(await page.textContent('#getlatest'), 'Not updating? Get the latest version');
+    await page.click('.ui-tab[data-route-tab="progress"]'); await page.locator(`${TOP} #settings`).click();
+    await page.waitForFunction(s => document.querySelector(s)?.textContent.includes('('), VERSION_VALUE);
+    assert.equal(await page.textContent(VERSION_VALUE), `${d} (${h})`);
+    assert.equal(await page.textContent(LATEST), 'Get latest');
+    await page.click(`${TOP} .ui-check-update`);
+    await page.waitForFunction(() => /newest version/.test(document.querySelector('.ui-screen.is-top')?.textContent));
   });
   await step('"Get the latest version" with no signal changes nothing', async () => {
     swDown = true; await page.evaluate(() => { window.__marker = 6; });
-    await page.click('#getlatest');
-    await page.waitForFunction(() => /No signal/.test(document.querySelector('#appver-msg')?.textContent));
+    await page.click(LATEST);
+    await page.waitForFunction(() => /No signal/.test(document.querySelector('.ui-toasts')?.textContent));
     swDown = false;
     assert.equal(await page.evaluate(() => window.__marker), 6, 'the page reloaded');
     assert.deepEqual(await versions(), [SW0]);
   });
   await step('"Get the latest version" with a signal clears only qbank- caches and keeps progress', async () => {
     await page.evaluate(async () => { localStorage.setItem('qbank.v1.flags', '{"qkeep001":1}'); await caches.open('qbank-old'); await caches.open('other-app'); window.__marker = 5; });
-    await page.click('#getlatest'); await reloaded();
-    await page.locator('#reset').waitFor();
+    await page.click(LATEST); await reloaded();
+    await page.locator(`${TOP} #reset`).waitFor();
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('qbank-old')); assert.ok(keys.includes('other-app'), "another app's cache was deleted");
     assert.equal(await page.evaluate(() => localStorage.getItem('qbank.v1.flags')), '{"qkeep001":1}');
@@ -102,55 +108,55 @@ try {
   });
   await step('offline: the app opens from the cache and practice works', async () => {
     await ctx.setOffline(true);
-    await page.goto(BASE + '#/practise'); await page.locator('#quick').waitFor();
+    await page.goto(BASE + '#/practise'); await page.locator(`${TOP} #quick`).waitFor();
     assert.equal(await page.locator('#offline').isVisible(), true);
-    await page.click('#quick'); await page.locator('#navpill').waitFor();
-    await page.locator('.app-choice').first().click(); await page.locator('dialog[open]').waitFor();
+    await page.click(`${TOP} #quick`); await page.locator('#navpill').waitFor();
+    await page.locator(`${TOP} .app-choice`).first().click(); await page.locator('dialog[open]').waitFor();
     await ctx.setOffline(false);
-    await page.goto(BASE + '#/practise'); await page.locator('#resume').waitFor();
-    await page.click('#discard');
+    await page.goto(BASE + '#/practise'); await page.locator(`${TOP} #resume`).waitFor();
+    await page.click(`${TOP} #discard`);
   });
   await step('a corrected question arrives without a new release (questions are network first)', async () => {
     bankEdit = bank => { const q = bank.questions.find(x => x.status === 'active'); q.stem = 'Freshly corrected question text zebra'; return bank; };
-    await page.goto(BASE + '#/browse'); await page.reload(); await page.locator('#find').waitFor();
-    await page.fill('#find', 'zebra');
-    await page.waitForFunction(() => /^1 question/.test(document.querySelector('#blist .qb-count')?.textContent || ''));
+    await page.goto(BASE + '#/browse'); await page.reload(); await page.locator(`${TOP} #find`).waitFor();
+    await page.fill(`${TOP} #find`, 'zebra');
+    await page.waitForFunction(() => /^1 question/.test(document.querySelector('.ui-screen.is-top #blist .qb-count')?.textContent || ''));
     bankEdit = null;
-    await page.fill('#find', '');
+    await page.fill(`${TOP} #find`, '');
   });
   await step('a broken release (a file missing) leaves the working version in place', async () => {
     swVersion = 'qbank-broken'; swExtra = 'js/does-not-exist.js';
     await update(); await sleep(2000);
     swVersion = null; swExtra = '';
     assert.ok((await versions()).includes(SW0), 'working cache was removed');
-    await ctx.setOffline(true); await page.reload(); await page.locator('#find').waitFor(); await ctx.setOffline(false);
+    await ctx.setOffline(true); await page.reload(); await page.locator(`${TOP} #find`).waitFor(); await ctx.setOffline(false);
   });
   await step('an update never reloads the page during a session', async () => {
-    await page.goto(BASE + '#/practise'); await page.locator('#quick').waitFor();
-    await page.click('#quick'); await page.locator('#navpill').waitFor();
+    await page.goto(BASE + '#/practise'); await page.locator(`${TOP} #quick`).waitFor();
+    await page.click(`${TOP} #quick`); await page.locator('#navpill').waitFor();
     await page.evaluate(() => { window.__marker = 2; });
     swVersion = 'qbank-update1'; await update(); await activeVersion('qbank-update1');
     await sleep(1500);
     assert.equal(await page.evaluate(() => window.__marker), 2, 'reloaded in the middle of a session');
-    await page.locator('.app-choice').first().click(); await page.locator('dialog[open]').waitFor(); await sleep(500);
+    await page.locator(`${TOP} .app-choice`).first().click(); await page.locator('dialog[open]').waitFor(); await sleep(500);
     assert.equal(await page.evaluate(() => window.__marker), 2, 'reloaded with a sheet open');
   });
   await step('...and offers "Update ready / Restart" at the next safe moment', async () => {
     await page.click('#fnext'); await page.locator('#navpill').waitFor();
     await page.click('#leave'); await page.click('#goaway');         // back on a top-level screen, nothing open
-    await page.locator('#toast.is-visible', { hasText: 'Update ready' }).waitFor({ timeout: 5000 });
+    await page.locator('.ui-toasts .ui-toast', { hasText: 'Update ready' }).waitFor({ timeout: 5000 });
     assert.equal(await page.evaluate(() => window.__marker), 2, 'reloaded without asking');
-    await page.locator('#toast.is-visible .app-toast-action', { hasText: 'Restart' }).click();
-    await reloaded(); await page.locator('#resume').waitFor();          // the open session survives the restart
-    await page.click('#discard');
+    await page.locator('.ui-toasts .ui-toast-action', { hasText: 'Restart' }).click();
+    await reloaded(); await page.locator(`${TOP} #resume`).waitFor();          // the open session survives the restart
+    await page.click(`${TOP} #discard`);
   });
   await step('an update does not reload while a search is half typed', async () => {
-    await page.click('.app-tab[data-tab=browse]'); await page.locator('#find').waitFor();
+    await page.click('.ui-tab[data-route-tab="browse"]'); await page.locator(`${TOP} #find`).waitFor();
     await page.evaluate(() => { window.__marker = 3; });
-    await page.click('#find'); await page.keyboard.type('airw');
+    await page.click(`${TOP} #find`); await page.keyboard.type('airw');
     swVersion = 'qbank-update2'; await update(); await activeVersion('qbank-update2'); await sleep(1500);
     assert.equal(await page.evaluate(() => window.__marker), 3, 'reloaded while typing');
-    assert.equal(await page.inputValue('#find'), 'airw');
+    assert.equal(await page.inputValue(`${TOP} #find`), 'airw');
   });
   await step('an update found while idle on a top-level screen applies by itself', async () => {
     await page.goto(BASE + '#/papers'); await page.locator('main a.app-row[href="#/paper/babymo"]').waitFor();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" class="app" data-theme="light">
+<html lang="en-GB" class="app" data-theme="light" data-tabbar="float">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,38 +17,42 @@
 <meta name="apple-mobile-web-app-title" content="Questions">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="https://design.anantf.com/v1/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the NTF kit's tokens, then app core's theme and the shell parts it draws (bar, tab bar, screens, sheets, toasts,
+     Settings), app-tokens.css to give those parts the kit's type, corners and spacing, then the kit's own app.css for
+     the content, and this app's qbank.css last -->
 <link rel="stylesheet" href="https://design.anantf.com/v1/tokens.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/theme/theme.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/ui.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/bar.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/tabbar.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/sheet.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/screens.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/list.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/content.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/settings.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/theme/app-tokens.css">
 <link rel="stylesheet" href="https://design.anantf.com/v1/app.css">
 <link rel="stylesheet" href="ui/qbank.css">
+<script type="importmap">{ "imports": {
+  "@core/ui/router": "https://core.anawj.com/ui/1.0.0-rc.149/ui/router.js",
+  "@core/ui/large-title": "https://core.anawj.com/ui/1.0.0-rc.149/ui/large-title.js",
+  "@core/ui/tab-bar": "https://core.anawj.com/ui/1.0.0-rc.149/ui/tab-bar.js",
+  "@core/ui/toast": "https://core.anawj.com/ui/1.0.0-rc.149/ui/toast.js",
+  "@core/ui/pop-sheet": "https://core.anawj.com/ui/1.0.0-rc.149/ui/pop-sheet.js",
+  "@core/ui/detent-sheet": "https://core.anawj.com/ui/1.0.0-rc.149/ui/detent-sheet.js",
+  "@core/ui/settings-screen": "https://core.anawj.com/ui/1.0.0-rc.149/ui/settings-screen.js"
+} }</script>
 </head>
-<body class="app-body app-has-tabbar">
-<a class="app-skip" href="#main">Skip to content</a>
-<header class="app-bar" id="bar">
-  <div class="app-bar-row">
-    <div class="app-bar-lead" id="bar-start"></div>
-    <div class="qb-bar-mid" id="bar-mid"><p class="app-bar-title" aria-hidden="true">Question bank</p></div>
-    <div class="app-bar-trail"><span class="app-badge app-badge--warn" id="offline" hidden>Offline</span><span class="qb-bar-end" id="bar-end"></span></div>
-  </div>
-  <div id="bar-extra"></div>
+<body class="app-body app-has-tabbar qb">
+<a class="app-skip" href="#app">Skip to content</a>
+<header class="ui-bar" id="bar">
+  <span class="ui-bar-side" id="bar-lead"></span>
+  <div class="qb-bar-mid" id="bar-mid"><p class="ui-bar-title" aria-hidden="true">Question bank</p></div>
+  <span class="ui-bar-side ui-bar-end"><span class="app-badge app-badge--warn" id="offline" hidden>Offline</span><span class="qb-bar-end" id="bar-end"></span></span>
+  <div class="qb-bar-extra" id="bar-extra"></div>
 </header>
-<main class="app-main" id="main" tabindex="-1">
-  <span class="app-skeleton app-skeleton--title qb-sk-title"></span>
-  <ul class="app-list" aria-busy="true" aria-label="Loading">
-    <li><div class="app-row"><span class="app-skeleton app-skeleton--tile"></span><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li>
-    <li><div class="app-row"><span class="app-skeleton app-skeleton--tile"></span><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li>
-    <li><div class="app-row"><span class="app-skeleton app-skeleton--tile"></span><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li>
-  </ul>
-</main>
-<div id="foot"></div>
-<nav class="app-tabbar" id="tabbar" aria-label="Sections">
-  <div class="app-tabbar-inner">
-    <a class="app-tab" href="#/practise" data-tab="practise"><span class="app-tab-icon" aria-hidden="true" data-icon="practise"></span>Practise</a>
-    <a class="app-tab" href="#/browse" data-tab="browse"><span class="app-tab-icon" aria-hidden="true" data-icon="browse"></span>Browse</a>
-    <a class="app-tab" href="#/papers" data-tab="papers"><span class="app-tab-icon" aria-hidden="true" data-icon="papers"></span>Papers</a>
-    <a class="app-tab" href="#/progress" data-tab="progress"><span class="app-tab-icon" aria-hidden="true" data-icon="progress"></span>Progress</a>
-  </div>
-</nav>
-<div class="app-toast" id="toast" role="status" aria-live="polite"></div>
+<main class="app-main ui-screens" id="app" tabindex="-1"><div class="qb-boot"><span class="app-skeleton app-skeleton--title qb-sk-title"></span><ul class="app-list" aria-busy="true" aria-label="Loading"><li><div class="app-row"><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li><li><div class="app-row"><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li><li><div class="app-row"><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li></ul></div></main>
+<nav class="ui-tabbar" id="tabbar" aria-label="Sections"></nav>
 <div class="app-sr" id="live" aria-live="polite"></div>
 <noscript><p style="padding:16px">This app needs JavaScript.</p></noscript>
 <script type="module" src="kit.js"></script>

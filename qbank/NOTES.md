@@ -27,7 +27,7 @@ The department's shared bank of MCQs: one format for every quiz on anantf.com. L
 | `tools/import-guide.mjs` | `node qbank/tools/import-guide.mjs`: copies the MO guide's case scenarios into the bank (see "Other apps") |
 | `test/bank.test.mjs` | Unit tests |
 | `index.html`, `manifest.webmanifest`, `icons/`, `sw.js` | The qbank app (see "The qbank app" below) |
-| `ui/qbank.css`, `ui/ui.js` | The app's own pieces on top of the shared phone-app kit (`https://design.anantf.com/v1/app.css`, `DESIGN-APP.md`): `qbank.css` holds only what the kit lacks (session bar, stepper, navigator dots, search field, stats, week, score layout), built from kit tokens; `ui.js` drives the kit's markup (router with history, sheets, toast, segmented controls, chips, steppers, the collapsing large title, View Transitions, safe updates) |
+| `ui/qbank.css`, `ui/ui.js` | The app's own pieces on top of the shared phone-app kit (`https://design.anantf.com/v1/app.css`, `DESIGN-APP.md`): `qbank.css` holds only what the kit lacks (session bar, stepper, navigator dots, search field, stats, week, score layout), built from kit tokens; `ui.js` holds small helpers for the kit's markup (segmented controls, chips, steppers, the score ring); the router, screens, tab bar, sheets, toasts, large title and Settings are app core's (app-ui, pinned in the import map) |
 | `js/app.js`, `js/practice.js` | The app's screens; practice logic (what to ask, sessions, scores, mastery), pure and unit-tested |
 | `papers.json` | The list of papers the app shows. Written by `tools/stamp.mjs`; don't edit. It sits outside `papers/` so `check.mjs` doesn't read it as a paper |
 | `tools/stamp.mjs` | `node qbank/tools/stamp.mjs`: writes `papers.json` and the offline lists and `VERSION` in `sw.js`. Run after any change in `qbank/` |
@@ -121,9 +121,9 @@ test and the MO guide (see "Design" below).
   directly, for the Baby MO faculty pages to link to). Comment or Edit; Open GitHub issue, Copy text or Share. It calls
   `suggestionIssueUrl` / `suggestionText`, so the owner gets the same format as before.
 - **Routes** are hash based (`#/practise`, `#/browse/t/<topic>`, `#/q/<id>`, `#/session`, `#/summary/<id>`,
-  `#/review/<id>/<n>`, `#/paper/<id>`, `#/progress`), so GitHub Pages needs nothing special. Every screen and sheet is a
-  history entry: Android back and the iPhone edge swipe close a sheet or go back a screen. Tab switches replace the
-  entry rather than adding one.
+  `#/review/<id>/<n>`, `#/paper/<id>`, `#/progress`, `#/settings`), so GitHub Pages needs nothing special. They are the
+  `SCREENS` table in `js/app.js`, run by app core's router (below). Android back and the iPhone edge swipe close a sheet
+  or go back a screen; a shared link deep in the app gets its parent screens, so Back walks up the app.
 - Small decisions made while building (differences from the spec): in Exam mode the flag button is in the bottom bar
   only (not also in the top bar), so there are never two identical buttons; the Custom and Exam sheets fit their content
   rather than opening at full height; the Exam minutes stepper moves one minute at a time (default one a question).
@@ -137,21 +137,24 @@ test and the MO guide (see "Design" below).
 - `index.html` loads `https://design.anantf.com/v1/app.css` (the kit, `DESIGN-APP.md`, binding for installable apps) and then
   `ui/qbank.css`. Use the kit's classes and tokens; add to `qbank.css` only what the kit lacks, from kit tokens, with
   `qb-` names. Fonts come from the kit's `@font-face`. It matches the Baby MO test and the MO guide.
-- Shell: `html.app`, document scroll, a sticky `.app-bar` (a large title on the four tab screens that collapses into the
-  bar; a solid bar with the title and a back button on pushed screens), `.app-tabbar` at the foot. Sessions and results
-  hide the tab bar; an `.app-toolbar` holds Back / Flag / Next (exam), Explanation / Next (practice) or Done (results).
+- Shell (app core since 7 Dec 2026, app-ui 1.0.0-rc.149 from `core.anawj.com`, the same pin as the MO guide): core's
+  router (`@core/ui/router`) keeps every screen drawn under the top one in `main.ui-screens`, so Back, Forward, the edge
+  swipe and a reload return each screen at its place, and each tab of `nav.ui-tabbar` opens where it was left (tapped
+  again: to the top). `header.ui-bar` is the app's: `frame` gives a screen its parts (back link, title, end buttons,
+  the session's extra row) and `chrome` puts the top screen's into the bar on show. Sheets are core's `popSheet`, toasts
+  core's toaster, the large title core's `largeTitle`. Data changes stamp screens stale (`db` bumps a counter); a stale
+  screen is redrawn when shown again. Sessions and results hide the tab bar; an `.app-toolbar` at the screen's foot holds
+  Back / Flag / Next (exam), Explanation / Next (practice) or Done (results). The NTF look stays: the kit's CSS loads
+  after core's, and `qbank.css` fixes the bar's height (a back link must not make it taller, or Back lands off its place).
 - Components: grouped lists and rows with icon tiles; one accent card (Quick practice, or Resume when a session is open);
   `.app-choice` with `is-selected` / `is-correct` / `is-incorrect` / `is-answer` / `is-dimmed` and a word tag (Correct,
-  Yours, Answer); segmented controls (radios); chips; `dialog.app-sheet` with grabber; the toast; the score ring; empty
+  Yours, Answer); segmented controls (radios); chips; core's sheets and toasts; the score ring; empty
   states. Suggest a change marks the right answer by tapping a choice's letter (radios), not a six-segment control.
-- Motion: screen pushes use the kit's View Transitions (`html[data-nav]`); the bar, tab bar and toolbar have their own
-  transition names, so only the content slides. `main` clips sideways overflow, so phones never zoom out mid-slide.
-- Back keeps the place (7 Dec 2026): `render` saves each screen's scroll position (by path; `/` and `/practise` are one)
-  and a history step back (`dir === 'pop'`: browser or Android Back, or the bar's back button, which steps back) returns
-  to it; `frame` applies it, and again in a microtask, because Browse draws its list just after `frame`. A screen
-  opened forward starts at the top; `history.scrollRestoration` is manual. The browser test checks a topic's list and
-  the Browse search list both ways.
+- Motion and places are core's: screens slide by core's gestures, and the browser test (`test/e2e.mjs`) checks Back,
+  Forward, a reload, the edge swipe, tab places and reopen-at-top, each shown failing on the old shell first.
 - At 320px a pushed screen's bar title may use 40vw and four segments use less padding, so words stay whole.
+- Core's files are cached too: `tools/stamp.mjs` adds the pinned router, shell and settings files to `SITE` when the
+  import map names them.
 - The kit is cached for offline use: `tools/stamp.mjs` puts its URLs (app.css and the fonts it loads, from
   `../tools/app-kit.mjs`) in `SITE`, hashed by URL (`/v1/` never changes in place). A new kit URL means re-stamping.
 
@@ -165,8 +168,8 @@ test and the MO guide (see "Design" below).
   no sheet open and nothing typed, never on the first install, never during a session or on the results. If the update
   arrives at a bad moment, "Update ready / Restart" appears at the next safe moment; coming back to the app later while
   it is safe reloads quietly. An open session survives a reload anyway.
-- Foot of Progress: "App version <date> (<hash>)" from the `qbank-` cache name, and "Not updating? Get the latest
-  version", which checks for signal, then removes only the qbank worker and `qbank-` caches and reloads (progress kept).
+- Settings (core's settings screen, a row on Progress): Show essays and OSCE, Reset progress, the version
+  "<date> (<hash>)" from the `qbank-` cache name, Check for updates, and "Not updating? Get latest", which checks for signal, then removes only the qbank worker and `qbank-` caches and reloads (progress kept).
 
 ### Tests
 

@@ -1,14 +1,33 @@
 // The qbank app (mo.anantf.com/qbank/): practise the department's questions on a phone. No sign-in; progress stays on the
-// phone (localStorage, keys qbank.v1.*). Screens are hash routes (#/practise, #/q/<id>, ...). Design: qbank/NOTES.md and
-// DESIGN-APP.md: the look is the shared phone-app kit (https://design.anantf.com/v1/app.css) plus ui/qbank.css; ui/ui.js drives the kit's
-// markup (sheets, toast, controls, transitions); question logic is in bank.js and practice.js.
+// phone (localStorage, keys qbank.v1.*). Screens are hash routes (#/practise, #/q/<id>, ...) drawn by app core's router,
+// with app core's bar, tab bar, sheets, toasts and Settings (core.anawj.com/ui, the version index.html pins). Design:
+// qbank/NOTES.md and DESIGN-APP.md: the content's look is the shared phone-app kit (https://design.anantf.com/v1/app.css)
+// plus ui/qbank.css; ui/ui.js has the kit's small controls; question logic is in bank.js and practice.js.
 import * as B from './bank.js';
 import * as P from './practice.js';
 import * as U from '../ui/ui.js';
-const { $, $$, esc, icon } = U;
+import { createRouter, matchRoute } from '@core/ui/router';
+import { largeTitle } from '@core/ui/large-title';
+import { tabBarRoom } from '@core/ui/tab-bar';
+import { toaster } from '@core/ui/toast';
+import { popSheet } from '@core/ui/pop-sheet';
+import { sheetsSettled } from '@core/ui/detent-sheet';
+const { esc, icon } = U;
 
-const db = U.store('qbank.v1.');
-const S = { pool: [], byId: new Map(), written: [], wById: new Map(), papers: [], loaded: false, error: null, browse: { q: '', topic: '' }, cleanup: [] };
+// The router keeps the screens under the one showing in the page (hidden, so Back shows them at once where they were),
+// so ids repeat: every lookup is inside the screen being drawn (else the one showing), then the bar.
+const app = document.getElementById('app'), bar = document.getElementById('bar'), tabbar = document.getElementById('tabbar');
+const byId = id => document.getElementById(id);
+let drawing = null;
+const host = () => drawing || router.current()?.screen || app;
+const $ = s => host().querySelector(s) || bar.querySelector(s);
+const $$ = s => [...host().querySelectorAll(s)];
+
+// every write bumps dataV; a screen drawn before a write is drawn again when it shows (Back, Forward, a tab)
+const saved = U.store('qbank.v1.');
+let dataV = 0;
+const db = { ...saved, set(k, v) { dataV++; return saved.set(k, v); }, del(k) { dataV++; saved.del(k); } };
+const S = { pool: [], byId: new Map(), written: [], wById: new Map(), papers: [], loaded: false, error: null, browse: { q: '', topic: '' }, cleanup: [], later: [] };
 const TAB_ROOTS = { '/practise': 'practise', '/browse': 'browse', '/papers': 'papers', '/progress': 'progress' };
 
 // ---------- state on this phone ----------
@@ -45,42 +64,111 @@ async function load() {
   } catch (e) { S.error = e; }
 }
 
-// ---------- screen frame (the kit's bar, main, tab bar or toolbar) ----------
-const main = () => $('#main');
-// large: a top-level screen with a large title that collapses into the bar. Otherwise a pushed screen: solid bar with
-// its title (the h1) and a back button. focus: a session or results screen, full screen without the tab bar.
-// foot: the buttons of a bottom toolbar.
-function frame({ title, large = false, sub = '', back = null, start = '', mid = '', end = '', extra = '', body = '', foot = '', tab = null, focus = false, keepScroll = false, session = false }) {
+// ---------- screen frame (app core's bar and tab bar; the kit's content and bottom toolbar) ----------
+const main = () => host();
+// large: a top-level screen with a large title that collapses into the bar. Otherwise a pushed screen: the bar shows its
+// title, and back: a back button naming the screen Back goes to. focus: a session or results screen, full screen without
+// the tab bar. start / mid / end / extra: the bar's own buttons (the session); foot: the buttons of a bottom toolbar.
+// The screen keeps what it asked for, so the bar is set again whenever it shows (Back to it, a tab).
+function frame(cfg) {
   for (const f of S.cleanup.splice(0)) f();
-  const y = window.scrollY;
-  document.body.classList.toggle('qb-focus', !!focus);
-  document.body.classList.toggle('app-has-tabbar', !focus);
-  document.body.classList.toggle('app-has-toolbar', !!foot);
-  $('#tabbar').hidden = !!focus;
-  const bar = $('#bar');
-  bar.className = 'app-bar app-bar--instant' + (large ? '' : ' app-bar--solid') + (session ? ' qb-session' : '');   // no title fade from the old screen's state
-  requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.remove('app-bar--instant')));
-  $('#bar-start').innerHTML = back ? `<button type="button" class="app-bar-btn app-back" data-parent="${esc(back.to)}">${esc(back.label)}</button>` : start;
-  $('#bar-mid').innerHTML = mid || (large ? `<p class="app-bar-title" aria-hidden="true">${esc(title)}</p>` : `<h1 class="app-bar-title" tabindex="-1">${esc(title)}</h1>`);
-  $('#bar-end').innerHTML = end;
-  $('#bar-extra').innerHTML = extra;
-  const m = main();
-  m.className = 'app-main' + (large ? '' : ' qb-pushed');
-  m.innerHTML = (large ? `<h1 class="app-large-title" tabindex="-1">${esc(title)}</h1>${sub ? `<p class="app-large-sub">${sub}</p>` : ''}` : '') + body;
-  $('#foot').innerHTML = foot ? `<div class="app-toolbar" id="toolbar"><div class="app-toolbar-inner">${foot}</div></div>` : '';
-  $$('.app-tab').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
-  document.title = `${title} · Question bank`;
-  window.scrollTo(0, keepScroll ? y : (restoreY ?? 0));
-  // going back: again once the view has drawn its list (Browse paints it just after this), so the place is not clamped
-  if (restoreY != null && !keepScroll) { const at = restoreY; queueMicrotask(() => window.scrollTo(0, at)); }
-  restoreY = null;
-  if (large) U.watchLargeTitle(bar);
-  $('#bar-start .app-back')?.addEventListener('click', e => U.back(e.currentTarget.dataset.parent));
+  const { title, large = false, sub = '', body = '', foot = '', keepScroll = false } = cfg;
+  const screen = host(), y = window.scrollY;
+  screen.classList.toggle('qb-pushed', !large);
+  screen.innerHTML = (large ? `<h1 class="app-large-title" tabindex="-1">${esc(title)}</h1>${sub ? `<p class="app-large-sub">${sub}</p>` : ''}`
+    : cfg.mid ? '' : `<h1 class="app-sr" tabindex="-1">${esc(title)}</h1>`) + body
+    + (foot ? `<div class="app-toolbar"><div class="app-toolbar-inner">${foot}</div></div>` : '');
+  screen.qb = cfg;
+  // drawn in place (an answer, the next question): the bar now, and the top unless asked to keep the place. A screen
+  // the router is drawing gets its bar from onShow and its scroll from the router.
+  if (!drawing) { chrome(screen); window.scrollTo(0, keepScroll ? y : 0); }
 }
+const barTitle = largeTitle(bar, null);
+function chrome(screen) {
+  const c = screen?.qb; if (!c) return;
+  const focus = !!c.focus;
+  document.body.classList.toggle('qb-focus', focus);
+  document.body.classList.toggle('app-has-tabbar', !focus);
+  document.body.classList.toggle('app-has-toolbar', !!c.foot);
+  tabbar.hidden = focus;
+  bar.classList.toggle('qb-session', !!c.session);
+  const up = c.back ? router.backTarget() ?? c.back.to.replace(/^#/, '') : null;
+  byId('bar-lead').innerHTML = up ? `<a class="ui-back" href="#${esc(up)}" data-route="off"><span>${esc(shortOf(up))}</span></a>` : (c.start || '');
+  byId('bar-mid').innerHTML = c.mid || `<p class="ui-bar-title" aria-hidden="true">${esc(c.title)}</p>`;
+  byId('bar-end').innerHTML = c.end || '';
+  byId('bar-extra').innerHTML = c.extra || '';
+  bar.querySelector('.ui-back')?.addEventListener('click', e => { e.preventDefault(); router.back(); });
+  document.title = `${c.title} · Question bank`;
+  barTitle.watch(c.large ? screen.querySelector('.app-large-title') : null);
+  if (!c.large) bar.classList.add('is-collapsed');   // a pushed screen: its title shows in the bar at once
+}
+// the bar's own buttons (the session's): what each does is kept with the screen, so it works whenever the screen shows
+const barOn = handlers => { host().qb.on = handlers; };
+bar.addEventListener('click', e => {
+  const b = e.target.closest('button[id]'), f = b && router.current()?.screen.qb?.on?.[b.id];
+  if (f) f(e);
+});
+/** The name a back button gives the screen at `url`. */
+function shortOf(url) {
+  const m = matchRoute(routes, url);
+  return m ? m.route.short(m.params) : 'Back';
+}
+/** Draws the screen showing again where it is (its data changed). */
+function redraw() { router.refresh(); chrome(router.current()?.screen); }
+/** Runs once the screen being drawn shows (a sheet it opens, a move on from it). */
+function later(f) { S.later.push(f); setTimeout(runLater, 0); }
+function runLater() { for (const f of S.later.splice(0)) f(); }
+
+// app core's sheets, in the kit's shape: a title, a body, a foot of buttons. Back, Esc, the backdrop, Close and a drag
+// down close it (each open sheet is a history entry). -> { el, body, foot, close(): Promise }
+const openSheets = new Set();
+function openSheet({ title, titleHtml = '', size = 'auto', body = '', foot = '', onClose, cls = '' }) {
+  const box = document.createElement('div');
+  box.className = 'qb-sheet-content';
+  box.innerHTML = body;
+  const parts = [box];
+  let footEl = null;
+  if (foot) { footEl = document.createElement('div'); footEl.className = 'qb-sheet-foot'; footEl.innerHTML = foot; parts.push(footEl); }
+  const { sheet, close, closed } = popSheet({ title, body: parts, done: 'Close', className: `qb-sheet${size === 'large' ? ' qb-sheet-large' : ''} ${cls}`.trim() });
+  if (titleHtml) sheet.querySelector('.ui-sheet-head h2').innerHTML = titleHtml;
+  const h = sheet.querySelector('.ui-sheet-head h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  const entry = { el: sheet, body: box, foot: footEl, closed, close: () => { close(); return closed.then(() => sheetsSettled()); } };
+  openSheets.add(entry);
+  closed.then(() => { openSheets.delete(entry); onClose?.(); });
+  return entry;
+}
+const sheetOpen = () => openSheets.size > 0;
+
+// app core's toasts, one at a time (a new one takes the place of the one showing); action: a button such as Undo
+const toasts = toaster(document.body);
+function toast(msg, { action, onAction, ms = 4000 } = {}) {
+  toasts.show(msg, { ms, swap: true, ...(action ? { action: { label: action, run: () => onAction?.() } } : {}) });
+}
+
+// go('#/q/abc') opens a screen; { replace: true } puts it in place of this one (paging, leaving a session). From an open
+// sheet: the sheet closes first (its history entry goes), then the screen opens.
+async function go(hash, { replace = false } = {}) {
+  const url = hash.replace(/^#/, '');
+  if (drawing) { later(() => go(hash, { replace })); return; }
+  if (openSheets.size) { await Promise.all([...openSheets].map(e => e.close())); await sheetsSettled(); }
+  router.go(url, { replace });
+}
+// back to Practise from a session or its results: Back when Practise is the screen before (it shows again where it was),
+// else Practise in place of this screen
+async function toPractise() {
+  if (openSheets.size) { await Promise.all([...openSheets].map(e => e.close())); await sheetsSettled(); }
+  if (router.backTarget() === '/practise') router.back(); else router.go('/practise', { replace: true });
+}
+// the open session again (Undo after starting another)
+const showSession = () => (router.current()?.path === '/session' ? redraw() : go('#/session'));
+
 const skeleton = () => `<span class="app-skeleton app-skeleton--title qb-sk-title"></span><ul class="app-list" aria-busy="true" aria-label="Loading">${'<li><div class="app-row"><span class="app-row-body"><span class="app-skeleton app-skeleton--line"></span><span class="app-skeleton app-skeleton--short"></span></span></div></li>'.repeat(5)}</ul>`;
 function problemView() {
   frame({ title: 'Question bank', large: true, tab: null, body: `<div class="app-panel" role="alert"><p class="app-text">Couldn't load the questions. Check your signal.</p><button type="button" class="app-btn app-btn--secondary app-btn--compact" id="retry">Try again</button></div>` });
-  $('#retry').addEventListener('click', async () => { main().innerHTML = skeleton(); await load(); render(U.routeOf(), 'none'); });
+  $('#retry').addEventListener('click', async () => { main().innerHTML = skeleton(); await load(); redraw(); });
+}
+function notFound() {
+  frame({ title: 'Not found', back: { label: 'Practise', to: '#/practise' }, body: emptyCard(icon.browse(), 'Not here', 'This screen is no longer here.') });
 }
 
 // ---------- small pieces ----------
@@ -110,7 +198,7 @@ const suggestBtn = id => `<button type="button" class="app-btn app-btn--plain ap
 // Choices. mode: 'pick' (practice, not yet answered), 'exam' (selectable), 'feedback' (after answering, or in review),
 // 'hidden' (detail, answer not shown), 'reveal' (detail, answer shown). Colour always comes with words: the tag and the
 // accessible name ("B, ..., your answer, incorrect").
-function choicesHtml(q, mode, picked) {
+function choicesHtml(q, mode, picked, sid) {
   const interactive = mode === 'pick' || mode === 'exam';
   const items = q.options.map((o, i) => {
     const L = P.letter(i);
@@ -130,27 +218,29 @@ function choicesHtml(q, mode, picked) {
       ? `<button type="button" class="app-choice ${cls}" data-i="${i}"${mode === 'exam' ? ` aria-pressed="${i === picked}"` : ''}>${inner}</button>`
       : `<li class="app-choice ${cls}">${inner}</li>`;
   }).join('');
-  return interactive ? `<div class="app-choices" role="group" aria-labelledby="stem">${items}</div>` : `<ul class="app-choices is-locked qb-ro" aria-labelledby="stem">${items}</ul>`;
+  return interactive ? `<div class="app-choices" role="group" aria-labelledby="${sid}">${items}</div>` : `<ul class="app-choices is-locked qb-ro" aria-labelledby="${sid}">${items}</ul>`;
 }
+let uid = 0;   // the stem's id, one per screen (the screens under the top one are still in the page)
 function questionHtml(q, mode, picked, { kicker = '' } = {}) {
+  const sid = 'stem' + (++uid);
   return `<div class="qb-q"><div class="qb-q-kicker"><span class="app-kicker">${topicLine(q)}</span>${q.level === 'hard' ? '<span class="app-badge app-badge--ink">Hard</span>' : ''}${kicker}</div>
-    <p class="qb-stem" id="stem">${esc(q.stem)}</p>${imgHtml(q)}${choicesHtml(q, mode, picked)}<div id="after"></div></div>`;
+    <p class="qb-stem" id="${sid}">${esc(q.stem)}</p>${imgHtml(q)}${choicesHtml(q, mode, picked, sid)}<div id="after"></div></div>`;
 }
 const explainHtml = q => `<div class="app-panel qb-explain"><h2 class="app-kicker">Explanation</h2>${q.explain ? q.explain.split(/\n{2,}/).map(p => `<p>${esc(p)}</p>`).join('') : '<p class="app-muted">No explanation yet. If you know why, suggest one.</p>'}</div>`;
 function wireZoom(root = main()) {
   root.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
-    U.openSheet({ title: 'Picture', size: 'large', body: `<img class="qb-zoom" src="${esc(b.dataset.zoom)}" alt="${esc(b.querySelector('img')?.alt || 'Picture for this question')}">` });
+    openSheet({ title: 'Picture', size: 'large', body: `<img class="qb-zoom" src="${esc(b.dataset.zoom)}" alt="${esc(b.querySelector('img')?.alt || 'Picture for this question')}">` });
   }));
 }
 
 // ---------- starting sessions ----------
 function begin(opts) {
-  if (!opts.questions.length) { U.toast('No questions match.'); return; }
+  if (!opts.questions.length) { toast('No questions match.'); return; }
   const old = getSession();
   const s = P.newSession(opts);
   saveSession(s);
-  if (old) U.toast('Started a new session. The last one was closed.', { action: 'Undo', onAction: () => { saveSession(old); U.go('#/session', { replace: true }); render(U.routeOf(), 'none'); } });
-  U.go('#/session');
+  if (old) toast('Started a new session. The last one was closed.', { action: 'Undo', onAction: () => { saveSession(old); showSession(); } });
+  go('#/session');
 }
 const quickCount = () => Math.min(10, S.pool.length);
 const quick = () => begin({ kind: 'quick', label: 'Quick 10', questions: P.pickPractice(S.pool, progress(), 10) });
@@ -186,11 +276,11 @@ function viewPractise() {
     ${writtenRows()}`;
   frame({ title: 'Practise', large: true, tab: 'practise', body });
   $('#quick')?.addEventListener('click', quick);
-  $('#resume')?.addEventListener('click', () => U.go('#/session'));
+  $('#resume')?.addEventListener('click', () => go('#/session'));
   $('#discard')?.addEventListener('click', () => {
     const old = getSession(); if (!old) return;
     db.del('session'); viewPractise();
-    U.toast('Session discarded.', { action: 'Undo', onAction: () => { saveSession(old); viewPractise(); } });
+    toast('Session discarded.', { action: 'Undo', onAction: () => { saveSession(old); viewPractise(); } });
   });
   $('#exam')?.addEventListener('click', examSheet);
   $('#custom')?.addEventListener('click', customSheet);
@@ -210,6 +300,7 @@ function writtenRows() {
 const typeTag = q => B.TYPE_LABEL[q.type];
 const ownTopics = q => q.topics.filter(t => t.toLowerCase() !== typeTag(q).toLowerCase());   // the type tag is the screen itself
 function viewWritten(type) {
+  if (!WRITTEN[type]) { notFound(); return; }
   const W = WRITTEN[type], all = writtenOf(type), pr = progress();
   const tops = P.topicsOf(all.map(q => ({ ...q, topics: ownTopics(q) })));
   if (!tops.some(t => t.topic === S.wtopic)) S.wtopic = '';
@@ -226,7 +317,7 @@ function viewWritten(type) {
     }).join(''));
   };
   U.wireChips(main(), 'wtopic', v => { S.wtopic = v[0] || ''; paint(); }, { single: true });
-  $('#wnext').addEventListener('click', () => { const q = P.pickPractice(shown(), progress(), 1)[0]; if (q) U.go(`#/w/${q.id}`); });
+  $('#wnext').addEventListener('click', () => { const q = P.pickPractice(shown(), progress(), 1)[0]; if (q) go(`#/w/${q.id}`); });
   paint();
 }
 function viewWrittenQ(id, params) {
@@ -242,7 +333,7 @@ function viewWrittenQ(id, params) {
     : `<button type="button" class="app-btn app-btn--secondary app-btn--block qb-show" id="show">Show the answer guide</button>`;
   frame({ title: typeTag(q), back, tab: 'practise', keepScroll: params.get('keep') === '1',
     body: `<div class="qb-q"><div class="qb-q-kicker"><span class="app-kicker">${ownTopics(q).map(esc).join(' · ') || 'General'}</span>${fl ? '<span class="app-badge">Flagged</span>' : ''}</div>
-      <div id="stem">${paras}</div>${imgHtml(q)}<div id="after">${guide}</div></div>
+      <div class="qb-stems">${paras}</div>${imgHtml(q)}<div id="after">${guide}</div></div>
       ${section('', [
         row({ id: 'wnext', title: 'Next one', sub: 'Ones you haven\'t done come first', lead: tile(icon.play()) }),
         row({ id: 'qflag', title: fl ? 'Flagged' : 'Flag this question', sub: fl ? 'Tap to remove the flag' : 'Find it later under Flagged', lead: tile(fl ? icon.flagOn() : icon.flag(), 'app-row-icon--ink'), chev: false, attrs: ` aria-pressed="${fl}"` }),
@@ -251,14 +342,14 @@ function viewWrittenQ(id, params) {
       <div class="qb-meta">${q.source ? `<p>Source: ${esc(q.source)}</p>` : ''}</div>` });
   const keep = () => viewWrittenQ(id, new URLSearchParams('keep=1'));
   $('#show')?.addEventListener('click', () => { S.reveal = id; keep(); U.announce('Answer guide shown'); });
-  const mark = ok => { db.set('progress', P.record(progress(), id, ok)); db.set('days', P.addDay(db.get('days', []))); keep(); U.toast(ok ? 'Marked as covered.' : 'Marked to redo.'); };
+  const mark = ok => { db.set('progress', P.record(progress(), id, ok)); db.set('days', P.addDay(db.get('days', []))); keep(); toast(ok ? 'Marked as covered.' : 'Marked to redo.'); };
   $('#wgot')?.addEventListener('click', () => mark(true));
   $('#wmiss')?.addEventListener('click', () => mark(false));
   $('#wnext').addEventListener('click', () => {
     const rest = writtenOf(q.type).filter(x => x.id !== id), n = P.pickPractice(rest, progress(), 1)[0];
-    if (n) { S.reveal = null; U.go(`#/w/${n.id}`); } else U.toast('That was the only one.');
+    if (n) { S.reveal = null; go(`#/w/${n.id}`); } else toast('That was the only one.');
   });
-  $('#qflag').addEventListener('click', () => { setFlag(id, !fl); keep(); U.toast(fl ? 'Flag removed.' : 'Flagged.'); $('#qflag')?.focus(); });
+  $('#qflag').addEventListener('click', () => { setFlag(id, !fl); keep(); toast(fl ? 'Flag removed.' : 'Flagged.'); $('#qflag')?.focus(); });
   $('#qsuggest').addEventListener('click', () => suggestSheet(q));
   wireZoom();
 }
@@ -276,6 +367,7 @@ function viewTopics() {
 }
 
 function viewList(kind) {
+  if (kind !== 'missed' && kind !== 'flagged') { notFound(); return; }
   const pr = progress(), fl = flags();
   const qs = S.pool.filter(q => kind === 'missed' ? P.statusOf(pr, q.id) === 'missed' : fl[q.id]);
   const title = kind === 'missed' ? 'My missed' : 'Flagged';
@@ -298,7 +390,7 @@ function customSheet() {
   const saved = db.get('custom', {});
   let topics = (saved.topics || []).filter(t => S.pool.some(q => P.inTopic(q, t)));
   let status = saved.status || 'all', count = P.COUNTS.includes(saved.count) ? saved.count : 10, mode = saved.mode || 'practice';
-  const sh = U.openSheet({ title: 'Custom practice',
+  const sh = openSheet({ title: 'Custom practice',
     body: `<h3 class="app-section-header qb-sheet-h">Topics</h3>${U.chips('topics', topicOptions(), topics, 'Topics')}<p class="app-section-footer qb-chips-foot">None chosen means every topic.</p>
       <h3 class="app-section-header qb-sheet-h">Questions</h3>${U.seg('status', [{ value: 'all', label: 'All' }, { value: 'unseen', label: 'Unseen' }, { value: 'missed', label: 'Missed' }, { value: 'flagged', label: 'Flagged' }], status, 'Which questions')}
       <ul class="app-list qb-sheet-list"><li>${U.stepper('count', 'How many', P.countLabel(count))}</li></ul>
@@ -321,7 +413,7 @@ function customSheet() {
   let going = false;
   el.querySelector('#cstart').addEventListener('click', () => {
     if (going) return;
-    const pool = matching(); if (!pool.length) { U.toast('No questions match. Choose more topics or All.'); return; }
+    const pool = matching(); if (!pool.length) { toast('No questions match. Choose more topics or All.'); return; }
     going = true;
     const qs = P.pickPractice(pool, progress(), count);
     begin({ kind: 'custom', label: mode === 'exam' ? 'Custom exam' : 'Custom', mode, questions: qs, minutes: qs.length });
@@ -333,7 +425,7 @@ function examSheet() {
   const saved = db.get('exam', {});
   let topics = (saved.topics || []).filter(t => S.pool.some(q => P.inTopic(q, t)));
   let count = P.COUNTS.includes(saved.count) ? saved.count : 20, minutes = saved.minutes || 0, touched = !!saved.minutes;
-  const sh = U.openSheet({ title: 'Exam mode',
+  const sh = openSheet({ title: 'Exam mode',
     body: `<p class="app-small app-muted qb-sheet-intro">Timed. You can change answers and flag questions; you'll see the answers when you submit.</p>
       <ul class="app-list qb-sheet-list"><li>${U.stepper('ecount', 'Questions', P.countLabel(count))}</li><li>${U.stepper('emin', 'Minutes', '')}</li></ul>
       <h3 class="app-section-header qb-sheet-h">Topics</h3>${U.chips('etopics', topicOptions(), topics, 'Topics')}<p class="app-section-footer qb-chips-foot">None chosen means every topic.</p>`,
@@ -354,7 +446,7 @@ function examSheet() {
   let going = false;
   el.querySelector('#estart').addEventListener('click', () => {
     if (going) return;
-    const p = pool(); if (!p.length) { U.toast('No questions match.'); return; }
+    const p = pool(); if (!p.length) { toast('No questions match.'); return; }
     going = true;
     begin({ kind: 'exam', label: 'Exam', mode: 'exam', questions: B.shuffle(p).slice(0, count || p.length), minutes });
   });
@@ -363,10 +455,9 @@ function examSheet() {
 
 // ---------- the session (full screen, no tab bar) ----------
 let timerId = 0;
-const vt = d => (d === 'none-keep' ? 'none' : d);   // 'none-keep': redraw in place, no animation, same scroll
 function viewSession(dir) {
   const s = getSession();
-  if (!s) { U.go('#/practise', { replace: true }); return; }
+  if (!s) { go('#/practise', { replace: true }); return; }
   if (P.secondsLeft(s) === 0) { finish(true); return; }   // the time ran out while the app was closed
   s.pos = Math.min(Math.max(0, s.pos | 0), s.items.length - 1);
   const it = s.items[s.pos], q = it.q, exam = s.mode === 'exam', n = s.items.length;
@@ -382,7 +473,7 @@ function viewSession(dir) {
     ? `<button type="button" class="app-btn app-btn--outline" id="prev" aria-disabled="${s.pos === 0}">${icon.back()}Back</button><button type="button" class="app-btn app-btn--outline qb-flag-btn" id="flag2" aria-pressed="${it.flagged}">${it.flagged ? icon.flagOn() : icon.flag()}Flag</button><button type="button" class="app-btn app-btn--primary" id="next">${last ? 'Finish' : 'Next' + icon.forward()}</button>`
     : done ? `<button type="button" class="app-btn app-btn--outline" id="why">Explanation</button><button type="button" class="app-btn app-btn--primary" id="next">${last ? 'See results' : 'Next' + icon.forward()}</button>` : '';
   const sessionTitle = `Question ${s.pos + 1} of ${n}`;
-  U.transition(vt(dir), () => {
+  {
     frame({
       title: sessionTitle, focus: true, session: true, keepScroll: dir === 'none-keep',
       start: `<button type="button" class="app-bar-btn" id="leave" aria-label="Leave this session">${icon.close()}</button>`,
@@ -394,7 +485,7 @@ function viewSession(dir) {
     });
     if (done) $('#after').innerHTML = explainHtml(q) + suggestBtn('suggest');
     wireSession(s);
-  });
+  }
   // preload the next question's picture
   const nx = s.items[s.pos + 1]; if (nx?.q.image) { const im = new Image(); im.src = nx.q.image; }
 }
@@ -414,15 +505,13 @@ function wireSession(s) {
     feedbackSheet(cur);
   }));
   const toggleFlag = () => { const cur = getSession(); const ci = cur.items[cur.pos]; ci.flagged = !ci.flagged; saveSession(cur); setFlag(ci.q.id, ci.flagged); viewSession('none-keep'); U.announce(ci.flagged ? 'Flagged' : 'Flag removed'); };
-  $('#flag')?.addEventListener('click', toggleFlag);
   $('#flag2')?.addEventListener('click', toggleFlag);
   $('#prev')?.addEventListener('click', () => { if (s.pos > 0) move(-1); });
   $('#next')?.addEventListener('click', () => { if (s.pos < s.items.length - 1) move(1); else if (exam) checkSheet(); else finish(); });
   $('#why')?.addEventListener('click', () => feedbackSheet(getSession()));
   $('#suggest')?.addEventListener('click', () => suggestSheet(live(it.q.id) || it.q));
-  $('#leave').addEventListener('click', leaveSheet);
-  $('#navpill').addEventListener('click', navigatorSheet);
-  $('#timer')?.addEventListener('click', () => { const cur = getSession(); cur.timerHidden = !cur.timerHidden; saveSession(cur); viewSession('none-keep'); });
+  barOn({ flag: toggleFlag, leave: leaveSheet, navpill: navigatorSheet,
+    timer: () => { const cur = getSession(); cur.timerHidden = !cur.timerHidden; saveSession(cur); viewSession('none-keep'); } });
   wireZoom();
   if (P.secondsLeft(s) != null) {
     clearInterval(timerId);
@@ -439,7 +528,7 @@ function wireSession(s) {
 function feedbackSheet(s) {
   const it = s.items[s.pos], q = it.q, right = it.picked === q.answer, last = s.pos === s.items.length - 1;
   const title = right ? 'Correct' : `Incorrect, answer ${P.letter(q.answer)}`;
-  const sh = U.openSheet({ title, cls: 'qb-feedback',
+  const sh = openSheet({ title, cls: 'qb-feedback',
     titleHtml: `<span class="qb-verdict ${right ? 'is-ok' : 'is-bad'}">${right ? icon.check() : icon.cross()}<span>${esc(title)}</span></span>`,
     body: `<p class="app-text">${right ? '' : `You chose ${P.letter(it.picked)}. `}The answer is <b>${P.letter(q.answer)}</b>: ${esc(q.options[q.answer])}</p>${explainHtml(q)}${suggestBtn('fsuggest')}`,
     foot: `<button type="button" class="app-btn app-btn--primary app-btn--block" id="fnext">${last ? 'See results' : 'Next question'}</button>`,
@@ -456,10 +545,10 @@ function feedbackSheet(s) {
   sh.el.querySelector('#fsuggest').addEventListener('click', () => suggestSheet(live(q.id) || q));
 }
 function leaveSheet() {
-  const sh = U.openSheet({ title: 'Leave?', body: '<p class="app-text">Your answers are kept. You can carry on from Practise.</p>',
+  const sh = openSheet({ title: 'Leave?', body: '<p class="app-text">Your answers are kept. You can carry on from Practise.</p>',
     foot: '<div class="app-btn-row qb-foot-row"><button type="button" class="app-btn app-btn--outline" id="stay">Keep going</button><button type="button" class="app-btn app-btn--primary" id="goaway">Leave</button></div>' });
   sh.el.querySelector('#stay').addEventListener('click', () => sh.close());
-  sh.el.querySelector('#goaway').addEventListener('click', () => U.go('#/practise'));
+  sh.el.querySelector('#goaway').addEventListener('click', toPractise);
 }
 function navigatorSheet() {
   const s = getSession(); if (!s) return;
@@ -468,7 +557,7 @@ function navigatorSheet() {
     const cls = [it.picked != null ? 'is-done' : '', it.flagged ? 'is-flag' : '', i === s.pos ? 'is-cur' : ''].filter(Boolean).join(' ');
     return `<li><button type="button" class="qb-dot ${cls}" data-n="${i}" aria-label="Question ${i + 1}, ${st.join(', ')}"${i === s.pos ? ' aria-current="step"' : ''}>${i + 1}</button></li>`;
   }).join('');
-  const sh = U.openSheet({ title: 'Questions', size: 'medium',
+  const sh = openSheet({ title: 'Questions', size: 'medium',
     body: `<ul class="qb-navgrid">${dots}</ul><ul class="qb-legend" aria-hidden="true"><li><i></i>Not answered</li><li><i class="is-done"></i>Answered</li><li><i class="is-flag"></i>Flagged</li><li><i class="is-cur"></i>This one</li></ul>` });
   let going = false;
   sh.el.querySelectorAll('.qb-dot').forEach(d => d.addEventListener('click', async () => {
@@ -480,7 +569,7 @@ function checkSheet() {
   const s = getSession(), sc = P.score(s);
   const firstUn = s.items.findIndex(i => i.picked == null), firstFl = s.items.findIndex(i => i.flagged);
   const line = sc.unanswered || sc.flagged ? [sc.unanswered ? `${sc.unanswered} unanswered` : '', sc.flagged ? `${sc.flagged} flagged` : ''].filter(Boolean).join(', ') : 'Every question answered.';
-  const sh = U.openSheet({ title: 'Submit your answers?',
+  const sh = openSheet({ title: 'Submit your answers?',
     body: `<p class="qb-check-line">${line}</p>
       <div class="app-btn-stack">${firstUn >= 0 ? `<button type="button" class="app-btn app-btn--secondary app-btn--block" data-goto="${firstUn}">Go to unanswered (${sc.unanswered})</button>` : ''}${firstFl >= 0 ? `<button type="button" class="app-btn app-btn--secondary app-btn--block" data-goto="${firstFl}">Go to flagged (${sc.flagged})</button>` : ''}</div>`,
     foot: '<button type="button" class="app-btn app-btn--primary app-btn--block" id="submit">Submit</button>' });
@@ -498,8 +587,8 @@ function finish(timeUp = false) {
   db.set('history', [s, ...pastSessions()].slice(0, P.HISTORY_MAX));
   db.del('session');
   clearInterval(timerId);
-  if (timeUp) U.toast('Time is up. Your answers were submitted.');
-  U.go(`#/summary/${s.id}`, { replace: true });
+  if (timeUp) toast('Time is up. Your answers were submitted.');
+  go(`#/summary/${s.id}`, { replace: true });
 }
 
 // ---------- summary and review ----------
@@ -526,36 +615,35 @@ function viewSummary(id, params, dir) {
     ${U.chips('sfilter', [{ value: 'all', label: 'All' }, { value: 'wrong', label: 'Wrong', count: sc.wrong }, { value: 'flagged', label: 'Flagged', count: sc.flagged }, { value: 'unanswered', label: 'Unanswered', count: sc.unanswered }], [filter], 'Show')}
     ${rows.length ? section('', rows.map(({ it, n, st }) => row({ href: `#/review/${s.id}/${n}`, lead: markOf(st), title: `<span class="app-sr">${markWord(st)}: </span>${esc(it.q.stem)}`, clamp: true })).join(''), { cls: 'qb-after-chips' }) : `<p class="qb-none">None.</p>`}`;
   const foot = `<button type="button" class="app-btn ${retry.length ? 'app-btn--outline' : 'app-btn--primary'}" id="done">Done</button>`;
-  U.transition(vt(dir === 'replace' ? 'fade' : dir), () => {
+  {
     frame({ title: 'Results', back, focus: true, body, foot, keepScroll: dir === 'none-keep' });
     U.wireChips(main(), 'sfilter', v => { S.summaryFilter = { id, f: v[0] || 'all' }; viewSummary(id, params, 'none-keep'); }, { single: true });
     let going = false;
     $('#retry')?.addEventListener('click', () => { if (going) return; going = true; begin({ kind: 'retry', label: 'Retry', questions: retry.map(i => live(i.q.id) || { ...i.q }) }); });
-    $('#done').addEventListener('click', () => fromProgress ? U.back('#/progress') : U.go('#/practise', { replace: true }));
-  });
+    $('#done').addEventListener('click', () => fromProgress ? router.back() : toPractise());
+  }
 }
 function viewReview(id, n, dir) {
   const s = findDone(id); n = Number(n);
-  if (!s || !s.items[n]) { U.go(`#/summary/${id}`, { replace: true }); return; }
+  if (!s || !s.items[n]) { go(`#/summary/${id}`, { replace: true }); return; }
   const it = s.items[n], total = s.items.length;
   const st = P.itemState(it);
   const verdict = st === 'right' ? `<p class="qb-verdict is-ok">${icon.check()}<span>Correct</span></p>` : st === 'wrong' ? `<p class="qb-verdict is-bad">${icon.cross()}<span>Incorrect, answer ${P.letter(it.q.answer)}</span></p>` : `<p class="qb-verdict">${icon.dash()}<span>Not answered. The answer is ${P.letter(it.q.answer)}</span></p>`;
-  const go = d => { const m = n + d; if (m < 0 || m >= total) return; S.nextDir = d > 0 ? 'push' : 'pop'; U.go(`#/review/${id}/${m}`, { replace: true }); };
+  const page = d => { const m = n + d; if (m < 0 || m >= total) return; go(`#/review/${id}/${m}`, { replace: true }); };
   frame({ title: `${n + 1} of ${total}`, back: { label: 'Results', to: `#/summary/${id}` }, focus: true,
     end: it.flagged ? '<span class="app-badge">Flagged</span>' : '',
     body: `${verdict}${questionHtml(it.q, 'feedback', it.picked)}`,
     foot: `<button type="button" class="app-btn app-btn--outline" id="rprev" aria-disabled="${n === 0}">${icon.back()}Previous</button><button type="button" class="app-btn app-btn--primary" id="rnext" aria-disabled="${n === total - 1}">Next${icon.forward()}</button>` });
   $('#after').innerHTML = explainHtml(it.q) + suggestBtn('suggest');
   $('#suggest').addEventListener('click', () => suggestSheet(live(it.q.id) || it.q));
-  $('#rprev').addEventListener('click', () => go(-1));
-  $('#rnext').addEventListener('click', () => go(1));
+  $('#rprev').addEventListener('click', () => page(-1));
+  $('#rnext').addEventListener('click', () => page(1));
   wireZoom();
   // swipe sideways to page
-  const m = main(); let x0 = null, y0 = 0;
-  const down = e => { x0 = e.clientX; y0 = e.clientY; };
-  const up = e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); };
-  m.addEventListener('pointerdown', down); m.addEventListener('pointerup', up);
-  S.cleanup.push(() => { m.removeEventListener('pointerdown', down); m.removeEventListener('pointerup', up); });
+  // (from the left edge it is app core's swipe back instead)
+  const m = host(); let x0 = null, y0 = 0;
+  m.addEventListener('pointerdown', e => { x0 = e.clientX < 24 ? null : e.clientX; y0 = e.clientY; });
+  m.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) page(dx < 0 ? 1 : -1); });
 }
 
 // ---------- Browse ----------
@@ -606,12 +694,12 @@ function viewQuestion(id, params) {
   $('#after').innerHTML = shown
     ? explainHtml(q) + `<div class="qb-meta">${q.source ? `<p>Source: ${esc(q.source)}</p>` : ''}${q.updated ? `<p>Updated ${esc(fmtDate(q.updated))}</p>` : ''}</div>`
     : `<button type="button" class="app-btn app-btn--secondary app-btn--block qb-show" id="show">Show answer</button>`;
-  $('#show')?.addEventListener('click', () => { S.reveal = id; viewQuestion(id, new URLSearchParams('keep=1')); $('#stem')?.scrollIntoView({ block: 'nearest' }); U.announce(`The answer is ${P.letter(q.answer)}`); });
+  $('#show')?.addEventListener('click', () => { S.reveal = id; viewQuestion(id, new URLSearchParams('keep=1')); $('.qb-stem')?.scrollIntoView({ block: 'nearest' }); U.announce(`The answer is ${P.letter(q.answer)}`); });
   $('#qpt').addEventListener('click', () => practiseTopic(q.topics[0] || 'General'));
-  $('#qflag').addEventListener('click', () => { setFlag(id, !fl); viewQuestion(id, new URLSearchParams('keep=1')); U.toast(fl ? 'Flag removed.' : 'Flagged.'); $('#qflag')?.focus(); });
+  $('#qflag').addEventListener('click', () => { setFlag(id, !fl); viewQuestion(id, new URLSearchParams('keep=1')); toast(fl ? 'Flag removed.' : 'Flagged.'); $('#qflag')?.focus(); });
   $('#qsuggest').addEventListener('click', () => suggestSheet(q));
   wireZoom();
-  if (params.has('suggest')) { history.replaceState(history.state, '', `#/q/${id}`); suggestSheet(q); }
+  if (params.has('suggest')) later(() => { router.setUrl(`/q/${id}`); suggestSheet(q); });
 }
 
 // ---------- Papers ----------
@@ -637,8 +725,8 @@ function viewPaper(id) {
     if (going) return; going = true;
     const s = P.paperSession(p.paper, r);
     const old = getSession(); saveSession(s);
-    if (old) U.toast('Started the paper. The last session was closed.', { action: 'Undo', onAction: () => { saveSession(old); render(U.routeOf(), 'none'); } });
-    U.go('#/session');
+    if (old) toast('Started the paper. The last session was closed.', { action: 'Undo', onAction: () => { saveSession(old); showSession(); } });
+    go('#/session');
   });
 }
 
@@ -647,38 +735,26 @@ function viewProgress() {
   const pr = progress(), t = P.totals(S.pool, pr), wk = P.week(db.get('days', []));
   const hist = pastSessions();
   const ms = P.topicsOf(S.pool).map(x => P.topicMastery(S.pool, pr, x.topic));
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const settings = [
-    S.written.length ? `<li><label class="app-row"><span class="app-row-body"><span class="app-row-title">Show essays and OSCE</span><span class="app-row-sub">Under Practise, Written and spoken. Off: multiple choice only</span></span><input type="checkbox" class="app-switch" id="written"${showWritten() ? ' checked' : ''}></label></li>` : '',
-    row({ id: 'reset', title: 'Reset progress on this phone', cls: 'app-row--danger', chev: false }),
-    !standalone && /iphone|ipad|ipod/i.test(navigator.userAgent) ? row({ still: true, title: '<span class="app-row-sub">To keep this on your phone: tap Share, then Add to Home Screen.</span>' }) : '',
-    !standalone && installEvent ? row({ id: 'install', title: 'Install this app on your phone', lead: tile(icon.download()) }) : '',
-  ].join('');
   frame({ title: 'Progress', large: true, tab: 'progress',
     body: `<h2 class="app-section-header">This week</h2>
       <div class="app-card qb-week-card"><div class="qb-week" role="list" aria-label="Days practised this week">${wk.map(d => `<span class="qb-day${d.on ? ' is-on' : ''}${d.today ? ' is-today' : ''}" role="listitem"><i aria-hidden="true">${d.on ? icon.check() : ''}</i>${d.name}<span class="app-sr">${d.on ? ', practised' : ', not practised'}${d.today ? ', today' : ''}</span></span>`).join('')}</div></div>
       <div class="app-card qb-stats"><div class="qb-stat"><b>${t.answered}</b><span>answered</span></div><div class="qb-stat"><b>${t.answered ? t.pct + '%' : '–'}</b><span>correct</span></div><div class="qb-stat"><b>${t.seen}/${S.pool.length}</b><span>seen</span></div></div>
       ${section('Topics', ms.map(m => row({ href: `#/browse/t/${encodeURIComponent(m.topic)}`, title: esc(m.topic), sub: m.label, trail: `<span class="qb-steps3" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i < [0, 2, 3][m.level] ? 'is-on' : ''}"></i>`).join('')}</span>` })).join(''), { footer: 'Mastered: at least 3 answers in the topic and the last 3 right.' })}
       ${section('History', hist.length ? hist.map(h => { const sc = P.score(h); return row({ href: `#/summary/${h.id}?from=progress`, title: `${esc(h.label)} · ${sc.right} of ${sc.total}`, sub: `${h.mode === 'exam' ? 'Exam' : 'Practice'} · ${esc(fmtWhen(h.finishedAt))}` }); }).join('') : row({ still: true, title: '<span class="app-muted">No sessions yet.</span>' }))}
-      ${section('Settings', settings)}
-      ${U.versionBlock()}` });
-  $('#reset').addEventListener('click', resetSheet);
-  $('#written')?.addEventListener('change', e => { db.set('showWritten', e.target.checked); U.toast(e.target.checked ? 'Essays and OSCE are under Practise.' : 'Essays and OSCE hidden.'); });
-  $('#install')?.addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; viewProgress(); });
-  U.wireVersion('qbank-');
+      ${section('', row({ href: '#/settings', id: 'settings', title: 'Settings', sub: 'Essays and OSCE, reset, app version', lead: tile(icon.sliders()) }))}` });
 }
 function resetSheet() {
-  const sh = U.openSheet({ title: 'Reset progress?', body: '<p class="app-text">This clears your answers, flags, history and any open session on this phone. The questions are not affected.</p>',
+  const sh = openSheet({ title: 'Reset progress?', body: '<p class="app-text">This clears your answers, flags, history and any open session on this phone. The questions are not affected.</p>',
     foot: '<div class="app-btn-row qb-foot-row"><button type="button" class="app-btn app-btn--outline" id="rcancel">Cancel</button><button type="button" class="app-btn app-btn--danger" id="rdo">Reset</button></div>' });
   sh.el.querySelector('#rcancel').addEventListener('click', () => sh.close());
   let done = false;
   sh.el.querySelector('#rdo').addEventListener('click', async () => {
     if (done) return;   // a second tap would save the already-empty state as the Undo copy
     done = true;
-    const keep = ['progress', 'flags', 'history', 'days', 'session'], saved = Object.fromEntries(keep.map(k => [k, db.get(k, null)]));
+    const keep = ['progress', 'flags', 'history', 'days', 'session'], was = Object.fromEntries(keep.map(k => [k, db.get(k, null)]));
     keep.forEach(k => db.del(k));
-    await sh.close(); viewProgress();
-    U.toast('Progress reset.', { action: 'Undo', onAction: () => { for (const k of keep) if (saved[k] != null) db.set(k, saved[k]); viewProgress(); } });
+    await sh.close(); router.invalidate(); redraw();
+    toast('Progress reset.', { action: 'Undo', onAction: () => { for (const k of keep) if (was[k] != null) db.set(k, was[k]); router.invalidate(); redraw(); } });
   });
 }
 
@@ -689,7 +765,7 @@ function suggestSheet(q) {
   let name = db.get('name', '');
   // each choice: tap its letter to mark it as the right answer (radio inputs underneath), then the text
   const optRows = () => d.options.map((o, i) => `<div class="qb-opt-row"><label class="qb-opt-pick"><input type="radio" name="sanswer" value="${i}"${i === d.answer ? ' checked' : ''}><span class="qb-opt-letter" aria-hidden="true">${P.letter(i)}</span><span class="app-sr">${P.letter(i)} is the correct answer</span></label><textarea class="app-input qb-opt-input" rows="1" data-opt="${i}" aria-label="Choice ${P.letter(i)}">${esc(o)}</textarea></div>`).join('');
-  const sh = U.openSheet({ title: 'Suggest a change', size: 'large', focus: '.app-sheet-title',
+  const sh = openSheet({ title: 'Suggest a change', size: 'large',
     body: `<p class="app-small app-muted qb-sheet-intro">The owner checks every suggestion before the question changes.</p>
       ${U.seg('smode', [{ value: 'comment', label: 'Comment' }, { value: 'edit', label: 'Edit' }], d.mode, 'What kind of change')}
       <div id="edit-fields"${d.mode === 'edit' ? '' : ' hidden'}>
@@ -718,9 +794,9 @@ function suggestSheet(q) {
     }
     return c;
   };
-  const ready = () => { const c = change(); if (!c.comment.trim() && !c.question) { U.toast(d.mode === 'edit' ? 'Change the question or write a comment first.' : 'Write a comment first.'); el.querySelector('#s-comment').focus(); return null; } return c; };
+  const ready = () => { const c = change(); if (!c.comment.trim() && !c.question) { toast(d.mode === 'edit' ? 'Change the question or write a comment first.' : 'Write a comment first.'); el.querySelector('#s-comment').focus(); return null; } return c; };
   let sending = false;
-  const sent = async msg => { sending = true; db.del(key); await sh.close(); U.toast(msg); };
+  const sent = async msg => { sending = true; db.del(key); await sh.close(); toast(msg); };
   el.querySelector('#s-issue').addEventListener('click', () => {
     if (sending) return;
     const c = ready(); if (!c) return;
@@ -731,7 +807,7 @@ function suggestSheet(q) {
     if (sending) return;
     const c = ready(); if (!c) return;
     if (await U.copyText(B.suggestionText(q, c, name))) sent('Copied. Send it to the owner.');
-    else U.toast("Couldn't copy on this phone. Try Share or the GitHub issue.");
+    else toast("Couldn't copy on this phone. Try Share or the GitHub issue.");
   });
   el.querySelector('#s-share')?.addEventListener('click', async () => {
     if (sending) return;
@@ -740,82 +816,182 @@ function suggestSheet(q) {
   });
 }
 
-// ---------- routing ----------
-const ROUTES = [
-  [/^\/(practise)?$/, () => viewPractise()],
-  [/^\/topics$/, () => viewTopics()],
-  [/^\/list\/(missed|flagged)$/, m => viewList(m[1])],
-  [/^\/session$/, (m, p, dir) => viewSession(dir)],
-  [/^\/summary\/([\w-]+)$/, (m, p, dir) => viewSummary(m[1], p, dir)],
-  [/^\/review\/([\w-]+)\/(\d+)$/, (m, p, dir) => viewReview(m[1], m[2], dir)],
-  [/^\/browse$/, () => viewBrowse()],
-  [/^\/browse\/t\/(.+)$/, m => viewBrowseTopic(m[1])],
-  [/^\/q\/([\w-]+)$/, (m, p) => viewQuestion(m[1], p)],
-  [/^\/written\/(essay|osce)$/, m => viewWritten(m[1])],
-  [/^\/w\/([\w-]+)$/, (m, p) => viewWrittenQ(m[1], p)],
-  [/^\/papers$/, () => viewPapers()],
-  [/^\/paper\/(.+)$/, m => viewPaper(m[1])],
-  [/^\/progress$/, () => viewProgress()],
-];
-let lastPath = null;
-// Each screen's scroll position, so Back (browser, Android, or the bar's back button, which steps back through
-// history) lands where they left it; a screen opened forward starts at the top. The start answers to '/' and '/practise'.
-const scrollAt = new Map();
-let restoreY = null, lastSpot = null;   // restoreY: taken by the next frame()
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-function render({ path, params }, dir) {
-  if (!S.loaded) { if (S.error) problemView(); return; }
-  const spot = path === '/' ? '/practise' : path;
-  if (lastSpot !== null) scrollAt.set(lastSpot, window.scrollY);
-  lastSpot = spot;
-  restoreY = dir === 'pop' && scrollAt.has(spot) ? scrollAt.get(spot) : null;
-  if (!/^\/(q|w)\//.test(path)) S.reveal = null;
-  const tabSwitch = TAB_ROOTS[path] && TAB_ROOTS[lastPath] && path !== lastPath;
-  lastPath = path;
-  let kind = dir === 'none' ? 'none' : tabSwitch ? 'fade' : dir === 'replace' ? 'fade' : dir;
-  if (S.nextDir) { kind = S.nextDir; S.nextDir = null; }
-  for (const [re, view] of ROUTES) {
-    const m = path.match(re);
-    if (m) {
-      // the session and results screens animate themselves (they also redraw in place)
-      if (/^\/(session|summary)/.test(path)) view(m, params, kind);
-      else U.transition(kind, () => view(m, params, kind));
-      if (dir === 'push') requestAnimationFrame(() => (document.querySelector('main h1') || document.querySelector('#bar h1'))?.focus({ preventScroll: true }));
-      return;
-    }
-  }
-  U.go('#/practise', { replace: true });
+// ---------- routes (app core's router) ----------
+// Each route draws one screen (a section.ui-screen inside #app). The router keeps Back, Forward, each screen's scroll,
+// the tab bar's places (a tab opens where it was left; tapped again, its top), a shared link's parent trail and the
+// edge swipe; the screens under the top one stay drawn, so Back shows them at once where they were.
+//   tab: the tab it belongs to; parent: the screen above it (Back from a shared link); short: its name on a back
+//   button; view: draws it; fresh: drawn again whenever Back or Forward returns to it (the session's place and timer).
+const SCREENS = {
+  '/practise': { tab: 'practise', short: () => 'Practise', view: () => viewPractise() },
+  '/topics': { tab: 'practise', parent: () => '/practise', short: () => 'By topic', view: () => viewTopics() },
+  '/list/:kind': { tab: 'practise', parent: () => '/practise', short: p => (p.kind === 'missed' ? 'My missed' : 'Flagged'), view: p => viewList(p.kind) },
+  '/written/:type': { tab: 'practise', parent: () => '/practise', short: p => WRITTEN[p.type]?.title ?? 'Back', view: p => viewWritten(p.type) },
+  '/w/:id': { tab: 'practise', parent: p => { const q = S.wById.get(p.id); return q ? `/written/${q.type}` : '/practise'; }, short: p => { const q = S.wById.get(p.id); return q ? typeTag(q) : 'Question'; }, view: (p, q) => viewWrittenQ(p.id, q) },
+  '/session': { parent: () => '/practise', short: () => 'Session', fresh: true, view: (p, q, how) => viewSession(how) },
+  '/summary/:id': { parent: (p, q) => (q.get('from') === 'progress' ? '/progress' : '/practise'), short: () => 'Results', view: (p, q, how) => viewSummary(p.id, q, how) },
+  '/review/:id/:n': { parent: p => `/summary/${p.id}`, short: p => `${Number(p.n) + 1}`, view: p => viewReview(p.id, p.n) },
+  '/browse': { tab: 'browse', short: () => 'Browse', view: () => viewBrowse() },
+  '/browse/t/:topic': { tab: 'browse', parent: () => '/browse', short: p => p.topic, view: p => viewBrowseTopic(p.topic) },
+  '/q/:id': { tab: 'browse', parent: () => '/browse', short: () => 'Question', view: (p, q) => viewQuestion(p.id, q) },
+  '/papers': { tab: 'papers', short: () => 'Papers', view: () => viewPapers() },
+  '/paper/:id': { tab: 'papers', parent: () => '/papers', short: p => S.papers.find(x => x.paper.id === p.id)?.paper.title || 'Paper', view: p => viewPaper(p.id) },
+  '/progress': { tab: 'progress', short: () => 'Progress', view: () => viewProgress() },
+  '/settings': { tab: 'progress', parent: () => '/progress', short: () => 'Settings', view: (p, q, how, signal) => viewSettings(signal) },
+};
+const routes = Object.entries(SCREENS).map(([path, r]) => ({ path, ...r }));
+
+// a screen's own render: its markup and wiring, stamped with the data it was drawn from. Drawn to go back to a kept
+// place (a reload, Back or Forward to a screen no longer drawn, a tab), it returns a promise that ends once it is laid out and
+// its fonts have loaded, so the router sets the scroll on text of its final size.
+function render(screen, m, { how, signal }) {
+  if (!/^\/(q|w)\//.test(m.path)) S.reveal = null;
+  drawing = screen;
+  try {
+    if (S.loaded) m.route.view(m.params, m.query, how, signal);
+    else if (S.error) problemView();
+    else screen.innerHTML = skeleton();
+  } catch (e) { console.error(e); notFound(); } finally { drawing = null; }
+  screen.dataset.v = String(dataV);
+  // (a tab opened again where it was left is drawn anew too: its place is set once the screen it covered has gone)
+  if (how !== 'refresh') return laidOut();
 }
-function isSafe() {
-  const { path } = U.routeOf();
-  if (!TAB_ROOTS[path === '/' ? '/practise' : path]) return false;   // only on a top-level screen
-  if (U.sheetOpen() || document.querySelector('dialog[open]')) return false;
-  const a = document.activeElement;
-  if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'button'))) return false;
-  if ($$('main input, main textarea').some(el => el.value !== el.defaultValue)) return false;
-  return true;
+const laidOut = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+  .then(() => Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]));
+
+/** After every change of screen: the bar, the tab bar, the title; a screen drawn before the data changed is drawn again. */
+function onShow(screen, m, how) {
+  if (screen.dataset.v !== String(dataV) || (m.route.fresh && (how === 'back' || how === 'forward'))) router.refresh();
+  chrome(screen);
+  runLater();
+  setTimeout(offerUpdate, 300);
 }
 
-// tabs: a tap switches without adding to the back history; tapping the current tab goes to its top
-$$('.app-tab').forEach(t => {
-  t.querySelector('[data-icon]').innerHTML = icon[t.dataset.tab]();
-  t.addEventListener('click', e => {
-    e.preventDefault();
-    const href = t.getAttribute('href');
-    if (location.hash === href) { window.scrollTo({ top: 0, behavior: U.reduced() ? 'auto' : 'smooth' }); return; }
-    U.go(href, { replace: true });
+// the tab bar (app core's nav.ui-tabbar, drawn once); the router marks the tab showing (aria-current)
+const TABS = [['practise', 'Practise'], ['browse', 'Browse'], ['papers', 'Papers'], ['progress', 'Progress']];
+tabbar.innerHTML = TABS.map(([k, t]) => `<a class="ui-tab" href="#/${k}" data-route-tab="${k}">${icon[k]().replace('<svg', '<svg class="ui-tab-icon"')}${t}</a>`).join('');
+tabBarRoom(tabbar);
+// '#/' and no address at all are Practise (the tab bar's address for it)
+if (!location.hash || location.hash === '#/') history.replaceState(history.state, '', '#/practise');
+const router = createRouter({ host: app, routes, render, fallback: '/practise', tabs: tabbar, onShow });   // started at the end
+
+// ---------- Settings (app core's settings screen) ----------
+// The question bank's Settings: Show essays and OSCE, reset progress, then app core's About group (the version, Check
+// for updates, the About sheet; no Install row: AGENTS.md) with "Get latest". The screen's code loads on first use.
+const NO_OPTIONS = { get: () => undefined, set: async () => {}, watch: () => () => {}, activeProfile: () => null, profile: async () => {},
+  isCustom: () => false, profiles: () => [], exportFile: () => '{}', importFile: async () => ({ changed: [], dropped: [] }), addable: () => null };
+function viewSettings(signal) {
+  frame({ title: 'Settings', back: { label: 'Progress', to: '#/progress' }, tab: 'progress', body: '' });
+  mountSettings(host(), signal);
+}
+async function mountSettings(root, signal) {
+  const { settingsScreen } = await import('@core/ui/settings-screen');
+  if (signal?.aborted || !root.isConnected) return;
+  const box = document.createElement('div');
+  box.className = 'qb-settings';
+  root.append(box);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = !standalone && /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const sections = [];
+  if (S.written.length || ios) sections.push({ title: 'Practice', mount: part => {
+    part.innerHTML = `<ul class="ui-list">${S.written.length ? `<li><label class="ui-row qb-switch-row"><span class="qb-switch-text"><span>Show essays and OSCE</span><span class="ui-small">Under Practise, Written and spoken. Off: multiple choice only</span></span><input type="checkbox" class="app-switch" id="written"${showWritten() ? ' checked' : ''}></label></li>` : ''}${ios ? '<li><p class="ui-row ui-small">To keep this on your phone: tap Share, then Add to Home Screen.</p></li>' : ''}</ul>`;
+    part.querySelector('#written')?.addEventListener('change', e => { db.set('showWritten', e.target.checked); toast(e.target.checked ? 'Essays and OSCE are under Practise.' : 'Essays and OSCE hidden.'); });
+  } });
+  sections.push({ title: 'Your progress', mount: part => {
+    part.innerHTML = '<ul class="ui-list"><li><button type="button" class="ui-row ui-danger" id="reset">Reset progress on this phone</button></li></ul><p class="ui-small small">Clears your answers, flags, history and any open session on this phone. The questions are not affected.</p>';
+    part.querySelector('#reset').addEventListener('click', resetSheet);
+  } });
+  const stop = settingsScreen(box, { settings: NO_OPTIONS, file: false, sections,
+    about: { name: 'Question bank', update: updateApi, install: false, rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not your progress', value: 'Get latest', run: getLatest }] } });
+  signal?.addEventListener('abort', stop, { once: true });   // the screen was dropped or drawn again
+}
+
+// ---------- installable app: safe updates ----------
+// A new worker takes over by itself, but the page reloads only when it is safe (isSafe: a top-level screen, nothing
+// open, nothing typed). Never on the first install, never during a session or while typing. If the update arrives at an
+// unsafe moment, a toast "Update ready / Restart" appears at the next safe moment; coming back to the app later while it
+// is safe reloads quietly. The page also asks for updates when it comes to the front, when signal returns and every 10 min.
+function isSafe() {
+  const c = router.current();
+  if (!c || !TAB_ROOTS[c.path]) return false;   // only on a top-level screen
+  if (sheetOpen() || document.querySelector('dialog[open]')) return false;
+  const a = document.activeElement;
+  if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['button', 'checkbox', 'radio'].includes(a.type)))) return false;
+  if ([...c.screen.querySelectorAll('input:not([type=checkbox]):not([type=radio]), textarea')].some(el => el.value !== el.defaultValue)) return false;
+  return true;
+}
+const upd = { pending: false, offered: false, reloading: false };
+const reload = () => { if (!upd.reloading) { upd.reloading = true; location.reload(); } };
+function offerUpdate() {
+  if (!upd.pending || upd.offered || upd.reloading || !isSafe()) return;
+  upd.offered = true; toast('Update ready', { action: 'Restart', onAction: reload, ms: 12000 });
+}
+async function setupPwa() {
+  if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) return;
+  let hadController = !!navigator.serviceWorker.controller;
+  let reg; try { reg = await navigator.serviceWorker.register('sw.js'); } catch { return; }
+  if (!reg) return;
+  const check = () => reg.update().catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; check(); if (upd.pending && isSafe()) reload(); });
+  window.addEventListener('online', check);
+  setInterval(check, 10 * 60 * 1000);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) { hadController = true; return; }          // first install taking control: no reload
+    upd.pending = true;
+    if (isSafe()) reload();
   });
-});
-const paintOnline = () => { $('#offline').hidden = navigator.onLine; };
+}
+// app core's update api over this app's own worker (sw.js: one qbank-<date>-<hash> cache per version)
+const updateApi = {
+  async versionLabel() {
+    const k = (await caches.keys()).find(n => n.startsWith('qbank-'));
+    const m = k?.slice(6).match(/^(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
+    return m ? `${m[1]} (${m[2]})` : k ? k.slice(6) : '';
+  },
+  /** -> true when a new version installed (it takes over, and the page reloads once that is safe) */
+  async checkNow() {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    if (!reg) return false;
+    await reg.update();
+    const w = reg.installing || reg.waiting;
+    if (!w) return false;
+    return new Promise(resolve => {
+      const done = () => { if (w.state === 'activated' || w.state === 'redundant') { w.removeEventListener('statechange', done); resolve(w.state === 'activated'); } };
+      w.addEventListener('statechange', done); done();
+      setTimeout(() => resolve(false), 15000);
+    });
+  },
+  retryUpdate: () => { if (upd.pending && isSafe()) reload(); },
+};
+// "Get the latest version": clears only this app's offline copy (its worker and qbank- caches), never progress, answers
+// or the session, and only after checking there is a signal, so the app is never left with nothing to open
+async function getLatest() {
+  try {
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    const url = new URL(reg?.active?.scriptURL || new URL('sw.js', location.href));
+    url.searchParams.set('fresh', Date.now());
+    const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) throw new Error(res.status);
+    if (reg) await reg.unregister();
+    for (const k of await caches.keys()) if (k.startsWith('qbank-')) await caches.delete(k);
+    location.reload();
+  } catch {
+    toast('No signal: nothing was changed. Try again with signal.');
+  }
+}
+
+const paintOnline = () => { byId('offline').hidden = navigator.onLine; };
 window.addEventListener('online', paintOnline); window.addEventListener('offline', paintOnline);
-let installEvent = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; });
+// installable, never prompted, no install button (AGENTS.md): the browser's own prompt is cancelled
+window.addEventListener('beforeinstallprompt', e => e.preventDefault());
+document.querySelector('.app-skip')?.addEventListener('click', e => { e.preventDefault(); (host().querySelector('h1') || app).focus(); });
 
 (async function init() {
   paintOnline();
   await load();
-  U.startRouter(render);
-  U.setupPwa({ isSafe });
+  app.querySelector('.qb-boot')?.remove();
+  router.start();   // last: the first screen's render and onShow use everything above
+  setupPwa();
+  document.body.dataset.ready = 'true';
   // phones keep the app open for hours: fetch the questions again when it comes back to the front, and redraw only if
   // they changed and nothing is in progress (an open session keeps its own copy anyway)
   let lastFetch = Date.now();
@@ -826,6 +1002,6 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
     const keep = { ...S };
     await load();
     if (S.error) { Object.assign(S, keep); return; }
-    if (JSON.stringify(S.pool) + JSON.stringify(S.written) + JSON.stringify(S.papers.map(p => p.paper)) !== before && isSafe()) render(U.routeOf(), 'none');
+    if (JSON.stringify(S.pool) + JSON.stringify(S.written) + JSON.stringify(S.papers.map(p => p.paper)) !== before && isSafe()) { router.invalidate(); redraw(); }
   });
 })();
