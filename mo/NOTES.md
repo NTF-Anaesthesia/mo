@@ -17,7 +17,8 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
 - **Not in (on purpose):** the handbook's administrative sections (rosters and roster rules, leave, MC policy, who to
   email), personal names and phone numbers (device-vendor on-call numbers are on the intranet). Those belong on the
   department intranet (AGENTS.md: handbooks, rotas and internal contacts are not for this site), and the encrypted MO
-  handbook page was removed on 14 Oct 2026 for that reason. Don't add them back.
+  handbook page was removed on 14 Oct 2026 for that reason. Don't add them back. Since 7 Dec 2026 the admin and first-month
+  material lives in the members-only New MO guide on the guides wiki (https://guides.anantf.com/new-mo); link there.
 - The handbook itself is not in this repo. Its values are the local truth; where the guide departs from it (an error or an
   out-of-date number in the handbook) the topic says so, and `STATUS` below lists them for the owner.
 
