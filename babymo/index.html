@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" class="app" data-theme="light">
+<html lang="en-GB" class="app" data-theme="light" data-tabbar="float">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,15 +17,42 @@
 <meta name="apple-mobile-web-app-title" content="Baby MO">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="https://design.anantf.com/v1/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the NTF kit's tokens, then app core's theme and the shell parts it draws (bar, tab bar, screens, sheets, toasts,
+     Settings), app-tokens.css to give those parts the kit's type, corners and spacing, then the kit's own app.css for
+     the content, and this app's style.css last -->
 <link rel="stylesheet" href="https://design.anantf.com/v1/tokens.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/theme/theme.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/ui.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/bar.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/tabbar.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/sheet.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/screens.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/list.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/content.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/settings.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/theme/app-tokens.css">
 <link rel="stylesheet" href="https://design.anantf.com/v1/app.css">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": {
+  "@core/ui/router": "https://core.anawj.com/ui/1.0.0-rc.149/ui/router.js",
+  "@core/ui/large-title": "https://core.anawj.com/ui/1.0.0-rc.149/ui/large-title.js",
+  "@core/ui/tab-bar": "https://core.anawj.com/ui/1.0.0-rc.149/ui/tab-bar.js",
+  "@core/ui/toast": "https://core.anawj.com/ui/1.0.0-rc.149/ui/toast.js",
+  "@core/ui/pop-sheet": "https://core.anawj.com/ui/1.0.0-rc.149/ui/pop-sheet.js",
+  "@core/ui/detent-sheet": "https://core.anawj.com/ui/1.0.0-rc.149/ui/detent-sheet.js",
+  "@core/ui/settings-screen": "https://core.anawj.com/ui/1.0.0-rc.149/ui/settings-screen.js"
+} }</script>
 </head>
-<body class="app-body">
+<body class="app-body bm">
 <a class="app-skip" href="#app">Skip to content</a>
-<div id="view"><main class="app-main" id="app" tabindex="-1"><p class="app-muted">Loading…</p></main></div>
-<div id="chrome"></div>
-<div class="app-toast" id="toast" role="status" aria-live="polite"></div>
+<header class="ui-bar" id="bar">
+  <span class="ui-bar-side" id="bar-lead"></span>
+  <div class="bm-bar-mid" id="bar-mid"><p class="ui-bar-title" aria-hidden="true">Baby MO test</p></div>
+  <span class="ui-bar-side ui-bar-end"><span class="bm-bar-end" id="bar-end"></span></span>
+  <div class="bm-bar-extra" id="bar-extra"></div>
+</header>
+<main class="app-main ui-screens" id="app" tabindex="-1"><p class="app-muted bm-boot">Loading…</p></main>
+<nav class="ui-tabbar" id="tabbar" aria-label="Faculty sections" hidden></nav>
 <p id="announce" class="app-sr" aria-live="polite"></p>
 <noscript><p>This page needs JavaScript.</p></noscript>
 <script type="module" src="kit.js"></script>

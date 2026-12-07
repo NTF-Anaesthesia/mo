@@ -127,7 +127,7 @@ try {
     await page.locator('#go').waitFor();    // demo mode needs no server, so this proves the shell, scripts and bank came from the cache
     assert.match(await page.textContent('#ready-sum'), /\d+ questions/);
     await page.click('#go'); await page.locator('#stem').waitFor();
-    await page.click('#leave'); await page.click('dialog.app-sheet [data-yes]'); await page.locator('#resume').waitFor();
+    await page.click('#leave'); await page.click('dialog.ui-sheet [data-yes]'); await page.locator('#resume').waitFor();
     await ctx.setOffline(false);
     await page.click('#resume-go'); await submitTest(); await page.click('#done'); await page.locator('#f-name').waitFor();
   });
@@ -177,13 +177,13 @@ try {
   });
   await step('on a screen deeper in, an update is offered as "Update ready · Restart"', async () => {
     await page.goto(BASE + '?demo#/faculty'); await page.click('#in'); await page.locator('#byperson, .empty').first().waitFor();
-    await page.click('#tabs .app-tab:has-text("Paper")'); await page.locator('#paper-ready').waitFor();
+    await page.click('#tabbar .ui-tab:has-text("Paper")'); await page.locator('#paper-ready').waitFor();
     await page.click('#paper-ready .app-row >> nth=0'); await page.locator('#suggest').waitFor();
     await page.evaluate(() => { window.__marker = 7; });
     swVersion = 'babymo-update4'; await update(); await waitingVersion('babymo-update4');
-    await page.locator('#toast.is-visible:has-text("Update ready")').waitFor({ timeout: 10000 });
+    await page.locator('.ui-toast:has-text("Update ready")').waitFor({ timeout: 10000 });
     assert.equal(await page.evaluate(() => window.__marker), 7, 'switched on its own on a pushed screen');
-    await page.click('#toast .app-toast-action');
+    await page.click('.ui-toast .ui-toast-action');
     await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 }).catch(said('the page never reloaded into the new version'));
     await activeVersion('babymo-update4');
   });

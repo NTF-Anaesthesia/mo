@@ -1,17 +1,42 @@
 /* Baby MO test: only what the shared app kit (../assets/app/app.css, DESIGN-APP.md) doesn't have. Kit tokens only. */
 
-/* screen entrance (a light version of the kit's push and pop; the kit's View Transitions need an async render) */
-@media (prefers-reduced-motion:no-preference){
-  .bm-push{animation:bm-push var(--app-d-push) var(--app-ease-sheet) both}
-  .bm-pop{animation:bm-pop var(--app-d-push) var(--app-ease-sheet) both}
-  .bm-fade{animation:bm-fade var(--app-d-fast) linear both}
-}
-/* clip the sliding screen: otherwise the pushed-in screen (28% to the right) widens the page for a moment and phone
-   browsers (Android Chrome) zoom the whole page out to fit it, and stay zoomed out */
-#view{overflow-x:clip}
-@keyframes bm-push{from{transform:translateX(28%);opacity:.5}}
-@keyframes bm-pop{from{transform:translateX(-18%);opacity:.5}}
-@keyframes bm-fade{from{opacity:0}}
+/* ---------- shell (app core's bar, tab bar, screens and sheets, in the NTF look; the same rules as qbank's) ---------- */
+/* clip anything that sticks out sideways (a sliding screen, a long word): otherwise phone browsers (Android Chrome)
+   widen the layout and zoom the whole page out, and stay zoomed out */
+.app-main{overflow-x:clip}
+.bm .app-main.ui-screens{padding-left:0;padding-right:0}
+.bm .ui-screen{background:var(--app-ground);padding:0 calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l))}
+.bm .ui-screen>*:first-child{margin-top:0}
+.bm .ui-screen.bm-pushed{padding-top:var(--app-s4)}
+.bm .ui-swipe-shade{background:var(--app-backdrop)}
+.bm-boot{padding:0 var(--app-gutter)}
+/* one height on every screen (a back button or the session's pill must not make it taller): a bar that changed height
+   on Back moved the list under it, and the place it came back to with it */
+.bm .ui-bar{box-sizing:border-box;height:calc(var(--tap,44px) + env(safe-area-inset-top,0px));min-height:0;padding:env(safe-area-inset-top,0px) calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l));background:var(--app-ground)}
+.bm .ui-bar-title{max-width:44vw;font-family:var(--app-sans)}
+.bm .ui-back{display:inline-flex;align-items:center;max-width:36vw;min-height:44px;overflow:hidden;white-space:nowrap;justify-content:flex-start;color:var(--app-wine);text-decoration:none;padding:0}
+.bm .ui-back>span{overflow:hidden;text-overflow:ellipsis}
+.bm .ui-bar-side{min-width:0}
+.bm-bar-mid{flex:1;display:flex;justify-content:center;min-width:0}
+.bm-bar-end{display:flex;align-items:center;gap:var(--app-s1)}
+.bm-bar-extra{position:absolute;left:0;right:0;bottom:0;line-height:0}
+.bm-bar-extra:empty{display:none}
+.app-large-title:focus,.ui-screen h1:focus{outline:none}
+/* the kit's tab bar along the bottom edge at every width (html data-tabbar="float" says so from the start); app core's
+   screens make room for it (::after), so the kit's side rail padding goes */
+.bm .ui-tabbar{left:0;right:0;bottom:0;transform:none;max-width:none;justify-content:center;padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px);
+  border-radius:0;border:0;border-top:1px solid var(--app-line);background:var(--app-surface);box-shadow:none}
+.bm .ui-tab{flex:1;max-width:10rem}
+.bm .ui-tab svg{fill:none;width:100%;height:100%}
+.bm-tab-icon{position:relative}
+.bm-tab-icon .app-tab-badge{position:absolute;top:-4px;left:calc(100% - 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--app-wine);color:var(--app-ivory);font-size:11px;font-weight:600;line-height:18px;text-align:center;box-sizing:border-box}
+body.bm.app-has-tabbar{padding-left:0}
+.bm.app-has-tabbar .app-main{padding-bottom:var(--app-s8)}
+/* sheets: app core's, with the kit's look */
+.bm .ui-sheet-head button{border:0;background:none;box-shadow:none;color:var(--app-wine);font-weight:600;min-height:44px}
+.bm .ui-sheet-head h2:focus{outline:none}
+.bm-sheet-large{min-height:85dvh}
+.bm-sheet-foot{position:sticky;bottom:0;margin:var(--app-s4) calc(-1 * var(--app-gutter)) 0;padding:var(--app-s3) var(--app-gutter) calc(var(--app-s3) + env(safe-area-inset-bottom,0px));background:inherit;border-top:1px solid var(--app-line)}
 
 /* status pills under the bar: offline, demo, a result waiting */
 .bm-pills{display:flex;flex-wrap:wrap;gap:var(--app-s2);margin:var(--app-s1) 0 var(--app-s2)}
@@ -21,9 +46,8 @@
 .app-row .app-badge{flex:none}
 
 /* the test: solid session bar with the pill, timer and flag; progress under it */
-.bm-session .app-bar-row{grid-template-columns:auto 1fr auto}
 /* during the test the bar is fully opaque: question text must not show through it */
-.bm-session.app-bar{background:var(--app-ground);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ui-bar.bm-session{background:var(--app-ground);-webkit-backdrop-filter:none;backdrop-filter:none}
 .bm-qpill{border:0;cursor:pointer;font-family:var(--app-mono);min-height:44px;padding:0 14px;gap:8px;background:var(--app-fill)}
 .bm-qpill svg{width:18px;height:18px;color:var(--app-wine)}
 .bm-qpill:active{background:var(--app-pressed-ground)}
@@ -32,7 +56,7 @@
 .bm-timer.is-low{color:var(--app-warn);font-weight:600}
 .bm-timer.is-hidden-time{font-family:var(--app-sans);font-size:var(--app-t-subhead);color:var(--app-wine)}
 .bm-flag[aria-pressed=true]{background:var(--app-wine);color:var(--app-ivory)}
-.bm-session .app-progress{border-radius:0;height:3px}
+.bm-bar-progress{display:block;width:100%;border-radius:0;height:3px}
 .bm-stem{margin:var(--app-s2) 0 var(--app-s4);padding:0 var(--app-s1);font-family:var(--app-sans);font-size:calc(18rem/17);font-weight:400;line-height:1.55;-webkit-user-select:text;user-select:text;outline:none}
 .bm-qimg{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--app-inset);margin:0 0 var(--app-s4);border-radius:var(--app-r-md);cursor:zoom-in}
 .app-choice-letter svg{width:16px;height:16px}
@@ -97,15 +121,9 @@ ul.bm-ro{list-style:none}
 #saved .app-badge{margin-right:6px}
 
 /* Settings: Save sits above the tab bar */
-.bm-savebar{position:fixed;z-index:29;left:0;right:0;bottom:calc(var(--app-tab-h) + var(--app-safe-b));padding:var(--app-s2) calc(var(--app-gutter) + var(--app-safe-r)) var(--app-s2) calc(var(--app-gutter) + var(--app-safe-l));
+.bm-savebar{position:fixed;z-index:29;left:0;right:0;bottom:var(--ui-tabbar-room,calc(var(--app-tab-h) + var(--app-safe-b)));padding:var(--app-s2) calc(var(--app-gutter) + var(--app-safe-r)) var(--app-s2) calc(var(--app-gutter) + var(--app-safe-l));
   background:var(--app-bar);box-shadow:0 -.5px 0 var(--app-line);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
 .bm-savebar .app-btn{max-width:680px;margin:0 auto}
-.bm-has-savebar .app-main{padding-bottom:calc(var(--app-tab-h) + var(--app-safe-b) + 66px + var(--app-s8))}
-.bm-has-savebar .app-toast{bottom:calc(var(--app-tab-h) + var(--app-safe-b) + 74px)}
-@media (min-width:1024px){
-  .bm-savebar{bottom:var(--app-safe-b);left:var(--app-rail,96px)}
-  .bm-has-savebar .app-main{padding-bottom:calc(66px + var(--app-s8))}
-  .bm-has-savebar .app-toast{bottom:calc(74px + var(--app-safe-b))}
-}
+.bm-has-savebar .app-main{padding-bottom:calc(66px + var(--app-s8))}
 .bm-appver li[hidden]+li>.app-row::before{display:none}
 @media (hover:hover) and (pointer:fine){.bm-ro .app-choice:not(.is-selected):not(.is-correct):not(.is-incorrect):not(.is-answer):hover{background:var(--app-surface)}}
