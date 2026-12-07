@@ -48,7 +48,8 @@ const axe = async label => {
   const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));
 };
-const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); if (SHOTS) await shot('fail-' + name.replace(/\W+/g, '-')).catch(() => {}); process.exitCode = 1; throw e; } };
+// { own: true }: the step runs in a page of its own, so a failure is reported and the next step still runs
+const step = async (name, fn, { own = false } = {}) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); if (SHOTS) await shot('fail-' + name.replace(/\W+/g, '-')).catch(() => {}); process.exitCode = 1; if (!own) throw e; } };
 // every visible direct child of the matching element sits on one line (same vertical centre, give or take): rows of buttons must not wrap on a phone
 const oneRow = async sel => {
   const found = await page.locator(sel).count(); assert.ok(found > 0, 'nothing matches ' + sel);
@@ -378,6 +379,126 @@ try {
       assert.ok(r.right <= 320, 'a toolbar button sticks out past the screen edge: ' + r.right);
     } finally { await mctx.close(); }
   });
+  // Back, Forward, tabs, reload, a shared link and the edge swipe (app core's router, from 7 Dec 2026). Each failed on
+  // the Baby MO test's own router first. Each runs in a page of its own, signed in as demo faculty; bar buttons are
+  // pressed in place (Playwright's click scrolls first).
+  {
+    const rctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    await rctx.route(/^https:\/\/(www\.)?anantf\.com\//, r => ctx._serve(r));
+    await rctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    // faculty signed in (the demo's flag), and attempts to list: set before any page script runs
+    await rctx.addInitScript(() => { try { localStorage.setItem('mo-local-faculty', '1'); } catch { /* about:blank */ } });
+    // 'main <sel>' means the screen on show: the old markup has one <main> in #view, the core shell a stack of screens
+    const TOP = ':is(.ui-screen.is-top, #view > main)';
+    const scoped = p => { watch(p); p.q = sel => sel.replace(/^main /, TOP + ' '); const loc = p.locator.bind(p); p.locator = sel => loc(p.q(sel)); p.setDefaultTimeout(10_000); return p; };
+    let own = null;
+    const fresh = async (c = rctx) => { await own?.close(); own = scoped(await c.newPage()); return own; };
+    const y = p => p.evaluate(() => Math.round(window.scrollY));
+    const settle = p => p.waitForTimeout(300);
+    const barBack = p => p.evaluate(() => document.querySelector('.ui-bar .ui-back, .app-bar .app-back').click());
+    const tabTap = (p, name) => p.evaluate(n => [...document.querySelectorAll('nav a')].find(a => a.textContent.trim().startsWith(n)).click(), name);
+    const ROWS = 'main #paper-ready a.app-row';
+    const openPaperQuestion = async (p, n = 15) => {
+      await p.goto(BASE + '?demo#/faculty/paper'); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      await p.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [p.q(ROWS), n]);
+      await settle(p);
+      const y1 = await y(p);
+      assert.ok(y1 > 200, `the paper is long enough to scroll (${y1})`);
+      const href = await p.locator(ROWS).nth(n).getAttribute('href');
+      await p.evaluate(([sel, k]) => document.querySelectorAll(sel)[k].click(), [p.q(ROWS), n]); await p.locator('main #suggest').waitFor(); await settle(p);
+      return { y1, href };
+    };
+    await step('Back and Forward return to each screen at its place, across a reload too; opened again, a screen starts at the top', async () => {
+      const p = await fresh();
+      const { y1, href } = await openPaperQuestion(p);
+      assert.equal(await y(p), 0, 'an opened question starts at the top');
+      await p.evaluate(() => window.scrollTo(0, 1e4)); await settle(p);
+      const y2 = await y(p);
+      assert.ok(y2 > 30, `the question is long enough to scroll (${y2})`);
+      await p.goBack(); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'Back: the paper where it was');
+      await p.reload(); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'reloaded: the paper where it was');
+      await p.goForward(); await p.locator('main #suggest').waitFor(); await settle(p);
+      assert.equal(new URL(p.url()).hash, href, 'Forward: the question again');
+      assert.equal(await y(p), y2, 'Forward: the question where it was');
+      await barBack(p); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'the back button: the paper where it was');
+      await p.evaluate(([sel, k]) => document.querySelectorAll(sel)[k].click(), [p.q(ROWS), 15]); await p.locator('main #suggest').waitFor(); await settle(p);
+      assert.equal(await y(p), 0, 'opened forward again, so at the top');
+    }, { own: true });
+    await step('a faculty tab opens where it was left, and tapped again goes to the top', async () => {
+      const p = await fresh();
+      await p.goto(BASE + '?demo#/faculty/paper'); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      await p.evaluate(() => window.scrollTo(0, 900)); await settle(p);
+      const y1 = await y(p);
+      assert.ok(y1 > 500, `the paper is long enough to scroll (${y1})`);
+      await tabTap(p, 'People'); await p.locator('main #mem').waitFor(); await settle(p);
+      await tabTap(p, 'Paper'); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'the Paper tab where it was left');
+      await tabTap(p, 'Paper'); await p.waitForTimeout(700);
+      assert.equal(await y(p), 0, 'tapped again: the top');
+    }, { own: true });
+    await step('a shared link to a paper question: Back walks up the app instead of leaving it', async () => {
+      const p = await fresh();
+      await p.goto('about:blank');
+      await p.goto(BASE + `?demo#/faculty/paper/${encodeURIComponent(POOL[0].id)}`); await p.locator('main #suggest').waitFor(); await settle(p);
+      await p.goBack(); await settle(p);
+      assert.equal(new URL(p.url()).hash, '#/faculty/paper', 'Back: the paper');
+      await p.locator('main #paper-ready').waitFor();
+    }, { own: true });
+    await step("a reload keeps a question's place; Back after it shows the paper at its place", async () => {
+      const p = await fresh();
+      const { y1 } = await openPaperQuestion(p, 12);
+      await p.evaluate(() => window.scrollTo(0, 1e4)); await settle(p);
+      const y2 = await y(p);
+      assert.ok(y2 > 30, `the question is long enough to scroll (${y2})`);
+      await p.reload(); await p.locator('main #suggest').waitFor(); await settle(p);
+      assert.equal(await y(p), y2, 'reloaded where it was');
+      await p.goBack(); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'Back after the reload: the paper where it was');
+    }, { own: true });
+    await step('the edge swipe goes back to the paper at its place', async () => {
+      const tctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await tctx.route(/^https:\/\/(www\.)?anantf\.com\//, r => ctx._serve(r));
+      await tctx.addInitScript(() => { try { localStorage.setItem('mo-local-faculty', '1'); } catch { /* about:blank */ } });
+      // the iPhone home-screen app's rule, on any phone (set as soon as <html> exists, before the router starts)
+      await tctx.addInitScript(() => new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-edge-back', 'always'); o.disconnect(); } }).observe(document, { childList: true }));
+      try {
+        const p = await fresh(tctx);
+        const { y1 } = await openPaperQuestion(p);
+        const cdp = await tctx.newCDPSession(p);
+        const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+        await touch('touchStart', 4);
+        for (let x = 14; x <= 334; x += 20) { await touch('touchMove', x); await p.waitForTimeout(16); }
+        const moved = await p.evaluate(() => getComputedStyle(document.querySelector('.ui-screen.is-top') || document.body).transform);
+        assert.notEqual(moved, 'none', 'the screen follows the finger');
+        await touch('touchEnd', 334); await p.waitForTimeout(700);
+        assert.equal(new URL(p.url()).hash, '#/faculty/paper', 'swiped back to the paper');
+        assert.equal(await y(p), y1, 'the paper where it was');
+      } finally { await own?.close(); own = null; await tctx.close(); }
+    }, { own: true });
+    await step('MO side: Back and Forward between the result and a reviewed question keep both places, across a reload', async () => {
+      const p = await fresh();
+      await p.goto(BASE + '?demo'); await p.locator('#f-name').waitFor(); await p.fill('#f-name', 'Router Person'); await p.fill('#f-pass', 'demo'); await p.click('#start-go');
+      await p.locator('#go').waitFor(); await settle(p); await p.click('#go'); await p.locator('main #stem').waitFor();
+      await p.click('#qpill'); await p.click('#nav-finish'); await p.locator('#submit').waitFor(); await p.click('#submit');
+      await p.locator('main #answers').waitFor(); await settle(p);
+      await p.evaluate(sel => { const el = document.querySelectorAll(sel)[12]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, p.q('main #answers a.app-row'));
+      await settle(p);
+      const y1 = await y(p);
+      assert.ok(y1 > 200, `the answers list is long enough to scroll (${y1})`);
+      await p.evaluate(sel => document.querySelectorAll(sel)[12].click(), p.q('main #answers a.app-row')); await p.locator('main #stem').waitFor(); await settle(p);
+      await p.goBack(); await p.locator('main #answers').waitFor(); await p.reload(); await p.locator('main #answers').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'reloaded: the answers where they were');
+      await p.goForward(); await p.locator('main #stem').waitFor(); await settle(p);
+      assert.equal(await y(p), 0, 'Forward: the reviewed question at its top');
+      await p.goBack(); await p.locator('main #answers').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'Back again: the answers where they were');
+    }, { own: true });
+    await own?.close(); await rctx.close();
+  }
+
   await step('desktop width: centred column and a tab rail, axe clean', async () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const h of ['', '#/faculty']) { await page.goto(BASE + '?demo' + h); await page.locator('h1').waitFor(); await axe('desktop ' + (h || 'start')); }
@@ -387,5 +508,5 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
   });
   assert.deepEqual(errors, [], 'console errors: ' + errors.join(' | '));
-  console.log('babymo e2e: all steps ok');
+  console.log(process.exitCode ? 'babymo e2e: some steps failed' : 'babymo e2e: all steps ok');
 } catch (e) { if (!process.exitCode) { console.error(e); process.exitCode = 1; } } finally { await b.close(); }
