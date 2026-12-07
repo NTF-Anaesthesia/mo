@@ -92,6 +92,22 @@ try {
     }
   });
 
+  await step('going back returns to where the list was scrolled', async () => {
+    const m = [...MODULES].sort((x, y) => y.topics.length - x.topics.length)[0];
+    await go(`#/learn/${m.id}`);
+    const row = page.locator(`a.app-row[href^="#/learn/${m.id}/"]`).last();
+    await row.scrollIntoViewIfNeeded();
+    const y = await page.evaluate(() => window.scrollY);
+    assert.ok(y > 100, `module list too short to scroll (${y})`);
+    await row.click(); await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => window.scrollY), 0, 'a new topic opens at the top');
+    await page.goBack(); await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => window.scrollY), y, 'browser Back keeps the place');
+    await row.click(); await page.waitForTimeout(80);
+    await page.click('.app-back'); await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => window.scrollY), y, 'the back button keeps the place');
+  });
+
   const first = MODULES[0], t0 = first.topics[0];
   await step('topic: axe, mark as read, pager', async () => {
     await go(`#/learn/${first.id}/${t0.id}`);
