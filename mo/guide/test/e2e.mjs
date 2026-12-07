@@ -108,6 +108,20 @@ try {
     assert.equal(await page.evaluate(() => window.scrollY), y, 'the back button keeps the place');
   });
 
+  await step('back to the home screen opened with no address keeps its place', async () => {
+    await go('');
+    const row = page.locator('a.app-row[href^="#/learn/"]').last();
+    await row.scrollIntoViewIfNeeded();
+    const y = await page.evaluate(() => window.scrollY);
+    assert.ok(y > 100, `home too short to scroll (${y})`);
+    await row.click(); await page.waitForTimeout(80);
+    await page.click('.app-back'); await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => window.scrollY), y, 'the back button keeps the place');
+    await row.click(); await page.waitForTimeout(80);
+    await page.goBack(); await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => window.scrollY), y, 'browser Back keeps the place');
+  });
+
   const first = MODULES[0], t0 = first.topics[0];
   await step('topic: axe, mark as read, pager', async () => {
     await go(`#/learn/${first.id}/${t0.id}`);

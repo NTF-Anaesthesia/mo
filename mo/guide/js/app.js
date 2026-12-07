@@ -326,8 +326,10 @@ function route(keepFocus = false, focusSel = null) {
   const hash = location.hash;
   const y = window.scrollY;
   const dir = !current || same ? null : depthOf(hash) > depthOf(current) ? 'push' : depthOf(hash) < depthOf(current) ? 'pop' : 'tab';
-  if (current && !same) scrollAt.set(current, y);
-  const restoreY = !same && (viaHistory || dir === 'pop') ? scrollAt.get(hash) : undefined;
+  // the home screen answers to '', '#/' and '#/learn': one place to remember
+  const spot = h => h.replace(/^#\/?/, '') || 'learn';
+  if (current !== null && !same) scrollAt.set(spot(current), y);
+  const restoreY = !same && (viaHistory || dir === 'pop') ? scrollAt.get(spot(hash)) : undefined;
   viaHistory = false;
   current = hash;
 
