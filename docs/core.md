@@ -9,7 +9,7 @@ and the NTF repo bumps its pin in a PR.
 
 ## Pin one exact version
 
-- app-ui: `https://core.anawj.com/ui/<version>/` (now `1.0.0-rc.152`). app-wiki: `https://core.anawj.com/wiki/<version>/`
+- app-ui: `https://core.anawj.com/ui/<version>/` (now `1.0.0-rc.154`). app-wiki: `https://core.anawj.com/wiki/<version>/`
   (now `0.1.0`). Never `latest`, never a moving address: `/ui/versions.json` and `/wiki/versions.json` list what
   exists. Every file of a version is served with CORS `*` and immutable caching.
 - **Where the pin is written:** mo: `tools/app-kit.mjs` (`CORE`), each app's `kit.js`, import map and `<link>`s in the
@@ -83,7 +83,7 @@ the browser, the wiki's screens. Both are used by `guides`; the library is a pri
 (`index.js`, `wiki.css`, `files.json`).
 
 ```js
-import { createRouter } from 'https://core.anawj.com/ui/1.0.0-rc.152/ui/router.js';
+import { createRouter } from 'https://core.anawj.com/ui/1.0.0-rc.154/ui/router.js';
 import { wikiScreens } from 'https://core.anawj.com/wiki/0.1.0/screens/index.js';
 const wiki = wikiScreens({ prefix: 'guides', part: (url) => `/_part${url}` });   // member, mount, onDraw are optional
 const router = createRouter({ host, routes: wiki.routes, mode: 'path', base: '/', adopt: true, fallback: '/', onShow });

@@ -269,6 +269,36 @@ try {
     } finally { await tctx.close(); }
   });
 
+  await step('a short screen sliding away (Back) covers the whole window while it slides', async () => {
+    // Back from a short calculator: the screen leaving slid as a part-height box, the list under it showing below; core
+    // fills the window for a screen sliding away since rc.154 (this failed on rc.152). Motion on for this step only.
+    await freshPage();
+    let short = null;
+    for (const id of Object.keys(TOOLS)) {
+      await go(`#/tools/${id}`);
+      const h = await page.evaluate(() => document.querySelector('.ui-screen.is-top').getBoundingClientRect().height);
+      if (!short || h < short.h) short = { id, h };
+    }
+    assert.ok(short.h < 844, `no calculator shorter than the window (${short.h})`);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    try {
+      await go('#/tools');
+      await page.evaluate(() => scrollTo(0, 200));
+      await page.evaluate(id => document.querySelector(`.ui-screen.is-top a[href="#/tools/${id}"]`).click(), short.id);
+      await page.waitForTimeout(700);
+      assert.equal(new URL(page.url()).hash, `#/tools/${short.id}`);
+      const o = await page.evaluate(() => new Promise(done => {
+        const s = document.querySelector('.ui-screen.is-top');
+        document.querySelector('.ui-back').click();   // the bar's Back, pressed in place
+        setTimeout(() => { const r = s.getBoundingClientRect(); done({ leaving: s.classList.contains('is-leaving'), bottom: Math.round(r.bottom), inner: innerHeight }); }, 60);
+      }));
+      assert.ok(o.leaving, 'mid-slide');
+      assert.ok(o.bottom >= o.inner, `the screen leaving reaches the foot of the window (bottom ${o.bottom} of ${o.inner})`);
+      await page.waitForTimeout(700);
+      assert.equal(new URL(page.url()).hash, '#/tools', 'Back: the list');
+    } finally { await page.emulateMedia({ reducedMotion: 'reduce' }); }
+  });
+
   const first = MODULES[0], t0 = first.topics[0];
   await step('topic: axe, mark as read, pager', async () => {
     await go(`#/learn/${first.id}/${t0.id}`);
