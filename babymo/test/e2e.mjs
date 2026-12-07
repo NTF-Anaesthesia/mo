@@ -366,7 +366,9 @@ try {
     }
   });
   await step('sign out from Settings returns to the faculty sign-in', async () => {
-    await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#signout').waitFor();
+    // a fresh load: the same address again only re-routes, and the old Settings stays on top (with its own #signout)
+    // until the new one has drawn (app core rc.151 on), so a click could land on the screen about to go
+    await page.goto('about:blank'); await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#signout').waitFor();
     assert.match(await text('#app'), /demo@example.com/);
     await page.click('#signout'); await page.locator('#in').waitFor(); assert.equal(await page.locator('#tabbar').isHidden(), true);
   });
