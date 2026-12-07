@@ -1,8 +1,7 @@
 # The app core parts the NTF apps use
 
-How `mo` (MO guide, Baby MO test, question bank) and `guides` build on the owner's app core (`app-ui`) and
-`app-wiki`, with no build step. Written for maintainers who cannot read those two repos (`app-ui` and `app-wiki` are
-private); everything below is also what the files at `core.anawj.com` do. The parts are shown live in the kit gallery
+How `mo` (MO guide, Baby MO test, question bank) and `guides` build on the owner's app core and his
+wiki library, with no build step. Written for maintainers who cannot read the core's own repos; everything below is also what the files at `core.anawj.com` do. The parts are shown live in the kit gallery
 at https://core.anawj.com/kit (newest version only). A released version never changes, so a pinned address is safe.
 
 Fixes to the core or app-wiki are not made here: tell the owner (an issue or a message); he releases a new version
@@ -34,7 +33,7 @@ const router = createRouter({
     { path: '/learn/:m', parent: () => '/learn', render: moduleScreen },
     { path: '/learn/:m/:t', parent: p => `/learn/${p.m}`, render: topicScreen },  // render(screen, match, { how, signal })
   ],
-  onShow: (screen, match, how) => bar.update(router.backTarget()),
+  onShow: (screen, match, how) => appBar.update(router.backTarget()),   // appBar: the app's own bar code
 });
 router.start();   // after the const: onShow runs during start
 ```
@@ -50,7 +49,7 @@ router.start();   // after the const: onShow runs during start
   has painted (return its promise). A screen opened by a link starts at the top. A `[data-route-tab]` link opens that
   tab where it was left; tapped again it scrolls to the top.
 - A cold deep link pushes the parent trail (`parent(params, query)`), so Back walks up. `back()` goes to the entry
-  before, else the parent. Other calls: `go(url, { replace, tab })`, `refresh({ all })`, `setUrl(url)`, `current()`,
+  before, else the parent. Other calls: `go(url, { replace, tab })`, `backTarget()`, `refresh({ all })`, `setUrl(url)`, `current()`,
   `href(url)`, `stop()`.
 - Sign-in: a route or router `gate(match)` returning false makes `locked(screen, match, ctx)` draw the sign-in in the
   screen; call `router.refresh()` after sign-in. Server-drawn first screen: `adopt: true`.
@@ -80,8 +79,7 @@ router.start();   // after the const: onShow runs during start
 ## app-wiki (guides' wiki)
 
 Server library (`createWiki`, `createViews`: store, sections, diff, restore, Markdown drawn on the server) and, in
-the browser, the wiki's screens. Both are used by `guides`; the library is a private dependency (`flamingbeing/app-wiki`,
-installed with `npm run install-deps`), the screens are public files at `https://core.anawj.com/wiki/<version>/screens/`
+the browser, the wiki's screens. Both are used by `guides`; the library is a private dependency (see guides' AGENTS.md for access), the screens are public files at `https://core.anawj.com/wiki/<version>/screens/`
 (`index.js`, `wiki.css`, `files.json`).
 
 ```js
