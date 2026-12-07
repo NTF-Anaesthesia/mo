@@ -172,7 +172,6 @@ function notFound() {
 }
 
 // ---------- small pieces ----------
-const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };   // a mangled link must not stop the app
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const topicLine = q => (q.topics.length ? q.topics : ['General']).map(esc).join(' · ');
 const fmtDate = d => { if (!d) return ''; const t = new Date(d + (d.length === 10 ? 'T12:00' : '')); return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
@@ -641,9 +640,11 @@ function viewReview(id, n, dir) {
   wireZoom();
   // swipe sideways to page
   // (from the left edge it is app core's swipe back instead)
+  // (a redraw reuses the screen: the last draw's pair is removed first, so one swipe pages once)
   const m = host(); let x0 = null, y0 = 0;
-  m.addEventListener('pointerdown', e => { x0 = e.clientX < 24 ? null : e.clientX; y0 = e.clientY; });
-  m.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) page(dx < 0 ? 1 : -1); });
+  m.qbSwipe?.abort(); m.qbSwipe = new AbortController(); const on = { signal: m.qbSwipe.signal };
+  m.addEventListener('pointerdown', e => { x0 = e.clientX < 24 ? null : e.clientX; y0 = e.clientY; }, on);
+  m.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) page(dx < 0 ? 1 : -1); }, on);
 }
 
 // ---------- Browse ----------
@@ -670,7 +671,6 @@ function viewBrowse() {
   paint();
 }
 function viewBrowseTopic(topic) {
-  topic = decode(topic);
   const qs = S.pool.filter(q => P.inTopic(q, topic));
   frame({ title: topic, back: { label: 'Browse', to: '#/browse' }, tab: 'browse',
     body: qs.length ? `<div class="app-btn-stack qb-top-action"><button type="button" class="app-btn app-btn--primary app-btn--block" id="pt">Practise this topic</button></div>${section(plural(qs.length, 'question'), qs.map(q => qRow(q)).join(''))}`
@@ -709,7 +709,7 @@ function viewPapers() {
     body: S.papers.length ? section('', S.papers.map(p => row({ href: `#/paper/${encodeURIComponent(p.paper.id)}`, title: esc(p.paper.title || p.paper.id), lead: tile(icon.papers()), sub: `<span class="qb-clamp">${esc(p.paper.about || '')}</span><span class="qb-facts">${paperFacts(p)}</span>` })).join('')) : emptyCard(icon.papers(), 'No papers yet', '') });
 }
 function viewPaper(id) {
-  const p = S.papers.find(x => x.paper.id === decode(id));
+  const p = S.papers.find(x => x.paper.id === id);
   const back = { label: 'Papers', to: '#/papers' };
   if (!p) { frame({ title: 'Paper', back, tab: 'papers', body: emptyCard(icon.papers(), 'Not here', 'This paper is no longer here.') }); return; }
   const r = p.resolved, n = Math.min(r.settings.count, r.pool.length);
@@ -966,16 +966,18 @@ const updateApi = {
 // "Get the latest version": clears only this app's offline copy (its worker and qbank- caches), never progress, answers
 // or the session, and only after checking there is a signal, so the app is never left with nothing to open
 async function getLatest() {
+  let removing = false;
   try {
     const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
     const url = new URL(reg?.active?.scriptURL || new URL('sw.js', location.href));
     url.searchParams.set('fresh', Date.now());
     const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) throw new Error(res.status);
+    removing = true;
     if (reg) await reg.unregister();
     for (const k of await caches.keys()) if (k.startsWith('qbank-')) await caches.delete(k);
     location.reload();
   } catch {
-    toast('No signal: nothing was changed. Try again with signal.');
+    toast(removing ? 'Could not finish: close the app and open it again with signal.' : 'No signal: nothing was changed. Try again with signal.');
   }
 }
 
@@ -1002,6 +1004,9 @@ document.querySelector('.app-skip')?.addEventListener('click', e => { e.preventD
     const keep = { ...S };
     await load();
     if (S.error) { Object.assign(S, keep); return; }
-    if (JSON.stringify(S.pool) + JSON.stringify(S.written) + JSON.stringify(S.papers.map(p => p.paper)) !== before && isSafe()) { router.invalidate(); redraw(); }
+    if (JSON.stringify(S.pool) + JSON.stringify(S.written) + JSON.stringify(S.papers.map(p => p.paper)) !== before) {
+      dataV++; router.invalidate();   // screens kept under the top one redraw when shown again
+      if (isSafe()) redraw();
+    }
   });
 })();
