@@ -92,9 +92,7 @@ const backKeepsPlace = async (label, { list, rows, n, opened }) => {
     assert.ok(y > 200, `${label}: the list is long enough to scroll (${y})`);
     await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
     assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
-    // Back once the slide-in has ended: app core rc.149 brings the list back short of its place when Back comes in the
-    // middle of the push (the screen under is still lifted out of the page when the scroll is set; app core's to fix)
-    await page.waitForTimeout(500);
+    // Back while the screen is still sliding in: the list comes back at its place all the same (app core rc.150)
     if (how === 'browser Back') await page.goBack(); else await page.evaluate(() => document.querySelector('.ui-bar .ui-back').click());   // in place (a click scrolls first)
     await page.locator(list).waitFor(); await page.waitForTimeout(100);
     const now = await page.evaluate(() => window.scrollY);
