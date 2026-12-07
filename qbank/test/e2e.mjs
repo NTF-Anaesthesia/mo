@@ -282,6 +282,34 @@ try {
     if (was === 'true') { await page.click('#qflag'); await page.waitForFunction(() => document.querySelector('#qflag')?.getAttribute('aria-pressed') === 'true'); }
   });
 
+  // Back returns to the list where they left it: scroll a list, open a row (it opens at the top), go back by the browser
+  // (Android's back gesture is the same) and by the bar's back button; the list is where it was both times.
+  const backKeepsPlace = async (label, { list, rows, n, opened }) => {
+    for (const how of ['browser Back', 'the back button']) {
+      await page.waitForTimeout(400);   // the screen's slide-in has ended
+      await page.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [rows, n]);
+      await page.waitForTimeout(100);
+      const y = await page.evaluate(() => window.scrollY);
+      assert.ok(y > 200, `${label}: the list is long enough to scroll (${y})`);
+      await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
+      assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
+      if (how === 'browser Back') await page.goBack(); else await page.click('#bar .app-back');
+      await page.locator(list).waitFor(); await page.waitForTimeout(400);
+      const now = await page.evaluate(() => window.scrollY);
+      assert.ok(Math.abs(now - y) <= 2, `${label}, by ${how}: back at ${y}, not ${now}`);
+    }
+  };
+  await step('back keeps the place: the questions of a topic, and the Browse list drawn after the screen', async () => {
+    await page.click('#bar .app-back'); await page.locator('#pt').waitFor();
+    await backKeepsPlace('topic list', { list: '#pt', rows: 'main a.app-row[href^="#/q/"]', n: 10, opened: '#show' });
+    await page.click('#bar .app-back'); await page.locator('#blist a[href^="#/browse/t/"]').first().waitFor();
+    await page.fill('#find', 'the'); await page.waitForFunction(() => /^\d+ questions/.test(document.querySelector('#blist .qb-count')?.textContent || ''));
+    await backKeepsPlace('browse search', { list: '#blist .qb-count', rows: '#blist a.app-row[href^="#/q/"]', n: 15, opened: '#show' });
+    await page.fill('#find', ''); await page.locator('#blist a[href^="#/browse/t/"]').first().waitFor();
+    await page.locator('#blist a[href="#/browse/t/Airway"]').click(); await page.locator('#pt').waitFor();
+    await page.locator(`main a.app-row[href="#/q/${detailId}"]`).click(); await page.locator('#show').waitFor();
+  });
+
   await step('suggest a change: edit, GitHub issue link and copy text', async () => {
     await page.evaluate(() => { window.__opened = []; window.open = u => { window.__opened.push(u); return null; }; window.__copied = []; navigator.clipboard.writeText = async t => { window.__copied.push(t); }; });
     const q = byId.get(detailId);

@@ -88,6 +88,14 @@ collapsing title, the version rows).
   here any more; three review modes (see above); Begin needs a signal in the real app because it counts the attempt on
   the server (the paper itself is cached and works offline); read-only choices are not dimmed (the kit's 60%
   `.is-dimmed` falls below 4.5:1 contrast).
+- Back keeps the place (7 Dec 2026): each screen's scroll position is saved on leaving (one key per screen: the start
+  answers to `''`, `#` and `#/`; the faculty results to `#/faculty`, `#/faculty/results` and `?by=person`). Going back
+  restores it: a history step (each entry carries an `idx` in `history.state`, because browsers fire popstate for every
+  hash change, forward ones too) or a move to a shallower route (the bar's back links). Faculty screens that paint a
+  skeleton first (`loading: true`) keep the restore for their real paint; it is applied again in a microtask, so status
+  lines a view adds just after painting (Saved) do not shift it. A screen opened forward starts at the top, and `keep`
+  only holds the position when redrawing the same screen (a tab switch to Results no longer keeps the last tab's
+  position). The browser test checks the answers list, Results by question and the paper, by browser Back and the bar.
 - Every button row and segmented control fits on one line at 390px (the browser test checks this with `oneRow`), and
   axe is clean on every screen, phone and desktop.
 

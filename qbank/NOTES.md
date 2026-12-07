@@ -146,6 +146,11 @@ test and the MO guide (see "Design" below).
   states. Suggest a change marks the right answer by tapping a choice's letter (radios), not a six-segment control.
 - Motion: screen pushes use the kit's View Transitions (`html[data-nav]`); the bar, tab bar and toolbar have their own
   transition names, so only the content slides. `main` clips sideways overflow, so phones never zoom out mid-slide.
+- Back keeps the place (7 Dec 2026): `render` saves each screen's scroll position (by path; `/` and `/practise` are one)
+  and a history step back (`dir === 'pop'`: browser or Android Back, or the bar's back button, which steps back) returns
+  to it; `frame` applies it, and again in a microtask, because Browse draws its list just after `frame`. A screen
+  opened forward starts at the top; `history.scrollRestoration` is manual. The browser test checks a topic's list and
+  the Browse search list both ways.
 - At 320px a pushed screen's bar title may use 40vw and four segments use less padding, so words stay whole.
 - The kit is cached for offline use: `tools/stamp.mjs` puts its URLs (app.css and the fonts it loads, from
   `../tools/app-kit.mjs`) in `SITE`, hashed by URL (`/v1/` never changes in place). A new kit URL means re-stamping.

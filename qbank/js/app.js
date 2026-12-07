@@ -70,7 +70,10 @@ function frame({ title, large = false, sub = '', back = null, start = '', mid = 
   $('#foot').innerHTML = foot ? `<div class="app-toolbar" id="toolbar"><div class="app-toolbar-inner">${foot}</div></div>` : '';
   $$('.app-tab').forEach(t => { if (t.dataset.tab === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   document.title = `${title} · Question bank`;
-  window.scrollTo(0, keepScroll ? y : 0);
+  window.scrollTo(0, keepScroll ? y : (restoreY ?? 0));
+  // going back: again once the view has drawn its list (Browse paints it just after this), so the place is not clamped
+  if (restoreY != null && !keepScroll) { const at = restoreY; queueMicrotask(() => window.scrollTo(0, at)); }
+  restoreY = null;
   if (large) U.watchLargeTitle(bar);
   $('#bar-start .app-back')?.addEventListener('click', e => U.back(e.currentTarget.dataset.parent));
 }
@@ -755,8 +758,17 @@ const ROUTES = [
   [/^\/progress$/, () => viewProgress()],
 ];
 let lastPath = null;
+// Each screen's scroll position, so Back (browser, Android, or the bar's back button, which steps back through
+// history) lands where they left it; a screen opened forward starts at the top. The start answers to '/' and '/practise'.
+const scrollAt = new Map();
+let restoreY = null, lastSpot = null;   // restoreY: taken by the next frame()
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function render({ path, params }, dir) {
   if (!S.loaded) { if (S.error) problemView(); return; }
+  const spot = path === '/' ? '/practise' : path;
+  if (lastSpot !== null) scrollAt.set(lastSpot, window.scrollY);
+  lastSpot = spot;
+  restoreY = dir === 'pop' && scrollAt.has(spot) ? scrollAt.get(spot) : null;
   if (!/^\/(q|w)\//.test(path)) S.reveal = null;
   const tabSwitch = TAB_ROOTS[path] && TAB_ROOTS[lastPath] && path !== lastPath;
   lastPath = path;
