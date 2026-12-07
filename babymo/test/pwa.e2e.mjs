@@ -187,6 +187,23 @@ try {
     await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 }).catch(said('the page never reloaded into the new version'));
     await activeVersion('babymo-update4');
   });
+  await step("faculty Settings: app core's About group shows the version; Get latest with no signal changes nothing; Check for updates brings a new version in", async () => {
+    const TOP = '.ui-screen.is-top';
+    await page.goto(BASE + '?demo#/faculty/settings'); await page.locator(`${TOP} .ui-version`).waitFor();
+    await page.waitForFunction(() => /update4/.test(document.querySelector('.ui-screen.is-top .ui-version')?.textContent), null, { timeout: 5000 }).catch(said('the Version row never showed the version'));
+    swDown = true; await page.evaluate(() => { window.__marker = 8; });
+    await page.evaluate(() => [...document.querySelectorAll('.ui-screen.is-top .ui-about-extra button')].find(b => b.textContent === 'Get latest').click());
+    await page.locator('.ui-toast:has-text("No signal")').waitFor();
+    swDown = false;
+    assert.equal(await page.evaluate(() => window.__marker), 8, 'reloaded with no signal');
+    assert.deepEqual(await versions(), ['babymo-update4'], 'the offline copy was kept');
+    swVersion = 'babymo-update5';
+    await page.evaluate(() => document.querySelector('.ui-screen.is-top .ui-check-update').click());   // in place (a click scrolls first)
+    await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 }).catch(said('the page never reloaded into the new version'));
+    await activeVersion('babymo-update5');
+    await page.locator(`${TOP} .ui-version`).waitFor();
+    await page.waitForFunction(() => /update5/.test(document.querySelector('.ui-screen.is-top .ui-version')?.textContent), null, { timeout: 5000 }).catch(said('the Version row never showed the new version'));
+  });
   assert.deepEqual(errors, [], 'page errors: ' + errors.join(' | '));
   console.log('babymo pwa e2e: all steps ok');
 } catch (e) { if (!process.exitCode) { console.error(e); process.exitCode = 1; } } finally { await b.close(); server.close(); }

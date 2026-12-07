@@ -75,34 +75,39 @@ export function ring(pct, label, sub, ok) {
   return `<div class="app-ring${ok ? ' app-ring--ok' : ''}" style="--app-ring:${v}" role="img" aria-label="Score ${esc(label)}${sub ? ', ' + esc(sub) : ''}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="app-ring-track" cx="50" cy="50" r="44"/><circle class="app-ring-value" cx="50" cy="50" r="44" pathLength="100"/></svg><span class="app-ring-label" aria-hidden="true"><strong>${esc(label)}</strong>${sub ? `<span>${esc(sub)}</span>` : ''}</span></div>`;
 }
 
-// ---- app version and "Get the latest version" (AGENTS.md: every installable app), as rows ----
-// Reads the version from this app's cache name (<prefix><date>-<hash>). The button checks for a signal by fetching the
-// worker script, then removes only this app's worker and caches and reloads; saved answers and sign-in are untouched.
+// ---- app version and "Get the latest version" (AGENTS.md: every installable app) ----
+// The start page shows them as rows (versionLine); faculty Settings has app core's About group, which uses the same two
+// functions. The version comes from this app's cache name (<prefix><date>-<hash>).
+export async function appVersion(prefix) {
+  try {
+    const k = (await caches.keys()).find(k => k.startsWith(prefix)); if (!k) return '';
+    const v = k.slice(prefix.length), m = v.match(/^(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
+    return m ? `${m[1]} (${m[2]})` : v;
+  } catch { return ''; }   // no caches (old browser, blocked)
+}
+// Checks for a signal by fetching the worker script, then removes only this app's worker and caches and reloads; saved
+// answers and sign-in are untouched. Throws (nothing changed) when there is no signal.
+export async function getLatest(prefix) {
+  const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+  const url = new URL(reg?.active?.scriptURL || new URL('sw.js', location.href));
+  url.searchParams.set('fresh', Date.now());
+  const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) throw new Error(res.status);
+  if (reg) await reg.unregister();
+  for (const k of await caches.keys()) if (k.startsWith(prefix)) await caches.delete(k);
+  location.reload();
+}
+export const NO_SIGNAL = 'No signal: nothing was changed. Try again with signal.';
 export const versionLine = () => `<section class="app-section bm-appver" aria-label="App version"><ul class="app-list">
   <li id="appver" hidden><div class="app-row"><span class="app-row-body"><span class="app-row-sub" id="appver-text"></span></span></div></li>
   <li><button type="button" class="app-row app-row--action" id="getlatest"><span class="app-row-body"><span class="app-row-title">Not updating? Get the latest version</span></span></button></li></ul>
   <p class="app-section-footer" id="appver-msg" role="status"></p></section>`;
 export async function paintVersion(prefix, root = document) {
   const el = $('#appver', root), btn = $('#getlatest', root); if (!el || !btn) return;
-  btn.addEventListener('click', () => getLatest(prefix, root));
-  try {
-    const k = (await caches.keys()).find(k => k.startsWith(prefix)); if (!k) return;
-    const v = k.slice(prefix.length), m = v.match(/^(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
-    $('#appver-text', root).textContent = 'App version ' + (m ? `${m[1]} (${m[2]})` : v); el.hidden = false;
-  } catch { /* no caches (old browser, blocked): no line */ }
-}
-async function getLatest(prefix, root) {
-  const btn = $('#getlatest', root), msg = $('#appver-msg', root);
-  btn.disabled = true; msg.textContent = '';
-  try {
-    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
-    const url = new URL(reg?.active?.scriptURL || new URL('sw.js', location.href));
-    url.searchParams.set('fresh', Date.now());
-    const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) throw new Error(res.status);
-    if (reg) await reg.unregister();
-    for (const k of await caches.keys()) if (k.startsWith(prefix)) await caches.delete(k);
-    location.reload();
-  } catch {
-    msg.textContent = 'No signal: nothing was changed. Try again with signal.'; btn.disabled = false;
-  }
+  btn.addEventListener('click', async () => {
+    const msg = $('#appver-msg', root);
+    btn.disabled = true; msg.textContent = '';
+    try { await getLatest(prefix); } catch { msg.textContent = NO_SIGNAL; btn.disabled = false; }
+  });
+  const v = await appVersion(prefix);
+  if (v) { $('#appver-text', root).textContent = 'App version ' + v; el.hidden = false; }
 }

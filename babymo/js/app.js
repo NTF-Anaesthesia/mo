@@ -847,8 +847,8 @@ async function viewSettings(v) {
   const help = `<section class="app-section"><h2 class="app-section-header">For each new intake</h2><div class="app-card"><ol class="app-small" style="margin:0;padding-left:20px"><li>Change the <b>passphrase</b> and the <b>cohort</b> here (admins).</li><li>Send the MOs the link and the passphrase.</li><li>Results appear under <b>Results</b>. Download them as a spreadsheet.</li></ol></div>
     <p class="app-section-footer">The questions come from the department's question bank (the paper "${esc(S.paper?.paper?.title || 'Baby MO test')}"). To change one, open it under Paper and tap Suggest a change.</p></section>`;
   const { $ } = v;
-  const wireAccount = () => { $('#signout')?.addEventListener('click', () => signOut()); U.paintVersion('babymo-', v.screen); };
-  if (!admin) { if (paint(v, { ...head, body: `${top}<p class="app-large-sub">Only admins change the test settings and the passphrase.</p>${account}${help}${U.versionLine()}` })) wireAccount(); return; }
+  const wireAccount = () => { $('#signout')?.addEventListener('click', () => signOut()); mountAbout(v); };
+  if (!admin) { if (paint(v, { ...head, body: `${top}<p class="app-large-sub">Only admins change the test settings and the passphrase.</p>${account}${help}<div class="bm-settings"></div>` })) wireAccount(); return; }
   const review = 'review-' + v.place;
   if (!paint(v, { ...head,
     savebar: '<button type="submit" form="sf" class="app-btn app-btn--primary app-btn--block" id="save">Save settings</button>',
@@ -868,7 +868,7 @@ async function viewSettings(v) {
         ${row({ button: true, id: 'd-pm', title: `Use paper default (${paperSt.passMark}%)`, cls: 'app-row--action' })}
       </ul><p class="app-section-footer">Must-ask and hard questions come from the paper (${S.paper ? `${S.paper.pool.filter(q => q.must).length} must-ask, ${st.hardCount} hard in each sitting` : 'not loaded'}).</p></section>
       <p id="serr" class="app-field-error" role="alert" hidden></p>
-    </form>${account}${help}${U.versionLine()}`,
+    </form>${account}${help}<div class="bm-settings"></div>`,
   })) return;   // stale: no handlers wired onto a newer screen
   wireAccount();
   // unsaved changes: the screens under go stale, so the edge swipe stays off and Back asks first (see the guard)
@@ -901,6 +901,40 @@ async function viewSettings(v) {
     });
   });
 }
+
+// App core's About group at the end of Settings: the version, Check for updates (a new version still switches only when
+// it is safe: applyUpdate), "Not updating?" and the About sheet. No Install row (the start page has the app's own).
+// The settings screen's code loads on first use (index.html maps it; sw.js caches it).
+const NO_OPTIONS = { get: () => undefined, set: async () => {}, watch: () => () => {}, activeProfile: () => null, profile: async () => {},
+  isCustom: () => false, profiles: () => [], exportFile: () => '{}', importFile: async () => ({ changed: [], dropped: [] }), addable: () => null };
+async function mountAbout(v) {
+  const { settingsScreen } = await import('@core/ui/settings-screen');
+  const box = v.screen.querySelector('.bm-settings');
+  if (v.signal.aborted || !box?.isConnected) return;
+  const stop = settingsScreen(box, { settings: NO_OPTIONS, file: false, sections: [],
+    about: { name: 'Baby MO test', update: updateApi, install: false,
+      rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not saved answers or sign-in', value: 'Get latest', run: () => U.getLatest('babymo-').catch(() => toast(U.NO_SIGNAL)) }] } });
+  v.signal.addEventListener('abort', stop, { once: true });   // the screen was dropped or drawn again
+}
+const updateApi = {
+  versionLabel: () => U.appVersion('babymo-'),
+  /** -> true when a new version has installed and waits (it takes over once that is safe: applyUpdate) */
+  async checkNow() {
+    const reg = swReg || await navigator.serviceWorker?.getRegistration();
+    if (!reg) return false;
+    await reg.update();
+    const w = reg.installing;
+    if (w) await new Promise(resolve => {
+      const done = () => { if (w.state !== 'installing') { w.removeEventListener('statechange', done); resolve(); } };
+      w.addEventListener('statechange', done); done();
+      setTimeout(resolve, 15000);
+    });
+    if (!reg.waiting) return false;
+    setTimeout(applyUpdate, 0);
+    return true;
+  },
+  retryUpdate: () => applyUpdate(),
+};
 
 // ---------- leaving guards: unsaved Settings, and an open test ----------
 // Settings with unsaved changes: a link or tab tap (caught before the router sees it) and Back (the browser's, Android's)

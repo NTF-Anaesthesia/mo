@@ -13,6 +13,9 @@
 /* one height on every screen (a back button or the session's pill must not make it taller): a bar that changed height
    on Back moved the list under it, and the place it came back to with it */
 .bm .ui-bar{box-sizing:border-box;height:calc(var(--tap,44px) + env(safe-area-inset-top,0px));min-height:0;padding:env(safe-area-inset-top,0px) calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l));background:var(--app-ground)}
+/* collapsed over the content: the kit's frosted bar (app core's glass look leaves it clear, so the large title's text
+   showed through under the small one) */
+.bm .ui-bar.is-collapsed{background:var(--app-bar)}
 .bm .ui-bar-title{max-width:44vw;font-family:var(--app-sans)}
 .bm .ui-back{display:inline-flex;align-items:center;max-width:36vw;min-height:44px;overflow:hidden;white-space:nowrap;justify-content:flex-start;color:var(--app-wine);text-decoration:none;padding:0}
 .bm .ui-back>span{overflow:hidden;text-overflow:ellipsis}
@@ -126,4 +129,7 @@ ul.bm-ro{list-style:none}
 .bm-savebar .app-btn{max-width:680px;margin:0 auto}
 .bm-has-savebar .app-main{padding-bottom:calc(66px + var(--app-s8))}
 .bm-appver li[hidden]+li>.app-row::before{display:none}
+/* Settings: app core's About group (settings screen) on the kit's grouped lists, as in qbank */
+.bm-settings .ui-settings-part{padding:0}
+.bm-settings .ui-list{margin:0;border:0;border-radius:var(--app-r-lg);overflow:hidden;background:var(--app-surface)}
 @media (hover:hover) and (pointer:fine){.bm-ro .app-choice:not(.is-selected):not(.is-correct):not(.is-incorrect):not(.is-answer):hover{background:var(--app-surface)}}

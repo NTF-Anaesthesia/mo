@@ -74,7 +74,9 @@ result layout) using the kit's tokens. No site header: a 44px bar with a large t
 inset lists on the warm ground, bottom sheets (grabber; Android back and the iOS swipe close them), toasts, segmented
 controls. The kit is CSS only. The shell is app core's (7 Dec 2026, the version `index.html` pins: router, bar with
 the collapsing title, tab bar, sheets, toasts), drawn in the kit's look by `style.css`; `js/ui.js` keeps the rest
-(steppers, segmented controls, the version rows).
+(steppers, segmented controls, the start page's version rows). Faculty Settings ends with app core's About group
+(settings screen: Version, Check for updates, "Not updating? Get latest", the About sheet; no Install row there).
+The app stays in its light look when the phone is set to dark (checked with `COLOR_SCHEME=dark`).
 
 - **MO, one path, no tab bar**: Start (name, passphrase) → Ready ("14 questions · 20 minutes · pass 80% · attempt 1 of
   2"; must-ask is never mentioned) → the test (× leave, "Q 3/14" opens the navigator, timer, flag; toolbar Back ·
@@ -108,7 +110,8 @@ the collapsing title, tab bar, sheets, toasts), drawn in the kit's look by `styl
 
 - `js/logic.js`: pure logic (settings from the paper and Firebase, drawing a sitting, marking, results by person,
   question and topic, CSV); tests in `test/logic.test.mjs`.
-- `js/ui.js`: small kit helpers (segmented controls, steppers, the score ring, version rows).
+- `js/ui.js`: small kit helpers (segmented controls, steppers, the score ring, the version and "Get latest" used by
+  the start page's rows and by Settings' About group).
 - `js/local.js`: browser-only backend (demo and "not connected yet"); `js/cloud.js`: Firebase backend; `js/store.js`
   picks one. Same functions in both: any change to one needs the other. The old question and topic functions were
   removed with the editor (15 Oct 2026); the rules still allow those paths (see Status).
@@ -119,8 +122,10 @@ the collapsing title, tab bar, sheets, toasts), drawn in the kit's look by `styl
 ## Tests
 
 `node babymo/test/logic.test.mjs`, `node babymo/test/version.test.mjs`, `node babymo/test/e2e.mjs` (demo mode with the
-real bank, phone size, axe on every screen, one-row checks, a desktop pass; `SHOTS=<dir>` saves screenshots),
-`node babymo/test/pwa.e2e.mjs` (install, offline, the bank files through the worker, safe updates),
+real bank, phone size, axe on every screen, one-row checks, a desktop pass, and a cold open with no signal after one
+visit; `SHOTS=<dir>` saves screenshots, `COLOR_SCHEME=dark` runs it with the phone set to dark),
+`node babymo/test/pwa.e2e.mjs` (install, offline, the bank files through the worker, safe updates, Settings' Check for
+updates and Get latest),
 `babymo/test/run-rules.sh` (rules, local emulator) and `babymo/test/run-cloud.sh` (the app against the local Auth and
 Firestore emulators). After a change to `qbank/` also run `node qbank/tools/check.mjs`.
 
@@ -160,9 +165,11 @@ Built around known problems with installed web apps:
 - **Results are never lost, and you can see when one is waiting.** A finished test goes into a local outbox and is sent
   again when signal returns, when the page comes to the front, every minute while open and on opening. While one is
   waiting the start and result screens show "Saving your result…" and say the result is only on this phone.
-- **App version and "Get the latest version"**: at the foot of the start page and of Settings, "App version <date>
-  (<hash>)" from the `babymo-` cache name, and a button that checks for a signal by fetching `sw.js`, then unregisters
-  the worker, deletes only `babymo-` caches and reloads. It never touches saved answers, the outbox or sign-in.
+- **App version and "Get the latest version"**: at the foot of the start page, "App version <date> (<hash>)" from the
+  `babymo-` cache name, and a button that checks for a signal by fetching `sw.js`, then unregisters the worker, deletes
+  only `babymo-` caches and reloads. It never touches saved answers, the outbox or sign-in. Faculty Settings shows the
+  same through app core's About group, plus Check for updates (a new version found there still switches only when
+  safe).
 - Faculty Google sign-in uses a popup, which can fail in an app installed on an iPhone: faculty should use the browser.
 - Icons are the NTF monogram (`icons/`), made from `ana-ntf-monogram.svg`.
 

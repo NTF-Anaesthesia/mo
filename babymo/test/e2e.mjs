@@ -2,9 +2,11 @@
 // axe accessibility check on every screen (and a desktop pass at the end).
 // Run from the repo root (files are served from this checkout by route; no server):
 //   node babymo/test/e2e.mjs            SHOTS=<dir> also saves phone screenshots of every main screen
+//   COLOR_SCHEME=dark runs it with the phone set to dark
 const { chromium } = await import(process.env.PLAYWRIGHT_PATH || '/opt/node22/lib/node_modules/playwright/index.mjs');
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { resolvePaper } from '../../qbank/js/bank.js';
 
@@ -23,7 +25,8 @@ const answerFor = stem => { const q = POOL.find(x => x.stem.replace(/\s+/g, ' ')
 
 const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromium') && !fs.statSync('/opt/pw-browsers/chromium').isDirectory() ? '/opt/pw-browsers/chromium' : null);
 const b = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', acceptDownloads: true });
+// COLOR_SCHEME=dark: the same run with the phone set to dark (the app stays in its light look)
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', acceptDownloads: true, colorScheme: process.env.COLOR_SCHEME || 'light' });
 ctx._serve = async route => {
   const u = new URL(route.request().url());
   let rel = decodeURIComponent(u.pathname).replace(/^\//, '');
@@ -260,6 +263,19 @@ try {
     await page.click('#tabbar .ui-tab:has-text("Settings")'); await page.locator('#sf').waitFor();
     assert.equal(await text('#s-count'), String(PAPER.count)); assert.equal(await text('#s-pm'), String(PAPER.passMark)); assert.equal(await text('#s-min'), String(PAPER.minutes));
     await shot('17-settings'); await axe('settings'); await oneRow('.app-segmented'); await oneRow('.bm-stepper'); await oneRow('.bm-stepper-row'); await noSideScroll();
+    // app core's About group at the end: the version, Check for updates, Not updating?, the About sheet; no Install row
+    await page.locator('.ui-version').waitFor();
+    const words = await text('main');
+    for (const w of ['Version', 'Check for updates', 'Not updating?', 'Get latest', 'About this app']) assert.ok(words.includes(w), `Settings lack "${w}"`);
+    assert.ok(!words.includes('Install this app'), 'no install row in Settings');
+    assert.equal(await page.locator('#getlatest').count(), 0, "the old version rows are gone (app core's About group instead)");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await shot('17b-settings-about'); await axe('settings, About'); await noSideScroll();
+    await page.evaluate(() => document.querySelector('.ui-screen.is-top .ui-about-open').click());   // in place (a click scrolls first)
+    await page.locator('dialog.ui-about-sheet[open]').waitFor(); assert.match(await text('dialog.ui-about-sheet'), /Baby MO test/);
+    await shot('17c-about-sheet'); await axe('About sheet');
+    await page.click('dialog.ui-about-sheet .about-close'); await page.locator('dialog.ui-about-sheet').waitFor({ state: 'detached' });
+    assert.match(page.url(), /#\/faculty\/settings$/, 'still on Settings');
+    await page.evaluate(() => scrollTo(0, 0));
     for (let i = 0; i < PAPER.count - 3; i++) await page.click('.bm-stepper:has(#s-count) [data-step="-1"]');
     assert.equal(await text('#s-count'), '3');
     await page.click('.bm-stepper:has(#s-min) [data-step="1"]'); assert.equal(await text('#s-min'), '25');
@@ -528,6 +544,44 @@ try {
     for (const h of ['#/faculty/paper', '#/faculty/settings', '#/faculty/people']) { await page.goto(BASE + '?demo' + h); await page.locator('h1').waitFor(); await page.waitForTimeout(300); await axe('desktop ' + h); }
     await page.setViewportSize({ width: 390, height: 844 });
   });
+  // The offline copy (sw.js) after one visit: a cold open with no signal draws the start page and the faculty side in
+  // app core's shell, with Settings' About group (its code loads on first use), the paper from the cached bank, and no
+  // file of the app, the kit or app core failing to load. Served over http://localhost so the worker can install.
+  await step('offline boot: after one visit, the app opens with no signal in the core shell, Settings and the paper included', async () => {
+    const server = http.createServer((req, res) => {
+      const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\//, '');
+      const f = path.join(root, rel.endsWith('/') || rel === '' ? rel + 'index.html' : rel);
+      if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'content-type': MIME[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(fs.readFileSync(f));
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const HOME = `http://localhost:${server.address().port}/babymo/`;
+    const octx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    try {
+      await octx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+      const first = await octx.newPage(); first.setDefaultTimeout(10_000);
+      await first.goto(HOME + '?demo'); await first.locator('.ui-screen.is-top #f-name').waitFor();
+      await first.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 });
+      await first.close();
+      await octx.setOffline(true);
+      const p = await octx.newPage(); p.setDefaultTimeout(10_000);
+      const errs = [], failed = [];
+      p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => failed.push(r.url()));
+      const S = sel => p.locator(`${TOP} ${sel}`);
+      await p.goto(HOME + '?demo'); await S('#f-name').waitFor();
+      assert.match(await S('.bm-pills').innerText(), /offline/i, 'the offline pill shows');
+      assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.ui-bar')).position), 'sticky', "app core's bar styles missing offline");
+      assert.ok(await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "NTF Sans"'); }), 'the kit font came from the offline copy');
+      await p.goto(HOME + '?demo#/faculty'); await S('#in').waitFor(); await S('#in').click(); await S('#res-sum').waitFor();   // (a new phone: no results yet)
+      assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.ui-tabbar')).position), 'fixed', "app core's tab bar styles missing offline");
+      await p.click('#tabbar .ui-tab:has-text("Settings")'); await S('.ui-version').waitFor();
+      await p.waitForFunction(() => /\d{4}-\d{2}-\d{2} \([0-9a-f]+\)/.test(document.querySelector('.ui-screen.is-top .ui-version')?.textContent), null, { timeout: 5000 })
+        .catch(() => { throw new Error('the About group shows no version offline'); });
+      await p.click('#tabbar .ui-tab:has-text("Paper")'); await S('#paper-ready li').first().waitFor(); assert.equal(await S('#paper-ready li').count(), POOL.length, 'the whole paper from the cached bank');
+      assert.deepEqual(failed.filter(u => u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/') || u.startsWith('https://core.anawj.com/')), [], 'files that failed to load offline');
+      assert.deepEqual(errs, [], 'page errors offline');
+    } finally { await octx.close(); server.close(); }
+  }, { own: true });
   assert.deepEqual(errors, [], 'console errors: ' + errors.join(' | '));
   console.log(process.exitCode ? 'babymo e2e: some steps failed' : 'babymo e2e: all steps ok');
 } catch (e) { if (!process.exitCode) { console.error(e); process.exitCode = 1; } } finally { await b.close(); }
