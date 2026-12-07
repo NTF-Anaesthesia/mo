@@ -67,8 +67,15 @@ async function newCtx(email) {
   contexts.push(ctx);
   return ctx;
 }
+// The screen showing. App core's router keeps the screens under the top one in the page (hidden, for an instant Back),
+// so in-screen selectors look only inside the top screen (as in e2e.mjs); the bar, the tab bar, sheets and toasts are
+// once per page.
+const TOP = '.ui-screen.is-top';
+const GLOBAL = /^(dialog|body|html|:is|text=|#(bar|bar-[\w-]+|tabbar|leave|qpill|timer|flag|progress|submit|nav-finish|check-sum|announce)(?![\w-])|\.ui-|\.bm-(dot|navgrid)|\[data-(goto|yes|no)(?![\w-]))/;
+const Q = sel => sel.split(/,(?![^(]*\))/).map(x => x.trim()).map(x => x === 'main' || x === '#app' ? TOP : /^(main|#app) /.test(x) ? TOP + x.slice(x.indexOf(' ')) : GLOBAL.test(x) ? x : `${TOP} ${x}`).join(', ');
 async function newPage(ctx) {
   const p = await ctx.newPage();
+  for (const k of ['click', 'tap', 'dblclick', 'fill', 'getAttribute', 'inputValue', 'textContent', 'locator', 'isVisible', 'waitForSelector']) { const f = p[k].bind(p); p[k] = (sel, ...a) => f(Q(sel), ...a); }
   p.on('pageerror', e => errors.push(e.message));
   p.on('console', m => { if (m.type() === 'error') consoleErrors.add(m.text().slice(0, 160)); });
   p.on('dialog', d => d.accept());
@@ -81,7 +88,7 @@ const step = async (name, fn) => {
   catch (e) { console.error('FAIL', name, '\n', e.message); process.exitCode = 1; if (SHOTS && page) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'mo-cloud-fail-' + name.replace(/\W+/g, '-') + '.png') }).catch(() => {}); } throw e; }
 };
 const text = (p, sel) => p.locator(sel).first().innerText();
-const tab = (p, label) => p.locator('#tabs .app-tab', { hasText: label });
+const tab = (p, label) => p.locator('#tabbar .ui-tab', { hasText: label });
 
 // MO login on a page: name + passphrase
 async function moStart(p, name, pass) {
@@ -111,7 +118,7 @@ async function facultySignIn(p) {
   await p.locator('#in').waitFor(); await p.click('#in');
   await tab(p, 'Results').waitFor();
 }
-const toastText = async (p, re) => p.waitForFunction(r => new RegExp(r).test(document.querySelector('#toast.is-visible')?.textContent || ''), re.source, { timeout: 10000 });
+const toastText = async (p, re) => p.waitForFunction(r => [...document.querySelectorAll('.ui-toast')].some(t => new RegExp(r).test(t.textContent)), re.source, { timeout: 10000 });
 
 try {
   await seed();
@@ -188,7 +195,7 @@ try {
     await facultySignIn(page);
     await page.locator('#byperson').waitFor();
     assert.match(await text(page, '#byperson'), /Dr Test Person/); assert.match(await text(page, '#byperson'), /Best 4\/5/);
-    assert.equal(await page.locator('#tabs .app-tab').count(), 4);
+    assert.equal(await page.locator('#tabbar .ui-tab').count(), 4);
   });
   await step('a person, their attempt, results by question, the paper', async () => {
     await page.click('#byperson .app-row'); await page.locator('#used').waitFor(); assert.match(await text(page, '#used'), /1 of 2/);
@@ -212,8 +219,8 @@ try {
     await page.locator('#mem li', { hasText: 'new.person@example.com' }).first().waitFor();
     assert.deepEqual(await getD('members', 'new.person@example.com'), { id: 'new.person@example.com', role: 'editor', name: 'New Person' });
     await page.locator('#mem li', { hasText: 'new.person@example.com' }).locator('[data-rm]').click();
-    await page.locator('dialog.app-sheet [data-yes]').click();
-    await page.waitForFunction(() => !document.querySelector('#mem')?.textContent.includes('new.person@example.com'));
+    await page.locator('dialog.ui-sheet [data-yes]').click();
+    await page.waitForFunction(() => !document.querySelector('.ui-screen.is-top #mem')?.textContent.includes('new.person@example.com'));
     assert.equal(await getD('members', 'new.person@example.com'), null);
     await page.goto(URL_EMU + '#/faculty/settings'); await page.locator('#sf').waitFor();   // back to the intake's settings for the next MOs
     await page.fill('#s-cohort', 'Oct 2026'); await page.click('.app-seg:has-text("Full review")'); await page.click('#save'); await toastText(page, /Settings saved/);
@@ -241,7 +248,7 @@ try {
     await p.locator('#in').waitFor(); await p.click('#in');
     await p.locator('#out').waitFor();
     assert.match(await text(p, '#app'), /not faculty yet/);
-    assert.equal(await p.locator('#tabs .app-tab').count(), 0);
+    assert.equal(await p.locator('#tabbar').isHidden(), true, 'no faculty tabs');   // (app core's tab bar is drawn once, hidden)
     const r = await p.evaluate(async () => {
       const c = await import('/babymo/js/cloud.js'); const out = {};
       for (const [k, fn] of Object.entries({ a: () => c.listAttempts(), m: () => c.listMembers(), s: () => c.getSettings(), n: () => c.listAttemptCounts() })) { try { await fn(); out[k] = 'allowed'; } catch (e) { out[k] = e.code; } }
@@ -307,7 +314,7 @@ try {
     assert.equal((await call(p2, 'requestAccess', 'Dr Second')).ok, true);
     assert.equal((await call(p2, 'listRequests')).code, 'permission');
     const adminPage = await facultyPage(facCtx, '#/faculty/people'); await adminPage.locator('#reqs').waitFor();
-    await adminPage.click(`[data-dec="${SECOND}"]`); await adminPage.click('dialog.app-sheet [data-yes]'); await adminPage.locator('text=Nobody is waiting').waitFor();
+    await adminPage.click(`[data-dec="${SECOND}"]`); await adminPage.click('dialog.ui-sheet [data-yes]'); await adminPage.locator('text=Nobody is waiting').waitFor();
     assert.equal(await getD('accessRequests', SECOND), null); assert.equal(await getD('members', SECOND), null);
     assert.equal((await call(p2, 'requestAccess', 'Dr Second')).ok, true);
     await adminPage.reload(); await adminPage.locator(`[data-ap="${SECOND}"]`).click(); await adminPage.locator(`[data-member="${SECOND}"]`).waitFor();
@@ -355,7 +362,7 @@ try {
     curPass = 'rotated-again-1';
     await admin(db => setDoc(doc(db, 'config', 'access'), { passphrase: curPass }));   // faculty rotate the passphrase mid-test
     await submitNow(p);
-    await p.waitForFunction(() => /login has expired/.test(document.querySelector('#saved')?.textContent || ''), null, { timeout: 15000 });
+    await p.waitForFunction(() => /login has expired/.test(document.querySelector('.ui-screen.is-top #saved')?.textContent || ''), null, { timeout: 15000 });
     assert.equal((await docs('attempts')).length, before);
     assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('mo-outbox')).length), 1, 'result kept in the outbox');
     // recovery: back to the start, log in again with the new passphrase: the waiting result is sent under the new login
