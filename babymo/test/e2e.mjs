@@ -93,6 +93,8 @@ const backKeepsPlace = async (label, { list, rows, n, opened }) => {
     await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
     assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
     // Back while the screen is still sliding in: the list comes back at its place all the same (app core rc.150)
+    const sliding = await page.evaluate(() => document.getAnimations().some(a => a.playState === 'running'));
+    assert.ok(sliding, `${label}: Back comes while the screen still slides in`);
     if (how === 'browser Back') await page.goBack(); else await page.evaluate(() => document.querySelector('.ui-bar .ui-back').click());   // in place (a click scrolls first)
     await page.locator(list).waitFor(); await page.waitForTimeout(100);
     const now = await page.evaluate(() => window.scrollY);

@@ -54,7 +54,7 @@ router.start();   // after the const: onShow runs during start
 - Sign-in: a route or router `gate(match)` returning false makes `locked(screen, match, ctx)` draw the sign-in in the
   screen; call `router.refresh()` after sign-in. Server-drawn first screen: `adopt: true`.
 - Known gap (the owner knows): a cold path-mode link loses its `#heading` (guides puts it back). Back or Forward
-  pressed mid-slide is fixed since rc.150.
+  pressed mid-slide is fixed since rc.150 (app-ui's router tests cover both; Baby MO's test presses Back mid-slide).
 
 ## Look, Settings, updates
 
