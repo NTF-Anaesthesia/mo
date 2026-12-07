@@ -102,19 +102,21 @@ export function patientSummary() {
   return `<span>${bits.join(' · ')}</span>`;
 }
 
+// a panel per screen, and the screens under the top one stay in the page: classes, and one id per panel for aria-controls
+let panels = 0;
 export function patientPanel() {
-  const p = patient(), w = bodyWeights(p);
+  const p = patient(), w = bodyWeights(p), fid = `patient-form-${++panels}`;
   return `<section class="patient" aria-label="Patient weight for doses">
-  <div class="patient-row"><p class="patient-sum" id="patient-sum" aria-live="polite">${patientSummary()}</p><button type="button" class="app-btn app-btn--secondary app-btn--compact" id="patient-edit" aria-expanded="false" aria-controls="patient-form">${w.tbw == null ? 'Set weight' : 'Change'}</button></div>
-  <form id="patient-form" class="patient-form" hidden novalidate>
+  <div class="patient-row"><p class="patient-sum" aria-live="polite">${patientSummary()}</p><button type="button" class="app-btn app-btn--secondary app-btn--compact patient-edit" aria-expanded="false" aria-controls="${fid}">${w.tbw == null ? 'Set weight' : 'Change'}</button></div>
+  <form id="${fid}" class="patient-form" hidden novalidate>
     <div class="mo-fields three">
-      <label class="app-field"><span class="app-field-label">Weight (kg)</span><input class="app-input" id="p-weight" type="number" inputmode="decimal" min="0.5" max="400" step="0.1" value="${p.weight ?? ''}"></label>
-      <label class="app-field"><span class="app-field-label">Height (cm)</span><input class="app-input" id="p-height" type="number" inputmode="decimal" min="40" max="250" step="1" value="${p.height ?? ''}"></label>
+      <label class="app-field"><span class="app-field-label">Weight (kg)</span><input class="app-input p-weight" type="number" inputmode="decimal" min="0.5" max="400" step="0.1" value="${p.weight ?? ''}"></label>
+      <label class="app-field"><span class="app-field-label">Height (cm)</span><input class="app-input p-height" type="number" inputmode="decimal" min="40" max="250" step="1" value="${p.height ?? ''}"></label>
       <fieldset class="app-segmented"><legend>Sex</legend><label class="app-seg"><input type="radio" name="p-sex" value="m"${p.sex === 'm' ? ' checked' : ''}><span>Male</span></label><label class="app-seg"><input type="radio" name="p-sex" value="f"${p.sex === 'f' ? ' checked' : ''}><span>Female</span></label></fieldset>
     </div>
     <p class="app-muted app-small">Height and sex give ideal, lean and adjusted weight. Kept on this tab only, and cleared after 6 hours.</p>
-    <p class="err" id="p-err" role="alert" hidden></p>
-    <div class="app-btn-row"><button type="submit" class="app-btn app-btn--primary">Use for doses</button><button type="button" class="app-btn app-btn--outline" id="p-clear">Clear</button></div>
+    <p class="err p-err" role="alert" hidden></p>
+    <div class="app-btn-row"><button type="submit" class="app-btn app-btn--primary">Use for doses</button><button type="button" class="app-btn app-btn--outline p-clear">Clear</button></div>
   </form>
   ${w.tbw != null ? weightsLine(w) : ''}
 </section>`;
@@ -128,22 +130,22 @@ export function weightsLine(w) {
 
 /** Wire a patient panel inside root; onChange redraws whatever shows doses. */
 export function wirePatient(root, onChange) {
-  const form = root.querySelector('#patient-form'), edit = root.querySelector('#patient-edit');
+  const form = root.querySelector('.patient-form'), edit = root.querySelector('.patient-edit');
   if (!form) return;
   edit.addEventListener('click', () => {
     form.hidden = !form.hidden; edit.setAttribute('aria-expanded', String(!form.hidden));
-    if (!form.hidden) form.querySelector('#p-weight').focus();
+    if (!form.hidden) form.querySelector('.p-weight').focus();
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const num = id => { const v = form.querySelector(id).value.trim(); return v === '' ? null : Number(v); };
-    const weight = num('#p-weight'), height = num('#p-height'), sex = form.querySelector('input[name=p-sex]:checked')?.value || null;
-    const err = form.querySelector('#p-err');
+    const weight = num('.p-weight'), height = num('.p-height'), sex = form.querySelector('input[name=p-sex]:checked')?.value || null;
+    const err = form.querySelector('.p-err');
     const bad = weight == null || !okNum(weight, 0.5, 400) ? 'Enter a weight between 0.5 and 400 kg.' : height != null && !okNum(height, 40, 250) ? 'Enter a height between 40 and 250 cm, or leave it empty.' : '';
     if (bad) { err.textContent = bad; err.hidden = false; return; }
     err.hidden = true;
     setPatient({ weight, height, sex });
     onChange?.(`Doses worked out for ${fmt(weight)} kg.`);
   });
-  form.querySelector('#p-clear').addEventListener('click', () => { clearPatient(); onChange?.('Weight cleared: doses show per kg.'); });
+  form.querySelector('.p-clear').addEventListener('click', () => { clearPatient(); onChange?.('Weight cleared: doses show per kg.'); });
 }

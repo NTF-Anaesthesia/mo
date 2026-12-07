@@ -3,7 +3,12 @@
    meaning: crisis red, warning amber, monitor colours, syringe label colours. */
 
 body.mo{--mo-callout-line:var(--app-line-strong)}
-.mo .app-main>*:first-child{margin-top:0}
+/* screens (app-ui's router: ui/gestures/screens.css): each screen carries the gutter, so a screen sliding in or out
+   moves with its edges, on the kit's ground */
+.mo .app-main.ui-screens{padding-left:0;padding-right:0}
+.mo .ui-screen{background:var(--app-ground);padding:0 calc(var(--app-gutter) + var(--app-safe-r)) 0 calc(var(--app-gutter) + var(--app-safe-l))}
+.mo .ui-screen>*:first-child{margin-top:0}
+.mo .ui-swipe-shade{background:var(--app-backdrop)}
 .mo p,.mo li{max-width:68ch}
 .mo .app-list li,.mo .app-list>li{max-width:none}
 .v{font-family:var(--app-mono);font-size:max(15px,.92em);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.v.nw{white-space:nowrap}

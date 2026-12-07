@@ -15,7 +15,9 @@ import { TOOLS, TOOL_GROUPS, mountTool } from './tools.js';
 import * as PR from './practice.js';
 import { search } from './search.js';
 import { title, row, section, levelBadge } from './ui.js';
-import { progress, isRead, markRead, setLast, resetAll, getChecks, patientExpired } from './store.js';
+import { progress, isRead, markRead, setLast, resetAll, getChecks, patientExpired, dataVersion } from './store.js';
+// app-ui's router, from the version the page's import map names (core.anawj.com/ui/<version>/ui/router.js)
+import { createRouter, matchRoute } from '@core/ui/router';
 import { plain } from './md.js';
 
 const $ = s => document.querySelector(s);
@@ -38,19 +40,22 @@ const ICON = {
   practice: '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/>',
 };
 const NAV = [['learn', 'Learn'], ['drugs', 'Drugs'], ['tools', 'Tools'], ['crisis', 'Crisis'], ['practice', 'Practice']];
-function renderNav(section) {
-  $('#nav').innerHTML = NAV.map(([k, t]) => `<a class="app-tab" href="#/${k}"${k === section ? ' aria-current="page"' : ''}><span class="app-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg></span><span>${t}</span></a>`).join('');
+// drawn once; the router marks the tab of the screen showing (aria-current) and opens each tab where it was left
+function renderNav() {
+  $('#nav').innerHTML = NAV.map(([k, t]) => `<a class="app-tab" href="#/${k}" data-route-tab="${k}"><span class="app-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg></span><span>${t}</span></a>`).join('');
 }
 
 /** Top bar: a back button naming the screen it returns to (pushed screens), and the title that fades in once the large one scrolls away. */
 function setBar(titleText, back) {
-  $('#bar-lead').innerHTML = back ? `<a class="app-bar-btn app-back" href="${esc(back.href)}">${esc(back.label)}</a>` : '';
+  // Back goes to the screen before (history), else the screen above (a shared link): router.back()
+  $('#bar-lead').innerHTML = back ? `<a class="app-bar-btn app-back" href="#${esc(back.url)}" data-route="off">${esc(back.label)}</a>` : '';
+  $('#bar-lead').querySelector('.app-back')?.addEventListener('click', e => { e.preventDefault(); router.back(); });
   $('#bar-title').textContent = titleText || '';
 }
 let titleWatch = null;
-function watchTitle() {
+function watchTitle(screen) {
   titleWatch?.disconnect();
-  const bar = $('#bar'), h = app.querySelector('.app-large-title');
+  const bar = $('#bar'), h = screen.querySelector('.app-large-title');
   if (!h || !('IntersectionObserver' in window)) { bar.classList.add('mo-instant'); bar.classList.toggle('is-collapsed', !h); void bar.offsetWidth; requestAnimationFrame(() => bar.classList.remove('mo-instant')); return; }
   // set the bar's state for the new screen at once (no fade), so it never flickers on arrival
   bar.classList.add('mo-instant');
@@ -85,7 +90,7 @@ function confirmSheet({ heading, text, action, danger = true }) {
   d.querySelector('[data-close]').addEventListener('click', () => finish());
   d.querySelector('[data-go]').addEventListener('click', () => finish(() => action_()));
   const action_ = () => d.dispatchEvent(new CustomEvent('confirmed'));
-  history.pushState({ sheet: 1 }, '');
+  history.pushState({ ...history.state, sheet: 1 }, '');   // the screen's own entry with a mark: Back over it stays on this screen
   window.addEventListener('popstate', onPop);
   d.showModal();
   return d;
@@ -215,7 +220,7 @@ function about() {
   <p class="app-text">It is a learning aid. It supports, and never replaces, the consultant you work with. In your first month you never start, end or extubate on your own: if you are unsure, ask, and if something is going wrong, call.</p>
   <p class="app-text">Doses are for adults unless a page says otherwise. Check every drug, dose, dilution and route before you give it.</p>
   <h2 class="app-h2">Using it on your phone</h2><p class="app-text">It works without signal once opened. To keep it on your home screen: on Android, open the browser menu and choose <em>Install app</em>; on iPhone, tap Share, then <em>Add to Home Screen</em>.</p>
-  <p id="install" class="app-muted app-small" hidden></p>
+  <p class="app-muted app-small install" hidden></p>
   <h2 class="app-h2">What it keeps</h2><p class="app-text">Your progress (topics read, ticks, flashcards) stays on this phone. The patient weight you enter is kept only in this browser tab, for 6 hours. Nothing is sent anywhere.</p>
   <h2 class="app-h2">Something wrong?</h2><p class="app-text">Tell the consultant who looks after MO teaching, or write to <a href="mailto:contact@anantf.com">contact@anantf.com</a>.</p>
   ${section('Related', row({ href: '../../babymo/', title: 'Baby MO test' }) + row({ href: '../../spinal/', title: 'Spinal anaesthesia' }) + row({ href: '../../airway.html', title: 'Airway' }) + row({ href: '../../regional.html', title: 'Regional anaesthesia' }))}
@@ -239,144 +244,150 @@ function mountEmbeds(root) {
   root.querySelectorAll('.scen-link').forEach(el => { const s = PR.scenarioById[el.dataset.scenario]; el.innerHTML = s ? `<a class="linkcard" href="#/practice/scenario/${esc(s.id)}"><span class="kind">Practise this</span><strong>${esc(s.title)}</strong><span class="app-muted">${esc(s.summary || s.setting)}</span></a>` : ''; });
 }
 
-// ---------------------------------------------------------------- router
-let current = null;
-function parse() {
-  const h = location.hash.replace(/^#\/?/, '');
-  const [path, qs] = h.split('?');
-  const dec = x => { try { return decodeURIComponent(x); } catch { return x; } };
-  return { parts: path.split('/').filter(Boolean).map(dec), q: new URLSearchParams(qs || '') };
-}
-// each screen's scroll position, so going back (browser Back, or the bar's back button to a parent screen) returns to it
-const scrollAt = new Map();
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-// every history entry of ours carries its place (idx), so a route can tell Back/Forward (a traversal) from a new
-// screen: popstate fires on every hash change, link taps too, so it can't
-if (typeof history.state?.idx !== 'number') history.replaceState({ ...(history.state || {}), idx: 0 }, '');
-let lastIdx = history.state.idx;
-function wasTraversal() {
-  const st = history.state;
-  if (typeof st?.idx === 'number') { const t = st.idx !== lastIdx; lastIdx = st.idx; return t; }
-  lastIdx += 1; history.replaceState({ ...(st || {}), idx: lastIdx }, ''); return false;
-}
-const depthOf = hash => hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).length;
-const CAN_TRANSITION = 'startViewTransition' in document && !navigator.webdriver && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function route(keepFocus = false, focusSel = null) {
-  const { parts, q } = parse();
-  let [a, b, c] = parts;
-  if (!a) a = 'learn';
-  let html, ttl = 'MO guide', sect = a, after = null, back = null, session = false;
-  if (a !== 'practice' || b !== 'scenario') PR.leaveScenario();
-  if (a !== 'practice' || b !== 'cards') PR.leaveCards();
-  if (a !== 'practice' || b !== 'drawers') PR.leaveDrawers();
-  const LEARN = { href: '#/learn', label: 'Learn' };
-
-  if (a === 'learn' && !b) { html = learnHome(); ttl = 'Learn'; after = root => paintVersion(root); }
-  else if (a === 'learn' && modById[b] && !c) { html = moduleScreen(modById[b]); ttl = modById[b].title; back = LEARN; }
-  else if (a === 'learn' && modById[b] && c) {
-    const m = modById[b], t = m.topics.find(x => x.id === c);
-    if (t) {
-      html = topicScreen(m, t); ttl = t.title; back = { href: `#/learn/${m.id}`, label: m.title };
-      after = root => {
+// ---------------------------------------------------------------- routes (app-ui's router)
+// Each route draws one screen (a section.ui-screen inside #app). The router keeps Back, Forward, each screen's scroll,
+// the tab bar's places, a shared link's parent trail and the edge swipe; the screens under the top one stay drawn, so
+// Back shows them at once where they were.
+//   title: the screen's name (bar, document title); short: its name on a back button; html: its markup;
+//   after: wires it (root = the screen); session: a practice session (no tab bar; drawn anew whenever it shows again);
+//   last: remembered for "Carry on".
+const LEARN_UP = () => '/learn';
+const ok = (test, o) => p => (test(p) ? o(p) : null);
+const SCREENS = {
+  '/learn': { tab: 'learn', title: () => 'Learn', html: () => learnHome(), after: root => paintVersion(root) },
+  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[p.m], m => ({ title: m.title, html: () => moduleScreen(m) })) },
+  '/learn/:m/:t': {
+    tab: 'learn', parent: p => `/learn/${p.m}`, last: true,
+    ...each(p => modById[p.m]?.topics.find(x => x.id === p.t) && { m: modById[p.m], t: modById[p.m].topics.find(x => x.id === p.t) }, ({ m, t }) => ({
+      title: t.title, html: () => topicScreen(m, t),
+      after: root => {
         wire(root, { quizzes: collectQuizzes(t.blocks), mount: mountEmbeds });
         wirePatient(root, patientChanged);
-        root.querySelector('#markread').addEventListener('click', () => { markRead(topicKey(m.id, t.id), !isRead(topicKey(m.id, t.id))); route(true, '#markread'); });
-      };
-    }
-  }
-  else if (a === 'drugs' && !b) {
-    html = drugsScreen(q.get('q') || ''); ttl = 'Drug doses';
-    after = root => {
+        root.querySelector('#markread').addEventListener('click', () => { markRead(topicKey(m.id, t.id), !isRead(topicKey(m.id, t.id))); redraw('#markread'); });
+      },
+    })),
+  },
+  '/drugs': {
+    tab: 'drugs', title: () => 'Drug doses', short: () => 'Drugs',
+    html: (p, q) => drugsScreen(q.get('q') || ''),
+    after: root => {
       wirePatient(root, patientChanged);
       const inp = root.querySelector('#drug-q');
       inp.addEventListener('input', () => {
-        history.replaceState(history.state, '', inp.value ? `#/drugs?q=${encodeURIComponent(inp.value)}` : '#/drugs');
+        router.setUrl(inp.value ? `/drugs?q=${encodeURIComponent(inp.value)}` : '/drugs');
         const tmp = document.createElement('div'); tmp.innerHTML = drugsScreen(inp.value);
         root.querySelector('#drug-list').replaceWith(tmp.querySelector('#drug-list'));
         const n = root.querySelectorAll('#drug-list .dtable > li').length;
         root.querySelector('#drug-count').textContent = n ? `${n} drug${n === 1 ? '' : 's'}` : 'No drug matches';
       });
-    };
-  }
-  else if (a === 'drugs' && drugById[b]) { html = drugScreen(drugById[b]); ttl = drugById[b].name; back = { href: '#/drugs', label: 'Drugs' }; after = root => wirePatient(root, patientChanged); }
-  else if (a === 'tools' && !b) { html = toolsScreen(); ttl = 'Calculators'; }
-  else if (a === 'tools' && hasTool(b)) { html = toolScreen(b); ttl = TOOLS[b].title; back = { href: '#/tools', label: 'Tools' }; after = mountEmbeds; }
-  else if (a === 'crisis' && !b) { html = crisisList(); ttl = 'Crisis cards'; }
-  else if (a === 'crisis' && crisisById[b]) { html = crisisScreen(crisisById[b]); ttl = crisisById[b].title; back = { href: '#/crisis', label: 'Crisis' }; }
-  else if (a === 'practice' && !b) { html = PR.practiceHub(); ttl = 'Practice'; }
-  else if (a === 'practice' && b === 'scenario') { html = PR.scenarioScreen(c); ttl = PR.scenarioById[c]?.title || 'Scenario'; back = { href: '#/practice', label: 'Practice' }; session = true; after = root => PR.wireScenario(root, c, redraw); }
-  else if (a === 'practice' && b === 'cards' && c) { html = PR.cardsScreen(c); ttl = 'Flashcards'; back = { href: '#/practice', label: 'Practice' }; session = true; after = root => PR.wireCards(root, redraw); }
-  else if (a === 'practice' && b === 'quiz') { html = PR.quizScreen(c); ttl = 'Check yourself'; back = { href: '#/practice', label: 'Practice' }; after = root => PR.wireQuizScreen(root, c); }
-  else if (a === 'practice' && b === 'drawers') { html = PR.drawersScreen(); ttl = 'Find it in the trolley'; back = { href: '#/practice', label: 'Practice' }; session = true; after = root => PR.wireDrawers(root, redraw); }
-  else if (a === 'progress') {
-    html = progressScreen(); ttl = 'Progress'; sect = 'learn'; back = LEARN;
-    after = root => root.querySelector('#reset').addEventListener('click', () => {
+    },
+  },
+  '/drugs/:id': { tab: 'drugs', parent: () => '/drugs', last: true, ...each(p => drugById[p.id], d => ({ title: d.name, html: () => drugScreen(d), after: root => wirePatient(root, patientChanged) })) },
+  '/tools': { tab: 'tools', title: () => 'Calculators', short: () => 'Tools', html: () => toolsScreen() },
+  '/tools/:id': { tab: 'tools', parent: () => '/tools', last: true, ...each(p => hasTool(p.id) && p.id, id => ({ title: TOOLS[id].title, html: () => toolScreen(id), after: mountEmbeds })) },
+  '/crisis': { tab: 'crisis', title: () => 'Crisis cards', short: () => 'Crisis', html: () => crisisList() },
+  '/crisis/:id': { tab: 'crisis', parent: () => '/crisis', last: true, ...each(p => crisisById[p.id], c => ({ title: c.title, html: () => crisisScreen(c) })) },
+  '/practice': { tab: 'practice', title: () => 'Practice', html: () => PR.practiceHub() },
+  '/practice/scenario/:id': { parent: () => '/practice', session: true, title: p => PR.scenarioById[p.id]?.title || 'Scenario', html: p => PR.scenarioScreen(p.id), after: (root, p) => PR.wireScenario(root, p.id, (k, sel) => redraw(sel || 'h1')) },
+  '/practice/cards/:id': { parent: () => '/practice', session: true, title: () => 'Flashcards', html: p => PR.cardsScreen(p.id), after: root => PR.wireCards(root, (k, sel) => redraw(sel || 'h1')) },
+  '/practice/quiz/:id': { tab: 'practice', parent: () => '/practice', title: () => 'Check yourself', html: p => PR.quizScreen(p.id), after: (root, p) => PR.wireQuizScreen(root, p.id) },
+  '/practice/drawers': { parent: () => '/practice', session: true, title: () => 'Find it in the trolley', html: () => PR.drawersScreen(), after: root => PR.wireDrawers(root, (k, sel) => redraw(sel || 'h1')) },
+  '/progress': {
+    tab: 'learn', parent: LEARN_UP, title: () => 'Progress', html: () => progressScreen(),
+    after: root => root.querySelector('#reset').addEventListener('click', () => {
       confirmSheet({ heading: 'Clear your progress?', text: 'This removes topics read, ticks, answers and flashcard boxes from this phone. It cannot be undone.', action: 'Clear progress' })
-        .addEventListener('confirmed', () => { resetAll(); safeRoute(true); toast('Progress cleared'); });
-    });
-  }
-  else if (a === 'search') {
-    html = searchScreen(q.get('q') || ''); ttl = 'Search'; sect = ''; back = { href: '#/learn', label: 'Back' };
-    after = root => {
+        .addEventListener('confirmed', () => { resetAll(); redraw(); toast('Progress cleared'); });
+    }),
+  },
+  '/search': {
+    parent: LEARN_UP, title: () => 'Search', html: (p, q) => searchScreen(q.get('q') || ''),
+    after: root => {
       const inp = root.querySelector('#sq');
-      let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(history.state, '', `#/search?q=${encodeURIComponent(inp.value)}`); const tmp = document.createElement('div'); tmp.innerHTML = searchScreen(inp.value); root.querySelector('#sres').innerHTML = tmp.querySelector('#sres').innerHTML; }, 150); });
+      let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { router.setUrl(`/search?q=${encodeURIComponent(inp.value)}`); const tmp = document.createElement('div'); tmp.innerHTML = searchScreen(inp.value); root.querySelector('#sres').innerHTML = tmp.querySelector('#sres').innerHTML; }, 150); });
       root.querySelector('#sform').addEventListener('submit', e => e.preventDefault());
-      if (!keepFocus) inp.focus();
-    };
-  }
-  else if (a === 'about') { html = about(); ttl = 'About'; sect = 'learn'; back = LEARN; after = root => { paintVersion(root); }; }
-
-  const found = html != null;
-  if (!found) { html = notFound(); ttl = 'Not found'; after = null; back = LEARN; sect = ''; }
-  const same = current === location.hash;
-  const hash = location.hash;
-  const y = window.scrollY;
-  const dir = !current || same ? null : depthOf(hash) > depthOf(current) ? 'push' : depthOf(hash) < depthOf(current) ? 'pop' : 'tab';
-  // the home screen answers to '', '#/' and '#/learn': one place to remember
-  const spot = h => h.replace(/^#\/?/, '') || 'learn';
-  if (current !== null && !same) scrollAt.set(spot(current), y);
-  const traversal = wasTraversal();
-  const restoreY = !same && (traversal || dir === 'pop') ? scrollAt.get(spot(hash)) : undefined;
-  current = hash;
-
-  const commit = () => {
-    app.innerHTML = html;
-    renderNav(sect);
-    setBar(ttl, back);
-    // no tab bar inside a practice session: its back button is the way out
-    $('#tabbar').hidden = session;
-    document.body.classList.toggle('app-has-tabbar', !session);
-    document.title = `${ttl} · MO guide · NTF Anaesthesia`;
-    if (after) after(app);
-    paintInstall();
-    const h1 = app.querySelector('h1');
-    h1?.setAttribute('tabindex', '-1');
-    if (keepFocus) {
-      if (same && !focusSel) window.scrollTo(0, y);
-      const f = (focusSel && app.querySelector(focusSel)) || (!same || focusSel ? h1 : null);
-      if (f) { if (!f.hasAttribute('tabindex') && f.tabIndex < 0) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
-    } else {
-      window.scrollTo(0, restoreY || 0);
-      if (a !== 'search') h1?.focus({ preventScroll: true });
-    }
-    watchTitle();   // after the scroll has settled, so the bar starts in the right state
-    if (found && ((a === 'learn' && c) || (['drugs', 'crisis', 'tools'].includes(a) && b))) setLast(location.hash, ttl);
-  };
-  // screens slide in and out (View Transitions); with no support, in automation or with reduced motion they just swap
-  if (CAN_TRANSITION && dir && !keepFocus) { document.documentElement.dataset.nav = dir; document.startViewTransition(commit); }
-  else commit();
+    },
+  },
+  '/about': { tab: 'learn', parent: LEARN_UP, title: () => 'About', html: () => about(), after: root => paintVersion(root) },
+  // anything else: Not found (an address with no screen; '#/' and no address at all go to Learn)
+  '/:x': { parent: LEARN_UP, ...notFoundScreen() },
+  '/:x/*rest': { parent: LEARN_UP, ...notFoundScreen() },
+};
+/** A route whose id must name something (a module, a drug): `find` gives it, `make` the screen; an unknown id is Not found. */
+function each(find, make) {
+  const of = p => { const x = find(p); return x ? make(x) : null; };
+  return { title: p => of(p)?.title ?? 'Not found', html: p => of(p)?.html() ?? notFound(), after: (root, p) => of(p)?.after?.(root, p), found: p => !!find(p) };
 }
-function safeRoute(keepFocus, focusSel) {
-  try { route(keepFocus, focusSel); }
-  catch (e) { console.error(e); app.innerHTML = notFound(); renderNav(''); setBar('Not found', { href: '#/learn', label: 'Learn' }); }
+function notFoundScreen() { return { title: () => 'Not found', html: () => notFound(), found: () => false }; }
+
+// the screen's own render: its markup, then its wiring, stamped with the data it was drawn from. A screen drawn to go
+// back to a kept place (a reload, Back or Forward to a screen no longer drawn) returns a promise that ends once it has
+// been laid out and the kit's fonts it asked for have loaded, so the router sets the scroll on text of its final size
+// (set at once, a font arriving after moved the place a few lines).
+function render(screen, m, { how }) {
+  const r = m.route;
+  if (r.session) leaveSessions(r.path);
+  screen.innerHTML = r.html(m.params, m.query);
+  r.after?.(screen, m.params);
+  screen.dataset.v = stampOf(r);
+  screen.querySelector('h1')?.setAttribute('tabindex', '-1');
+  paintInstall(screen);
+  if (how === 'start' || how === 'back' || how === 'forward') return laidOut();
 }
-// practice screens redraw in place and move focus to what changed (feedback, the next question)
-function redraw(keepFocus, focusSel) { safeRoute(true, focusSel || 'h1'); }
+const laidOut = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+  .then(() => Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]));
+// what a screen shows that can change while it sits under another: progress and the patient (every screen), and the
+// "Carry on" place on Learn
+const stampOf = r => `${dataVersion()}${r.path === '/learn' ? `|${progress().last?.route ?? ''}` : ''}`;
+// a practice session keeps its place only while it shows: leaving it ends it, as before
+function leaveSessions(keep = '') {
+  if (keep !== '/practice/scenario/:id') PR.leaveScenario();
+  if (keep !== '/practice/cards/:id') PR.leaveCards();
+  if (keep !== '/practice/drawers') PR.leaveDrawers();
+}
+
+const routes = Object.entries(SCREENS).map(([path, r]) => ({ path, ...r }));
+const tabbar = $('#tabbar');
+renderNav();
+// '#/' and no address at all are Learn (the tab bar's address for it)
+if (!location.hash || location.hash === '#/') history.replaceState(history.state, '', '#/learn');
+const router = createRouter({ host: app, routes, render, fallback: '/learn', tabs: tabbar, onShow });   // started at the end
+
+/** After every change of screen: bar, tab bar, title, focus, "Carry on"; a screen drawn before progress changed is drawn again. */
+function onShow(screen, m, how) {
+  const r = m.route;
+  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== stampOf(r))) { router.refresh(); }
+  if (!r.session) leaveSessions();
+  const title = r.title(m.params);
+  const up = router.backTarget();
+  // a tab's first screen has no back button; any other names the screen Back goes to
+  setBar(title, r.parent && up ? { url: up, label: shortOf(up) } : null);
+  tabbar.hidden = !!r.session;
+  document.body.classList.toggle('app-has-tabbar', !r.session);
+  document.title = `${title} · MO guide · NTF Anaesthesia`;
+  if (r.path === '/search' && how === 'push') screen.querySelector('#sq')?.focus();
+  watchTitle(screen);
+  if (r.last && r.found?.(m.params)) setLast('#' + m.url, title);
+  applyUpdate();
+}
+/** The name a back button gives the screen at `url`. */
+function shortOf(url) {
+  const m = matchRoute(routes, url);
+  if (!m) return 'Back';
+  return (m.route.short ?? m.route.title)(m.params);
+}
+
+/** Draws the screen showing again in place (an answer, a weight, a tick) and moves focus to what changed. */
+function redraw(focusSel) {
+  router.refresh();
+  const screen = router.current()?.screen; if (!screen) return;
+  watchTitle(screen);
+  const f = focusSel && screen.querySelector(focusSel);
+  if (f) { if (!f.hasAttribute('tabindex') && f.tabIndex < 0) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
+}
 
 /** The patient's weight was set or cleared: redraw the doses, keep focus on the panel and say what happened. */
 function patientChanged(msg) {
-  safeRoute(true, '#patient-edit');
+  redraw('.patient-edit');
   announce(msg);
 }
 function announce(msg) {
@@ -384,11 +395,10 @@ function announce(msg) {
   el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 50);
 }
 
-// only routes (#/…) change the screen; '#app' and other in-page anchors (the skip link) do not
-window.addEventListener('hashchange', () => { if (!location.hash || location.hash.startsWith('#/')) safeRoute(); });
+const topScreen = () => router.current()?.screen ?? app;
 // a weight older than 6 hours is dropped when the app comes back to the front
-document.addEventListener('visibilitychange', () => { if (!document.hidden && patientExpired()) safeRoute(true); });
-$('.app-skip')?.addEventListener('click', e => { e.preventDefault(); (app.querySelector('h1') || app).focus(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && patientExpired()) redraw(); });
+$('.app-skip')?.addEventListener('click', e => { e.preventDefault(); (topScreen().querySelector('h1') || app).focus(); });
 // iOS only shows :active styles once a touch listener exists
 document.addEventListener('touchstart', () => {}, { passive: true });
 
@@ -400,7 +410,8 @@ function safeToReload() {
   // anything typed, ticked or chosen on this screen (search boxes keep their text in the address, so they don't count)
   const changed = el => el.type === 'checkbox' || el.type === 'radio' ? el.checked !== el.defaultChecked
     : el.tagName === 'SELECT' ? [...el.options].some(o => o.selected !== o.defaultSelected) : el.value !== el.defaultValue;
-  if ([...document.querySelectorAll('main input:not([type=search]), main textarea, main select')].some(changed)) return false;
+  // (the screen showing only: the screens under it are left as they were by the person moving on)
+  if ([...topScreen().querySelectorAll('input:not([type=search]), textarea, select')].some(changed)) return false;
   if (/^#\/practice\/(scenario|cards|drawers)/.test(location.hash)) return false;
   if (/^#\/crisis\//.test(location.hash)) return false;
   return true;
@@ -422,23 +433,22 @@ async function setupPwa() {
     if (!hadController) { hadController = true; return; }
     updateReady = true; applyUpdate();
   });
-  window.addEventListener('hashchange', applyUpdate);
 }
 
 // App version and "Get the latest version" (foot of the start page and About). Clears only this app's offline copy
 // (its worker and mo- caches), never progress, and only after checking there is a signal.
-const APPVER = '<section class="app-section appver"><ul class="app-list"><li id="appver" hidden><div class="app-row"><span class="app-row-body"><span class="app-row-title app-small app-muted" id="appver-text"></span></span></div></li><li><button type="button" class="app-row app-row--action" id="getlatest"><span class="app-row-body"><span class="app-row-title">Not updating? Get the latest version</span></span></button></li></ul><p class="app-section-footer" id="appver-msg" role="status"></p></section>';
+const APPVER = '<section class="app-section appver"><ul class="app-list"><li class="appver-line" hidden><div class="app-row"><span class="app-row-body"><span class="app-row-title app-small app-muted appver-text"></span></span></div></li><li><button type="button" class="app-row app-row--action getlatest"><span class="app-row-body"><span class="app-row-title">Not updating? Get the latest version</span></span></button></li></ul><p class="app-section-footer appver-msg" role="status"></p></section>';
 async function paintVersion(root = app) {
-  const el = root.querySelector('#appver'), btn = root.querySelector('#getlatest'); if (!el) return;
+  const el = root.querySelector('.appver-line'), btn = root.querySelector('.getlatest'); if (!el) return;
   btn.addEventListener('click', getLatest);
   try {
     const k = (await caches.keys()).find(k => k.startsWith('mo-')); if (!k) return;
     const v = k.slice(3), m = v.match(/^(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
-    root.querySelector('#appver-text').textContent = 'App version ' + (m ? `${m[1]} (${m[2]})` : v); el.hidden = false;
+    root.querySelector('.appver-text').textContent = 'App version ' + (m ? `${m[1]} (${m[2]})` : v); el.hidden = false;
   } catch { /* no caches: no line */ }
 }
-async function getLatest() {
-  const btn = $('#getlatest'), msg = $('#appver-msg');
+async function getLatest(e) {
+  const btn = e.currentTarget, msg = btn.closest('.appver').querySelector('.appver-msg');
   btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); msg.textContent = '';
   try {
     const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
@@ -454,17 +464,17 @@ async function getLatest() {
 }
 
 let installEvent = null;
-window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEvent = ev; paintInstall(); });
-window.addEventListener('appinstalled', () => { installEvent = null; paintInstall(); });
-function paintInstall() {
-  const el = $('#install'); if (!el) return;
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEvent = ev; paintInstall(topScreen()); });
+window.addEventListener('appinstalled', () => { installEvent = null; paintInstall(topScreen()); });
+function paintInstall(root) {
+  const el = root.querySelector('.install'); if (!el) return;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (standalone) { el.hidden = true; return; }
-  if (installEvent) { el.hidden = false; el.innerHTML = '<button type="button" class="app-btn app-btn--secondary app-btn--compact" id="doinstall">Install this guide on your phone</button>'; $('#doinstall').addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; paintInstall(); }); }
+  if (installEvent) { el.hidden = false; el.innerHTML = '<button type="button" class="app-btn app-btn--secondary app-btn--compact" id="doinstall">Install this guide on your phone</button>'; el.querySelector('#doinstall').addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; paintInstall(root); }); }
   else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { el.hidden = false; el.textContent = 'To keep this on your phone: tap Share, then Add to Home Screen.'; }
   else el.hidden = true;
 }
 
-safeRoute();
+router.start();   // last: the first screen's render and onShow use everything above
 setupPwa();
 document.body.dataset.ready = 'true';

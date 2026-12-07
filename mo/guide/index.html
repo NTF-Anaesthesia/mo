@@ -18,7 +18,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://design.anantf.com/v1/tokens.css">
 <link rel="stylesheet" href="https://design.anantf.com/v1/app.css">
+<link rel="stylesheet" href="https://core.anawj.com/ui/1.0.0-rc.149/ui/gestures/screens.css">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "@core/ui/router": "https://core.anawj.com/ui/1.0.0-rc.149/ui/router.js" } }</script>
 </head>
 <body class="app-body app-has-tabbar mo">
 <a class="app-skip" href="#app">Skip to content</a>
@@ -29,7 +31,7 @@
     <div class="app-bar-trail"><a class="app-bar-btn" href="#/search" aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></div>
   </div>
 </header>
-<main class="app-main" id="app" tabindex="-1"><p class="app-muted">Loading…</p></main>
+<main class="app-main ui-screens" id="app" tabindex="-1"></main>
 <p id="announce" class="app-sr" role="status" aria-live="polite"></p>
 <noscript><p class="app-main">This guide needs JavaScript.</p></noscript>
 <nav class="app-tabbar" id="tabbar" aria-label="MO guide"><div class="app-tabbar-inner" id="nav"></div></nav>

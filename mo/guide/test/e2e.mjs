@@ -5,8 +5,9 @@ const { chromium } = await import(process.env.PLAYWRIGHT_PATH || '/opt/node22/li
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../../../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../../../', import.meta.url));
 const AXE = process.env.AXE_PATH || path.join(root, 'babymo/test/vendor/axe.min.js');
 const BASE = 'https://anantf.com/mo/guide/';
 const SHOTS = process.env.SHOTS;
@@ -20,22 +21,33 @@ const { DECKS } = await import('../js/data/cards.js');
 const { TOOLS } = await import('../js/tools.js');
 
 const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromium') && !fs.statSync('/opt/pw-browsers/chromium').isDirectory() ? '/opt/pw-browsers/chromium' : null);
-const b = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
-await ctx.route(/^https:\/\/(www\.)?anantf\.com\//, async route => {
+// no browser swipe-to-go-back: the edge swipe test must see the app's own
+const b = await chromium.launch({ ...(exe ? { executablePath: exe } : {}), args: ['--no-sandbox', '--overscroll-history-navigation=0'] });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', reducedMotion: 'reduce' });
+const serve = async route => {
   const u = new URL(route.request().url());
   let rel = decodeURIComponent(u.pathname).replace(/^\//, '');
   if (rel.endsWith('/') || rel === '') rel += 'index.html';
   const f = path.join(root, rel);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: 'not found' });
   await route.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
-});
-const page = await ctx.newPage();
+};
+await ctx.route(/^https:\/\/(www\.)?anantf\.com\//, serve);
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;   // ONLY=<regex> runs the matching steps alone
 const errors = [];
-page.on('pageerror', e => errors.push(e.message));
-page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-page.on('dialog', d => d.accept());
-page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+let page;
+// A new tab. Chromium ignores history writes past about 200 in 10 seconds (a guard against a page flooding it), and
+// the steps that open every screen make that many, so the Back and Forward steps each start in a tab of their own.
+async function freshPage() {
+  await page?.close();
+  page = await ctx.newPage();
+  page.setDefaultTimeout(10_000);   // a stuck step fails in seconds, not 30
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('dialog', d => d.accept());
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+}
+await freshPage();
 
 const shot = async name => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `mo-${name}.png`), fullPage: true }); } };
 const axe = async label => {
@@ -47,9 +59,17 @@ const axe = async label => {
   const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));
 };
-const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); await shot('fail-' + name.replace(/\W+/g, '-')); process.exitCode = 1; } };
+const step = async (name, fn) => { if (ONLY && !ONLY.test(name)) return; try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); await shot('fail-' + name.replace(/\W+/g, '-')); process.exitCode = 1; } };
 const go = async hash => { await page.goto(BASE + hash); await page.waitForSelector('body[data-ready]'); await page.waitForTimeout(50); };
-const text = sel => page.locator(sel).first().innerText();
+// The screen showing. App-ui's router keeps the screens under the top one in the page (hidden, for an instant Back), so
+// every in-screen selector looks only inside the top screen (#app itself on a page without the router).
+const TOP = ':is(.ui-screen.is-top, #app:not(.ui-screens))';
+const S = (sel, o) => page.locator(sel === 'main' ? TOP : `${TOP} ${sel}`, o);
+const text = sel => S(sel).first().innerText();
+const y = () => page.evaluate(() => window.scrollY);
+// the bar's back button, pressed where it is (Playwright's click scrolls a target into view first)
+const barBack = () => page.evaluate(() => document.querySelector('.app-back').click());
+const settle = () => page.waitForTimeout(120);
 // nothing sticks out sideways at phone width
 const noSideScroll = async label => {
   const w = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
@@ -79,23 +99,24 @@ try {
 
   await step('learn: modules and every topic renders', async () => {
     await go('#/learn'); await axe('learn'); await shot('learn');
-    assert.equal(await page.locator('a.app-row[href^="#/learn/"]').count(), MODULES.length);
+    assert.equal(await S('a.app-row[href^="#/learn/"]').count(), MODULES.length);
     for (const m of MODULES) {
       await go(`#/learn/${m.id}`);
-      assert.equal(await page.locator(`a.app-row[href^="#/learn/${m.id}/"]`).count(), m.topics.length, m.id);
+      assert.equal(await S(`a.app-row[href^="#/learn/${m.id}/"]`).count(), m.topics.length, m.id);
       for (const t of m.topics) {
         await go(`#/learn/${m.id}/${t.id}`);
         assert.equal(await text('h1'), t.title, `${m.id}/${t.id} title`);
-        assert.ok(await page.locator('.keypts li').count() > 0, `${m.id}/${t.id} key points`);
+        assert.ok(await S('.keypts li').count() > 0, `${m.id}/${t.id} key points`);
         await noSideScroll(`${m.id}/${t.id}`);
       }
     }
   });
 
   await step('going back returns to where the list was scrolled', async () => {
+    await freshPage();
     const m = [...MODULES].sort((x, y) => y.topics.length - x.topics.length)[0];
     await go(`#/learn/${m.id}`);
-    const row = page.locator(`a.app-row[href^="#/learn/${m.id}/"]`).last();
+    const row = S(`a.app-row[href^="#/learn/${m.id}/"]`).last();
     await row.scrollIntoViewIfNeeded();
     const y = await page.evaluate(() => window.scrollY);
     assert.ok(y > 100, `module list too short to scroll (${y})`);
@@ -109,8 +130,9 @@ try {
   });
 
   await step('back to the home screen opened with no address keeps its place', async () => {
+    await freshPage();
     await go('');
-    const row = page.locator('a.app-row[href^="#/learn/"]').last();
+    const row = S('a.app-row[href^="#/learn/"]').last();
     await row.scrollIntoViewIfNeeded();
     const y = await page.evaluate(() => window.scrollY);
     assert.ok(y > 100, `home too short to scroll (${y})`);
@@ -123,27 +145,128 @@ try {
   });
 
   await step('a screen opened again by a tap starts at the top', async () => {
+    await freshPage();
     const m = MODULES[0], t = m.topics[0];
     await go(`#/learn/${m.id}`);
-    await page.click(`a.app-row[href="#/learn/${m.id}/${t.id}"]`); await page.waitForTimeout(80);
+    await S(`a.app-row[href="#/learn/${m.id}/${t.id}"]`).first().click(); await page.waitForTimeout(80);
     await page.evaluate(() => window.scrollTo(0, 400)); await page.waitForTimeout(50);
     assert.ok(await page.evaluate(() => window.scrollY) > 100, 'topic too short to scroll');
     await page.evaluate(() => document.querySelector('.app-back').click());   // in place: Playwright's click scrolls it into view first await page.waitForTimeout(80);
-    await page.click(`a.app-row[href="#/learn/${m.id}/${t.id}"]`); await page.waitForTimeout(80);
+    await S(`a.app-row[href="#/learn/${m.id}/${t.id}"]`).first().click(); await page.waitForTimeout(80);
     assert.equal(await page.evaluate(() => window.scrollY), 0, 'opened forward again, so at the top');
+  });
+
+  // Back, Forward, tabs, reload and the edge swipe (app-ui's router, from 7 Dec 2026). Every one of these failed on the
+  // guide's own router first. Bar buttons are pressed in place (barBack): Playwright's click scrolls first.
+  const longest = [...MODULES].sort((x, z) => z.topics.length - x.topics.length)[0];
+  const openLastTopic = async () => {
+    await go(`#/learn/${longest.id}`);
+    const row = S(`a.app-row[href^="#/learn/${longest.id}/"]`).last();
+    await row.scrollIntoViewIfNeeded();
+    const y1 = await y();
+    assert.ok(y1 > 100, `module list too short to scroll (${y1})`);
+    await row.click(); await settle();
+    return y1;
+  };
+
+  await step('Back and Forward return to each screen at its place, across a reload too', async () => {
+    await freshPage();
+    const y1 = await openLastTopic();
+    await page.evaluate(() => window.scrollTo(0, 500)); await page.waitForTimeout(300);
+    const y2 = await y();
+    assert.ok(y2 > 100, 'topic too short to scroll');
+    await page.goBack(); await settle();
+    assert.equal(await y(), y1, 'Back: the list where it was');
+    await page.reload(); await page.waitForSelector('body[data-ready]'); await settle();
+    assert.equal(await y(), y1, 'reloaded: the list where it was');
+    await page.goForward(); await settle();
+    assert.equal(await text('h1'), longest.topics.at(-1).title, 'Forward: the topic again');
+    assert.equal(await y(), y2, 'Forward: the topic where it was');
+  });
+
+  await step('a tab opens where it was left, and tapped again goes to the top', async () => {
+    await freshPage();
+    await go('#/drugs');
+    await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(250);
+    const y1 = await y();
+    assert.ok(y1 > 500, `drug list too short (${y1})`);
+    await page.click('.app-tab[href="#/learn"]'); await settle();
+    assert.equal(await text('h1'), 'Learn');
+    await page.click('.app-tab[href="#/drugs"]'); await settle();
+    assert.equal(await text('h1'), 'Drug doses');
+    assert.equal(await y(), y1, 'the Drugs tab where it was left');
+    await page.click('.app-tab[href="#/drugs"]'); await settle();
+    assert.equal(await y(), 0, 'tapped again: the top');
+  });
+
+  await step('a shared deep link: Back walks up the guide instead of leaving it', async () => {
+    await freshPage();
+    const t = longest.topics.at(-1);
+    await page.goto('about:blank');
+    await page.goto(`${BASE}#/learn/${longest.id}/${t.id}`); await page.waitForSelector('body[data-ready]'); await settle();
+    assert.equal(await text('h1'), t.title, 'opened at the topic');
+    await page.goBack(); await settle();
+    assert.equal(new URL(page.url()).hash, `#/learn/${longest.id}`, 'Back: the module');
+    assert.equal(await text('h1'), longest.title);
+    await page.goBack(); await settle();
+    assert.equal(await text('h1'), 'Learn', 'Back again: Learn');
+  });
+
+  await step('a reload keeps the place; Back after it shows the topic read, at the list\'s place', async () => {
+    await freshPage();
+    const y1 = await openLastTopic();
+    const t = longest.topics.at(-1);
+    if (await S('#markread').getAttribute('aria-pressed') === 'true') await S('#markread').click();
+    await S('#markread').click();
+    await page.evaluate(() => window.scrollTo(0, 450)); await page.waitForTimeout(300);
+    const y2 = await y();
+    await page.reload(); await page.waitForSelector('body[data-ready]'); await settle();
+    assert.equal(await text('h1'), t.title);
+    assert.equal(await y(), y2, 'reloaded where it was');
+    await page.goBack(); await settle();
+    assert.equal(await text('h1'), longest.title);
+    assert.equal(await y(), y1, 'Back after the reload: the list where it was');
+    assert.match(await S(`a.app-row[href="#/learn/${longest.id}/${t.id}"]`).innerText(), /read/, 'the row says read');
+    await page.evaluate(() => localStorage.clear());   // the steps below start with no progress
+  });
+
+  await step('the edge swipe goes back to the list at its place', async () => {
+    const tctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    await tctx.route(/^https:\/\/(www\.)?anantf\.com\//, serve);
+    // the iPhone home-screen app's rule, on any phone (set as soon as <html> exists, before the router starts)
+    await tctx.addInitScript(() => new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-edge-back', 'always'); o.disconnect(); } }).observe(document, { childList: true }));
+    const p = await tctx.newPage();
+    p.setDefaultTimeout(10_000);
+    try {
+      await p.goto(`${BASE}#/learn/${longest.id}`); await p.waitForSelector('body[data-ready]');
+      const row = p.locator(`${TOP} a.app-row[href^="#/learn/${longest.id}/"]`).last();
+      await row.scrollIntoViewIfNeeded();
+      const y1 = await p.evaluate(() => window.scrollY);
+      await row.click(); await p.waitForTimeout(150);
+      assert.match(new URL(p.url()).hash, new RegExp(`^#/learn/${longest.id}/`));
+      const cdp = await tctx.newCDPSession(p);
+      const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+      await touch('touchStart', 4);
+      for (let x = 14; x <= 334; x += 20) { await touch('touchMove', x); await p.waitForTimeout(16); }
+      const moved = await p.evaluate(() => getComputedStyle(document.querySelector('.ui-screen.is-top') || document.body).transform);
+      assert.notEqual(moved, 'none', 'the screen follows the finger');
+      await touch('touchEnd', 334); await p.waitForTimeout(700);
+      assert.equal(new URL(p.url()).hash, `#/learn/${longest.id}`, 'swiped back to the module');
+      assert.equal(await p.evaluate(() => window.scrollY), y1, 'the list where it was');
+    } finally { await tctx.close(); }
   });
 
   const first = MODULES[0], t0 = first.topics[0];
   await step('topic: axe, mark as read, pager', async () => {
     await go(`#/learn/${first.id}/${t0.id}`);
     await shot('topic'); await axe('topic');
-    await page.click('#markread');
-    assert.equal(await page.getAttribute('#markread', 'aria-pressed'), 'true');
+    await S('#markread').first().click();
+    assert.equal(await S('#markread').first().getAttribute('aria-pressed'), 'true');
     await go('');
     assert.match(await text('main'), new RegExp(`1 of \\d+ topics read`));
     if (first.topics.length > 1 || MODULES.length > 1) {
       await go(`#/learn/${first.id}/${t0.id}`);
-      await page.click('.pager a[rel=next]'); await page.waitForTimeout(80);
+      await S('.pager a[rel=next]').first().click(); await page.waitForTimeout(80);
       assert.notEqual(await text('h1'), t0.title);
     }
   });
@@ -153,9 +276,9 @@ try {
     if (!hit) return;
     await go(`#/learn/${hit.m.id}/${hit.t.id}`);
     // tap the row near its corner, clear of any link in the item's text
-    await page.locator(`fieldset[data-check="${hit.b.id}"] label.app-row`).first().click({ position: { x: 8, y: 8 } });
+    await S(`fieldset[data-check="${hit.b.id}"] label.app-row`).first().click({ position: { x: 8, y: 8 } });
     await go(`#/learn/${hit.m.id}/${hit.t.id}`);
-    assert.equal(await page.locator(`fieldset[data-check="${hit.b.id}"] input`).first().isChecked(), true);
+    assert.equal(await S(`fieldset[data-check="${hit.b.id}"] input`).first().isChecked(), true);
     assert.match(await text(`fieldset[data-check="${hit.b.id}"] .check-count`), /^1 of/);
   });
 
@@ -163,7 +286,7 @@ try {
     const hit = MODULES.flatMap(m => m.topics.map(t => ({ m, t, b: t.blocks.find(x => x.t === 'quiz') }))).find(x => x.b);
     if (!hit) return;
     await go(`#/learn/${hit.m.id}/${hit.t.id}`);
-    const f = page.locator(`form.qitem[data-quizid="${hit.b.id}"]`).first();
+    const f = S(`form.qitem[data-quizid="${hit.b.id}"]`).first();
     await f.locator('button[type=submit]').click();
     assert.match(await f.locator('.qfb').innerText(), /Choose an answer/);
     const q = hit.b.items[0], ans = Array.isArray(q.answer) ? q.answer : [q.answer];
@@ -175,10 +298,10 @@ try {
 
   await step('drugs: weight works out doses and volumes', async () => {
     await go('#/drugs'); await axe('drugs, no weight');
-    await page.click('#patient-edit'); await page.fill('#p-weight', '70'); await page.fill('#p-height', '175');
-    await page.locator('.app-seg', { hasText: /^Male$/ }).click();
-    await page.click('#patient-form button[type=submit]');
-    assert.match(await text('#patient-sum'), /70 kg/);
+    await S('.patient-edit').first().click(); await S('.p-weight').first().fill('70'); await S('.p-height').first().fill('175');
+    await S('.app-seg', { hasText: /^Male$/ }).click();
+    await S('.patient-form button[type=submit]').first().click();
+    assert.match(await text('.patient-sum'), /70 kg/);
     await go('#/drugs/propofol');
     const t = await text('.drugcard');
     assert.match(t, /70–140 mg/); assert.match(t, /7–14 mL/);
@@ -186,17 +309,17 @@ try {
     assert.ok(await page.locator('.app-bar.is-collapsed').count() === 0, 'bar collapsed at the top of the page');
     await shot('drug'); await axe('drug card');
     // a short adult: ideal-weight doses use her ideal weight, not her total weight
-    await page.click('#patient-edit'); await page.fill('#p-weight', '90'); await page.fill('#p-height', '148');
-    await page.locator('.app-seg', { hasText: /^Female$/ }).click(); await page.click('#patient-form button[type=submit]');
-    assert.equal(await page.evaluate(() => document.activeElement?.id), 'patient-edit', 'focus stays on the panel');
+    await S('.patient-edit').first().click(); await S('.p-weight').first().fill('90'); await S('.p-height').first().fill('148');
+    await S('.app-seg', { hasText: /^Female$/ }).click(); await S('.patient-form button[type=submit]').first().click();
+    assert.ok(await page.evaluate(() => document.activeElement?.classList.contains('patient-edit')), 'focus stays on the panel');
     await page.waitForFunction(() => /90 kg/.test(document.querySelector('#announce')?.textContent || ''));
     assert.match(await text('.patient'), /Ideal 41\.5 kg/);
-    await page.click('#patient-edit'); await page.click('#p-clear');
-    await page.click('#patient-edit'); await page.fill('#p-weight', '70'); await page.fill('#p-height', '175');
-    await page.locator('.app-seg', { hasText: /^Male$/ }).click(); await page.click('#patient-form button[type=submit]');
+    await S('.patient-edit').first().click(); await S('.p-clear').first().click();
+    await S('.patient-edit').first().click(); await S('.p-weight').first().fill('70'); await S('.p-height').first().fill('175');
+    await S('.app-seg', { hasText: /^Male$/ }).click(); await S('.patient-form button[type=submit]').first().click();
     await go('#/drugs');
-    await page.fill('#drug-q', 'propo');
-    assert.equal(await page.locator('#drug-list .dtable > li').count(), DRUGS.filter(d => /propo/i.test(d.name + (d.aka || []).join(' '))).length || 1);
+    await S('#drug-q').first().fill('propo');
+    assert.equal(await S('#drug-list .dtable > li').count(), DRUGS.filter(d => /propo/i.test(d.name + (d.aka || []).join(' '))).length || 1);
     await shot('drugs'); await noSideScroll('drugs');
   });
 
@@ -206,26 +329,26 @@ try {
 
   await step('calculators: every tool draws; fluids and LA maximum work', async () => {
     await go('#/tools'); await axe('tools');
-    for (const id of Object.keys(TOOLS)) { await go(`#/tools/${id}`); assert.ok(await page.locator('form.tool').count(), id); assert.doesNotMatch(await text('main'), /NaN|undefined|Infinity/, id); await noSideScroll(id); }
+    for (const id of Object.keys(TOOLS)) { await go(`#/tools/${id}`); assert.ok(await S('form.tool').count(), id); assert.doesNotMatch(await text('main'), /NaN|undefined|Infinity/, id); await noSideScroll(id); }
     await go('#/tools/fluids');
-    await page.fill('form.tool input[type=number] >> nth=0', '70');
+    await S('form.tool input[type=number] >> nth=0').first().fill('70');
     assert.match(await text('.tool-out'), /110 mL\/h/);
     await axe('fluids');
     await go('#/tools/la-max');
-    await page.fill('form.tool input[type=number] >> nth=0', '60'); await page.fill('form.tool input[type=number] >> nth=1', '');
-    await page.selectOption('form.tool select >> nth=0', 'bupivacaine');
-    await page.selectOption('form.tool select >> nth=1', '0.5');
+    await S('form.tool input[type=number] >> nth=0').first().fill('60'); await S('form.tool input[type=number] >> nth=1').first().fill('');
+    await S('form.tool select >> nth=0').first().selectOption('bupivacaine');
+    await S('form.tool select >> nth=1').first().selectOption('0.5');
     assert.match(await text('.tool-out'), /120 mg/); assert.match(await text('.tool-out'), /24 mL/);
     await shot('la-max'); await axe('la-max');
     await go('#/tools/rsi');
-    await page.fill('form.tool input[type=number] >> nth=0', '70');
+    await S('form.tool input[type=number] >> nth=0').first().fill('70');
     assert.match(await text('.tool-out'), /Propofol/);
-    await page.selectOption('form.tool select', 'ketamine');
+    await S('form.tool select').first().selectOption('ketamine');
     assert.match(await text('.tool-out'), /Ketamine/);
     await go('#/practice/scenario/first-induction');
     assert.equal(await page.locator('.app-tabbar').isVisible(), false, 'tab bar hidden in a practice session');
     await go('#/tools/stopbang');
-    for (const i of [0, 1, 2]) await page.locator('form.tool label.app-row').nth(i).click();
+    for (const i of [0, 1, 2]) await S('form.tool label.app-row').nth(i).click();
     assert.match(await text('.tool-out'), /3 of 8/);
     await go('#/tools/aldrete'); await axe('aldrete');
     await noClip('.app-row-title');
@@ -233,7 +356,7 @@ try {
 
   await step('crisis cards', async () => {
     await go('#/crisis'); await axe('crisis list');
-    assert.equal(await page.locator('a.app-row[href^="#/crisis/"]').count(), CRISES.length);
+    assert.equal(await S('a.app-row[href^="#/crisis/"]').count(), CRISES.length);
     for (const c of CRISES) { await go(`#/crisis/${c.id}`); assert.equal(await text('h1'), c.title); assert.match(await text('.callfirst'), /Call for help/); await noSideScroll(c.id); }
     if (CRISES[0]) { await go(`#/crisis/${CRISES[0].id}`); await shot('crisis'); await axe('crisis card'); }
   });
@@ -242,10 +365,10 @@ try {
     for (const s of SCENARIOS) {
       await go(`#/practice/scenario/${s.id}`);
       for (let n = 0; n < 40; n++) {
-        if (await page.locator('#scen-again').count()) break;
-        if (await page.locator('#scen-next').count()) { await page.click('#scen-next'); continue; }
+        if (await S('#scen-again').count()) break;
+        if (await S('#scen-next').count()) { await S('#scen-next').first().click(); continue; }
         const node = await page.evaluate(() => null);
-        const choices = page.locator('.scen .app-choice');
+        const choices = S('.scen .app-choice');
         const texts = (await choices.allInnerTexts()).map(t => t.replace(/^[A-H]\s*/, '').trim());
         // find the current node by its choices and pick the first good one
         const cur = Object.values(s.nodes).find(x => x.choices && x.choices.length === texts.length && x.choices.every((c, i) => texts[i].trim().length && c.text.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim() === texts[i].trim()));
@@ -253,7 +376,7 @@ try {
         await choices.nth(cur.choices.findIndex(c => c.good === true)).click();
         void node;
       }
-      assert.ok(await page.locator('#scen-again').count(), `${s.id}: did not reach an end`);
+      assert.ok(await S('#scen-again').count(), `${s.id}: did not reach an end`);
     }
     if (SCENARIOS[0]) { await go(`#/practice/scenario/${SCENARIOS[0].id}`); await shot('scenario'); await axe('scenario'); }
   });
@@ -261,17 +384,17 @@ try {
   await step('flashcards: show, grade, finish', async () => {
     const d = DECKS[0]; if (!d) return;
     await go(`#/practice/cards/${d.id}`); await axe('cards');
-    await page.click('#card-show'); await page.click('#card-yes');
+    await S('#card-show').first().click(); await S('#card-yes').first().click();
     assert.match(await text('main'), /Card 2 of|Done: you knew/);
     await shot('cards');
   });
 
   await step('practice hub, drawer game, progress, search, about', async () => {
     await go('#/practice'); await axe('practice'); await shot('practice');
-    await go('#/practice/drawers'); await page.locator('.app-choices .app-choice').first().click(); assert.match(await text('main'), /2 of 8/); await axe('drawers');
+    await go('#/practice/drawers'); await S('.app-choices .app-choice').first().click(); assert.match(await text('main'), /2 of 8/); await axe('drawers');
     await go('#/progress'); await axe('progress'); await shot('progress');
-    await go('#/search?q=propofol'); assert.ok(await page.locator('#sres .app-row').count() > 0); await axe('search');
-    await page.fill('#sq', 'epinephrine'); await page.waitForTimeout(300);
+    await go('#/search?q=propofol'); assert.ok(await S('#sres .app-row').count() > 0); await axe('search');
+    await S('#sq').first().fill('epinephrine'); await page.waitForTimeout(300);
     if (DRUGS.some(d => d.id === 'adrenaline')) assert.match(await text('#sres'), /Adrenaline/);
     await go('#/about'); await axe('about'); assert.match(await text('main'), /Get the latest version/);
     await go('#/nowhere'); assert.match(await text('h1'), /Not found/);
@@ -281,11 +404,11 @@ try {
     const p2 = await ctx.newPage();
     await p2.clock.install({ time: new Date('2026-10-15T20:00:00') });
     await p2.goto(BASE + '#/drugs/propofol'); await p2.waitForSelector('body[data-ready]');
-    await p2.click('#patient-edit'); await p2.fill('#p-weight', '120'); await p2.click('#patient-form button[type=submit]');
-    assert.match(await p2.locator('#patient-sum').innerText(), /120 kg/);
+    await p2.locator(`${TOP} .patient-edit`).click(); await p2.locator(`${TOP} .p-weight`).fill('120'); await p2.locator(`${TOP} .patient-form button[type=submit]`).click();
+    assert.match(await p2.locator(`${TOP} .patient-sum`).innerText(), /120 kg/);
     await p2.clock.fastForward('06:01:00');
     await p2.evaluate(() => { location.hash = '#/drugs'; }); await p2.waitForTimeout(100);
-    assert.match(await p2.locator('#patient-sum').innerText(), /No weight set/);
+    assert.match(await p2.locator(`${TOP} .patient-sum`).innerText(), /No weight set/);
     await p2.close();
   });
 
