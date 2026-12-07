@@ -2,9 +2,11 @@
 // axe accessibility check on every screen (and a desktop pass at the end).
 // Run from the repo root (files are served from this checkout by route; no server):
 //   node babymo/test/e2e.mjs            SHOTS=<dir> also saves phone screenshots of every main screen
+//   COLOR_SCHEME=dark runs it with the phone set to dark
 const { chromium } = await import(process.env.PLAYWRIGHT_PATH || '/opt/node22/lib/node_modules/playwright/index.mjs');
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { resolvePaper } from '../../qbank/js/bank.js';
 
@@ -23,7 +25,8 @@ const answerFor = stem => { const q = POOL.find(x => x.stem.replace(/\s+/g, ' ')
 
 const exe = process.env.CHROMIUM_PATH || (fs.existsSync('/opt/pw-browsers/chromium') && !fs.statSync('/opt/pw-browsers/chromium').isDirectory() ? '/opt/pw-browsers/chromium' : null);
 const b = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : {});
-const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', acceptDownloads: true });
+// COLOR_SCHEME=dark: the same run with the phone set to dark (the app stays in its light look)
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', acceptDownloads: true, colorScheme: process.env.COLOR_SCHEME || 'light' });
 ctx._serve = async route => {
   const u = new URL(route.request().url());
   let rel = decodeURIComponent(u.pathname).replace(/^\//, '');
@@ -34,12 +37,24 @@ ctx._serve = async route => {
 };
 await ctx.route(/^https:\/\/(www\.)?anantf\.com\//, ctx._serve);
 await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-let page = await ctx.newPage();
 const errors = [];
 const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); };
-watch(page);
+// The screen showing. App core's router keeps the screens under the top one in the page (hidden, for an instant Back),
+// so every in-screen selector looks only inside the top screen; the bar (the test's session buttons), the tab bar,
+// sheets and toasts are once per page. patch() makes a page's selector methods do that ('#app' and 'main' are the top
+// screen).
+const TOP = '.ui-screen.is-top';
+const GLOBAL = /^(dialog|body|html|:is|text=|#(bar|bar-[\w-]+|tabbar|leave|qpill|timer|flag|progress|submit|nav-finish|check-sum|announce)(?![\w-])|\.ui-|\.bm-(dot|navgrid)|\[data-(goto|yes|no)(?![\w-]))/;
+const Q = sel => sel.split(/,(?![^(]*\))/).map(x => x.trim()).map(x => x === 'main' || x === '#app' ? TOP : /^(main|#app) /.test(x) ? TOP + x.slice(x.indexOf(' ')) : GLOBAL.test(x) ? x : `${TOP} ${x}`).join(', ');
+function patch(p) {
+  watch(p);
+  p.setDefaultTimeout(10_000);   // a stuck step fails in seconds, not 30
+  for (const k of ['click', 'tap', 'dblclick', 'fill', 'getAttribute', 'inputValue', 'textContent', 'locator', 'isVisible', 'waitForSelector']) { const f = p[k].bind(p); p[k] = (sel, ...a) => f(Q(sel), ...a); }
+  return p;
+}
+let page = patch(await ctx.newPage());
 
-const shot = async name => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.evaluate(() => document.querySelector('#toast')?.classList.remove('is-visible')); await page.waitForTimeout(300); await page.screenshot({ path: path.join(SHOTS, `${name}.png`) }); } };
+const shot = async name => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.evaluate(() => document.querySelector('.ui-toasts')?.replaceChildren()); await page.waitForTimeout(300); await page.screenshot({ path: path.join(SHOTS, `${name}.png`) }); } };
 const axe = async label => {
   if (!fs.existsSync(AXE)) return;
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ path: AXE });
@@ -48,7 +63,8 @@ const axe = async label => {
   const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
   assert.equal(bad.length, 0, `axe (${label}): ` + bad.map(v => v.id + ' ' + v.nodes[0]?.target + ' ' + v.nodes[0]?.failureSummary?.slice(0, 160)).join('; '));
 };
-const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); if (SHOTS) await shot('fail-' + name.replace(/\W+/g, '-')).catch(() => {}); process.exitCode = 1; throw e; } };
+// { own: true }: the step runs in a page of its own, so a failure is reported and the next step still runs
+const step = async (name, fn, { own = false } = {}) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.error('FAIL', name, '\n', e.message); if (SHOTS) await shot('fail-' + name.replace(/\W+/g, '-')).catch(() => {}); process.exitCode = 1; if (!own) throw e; } };
 // every visible direct child of the matching element sits on one line (same vertical centre, give or take): rows of buttons must not wrap on a phone
 const oneRow = async sel => {
   const found = await page.locator(sel).count(); assert.ok(found > 0, 'nothing matches ' + sel);
@@ -57,7 +73,12 @@ const oneRow = async sel => {
 };
 const noSideScroll = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#app').scrollWidth <= document.querySelector('#app').clientWidth + 1), true, 'the page scrolls sideways');
 const text = sel => page.locator(sel).first().innerText();
-const sheetGone = () => page.locator('dialog.app-sheet').waitFor({ state: 'detached' });
+// the test's session bar: Leave, the question pill, the timer and the flag sit on one line
+const sessionOneRow = async () => {
+  const m = await page.evaluate(() => ['#leave', '#qpill', '#timer', '#flag'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top + r.height / 2; }));
+  assert.ok(Math.max(...m) - Math.min(...m) <= 12, 'the session bar wraps onto a second line: ' + m.join(', '));
+};
+const sheetGone = () => page.locator('dialog.ui-sheet').waitFor({ state: 'detached' });
 const stem = async () => (await text('#stem')).trim();
 const startAs = async (name, pass) => { await page.goto(BASE + '?demo'); await page.locator('#f-name').waitFor(); await page.fill('#f-name', name); await page.fill('#f-pass', pass); await page.click('#start-go'); };
 // Back returns to the list where they left it: scroll a list, open a row (it opens at the top), go back by the browser
@@ -65,13 +86,16 @@ const startAs = async (name, pass) => { await page.goto(BASE + '?demo'); await p
 const backKeepsPlace = async (label, { list, rows, n, opened }) => {
   for (const how of ['browser Back', 'the back button']) {
     await page.waitForTimeout(400);   // the screen's slide-in has ended
-    await page.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [rows, n]);
+    await page.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [Q(rows), n]);
     await page.waitForTimeout(100);
     const y = await page.evaluate(() => window.scrollY);
     assert.ok(y > 200, `${label}: the list is long enough to scroll (${y})`);
     await page.locator(rows).nth(n).click(); await page.locator(opened).waitFor();
     assert.ok(await page.evaluate(() => window.scrollY) < 5, `${label}: an opened screen starts at the top`);
-    if (how === 'browser Back') await page.goBack(); else await page.click('.app-bar .app-back');
+    // Back once the slide-in has ended: app core rc.149 brings the list back short of its place when Back comes in the
+    // middle of the push (the screen under is still lifted out of the page when the scroll is set; app core's to fix)
+    await page.waitForTimeout(500);
+    if (how === 'browser Back') await page.goBack(); else await page.evaluate(() => document.querySelector('.ui-bar .ui-back').click());   // in place (a click scrolls first)
     await page.locator(list).waitFor(); await page.waitForTimeout(100);
     const now = await page.evaluate(() => window.scrollY);
     assert.ok(Math.abs(now - y) <= 2, `${label}, by ${how}: back at ${y}, not ${now}`);
@@ -83,7 +107,7 @@ try {
   // ================= an MO sits the test =================
   await step('start page; a wrong passphrase is refused', async () => {
     await page.goto(BASE + '?demo'); await page.locator('#f-name').waitFor();
-    assert.match(await text('h1'), /Baby MO test/); assert.equal(await page.locator('#tabs').isHidden(), true);
+    assert.match(await text('h1'), /Baby MO test/); assert.equal(await page.locator('#tabbar').isHidden(), true);
     await shot('01-start'); await axe('start'); await noSideScroll();
     await page.fill('#f-name', 'Dr Test Person'); await page.fill('#f-pass', 'nope'); await page.click('#start-go');
     await page.locator('#start-err:not([hidden])').waitFor(); assert.match(await text('#start-err'), /passphrase is not right/);
@@ -99,13 +123,13 @@ try {
     await page.click('#go'); await page.locator('#stem').waitFor();
     assert.equal(await text('#qpill'), `Q 1/${N}`);
     assert.equal(await page.getAttribute('#prev', 'aria-disabled'), 'true');
-    assert.equal(await page.locator('#tabs').isHidden(), true, 'no tab bar during a test');
+    assert.equal(await page.locator('#tabbar').isHidden(), true, 'no tab bar during a test');
     const n0 = await page.locator('.app-choice').count(); assert.ok(n0 >= 2 && n0 <= 6);
     assert.equal(await page.getByRole('button', { name: /^A, \S/ }).count(), 1, 'accessible name is "A, <choice>"');
     await page.locator('.app-choice').nth(0).click();
     assert.equal(await page.getAttribute('.app-choice >> nth=0', 'aria-pressed'), 'true');
     await page.click('#flag'); assert.equal(await page.getAttribute('#flag', 'aria-pressed'), 'true');
-    await shot('03-question'); await axe('question'); await oneRow('#sbar-row'); await oneRow('.app-toolbar-inner'); await noSideScroll();
+    await shot('03-question'); await axe('question'); await sessionOneRow(); await oneRow('.app-toolbar-inner'); await noSideScroll();
     const s1 = await stem();
     await page.reload(); await page.locator('#stem').waitFor();       // reload mid-test: same place, answer kept, clock still running
     assert.equal(await stem(), s1); assert.equal(await page.locator('.app-choice[aria-pressed=true]').count(), 1);
@@ -130,8 +154,8 @@ try {
   await step('leaving keeps the answers; the start page offers Resume', async () => {
     await page.goBack(); await page.waitForTimeout(300); await page.locator('#stem').waitFor();
     assert.match(page.url(), /#\/test$/, 'the back button does not leave a test by accident');
-    await page.click('#leave'); await page.locator('dialog.app-sheet [data-no]').waitFor(); await page.click('dialog.app-sheet [data-no]'); await sheetGone();
-    await page.click('#leave'); await page.click('dialog.app-sheet [data-yes]');
+    await page.click('#leave'); await page.locator('dialog.ui-sheet [data-no]').waitFor(); await page.click('dialog.ui-sheet [data-no]'); await sheetGone();
+    await page.click('#leave'); await page.click('dialog.ui-sheet [data-yes]');
     await page.locator('#resume').waitFor(); assert.match(await text('#resume'), /Question 1 of/);
     await shot('06-resume'); await axe('resume');
     await page.click('#resume-go'); await page.locator('#stem').waitFor();
@@ -185,8 +209,8 @@ try {
     await page.goto(BASE + '?demo#/faculty'); await page.locator('#in').waitFor();
     await shot('09-faculty-signin'); await axe('faculty gate');
     await page.click('#in'); await page.locator('#byperson').waitFor();
-    assert.equal(await page.locator('#tabs .app-tab').count(), 4); await oneRow('#tabs');
-    assert.equal(await page.getAttribute('#tabs .app-tab >> nth=0', 'aria-current'), 'page');
+    assert.equal(await page.locator('#tabbar .ui-tab').count(), 4); await oneRow('#tabbar');
+    assert.equal(await page.getAttribute('#tabbar .ui-tab >> nth=0', 'aria-current'), 'page');
     assert.equal(await page.locator('#byperson li').count(), 2); assert.match(await text('#byperson'), /Dr Test Person/); assert.match(await text('#byperson'), /Slow Person/);
     assert.match(await text('#res-sum'), /2 sittings · 1 passed/);
     await shot('10-results-person'); await axe('results by person'); await oneRow('.app-segmented'); await noSideScroll();
@@ -211,14 +235,14 @@ try {
     await page.click('#byperson .app-row:has-text("Slow Person")'); await page.locator('#used').waitFor();
     assert.match(await text('#used'), /1 of 2/); assert.match(await text('#app'), new RegExp(`Missed in the latest sitting \\(${N}\\)`, 'i'));
     await shot('14-person'); await axe('person');
-    await page.click('#grant'); await page.click('dialog.app-sheet [data-yes]');
+    await page.click('#grant'); await page.click('dialog.ui-sheet [data-yes]');
     await page.locator('#used:has-text("0 of 2")').waitFor();
-    await page.locator('#toast.is-visible .app-toast-action').click(); await page.locator('#used:has-text("1 of 2")').waitFor();
+    await page.locator('.ui-toast .ui-toast-action').click(); await page.locator('#used:has-text("1 of 2")').waitFor();
     await page.click('#app .app-list a.app-row >> nth=0'); await page.locator('#att-items').waitFor(); assert.equal(await page.locator('#att-items li').count(), N);
     await axe('attempt');
   });
   await step('Paper: read-only, ready and draft questions, Must and Hard badges, Suggest a change', async () => {
-    await page.click('#tabs .app-tab:has-text("Paper")'); await page.locator('#paper-ready').waitFor();
+    await page.click('#tabbar .ui-tab:has-text("Paper")'); await page.locator('#paper-ready').waitFor();
     assert.equal(await page.locator('#paper-ready li').count(), POOL.length);
     assert.equal(await page.locator('#paper-drafts li').count(), ALL.length - POOL.length);
     assert.equal(await page.locator('#paper-ready .bm-must').count(), POOL.filter(q => q.must).length);
@@ -236,24 +260,37 @@ try {
     await backKeepsPlace('paper', { list: '#paper-ready', rows: '#paper-ready a.app-row', n: Math.min(15, POOL.length - 1), opened: '#suggest' });
   });
   await step('Settings: steppers, review mode, unsaved-changes guard, save', async () => {
-    await page.click('#tabs .app-tab:has-text("Settings")'); await page.locator('#sf').waitFor();
+    await page.click('#tabbar .ui-tab:has-text("Settings")'); await page.locator('#sf').waitFor();
     assert.equal(await text('#s-count'), String(PAPER.count)); assert.equal(await text('#s-pm'), String(PAPER.passMark)); assert.equal(await text('#s-min'), String(PAPER.minutes));
     await shot('17-settings'); await axe('settings'); await oneRow('.app-segmented'); await oneRow('.bm-stepper'); await oneRow('.bm-stepper-row'); await noSideScroll();
+    // app core's About group at the end: the version, Check for updates, Not updating?, the About sheet; no Install row
+    await page.locator('.ui-version').waitFor();
+    const words = await text('main');
+    for (const w of ['Version', 'Check for updates', 'Not updating?', 'Get latest', 'About this app']) assert.ok(words.includes(w), `Settings lack "${w}"`);
+    assert.ok(!words.includes('Install this app'), 'no install row in Settings');
+    assert.equal(await page.locator('#getlatest').count(), 0, "the old version rows are gone (app core's About group instead)");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await shot('17b-settings-about'); await axe('settings, About'); await noSideScroll();
+    await page.evaluate(() => document.querySelector('.ui-screen.is-top .ui-about-open').click());   // in place (a click scrolls first)
+    await page.locator('dialog.ui-about-sheet[open]').waitFor(); assert.match(await text('dialog.ui-about-sheet'), /Baby MO test/);
+    await shot('17c-about-sheet'); await axe('About sheet');
+    await page.click('dialog.ui-about-sheet .about-close'); await page.locator('dialog.ui-about-sheet').waitFor({ state: 'detached' });
+    assert.match(page.url(), /#\/faculty\/settings$/, 'still on Settings');
+    await page.evaluate(() => scrollTo(0, 0));
     for (let i = 0; i < PAPER.count - 3; i++) await page.click('.bm-stepper:has(#s-count) [data-step="-1"]');
     assert.equal(await text('#s-count'), '3');
     await page.click('.bm-stepper:has(#s-min) [data-step="1"]'); assert.equal(await text('#s-min'), '25');
     await page.click('.app-seg:has-text("Right or wrong")');
     await page.fill('#s-cohort', 'Oct 2026'); await page.fill('#s-pass', 'newpass');
-    await page.click('#tabs .app-tab:has-text("People")'); await page.locator('dialog.app-sheet [data-no]').waitFor();
-    assert.match(await text('dialog.app-sheet'), /Leave without saving/);
-    await page.click('dialog.app-sheet [data-no]'); await sheetGone();
+    await page.click('#tabbar .ui-tab:has-text("People")'); await page.locator('dialog.ui-sheet [data-no]').waitFor();
+    assert.match(await text('dialog.ui-sheet'), /Leave without saving/);
+    await page.click('dialog.ui-sheet [data-no]'); await sheetGone();
     assert.equal(await page.inputValue('#s-cohort'), 'Oct 2026', 'typed text kept'); assert.match(page.url(), /settings/);
     await page.fill('#s-pass', 'ab'); await page.click('#save'); await page.locator('#serr:not([hidden])').waitFor();
-    await page.fill('#s-pass', 'newpass'); await page.click('#save'); await page.locator('#toast.is-visible:has-text("Settings saved")').waitFor();
+    await page.fill('#s-pass', 'newpass'); await page.click('#save'); await page.locator('.ui-toast:has-text("Settings saved")').waitFor();
     await page.locator('#sf').waitFor(); assert.equal(await text('#s-count'), '3'); assert.equal(await page.inputValue('#s-cohort'), 'Oct 2026');
     await page.click('#d-count'); assert.equal(await text('#s-count'), String(PAPER.count)); await page.click('.bm-stepper:has(#s-count) [data-step="-1"]');
     for (let i = 0; i < PAPER.count - 4; i++) await page.click('.bm-stepper:has(#s-count) [data-step="-1"]');
-    await page.click('#save'); await page.locator('#toast.is-visible:has-text("Settings saved")').waitFor();
+    await page.click('#save'); await page.locator('.ui-toast:has-text("Settings saved")').waitFor();
     const st = await page.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).settings);
     assert.equal(st.count, 3); assert.equal(st.minutes, 25); assert.equal(st.review, 'marks'); assert.equal(st.cohort, 'Oct 2026');
   });
@@ -264,17 +301,17 @@ try {
       localStorage.setItem('mo-local-v2', JSON.stringify(d));
     });
     await page.goto(BASE + '?demo#/faculty/people'); await page.locator('#reqs').waitFor();
-    assert.equal(await page.locator('#reqs li').count(), 2); await page.locator('.app-tab-badge:has-text("2")').waitFor();
-    await shot('18-people'); await axe('people'); await oneRow('#reqs .app-btn-row'); await oneRow('#tabs');
+    assert.equal(await page.locator('#reqs li').count(), 2); await page.locator('#tabbar .app-tab-badge:has-text("2")').waitFor();
+    await shot('18-people'); await axe('people'); await oneRow('#reqs .app-btn-row'); await oneRow('#tabbar');
     await page.click('[data-ap="dr.new@example.com"]');
     await page.locator('#mem li:has-text("dr.new@example.com")').waitFor(); assert.equal(await page.locator('#reqs li').count(), 1);
-    await page.click('[data-dec="dr.no@example.com"]'); await page.click('dialog.app-sheet [data-yes]');
-    await page.locator('text=Nobody is waiting').waitFor(); assert.equal(await page.locator('.app-tab-badge').count(), 0);
-    await page.click('[data-member="dr.new@example.com"] .app-seg:has-text("Admin")'); await page.locator('#toast.is-visible:has-text("Now an admin")').waitFor();
+    await page.click('[data-dec="dr.no@example.com"]'); await page.click('dialog.ui-sheet [data-yes]');
+    await page.locator('text=Nobody is waiting').waitFor(); assert.equal(await page.locator('#tabbar .app-tab-badge').count(), 0);
+    await page.click('[data-member="dr.new@example.com"] .app-seg:has-text("Admin")'); await page.locator('.ui-toast:has-text("Now an admin")').waitFor();
     await oneRow('#mem .app-segmented');
     await page.fill('#m-email', 'dr.lee@example.com'); await page.fill('#m-name', 'Dr Lee'); await page.click('#mf button[type=submit]');
     await page.locator('#mem li:has-text("dr.lee@example.com")').waitFor();
-    await page.click('[data-rm="dr.lee@example.com"]'); await page.click('dialog.app-sheet [data-yes]');
+    await page.click('[data-rm="dr.lee@example.com"]'); await page.click('dialog.ui-sheet [data-yes]');
     await page.locator('#mem li:has-text("dr.lee@example.com")').waitFor({ state: 'detached' });
   });
   await step('the new settings apply: 3 questions, 25 minutes, right-or-wrong review, cohort recorded', async () => {
@@ -300,7 +337,7 @@ try {
   await step('Needs help, then faculty give another attempt', async () => {
     await page.goto(BASE + '?demo#/faculty/results'); await page.locator('#needshelp').waitFor();
     assert.match(await text('#needshelp'), /Retry Person/);
-    await page.click('#needshelp .app-row'); await page.locator('#grant').waitFor(); await page.click('#grant'); await page.click('dialog.app-sheet [data-yes]');
+    await page.click('#needshelp .app-row'); await page.locator('#grant').waitFor(); await page.click('#grant'); await page.click('dialog.ui-sheet [data-yes]');
     await page.locator('#used:has-text("1 of 2")').waitFor();
     await startAs('Retry Person', 'newpass'); await page.locator('#go').waitFor(); assert.match(await text('#ready-sum'), /attempt 2 of 2/);
     await page.click('#cancel'); await page.locator('#f-name').waitFor();
@@ -311,10 +348,27 @@ try {
     await page.reload(); await page.locator('#f-name').waitFor();
     await page.waitForFunction(b => JSON.parse(localStorage.getItem('mo-local-v2')).attempts.length === b + 1 && !JSON.parse(localStorage.getItem('mo-outbox') || '[]').length, before, { timeout: 10000 });
   });
+  // App core keeps the screens under the one showing, so a tab opened again draws a second Settings with the same ids:
+  // Save must send the values on the screen showing, not an older kept screen's form.
+  await step('Settings opened a second time saves what it shows, not the older kept screen', async () => {
+    await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#sf').waitFor();
+    await page.click('#tabbar .ui-tab:has-text("People")'); await page.locator('#reqs, #mem').first().waitFor();
+    await page.click('#tabbar .ui-tab:has-text("Settings")'); await page.locator('#sf').waitFor();
+    assert.ok(await page.evaluate(() => document.querySelectorAll('form#sf').length) >= 2, 'the older Settings screen is still kept (the case under test)');
+    const was = await page.inputValue('#s-cohort');
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).settings.cohort);
+    for (const c of ['Second screen', was]) {
+      await page.fill('#s-cohort', c); await page.evaluate(() => document.querySelector('.ui-screen.is-top #save').click());   // in place (a click scrolls first)
+      await page.locator('.ui-toast:has-text("Settings saved")').last().waitFor();
+      await page.waitForFunction(c => JSON.parse(localStorage.getItem('mo-local-v2')).settings.cohort === c, c, { timeout: 3000 }).catch(() => {});
+      assert.equal(await saved(), c, 'Save sent the values on the screen showing');
+      await page.evaluate(() => document.querySelector('.ui-toasts')?.replaceChildren());
+    }
+  });
   await step('sign out from Settings returns to the faculty sign-in', async () => {
     await page.goto(BASE + '?demo#/faculty/settings'); await page.locator('#signout').waitFor();
     assert.match(await text('#app'), /demo@example.com/);
-    await page.click('#signout'); await page.locator('#in').waitFor(); assert.equal(await page.locator('#tabs').isHidden(), true);
+    await page.click('#signout'); await page.locator('#in').waitFor(); assert.equal(await page.locator('#tabbar').isHidden(), true);
   });
   await step('a save that ends after they moved to another tab never paints the old screen over it (Approve, Give another attempt, Settings Save)', async () => {
     // its own browser: the demo store waits localStorage T_SLOW_<call> ms in a call, so the save ends after the tab tap
@@ -330,10 +384,10 @@ try {
       await r.fulfill({ status: 200, contentType: 'text/javascript', body: src });
     });
     await sctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    const p = await sctx.newPage(); watch(p);
+    const p = patch(await sctx.newPage());
     const on = async (h1, hash, tab) => {
       await p.waitForTimeout(1500);   // the slow save has ended
-      const s = await p.evaluate(() => ({ h1: document.querySelector('#app h1')?.textContent, hash: location.hash, tab: document.querySelector('#tabs [aria-current]')?.textContent }));
+      const s = await p.evaluate(() => ({ h1: document.querySelector('.ui-screen.is-top h1')?.textContent, hash: location.hash, tab: document.querySelector('#tabbar [aria-current]')?.textContent }));
       assert.match(s.h1, h1, JSON.stringify(s)); assert.equal(s.hash, hash); assert.match(s.tab, tab);
     };
     try {
@@ -348,16 +402,16 @@ try {
         localStorage.setItem('T_SLOW_approveRequest', '800'); localStorage.setItem('T_SLOW_grantAttempt', '800'); localStorage.setItem('T_SLOW_saveSettings', '800');
       });
       await p.goto(BASE + '?demo#/faculty/results'); await p.reload(); await p.locator('#byperson').waitFor();
-      await p.click('#tabs .app-tab:has-text("People")'); await p.locator('[data-ap]').waitFor();
-      await p.click('[data-ap]'); await p.click('#tabs .app-tab:has-text("Results")');
+      await p.click('#tabbar .ui-tab:has-text("People")'); await p.locator('[data-ap]').waitFor();
+      await p.click('[data-ap]'); await p.click('#tabbar .ui-tab:has-text("Results")');
       await on(/^Results/, '#/faculty/results', /Results/);
       assert.ok((await p.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).members)).some(m => m.email === 'dr.wait@example.com'), 'approved');
       await p.click('#byperson .app-row'); await p.locator('#grant').waitFor();
-      await p.click('#grant'); await p.click('dialog.app-sheet [data-yes]'); await p.locator('dialog.app-sheet').waitFor({ state: 'detached' }); await p.click('#tabs .app-tab:has-text("People")');
+      await p.click('#grant'); await p.click('dialog.ui-sheet [data-yes]'); await p.locator('dialog.ui-sheet').waitFor({ state: 'detached' }); await p.click('#tabbar .ui-tab:has-text("People")');
       await on(/^People/, '#/faculty/people', /People/);
-      await p.click('#tabs .app-tab:has-text("Settings")'); await p.locator('#sf').waitFor();
-      await p.fill('#s-cohort', 'C2'); await p.click('#save'); await p.click('#tabs .app-tab:has-text("Results")');
-      await p.click('dialog.app-sheet [data-yes]');   // Leave without saving? (the save is still on its way)
+      await p.click('#tabbar .ui-tab:has-text("Settings")'); await p.locator('#sf').waitFor();
+      await p.fill('#s-cohort', 'C2'); await p.click('#save'); await p.click('#tabbar .ui-tab:has-text("Results")');
+      await p.click('dialog.ui-sheet [data-yes]');   // Leave without saving? (the save is still on its way)
       await on(/^Results/, '#/faculty/results', /Results/);
       assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('mo-local-v2')).settings.cohort), 'C2', 'saved');
     } finally { await sctx.close(); }
@@ -367,25 +421,184 @@ try {
     const mctx = await b.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     await mctx.route(/^https:\/\/(www\.)?anantf\.com\//, r => ctx._serve(r));
     await mctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    const p = await mctx.newPage(); watch(p);
+    const p = patch(await mctx.newPage());
     try {
       await p.goto(BASE + '?demo'); await p.locator('#f-name').waitFor();
       await p.fill('#f-name', 'Small Phone'); await p.fill('#f-pass', 'demo'); await p.click('#start-go');
       await p.locator('#go').waitFor(); await p.waitForTimeout(400); await p.tap('#go');
       await p.locator('#stem').waitFor(); await p.tap('#next'); await p.waitForTimeout(400);
-      const r = await p.evaluate(() => ({ w: innerWidth, right: Math.max(...[...document.querySelectorAll('#toolbar .app-btn')].map(e => e.getBoundingClientRect().right)) }));
+      const r = await p.evaluate(() => ({ w: innerWidth, right: Math.max(...[...document.querySelectorAll('.ui-screen.is-top .app-toolbar .app-btn')].map(e => e.getBoundingClientRect().right)) }));
       assert.equal(r.w, 320, 'the page was zoomed out to ' + r.w + 'px');
       assert.ok(r.right <= 320, 'a toolbar button sticks out past the screen edge: ' + r.right);
     } finally { await mctx.close(); }
   });
+  // Back, Forward, tabs, reload, a shared link and the edge swipe (app core's router, from 7 Dec 2026). Each failed on
+  // the Baby MO test's own router first. Each runs in a page of its own, signed in as demo faculty; bar buttons are
+  // pressed in place (Playwright's click scrolls first).
+  {
+    const rctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    await rctx.route(/^https:\/\/(www\.)?anantf\.com\//, r => ctx._serve(r));
+    await rctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    // faculty signed in (the demo's flag), and attempts to list: set before any page script runs
+    await rctx.addInitScript(() => { try { localStorage.setItem('mo-local-faculty', '1'); } catch { /* about:blank */ } });
+    // 'main <sel>' means the screen on show: the old markup has one <main> in #view, the core shell a stack of screens
+    const TOP = ':is(.ui-screen.is-top, #view > main)';
+    const scoped = p => { watch(p); p.q = sel => sel.replace(/^main /, TOP + ' '); const loc = p.locator.bind(p); p.locator = sel => loc(p.q(sel)); p.setDefaultTimeout(10_000); return p; };
+    let own = null;
+    const fresh = async (c = rctx) => { await own?.close(); own = scoped(await c.newPage()); return own; };
+    const y = p => p.evaluate(() => Math.round(window.scrollY));
+    const settle = p => p.waitForTimeout(300);
+    const barBack = p => p.evaluate(() => document.querySelector('.ui-bar .ui-back, .app-bar .app-back').click());
+    const tabTap = (p, name) => p.evaluate(n => [...document.querySelectorAll('nav a')].find(a => a.textContent.trim().startsWith(n)).click(), name);
+    const ROWS = 'main #paper-ready a.app-row';
+    const openPaperQuestion = async (p, n = 15) => {
+      await p.goto(BASE + '?demo#/faculty/paper'); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      await p.evaluate(([sel, k]) => { const el = document.querySelectorAll(sel)[k]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, [p.q(ROWS), n]);
+      await settle(p);
+      const y1 = await y(p);
+      assert.ok(y1 > 200, `the paper is long enough to scroll (${y1})`);
+      const href = await p.locator(ROWS).nth(n).getAttribute('href');
+      await p.evaluate(([sel, k]) => document.querySelectorAll(sel)[k].click(), [p.q(ROWS), n]); await p.locator('main #suggest').waitFor(); await settle(p);
+      return { y1, href };
+    };
+    await step('Back and Forward return to each screen at its place, across a reload too; opened again, a screen starts at the top', async () => {
+      const p = await fresh();
+      const { y1, href } = await openPaperQuestion(p);
+      assert.equal(await y(p), 0, 'an opened question starts at the top');
+      await p.evaluate(() => window.scrollTo(0, 1e4)); await settle(p);
+      const y2 = await y(p);
+      assert.ok(y2 > 30, `the question is long enough to scroll (${y2})`);
+      await p.goBack(); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'Back: the paper where it was');
+      await p.reload(); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'reloaded: the paper where it was');
+      await p.goForward(); await p.locator('main #suggest').waitFor(); await settle(p);
+      assert.equal(new URL(p.url()).hash, href, 'Forward: the question again');
+      assert.equal(await y(p), y2, 'Forward: the question where it was');
+      await barBack(p); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'the back button: the paper where it was');
+      await p.evaluate(([sel, k]) => document.querySelectorAll(sel)[k].click(), [p.q(ROWS), 15]); await p.locator('main #suggest').waitFor(); await settle(p);
+      assert.equal(await y(p), 0, 'opened forward again, so at the top');
+    }, { own: true });
+    await step('a faculty tab opens where it was left, and tapped again goes to the top', async () => {
+      const p = await fresh();
+      await p.goto(BASE + '?demo#/faculty/paper'); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      await p.evaluate(() => window.scrollTo(0, 900)); await settle(p);
+      const y1 = await y(p);
+      assert.ok(y1 > 500, `the paper is long enough to scroll (${y1})`);
+      await tabTap(p, 'People'); await p.locator('main #mem').waitFor(); await settle(p);
+      await tabTap(p, 'Paper'); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'the Paper tab where it was left');
+      await tabTap(p, 'Paper'); await p.waitForTimeout(700);
+      assert.equal(await y(p), 0, 'tapped again: the top');
+    }, { own: true });
+    await step('a shared link to a paper question: Back walks up the app instead of leaving it', async () => {
+      const p = await fresh();
+      await p.goto('about:blank');
+      await p.goto(BASE + `?demo#/faculty/paper/${encodeURIComponent(POOL[0].id)}`); await p.locator('main #suggest').waitFor(); await settle(p);
+      await p.goBack(); await settle(p);
+      assert.equal(new URL(p.url()).hash, '#/faculty/paper', 'Back: the paper');
+      await p.locator('main #paper-ready').waitFor();
+    }, { own: true });
+    await step("a reload keeps a question's place; Back after it shows the paper at its place", async () => {
+      const p = await fresh();
+      const { y1 } = await openPaperQuestion(p, 12);
+      await p.evaluate(() => window.scrollTo(0, 1e4)); await settle(p);
+      const y2 = await y(p);
+      assert.ok(y2 > 30, `the question is long enough to scroll (${y2})`);
+      await p.reload(); await p.locator('main #suggest').waitFor(); await settle(p);
+      assert.equal(await y(p), y2, 'reloaded where it was');
+      await p.goBack(); await p.locator('main #paper-ready').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'Back after the reload: the paper where it was');
+    }, { own: true });
+    await step('the edge swipe goes back to the paper at its place', async () => {
+      const tctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await tctx.route(/^https:\/\/(www\.)?anantf\.com\//, r => ctx._serve(r));
+      await tctx.addInitScript(() => { try { localStorage.setItem('mo-local-faculty', '1'); } catch { /* about:blank */ } });
+      // the iPhone home-screen app's rule, on any phone (set as soon as <html> exists, before the router starts)
+      await tctx.addInitScript(() => new MutationObserver((_, o) => { if (document.documentElement) { document.documentElement.setAttribute('data-edge-back', 'always'); o.disconnect(); } }).observe(document, { childList: true }));
+      try {
+        const p = await fresh(tctx);
+        const { y1 } = await openPaperQuestion(p);
+        const cdp = await tctx.newCDPSession(p);
+        const touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+        await touch('touchStart', 4);
+        for (let x = 14; x <= 334; x += 20) { await touch('touchMove', x); await p.waitForTimeout(16); }
+        const moved = await p.evaluate(() => getComputedStyle(document.querySelector('.ui-screen.is-top') || document.body).transform);
+        assert.notEqual(moved, 'none', 'the screen follows the finger');
+        await touch('touchEnd', 334); await p.waitForTimeout(700);
+        assert.equal(new URL(p.url()).hash, '#/faculty/paper', 'swiped back to the paper');
+        assert.equal(await y(p), y1, 'the paper where it was');
+      } finally { await own?.close(); own = null; await tctx.close(); }
+    }, { own: true });
+    await step('MO side: Back and Forward between the result and a reviewed question keep both places, across a reload', async () => {
+      const p = await fresh();
+      await p.goto(BASE + '?demo'); await p.locator('#f-name').waitFor(); await p.fill('#f-name', 'Router Person'); await p.fill('#f-pass', 'demo'); await p.click('#start-go');
+      await p.locator('#go').waitFor(); await settle(p); await p.click('#go'); await p.locator('main #stem').waitFor();
+      await p.click('#qpill'); await p.click('#nav-finish'); await p.locator('#submit').waitFor(); await p.click('#submit');
+      await p.locator('main #answers').waitFor(); await settle(p);
+      await p.evaluate(sel => { const el = document.querySelectorAll(sel)[12]; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 300); }, p.q('main #answers a.app-row'));
+      await settle(p);
+      const y1 = await y(p);
+      assert.ok(y1 > 200, `the answers list is long enough to scroll (${y1})`);
+      await p.evaluate(sel => document.querySelectorAll(sel)[12].click(), p.q('main #answers a.app-row')); await p.locator('main #stem').waitFor(); await settle(p);
+      await p.goBack(); await p.locator('main #answers').waitFor(); await p.reload(); await p.locator('main #answers').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'reloaded: the answers where they were');
+      await p.goForward(); await p.locator('main #stem').waitFor(); await settle(p);
+      assert.equal(await y(p), 0, 'Forward: the reviewed question at its top');
+      await p.goBack(); await p.locator('main #answers').waitFor(); await settle(p);
+      assert.equal(await y(p), y1, 'Back again: the answers where they were');
+    }, { own: true });
+    await own?.close(); await rctx.close();
+  }
+
   await step('desktop width: centred column and a tab rail, axe clean', async () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const h of ['', '#/faculty']) { await page.goto(BASE + '?demo' + h); await page.locator('h1').waitFor(); await axe('desktop ' + (h || 'start')); }
     await page.click('#in'); await page.locator('#byperson').waitFor(); await axe('desktop results');
-    const w = await page.evaluate(() => document.querySelector('#app').getBoundingClientRect().width); assert.ok(w <= 682, 'content is a column of at most 680px');
+    const w = await page.evaluate(() => { const r = document.querySelector('.ui-screen.is-top').getBoundingClientRect(); return { w: r.width, left: r.left, right: innerWidth - r.right }; });
+    assert.ok(w.w <= 682 && Math.abs(w.left - w.right) <= 2, 'content is a centred column of at most 680px: ' + JSON.stringify(w));
     for (const h of ['#/faculty/paper', '#/faculty/settings', '#/faculty/people']) { await page.goto(BASE + '?demo' + h); await page.locator('h1').waitFor(); await page.waitForTimeout(300); await axe('desktop ' + h); }
     await page.setViewportSize({ width: 390, height: 844 });
   });
+  // The offline copy (sw.js) after one visit: a cold open with no signal draws the start page and the faculty side in
+  // app core's shell, with Settings' About group (its code loads on first use), the paper from the cached bank, and no
+  // file of the app, the kit or app core failing to load. Served over http://localhost so the worker can install.
+  await step('offline boot: after one visit, the app opens with no signal in the core shell, Settings and the paper included', async () => {
+    const server = http.createServer((req, res) => {
+      const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\//, '');
+      const f = path.join(root, rel.endsWith('/') || rel === '' ? rel + 'index.html' : rel);
+      if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'content-type': MIME[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(fs.readFileSync(f));
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const HOME = `http://localhost:${server.address().port}/babymo/`;
+    const octx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    try {
+      await octx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+      const first = await octx.newPage(); first.setDefaultTimeout(10_000);
+      await first.goto(HOME + '?demo'); await first.locator('.ui-screen.is-top #f-name').waitFor();
+      await first.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 });
+      await first.close();
+      await octx.setOffline(true);
+      const p = await octx.newPage(); p.setDefaultTimeout(10_000);
+      const errs = [], failed = [];
+      p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => failed.push(r.url()));
+      const S = sel => p.locator(`${TOP} ${sel}`);
+      await p.goto(HOME + '?demo'); await S('#f-name').waitFor();
+      assert.match(await S('.bm-pills').innerText(), /offline/i, 'the offline pill shows');
+      assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.ui-bar')).position), 'sticky', "app core's bar styles missing offline");
+      assert.ok(await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "NTF Sans"'); }), 'the kit font came from the offline copy');
+      await p.goto(HOME + '?demo#/faculty'); await S('#in').waitFor(); await S('#in').click(); await S('#res-sum').waitFor();   // (a new phone: no results yet)
+      assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.ui-tabbar')).position), 'fixed', "app core's tab bar styles missing offline");
+      await p.click('#tabbar .ui-tab:has-text("Settings")'); await S('.ui-version').waitFor();
+      await p.waitForFunction(() => /\d{4}-\d{2}-\d{2} \([0-9a-f]+\)/.test(document.querySelector('.ui-screen.is-top .ui-version')?.textContent), null, { timeout: 5000 })
+        .catch(() => { throw new Error('the About group shows no version offline'); });
+      await p.click('#tabbar .ui-tab:has-text("Paper")'); await S('#paper-ready li').first().waitFor(); assert.equal(await S('#paper-ready li').count(), POOL.length, 'the whole paper from the cached bank');
+      assert.deepEqual(failed.filter(u => u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/') || u.startsWith('https://core.anawj.com/')), [], 'files that failed to load offline');
+      assert.deepEqual(errs, [], 'page errors offline');
+    } finally { await octx.close(); server.close(); }
+  }, { own: true });
   assert.deepEqual(errors, [], 'console errors: ' + errors.join(' | '));
-  console.log('babymo e2e: all steps ok');
+  console.log(process.exitCode ? 'babymo e2e: some steps failed' : 'babymo e2e: all steps ok');
 } catch (e) { if (!process.exitCode) { console.error(e); process.exitCode = 1; } } finally { await b.close(); }

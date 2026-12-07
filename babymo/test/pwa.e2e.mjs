@@ -127,7 +127,7 @@ try {
     await page.locator('#go').waitFor();    // demo mode needs no server, so this proves the shell, scripts and bank came from the cache
     assert.match(await page.textContent('#ready-sum'), /\d+ questions/);
     await page.click('#go'); await page.locator('#stem').waitFor();
-    await page.click('#leave'); await page.click('dialog.app-sheet [data-yes]'); await page.locator('#resume').waitFor();
+    await page.click('#leave'); await page.click('dialog.ui-sheet [data-yes]'); await page.locator('#resume').waitFor();
     await ctx.setOffline(false);
     await page.click('#resume-go'); await submitTest(); await page.click('#done'); await page.locator('#f-name').waitFor();
   });
@@ -177,15 +177,32 @@ try {
   });
   await step('on a screen deeper in, an update is offered as "Update ready · Restart"', async () => {
     await page.goto(BASE + '?demo#/faculty'); await page.click('#in'); await page.locator('#byperson, .empty').first().waitFor();
-    await page.click('#tabs .app-tab:has-text("Paper")'); await page.locator('#paper-ready').waitFor();
+    await page.click('#tabbar .ui-tab:has-text("Paper")'); await page.locator('#paper-ready').waitFor();
     await page.click('#paper-ready .app-row >> nth=0'); await page.locator('#suggest').waitFor();
     await page.evaluate(() => { window.__marker = 7; });
     swVersion = 'babymo-update4'; await update(); await waitingVersion('babymo-update4');
-    await page.locator('#toast.is-visible:has-text("Update ready")').waitFor({ timeout: 10000 });
+    await page.locator('.ui-toast:has-text("Update ready")').waitFor({ timeout: 10000 });
     assert.equal(await page.evaluate(() => window.__marker), 7, 'switched on its own on a pushed screen');
-    await page.click('#toast .app-toast-action');
+    await page.click('.ui-toast .ui-toast-action');
     await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 }).catch(said('the page never reloaded into the new version'));
     await activeVersion('babymo-update4');
+  });
+  await step("faculty Settings: app core's About group shows the version; Get latest with no signal changes nothing; Check for updates brings a new version in", async () => {
+    const TOP = '.ui-screen.is-top';
+    await page.goto(BASE + '?demo#/faculty/settings'); await page.locator(`${TOP} .ui-version`).waitFor();
+    await page.waitForFunction(() => /update4/.test(document.querySelector('.ui-screen.is-top .ui-version')?.textContent), null, { timeout: 5000 }).catch(said('the Version row never showed the version'));
+    swDown = true; await page.evaluate(() => { window.__marker = 8; });
+    await page.evaluate(() => [...document.querySelectorAll('.ui-screen.is-top .ui-about-extra button')].find(b => b.textContent === 'Get latest').click());
+    await page.locator('.ui-toast:has-text("No signal")').waitFor();
+    swDown = false;
+    assert.equal(await page.evaluate(() => window.__marker), 8, 'reloaded with no signal');
+    assert.deepEqual(await versions(), ['babymo-update4'], 'the offline copy was kept');
+    swVersion = 'babymo-update5';
+    await page.evaluate(() => document.querySelector('.ui-screen.is-top .ui-check-update').click());   // in place (a click scrolls first)
+    await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 }).catch(said('the page never reloaded into the new version'));
+    await activeVersion('babymo-update5');
+    await page.locator(`${TOP} .ui-version`).waitFor();
+    await page.waitForFunction(() => /update5/.test(document.querySelector('.ui-screen.is-top .ui-version')?.textContent), null, { timeout: 5000 }).catch(said('the Version row never showed the new version'));
   });
   assert.deepEqual(errors, [], 'page errors: ' + errors.join(' | '));
   console.log('babymo pwa e2e: all steps ok');

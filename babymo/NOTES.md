@@ -72,8 +72,11 @@ Phone first, like a native app. It follows **`DESIGN-APP.md` and uses the shared
 (AGENTS.md: every installable app does), with Baby-MO-only bits in `style.css` (navigator dots, stepper, save bar,
 result layout) using the kit's tokens. No site header: a 44px bar with a large title that collapses into it, grouped
 inset lists on the warm ground, bottom sheets (grabber; Android back and the iOS swipe close them), toasts, segmented
-controls. The kit is CSS only; `js/ui.js` holds the little JavaScript that drives it (sheets, toasts, steppers, the
-collapsing title, the version rows).
+controls. The kit is CSS only. The shell is app core's (7 Dec 2026, the version `index.html` pins: router, bar with
+the collapsing title, tab bar, sheets, toasts), drawn in the kit's look by `style.css`; `js/ui.js` keeps the rest
+(steppers, segmented controls, the start page's version rows). Faculty Settings ends with app core's About group
+(settings screen: Version, Check for updates, "Not updating? Get latest", the About sheet; no Install row there).
+The app stays in its light look when the phone is set to dark (checked with `COLOR_SCHEME=dark`).
 
 - **MO, one path, no tab bar**: Start (name, passphrase) → Ready ("14 questions · 20 minutes · pass 80% · attempt 1 of
   2"; must-ask is never mentioned) → the test (× leave, "Q 3/14" opens the navigator, timer, flag; toolbar Back ·
@@ -82,20 +85,26 @@ collapsing title, the version rows).
   answered, by topic; cohort picker), Paper (read-only), People (approve, decline, roles), Settings.
 - History of the look: the workflow's design spec (15 Oct 2026) asked for square edges everywhere; `DESIGN-APP.md`
   (#111, merged the same day) replaced that for installable apps with soft corners and grouped lists, so the app was
-  moved onto the kit before merging. Remaining deviations, and why: a light entrance animation instead of
-  `startViewTransition` (screens render synchronously, so wiring and tests stay simple); the toolbar is Back · Clear ·
+  moved onto the kit before merging. Remaining deviations, and why: app core's slide instead of
+  `startViewTransition`; the toolbar is Back · Clear ·
   Next (the flag is in the top bar, not twice); roles are labelled Faculty and Admin, because nobody edits questions
   here any more; three review modes (see above); Begin needs a signal in the real app because it counts the attempt on
   the server (the paper itself is cached and works offline); read-only choices are not dimmed (the kit's 60%
   `.is-dimmed` falls below 4.5:1 contrast).
-- Back keeps the place (7 Dec 2026): each screen's scroll position is saved on leaving (one key per screen: the start
-  answers to `''`, `#` and `#/`; the faculty results to `#/faculty`, `#/faculty/results` and `?by=person`). Going back
-  restores it: a history step (each entry carries an `idx` in `history.state`, because browsers fire popstate for every
-  hash change, forward ones too) or a move to a shallower route (the bar's back links). Faculty screens that paint a
-  skeleton first (`loading: true`) keep the restore for their real paint; it is applied again in a microtask, so status
-  lines a view adds just after painting (Saved) do not shift it. A screen opened forward starts at the top, and `keep`
-  only holds the position when redrawing the same screen (a tab switch to Results no longer keeps the last tab's
-  position). The browser test checks the answers list, Results by question and the paper, by browser Back and the bar.
+- Back, Forward and places (7 Dec 2026, app core's router): every screen is a hash route drawn into its own
+  `section.ui-screen`; the screens under the one showing stay drawn (hidden), so Back shows them at once where they
+  were. The router keeps each screen's scroll (across a reload too), each faculty tab's place (a tab opens where it was
+  left; tapped again, its top), a shared link's parent trail (Back from `#/faculty/paper/<id>` opened cold goes to the
+  paper, not out of the app) and the edge swipe. Ids repeat across the kept screens, so every lookup is inside one
+  screen (`viewOf`), then the bar. Id references follow the same rule: `paint` points `aria-labelledby` and
+  `aria-describedby` at the screen's own elements, Settings' Save sits inside its form (no `form="sf"`), and the
+  cohort picker is named by `aria-label`. A view that loads (Firebase) paints only into its own screen, and only while that
+  screen is still current (`paint` returns false once the router has dropped or redrawn it: the old seq guard); a save
+  that ends later bumps the data stamp and redraws the screen only if it is still on top, the others when they next
+  show. Faculty routes have a gate: until someone with a faculty role is signed in, the sign-in is drawn in their place.
+  During a test, Back is held (Leave in the bar is the way out) and the edge swipe is off; Settings with unsaved
+  changes asks before a tab, a link or Back leaves it. Known: app core rc.149 brings a list back short of its place
+  when Back comes during the push's slide (the browser test waits it out; app core's to fix).
 - Every button row and segmented control fits on one line at 390px (the browser test checks this with `oneRow`), and
   axe is clean on every screen, phone and desktop.
 
@@ -103,19 +112,22 @@ collapsing title, the version rows).
 
 - `js/logic.js`: pure logic (settings from the paper and Firebase, drawing a sitting, marking, results by person,
   question and topic, CSV); tests in `test/logic.test.mjs`.
-- `js/ui.js`: drives the kit (sheets, toasts, segmented controls, steppers, collapsing title, version rows).
+- `js/ui.js`: small kit helpers (segmented controls, steppers, the score ring, the version and "Get latest" used by
+  the start page's rows and by Settings' About group).
 - `js/local.js`: browser-only backend (demo and "not connected yet"); `js/cloud.js`: Firebase backend; `js/store.js`
   picks one. Same functions in both: any change to one needs the other. The old question and topic functions were
   removed with the editor (15 Oct 2026); the rules still allow those paths (see Status).
-- `js/app.js`: all screens (hash routes: `#/`, `#/ready`, `#/test`, `#/result`, `#/faculty/results|person|attempt|
-  question|paper|people|settings`).
+- `js/app.js`: the shell (app core's router, bar, tab bar, sheets, toasts) and all screens (hash routes: `#/`,
+  `#/ready`, `#/test`, `#/result`, `#/result/<n>`, `#/faculty/results|person|attempt|question|paper|people|settings`).
 - `firestore.rules` (project `ntf-mo-portal`, published by hand: `SETUP.md` step F). Untouched by the bank move.
 
 ## Tests
 
 `node babymo/test/logic.test.mjs`, `node babymo/test/version.test.mjs`, `node babymo/test/e2e.mjs` (demo mode with the
-real bank, phone size, axe on every screen, one-row checks, a desktop pass; `SHOTS=<dir>` saves screenshots),
-`node babymo/test/pwa.e2e.mjs` (install, offline, the bank files through the worker, safe updates),
+real bank, phone size, axe on every screen, one-row checks, a desktop pass, and a cold open with no signal after one
+visit; `SHOTS=<dir>` saves screenshots, `COLOR_SCHEME=dark` runs it with the phone set to dark),
+`node babymo/test/pwa.e2e.mjs` (install, offline, the bank files through the worker, safe updates, Settings' Check for
+updates and Get latest),
 `babymo/test/run-rules.sh` (rules, local emulator) and `babymo/test/run-cloud.sh` (the app against the local Auth and
 Firestore emulators). After a change to `qbank/` also run `node qbank/tools/check.mjs`.
 
@@ -155,9 +167,11 @@ Built around known problems with installed web apps:
 - **Results are never lost, and you can see when one is waiting.** A finished test goes into a local outbox and is sent
   again when signal returns, when the page comes to the front, every minute while open and on opening. While one is
   waiting the start and result screens show "Saving your result…" and say the result is only on this phone.
-- **App version and "Get the latest version"**: at the foot of the start page and of Settings, "App version <date>
-  (<hash>)" from the `babymo-` cache name, and a button that checks for a signal by fetching `sw.js`, then unregisters
-  the worker, deletes only `babymo-` caches and reloads. It never touches saved answers, the outbox or sign-in.
+- **App version and "Get the latest version"**: at the foot of the start page, "App version <date> (<hash>)" from the
+  `babymo-` cache name, and a button that checks for a signal by fetching `sw.js`, then unregisters the worker, deletes
+  only `babymo-` caches and reloads. It never touches saved answers, the outbox or sign-in. Faculty Settings shows the
+  same through app core's About group, plus Check for updates (a new version found there still switches only when
+  safe).
 - Faculty Google sign-in uses a popup, which can fail in an app installed on an iPhone: faculty should use the browser.
 - Icons are the NTF monogram (`icons/`), made from `ana-ntf-monogram.svg`.
 
