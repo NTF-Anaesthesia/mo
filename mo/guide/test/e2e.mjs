@@ -122,6 +122,17 @@ try {
     assert.equal(await page.evaluate(() => window.scrollY), y, 'browser Back keeps the place');
   });
 
+  await step('a screen opened again by a tap starts at the top', async () => {
+    const m = MODULES[0], t = m.topics[0];
+    await go(`#/learn/${m.id}`);
+    await page.click(`a.app-row[href="#/learn/${m.id}/${t.id}"]`); await page.waitForTimeout(80);
+    await page.evaluate(() => window.scrollTo(0, 400)); await page.waitForTimeout(50);
+    assert.ok(await page.evaluate(() => window.scrollY) > 100, 'topic too short to scroll');
+    await page.evaluate(() => document.querySelector('.app-back').click());   // in place: Playwright's click scrolls it into view first await page.waitForTimeout(80);
+    await page.click(`a.app-row[href="#/learn/${m.id}/${t.id}"]`); await page.waitForTimeout(80);
+    assert.equal(await page.evaluate(() => window.scrollY), 0, 'opened forward again, so at the top');
+  });
+
   const first = MODULES[0], t0 = first.topics[0];
   await step('topic: axe, mark as read, pager', async () => {
     await go(`#/learn/${first.id}/${t0.id}`);

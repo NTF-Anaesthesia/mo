@@ -249,9 +249,16 @@ function parse() {
 }
 // each screen's scroll position, so going back (browser Back, or the bar's back button to a parent screen) returns to it
 const scrollAt = new Map();
-let viaHistory = false;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.addEventListener('popstate', () => { viaHistory = true; });
+// every history entry of ours carries its place (idx), so a route can tell Back/Forward (a traversal) from a new
+// screen: popstate fires on every hash change, link taps too, so it can't
+if (typeof history.state?.idx !== 'number') history.replaceState({ ...(history.state || {}), idx: 0 }, '');
+let lastIdx = history.state.idx;
+function wasTraversal() {
+  const st = history.state;
+  if (typeof st?.idx === 'number') { const t = st.idx !== lastIdx; lastIdx = st.idx; return t; }
+  lastIdx += 1; history.replaceState({ ...(st || {}), idx: lastIdx }, ''); return false;
+}
 const depthOf = hash => hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).length;
 const CAN_TRANSITION = 'startViewTransition' in document && !navigator.webdriver && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -284,7 +291,7 @@ function route(keepFocus = false, focusSel = null) {
       wirePatient(root, patientChanged);
       const inp = root.querySelector('#drug-q');
       inp.addEventListener('input', () => {
-        history.replaceState(null, '', inp.value ? `#/drugs?q=${encodeURIComponent(inp.value)}` : '#/drugs');
+        history.replaceState(history.state, '', inp.value ? `#/drugs?q=${encodeURIComponent(inp.value)}` : '#/drugs');
         const tmp = document.createElement('div'); tmp.innerHTML = drugsScreen(inp.value);
         root.querySelector('#drug-list').replaceWith(tmp.querySelector('#drug-list'));
         const n = root.querySelectorAll('#drug-list .dtable > li').length;
@@ -313,7 +320,7 @@ function route(keepFocus = false, focusSel = null) {
     html = searchScreen(q.get('q') || ''); ttl = 'Search'; sect = ''; back = { href: '#/learn', label: 'Back' };
     after = root => {
       const inp = root.querySelector('#sq');
-      let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, '', `#/search?q=${encodeURIComponent(inp.value)}`); const tmp = document.createElement('div'); tmp.innerHTML = searchScreen(inp.value); root.querySelector('#sres').innerHTML = tmp.querySelector('#sres').innerHTML; }, 150); });
+      let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(history.state, '', `#/search?q=${encodeURIComponent(inp.value)}`); const tmp = document.createElement('div'); tmp.innerHTML = searchScreen(inp.value); root.querySelector('#sres').innerHTML = tmp.querySelector('#sres').innerHTML; }, 150); });
       root.querySelector('#sform').addEventListener('submit', e => e.preventDefault());
       if (!keepFocus) inp.focus();
     };
@@ -329,8 +336,8 @@ function route(keepFocus = false, focusSel = null) {
   // the home screen answers to '', '#/' and '#/learn': one place to remember
   const spot = h => h.replace(/^#\/?/, '') || 'learn';
   if (current !== null && !same) scrollAt.set(spot(current), y);
-  const restoreY = !same && (viaHistory || dir === 'pop') ? scrollAt.get(spot(hash)) : undefined;
-  viaHistory = false;
+  const traversal = wasTraversal();
+  const restoreY = !same && (traversal || dir === 'pop') ? scrollAt.get(spot(hash)) : undefined;
   current = hash;
 
   const commit = () => {
