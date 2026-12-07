@@ -68,7 +68,7 @@ const S = (sel, o) => page.locator(sel === 'main' ? TOP : `${TOP} ${sel}`, o);
 const text = sel => S(sel).first().innerText();
 const y = () => page.evaluate(() => window.scrollY);
 // the bar's back button, pressed where it is (Playwright's click scrolls a target into view first)
-const barBack = () => page.evaluate(() => document.querySelector('.app-back').click());
+const barBack = () => page.evaluate(() => document.querySelector('.ui-back').click());
 const settle = () => page.waitForTimeout(120);
 // nothing sticks out sideways at phone width
 const noSideScroll = async label => {
@@ -90,9 +90,9 @@ try {
   await step('home', async () => {
     await go('');
     assert.equal(await text('h1'), 'Learn');
-    assert.equal(await page.locator('.app-tab').count(), 5);
-    assert.equal(await page.getAttribute('.app-tab[aria-current=page]', 'href'), '#/learn');
-    await oneRow('.app-tabbar-inner'); await noSideScroll('home');
+    assert.equal(await page.locator('.ui-tab').count(), 5);
+    assert.equal(await page.getAttribute('.ui-tab[aria-current=page]', 'href'), '#/learn');
+    await oneRow('.ui-tabbar'); await noSideScroll('home');
     assert.match(await page.content(), /noindex/);
     await shot('home'); await axe('home');
   });
@@ -125,7 +125,7 @@ try {
     await page.goBack(); await page.waitForTimeout(80);
     assert.equal(await page.evaluate(() => window.scrollY), y, 'browser Back keeps the place');
     await row.click(); await page.waitForTimeout(80);
-    await page.click('.app-back'); await page.waitForTimeout(80);
+    await page.click('.ui-back'); await page.waitForTimeout(80);
     assert.equal(await page.evaluate(() => window.scrollY), y, 'the back button keeps the place');
   });
 
@@ -137,7 +137,7 @@ try {
     const y = await page.evaluate(() => window.scrollY);
     assert.ok(y > 100, `home too short to scroll (${y})`);
     await row.click(); await page.waitForTimeout(80);
-    await page.click('.app-back'); await page.waitForTimeout(80);
+    await page.click('.ui-back'); await page.waitForTimeout(80);
     assert.equal(await page.evaluate(() => window.scrollY), y, 'the back button keeps the place');
     await row.click(); await page.waitForTimeout(80);
     await page.goBack(); await page.waitForTimeout(80);
@@ -151,7 +151,7 @@ try {
     await S(`a.app-row[href="#/learn/${m.id}/${t.id}"]`).first().click(); await page.waitForTimeout(80);
     await page.evaluate(() => window.scrollTo(0, 400)); await page.waitForTimeout(50);
     assert.ok(await page.evaluate(() => window.scrollY) > 100, 'topic too short to scroll');
-    await page.evaluate(() => document.querySelector('.app-back').click());   // in place: Playwright's click scrolls it into view first await page.waitForTimeout(80);
+    await page.evaluate(() => document.querySelector('.ui-back').click());   // in place: Playwright's click scrolls it into view first await page.waitForTimeout(80);
     await S(`a.app-row[href="#/learn/${m.id}/${t.id}"]`).first().click(); await page.waitForTimeout(80);
     assert.equal(await page.evaluate(() => window.scrollY), 0, 'opened forward again, so at the top');
   });
@@ -190,12 +190,12 @@ try {
     await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(250);
     const y1 = await y();
     assert.ok(y1 > 500, `drug list too short (${y1})`);
-    await page.click('.app-tab[href="#/learn"]'); await settle();
+    await page.click('.ui-tab[href="#/learn"]'); await settle();
     assert.equal(await text('h1'), 'Learn');
-    await page.click('.app-tab[href="#/drugs"]'); await settle();
+    await page.click('.ui-tab[href="#/drugs"]'); await settle();
     assert.equal(await text('h1'), 'Drug doses');
     assert.equal(await y(), y1, 'the Drugs tab where it was left');
-    await page.click('.app-tab[href="#/drugs"]'); await settle();
+    await page.click('.ui-tab[href="#/drugs"]'); await settle();
     assert.equal(await y(), 0, 'tapped again: the top');
   });
 
@@ -306,7 +306,7 @@ try {
     const t = await text('.drugcard');
     assert.match(t, /70–140 mg/); assert.match(t, /7–14 mL/);
     assert.equal(await text('h1'), 'Propofol');
-    assert.ok(await page.locator('.app-bar.is-collapsed').count() === 0, 'bar collapsed at the top of the page');
+    assert.ok(await page.locator('.ui-bar.is-collapsed').count() === 0, 'bar collapsed at the top of the page');
     await shot('drug'); await axe('drug card');
     // a short adult: ideal-weight doses use her ideal weight, not her total weight
     await S('.patient-edit').first().click(); await S('.p-weight').first().fill('90'); await S('.p-height').first().fill('148');
@@ -346,7 +346,7 @@ try {
     await S('form.tool select').first().selectOption('ketamine');
     assert.match(await text('.tool-out'), /Ketamine/);
     await go('#/practice/scenario/first-induction');
-    assert.equal(await page.locator('.app-tabbar').isVisible(), false, 'tab bar hidden in a practice session');
+    assert.equal(await page.locator('.ui-tabbar').isVisible(), false, 'tab bar hidden in a practice session');
     await go('#/tools/stopbang');
     for (const i of [0, 1, 2]) await S('form.tool label.app-row').nth(i).click();
     assert.match(await text('.tool-out'), /3 of 8/);
@@ -396,8 +396,40 @@ try {
     await go('#/search?q=propofol'); assert.ok(await S('#sres .app-row').count() > 0); await axe('search');
     await S('#sq').first().fill('epinephrine'); await page.waitForTimeout(300);
     if (DRUGS.some(d => d.id === 'adrenaline')) assert.match(await text('#sres'), /Adrenaline/);
-    await go('#/about'); await axe('about'); assert.match(await text('main'), /Get the latest version/);
+    await go('#/about'); await axe('about'); assert.match(await text('main'), /Version and updates/);
     await go('#/nowhere'); assert.match(await text('h1'), /Not found/);
+  });
+
+  await step("app core's shell: bar, tab bar, the clear-progress sheet, Settings", async () => {
+    await freshPage();
+    const m = MODULES[0], t = m.topics[0];
+    await go(`#/learn/${m.id}/${t.id}`);
+    assert.equal(await page.locator('header.ui-bar .ui-back').innerText(), m.title, 'the back button names the screen above');
+    assert.equal(await page.locator('nav.ui-tabbar a.ui-tab[aria-current=page]').getAttribute('href'), '#/learn');
+    assert.equal(await page.locator('.ui-bar.is-collapsed').count(), 0, 'bar collapsed at the top');
+    await page.evaluate(() => window.scrollTo(0, 600)); await page.waitForFunction(() => document.querySelector('.ui-bar.is-collapsed'));
+    assert.equal(await page.locator('.ui-bar-title').innerText(), t.title);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    if (!(await S('#markread[aria-pressed=true]').count())) await S('#markread').first().click();
+    await go('#/progress');
+    const reset = () => page.evaluate(() => document.querySelector('.ui-screen.is-top #reset').click());
+    await reset();
+    await page.locator('dialog.ui-sheet[open]').waitFor();
+    assert.match(await page.locator('dialog.ui-sheet[open]').innerText(), /Clear your progress\?/);
+    await shot('sheet'); await axe('clear-progress sheet');
+    await page.goBack(); await page.locator('dialog.ui-sheet').waitFor({ state: 'detached' });
+    assert.match(page.url(), /#\/progress$/, 'Back closed the sheet and stayed on Progress');
+    assert.match(await text('main'), /Topics read\s*[1-9]/, 'nothing was cleared');
+    await reset();
+    await page.locator('dialog.ui-sheet[open] .app-btn--danger').click();
+    await page.locator('dialog.ui-sheet').waitFor({ state: 'detached' });
+    await page.waitForFunction(() => /Progress cleared/.test(document.querySelector('.ui-toasts')?.textContent));
+    assert.match(await text('main'), /Topics read\s*0/);
+    await go('#/settings');
+    await S('.ui-version').waitFor();
+    const st = await text('main');
+    for (const w of ['Clear my progress', 'Version', 'Check for updates', 'Not updating?', 'About this app']) assert.ok(st.includes(w), `Settings lack "${w}"`);
+    await noSideScroll('settings'); await shot('settings'); await axe('settings');
   });
 
   await step('the patient weight is forgotten after 6 hours, even with the app left open', async () => {

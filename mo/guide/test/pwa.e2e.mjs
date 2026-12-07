@@ -75,12 +75,16 @@ try {
     const hrefs = await page.evaluate(async v => (await (await caches.open(v)).keys()).map(r => r.url), SW0);
     for (const f of list('SITE')) assert.ok(hrefs.includes(new URL(f, BASE).href), 'not cached: ' + f);
   });
-  await step('start page shows the app version and "Get the latest version"', async () => {
+  // Settings (app core's settings screen): the version, Check for updates and "Get the latest version"
+  const LATEST = `${TOP} .ui-about-row`, VERSION_VALUE = `${TOP} .ui-version .ui-setting-value`;
+  await step('Settings show the app version, Check for updates and "Get the latest version"', async () => {
     const [, d, h] = SW0.match(/^mo-(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
-    await page.reload(); await page.locator(`${TOP} .appver-line:not([hidden])`).waitFor();
-    assert.equal(await page.textContent(`${TOP} .appver-line`), `App version ${d} (${h})`);
-    assert.equal(await page.textContent(`${TOP} .getlatest`), 'Not updating? Get the latest version');
-    await page.goto(BASE + '#/about'); await page.locator(`${TOP} .appver-line:not([hidden])`).waitFor();
+    await page.goto(BASE + '#/settings'); await ready();
+    await page.waitForFunction(s => document.querySelector(s)?.textContent.includes('('), VERSION_VALUE);
+    assert.equal(await page.textContent(VERSION_VALUE), `${d} (${h})`);
+    assert.equal(await page.textContent(LATEST), 'Get latest');
+    await page.click(`${TOP} .ui-check-update`);
+    await page.waitForFunction(() => /newest version/.test(document.querySelector('.ui-screen.is-top')?.textContent));
   });
   await step('offline: the guide opens from the cache with the app kit styled and the fonts loaded', async () => {
     await page.goto(BASE); await ready();
@@ -88,24 +92,26 @@ try {
     const failed = []; const onFail = r => failed.push(r.url()); page.on('requestfailed', onFail);
     await page.reload(); await ready();
     await page.goto(BASE + '#/drugs'); await page.waitForSelector(`${TOP} #drug-list`);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.app-tabbar')).position), 'fixed', 'app kit styles missing offline');
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.ui-tabbar')).position), 'fixed', 'app kit styles missing offline');
     assert.ok(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "NTF Sans"'); }), 'font missing offline');
+    // Settings load app core's settings screen on first use: from the cache too
+    await page.goto(BASE + '#/settings'); await page.waitForSelector(`${TOP} .ui-version`);
     page.off('requestfailed', onFail);
     assert.deepEqual(failed.filter(u => u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/') || u.startsWith('https://core.anawj.com/')), [], 'files that failed to load offline');
     await ctx.setOffline(false);
   });
   await step('"Get the latest version" with no signal changes nothing', async () => {
-    await page.goto(BASE); await ready(); await page.locator(`${TOP} .appver-line:not([hidden])`).waitFor();
+    await page.goto(BASE + '#/settings'); await ready(); await page.locator(LATEST).waitFor();
     swDown = true; await page.evaluate(() => { window.__marker = 6; });
-    await page.click(`${TOP} .getlatest`);
-    await page.waitForFunction(() => /No signal/.test(document.querySelector('.ui-screen.is-top .appver-msg')?.textContent));
+    await page.click(LATEST);
+    await page.waitForFunction(() => /No signal/.test(document.querySelector('.ui-toasts')?.textContent));
     swDown = false;
     assert.equal(await page.evaluate(() => window.__marker), 6, 'the page reloaded');
     assert.deepEqual(await versions(), [SW0]);
   });
   await step('"Get the latest version" with a signal clears only mo- caches and keeps progress', async () => {
     await page.evaluate(async () => { localStorage.setItem('mo-keep', 'yes'); await caches.open('mo-old'); await caches.open('other-app'); window.__marker = 5; });
-    await page.click(`${TOP} .getlatest`);
+    await page.click(LATEST);
     await page.waitForFunction(() => window.__marker === undefined, null, { timeout: 15000 });
     await ready();
     const keys = await page.evaluate(() => caches.keys());

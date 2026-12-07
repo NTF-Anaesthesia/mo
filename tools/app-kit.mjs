@@ -19,8 +19,14 @@ export const CORE_THEME = ['icons/lucide.js', 'theme/choice.js', 'theme/colour.j
   'theme/motion.js', 'theme/palette-css.js', 'theme/presets.js', 'theme/schema.js', 'theme/switch.js'];
 // a page whose import map names the router (the MO guide): ui/router.js
 export const CORE_ROUTER = ['ui/gesture.js', 'ui/motion.js', 'ui/one-core.js', 'ui/router.js', 'ui/screens.js'];
+// a page whose import map also names the shell parts (the MO guide): its bar, tab bar, toasts, sheets and Settings
+export const SHELL_ENTRIES = ['ui/large-title.js', 'ui/tab-bar.js', 'ui/toast.js', 'ui/pop-sheet.js', 'ui/settings-screen.js'];
+export const CORE_SHELL = ['icons/lucide.js', 'ui/announce.js', 'ui/detent-sheet.js', 'ui/dom.js', 'ui/drag-list.js', 'ui/edge-scroll.js', 'ui/gesture.js',
+  'ui/install.js', 'ui/labels.js', 'ui/large-title.js', 'ui/modal.js', 'ui/motion.js', 'ui/pop-sheet.js', 'ui/section-gate.js', 'ui/settings-rows.js',
+  'ui/settings-screen.js', 'ui/share.js', 'ui/steps.js', 'ui/tab-arrange.js', 'ui/tab-bar.js', 'ui/toast.js', 'ui/trap-tab.js'];
 export const CORE_FILES = CORE_THEME.map((f) => CORE + f);
 export const CORE_ROUTER_FILES = CORE_ROUTER.map((f) => CORE + f);
+export const CORE_SHELL_FILES = CORE_SHELL.map((f) => CORE + f);
 // (any core version: a worker's list may still name the one before a bump)
 export const isKit = (f) => f.startsWith(KIT) || f.startsWith('https://core.anawj.com/ui/');
 // The kit URLs a page or stylesheet links (href=, src=: the kit's, and the core's own stylesheets), plus the fonts
@@ -31,6 +37,7 @@ export function kitRefs(text) {
   if (refs.has(KIT + 'app.css')) for (const f of KIT_FONTS) refs.add(f);
   if (/src=["']kit\.js["']/.test(text)) for (const f of CORE_FILES) refs.add(f);
   if (text.includes(`"@core/ui/router": "${CORE}ui/router.js"`)) for (const f of CORE_ROUTER_FILES) refs.add(f);
+  if (text.includes(`"@core/ui/settings-screen": "${CORE}ui/settings-screen.js"`)) for (const f of CORE_SHELL_FILES) refs.add(f);
   return [...refs].sort();
 }
 
@@ -40,9 +47,11 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--
   if (JSON.stringify(live) !== JSON.stringify([...KIT_FONTS].sort())) { console.error(`KIT_FONTS is ${KIT_FONTS.join(', ')}; the live app.css loads ${live.join(', ')}`); process.exit(1); }
   console.log(`app kit fonts ok (${live.length})`);
   const manifest = await (await fetch(CORE + 'files.json')).json();
-  for (const [name, list, entry] of [['CORE_THEME', CORE_THEME, 'theme/index.js'], ['CORE_ROUTER', CORE_ROUTER, 'ui/router.js']]) {
-    const want = closure(manifest, [entry]);
+  for (const [name, list, entry] of [['CORE_THEME', CORE_THEME, 'theme/index.js'], ['CORE_ROUTER', CORE_ROUTER, 'ui/router.js'], ['CORE_SHELL', CORE_SHELL, SHELL_ENTRIES]]) {
+    const want = closure(manifest, [entry].flat());
     if (JSON.stringify(want) !== JSON.stringify(list)) { console.error(`${name} is stale; the closure of ${entry} in ${manifest.version} is ${JSON.stringify(want)}`); process.exit(1); }
+    // (and every listed file is in the version)
+    for (const f of list) if (!manifest.files[f]) { console.error(`${name}: ${f} is not in ${manifest.version}`); process.exit(1); }
   }
   console.log(`app core closures ok (${manifest.version})`);
 }

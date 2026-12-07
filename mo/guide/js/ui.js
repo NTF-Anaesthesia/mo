@@ -2,7 +2,7 @@
 import { esc } from './md.js';
 
 /** Large title (Fraunces) with an optional one-line subtitle (html, already escaped). */
-export const title = (t, sub = '') => `<h1 class="app-large-title">${esc(t)}</h1>${sub ? `<p class="app-large-sub">${sub}</p>` : ''}`;
+export const title = (t, sub = '') => `<h1 class="app-large-title ui-large-title">${esc(t)}</h1>${sub ? `<p class="app-large-sub">${sub}</p>` : ''}`;
 
 /** One row of a grouped list, as a link. title and sub are escaped here; meta is html. */
 export function row({ href, title: t, sub = '', meta = '', cls = '', raw = false }) {

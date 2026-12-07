@@ -18,6 +18,10 @@ import { title, row, section, levelBadge } from './ui.js';
 import { progress, isRead, markRead, setLast, resetAll, getChecks, patientExpired, dataVersion } from './store.js';
 // app-ui's router, from the version the page's import map names (core.anawj.com/ui/<version>/ui/router.js)
 import { createRouter, matchRoute } from '@core/ui/router';
+import { largeTitle } from '@core/ui/large-title';
+import { tabBarRoom } from '@core/ui/tab-bar';
+import { toaster } from '@core/ui/toast';
+import { popSheet } from '@core/ui/pop-sheet';
 import { plain } from './md.js';
 
 const $ = s => document.querySelector(s);
@@ -31,7 +35,7 @@ const topicKey = (m, t) => `${m}/${t}`;
 const allTopics = () => MODULES.flatMap(m => m.topics.map(t => ({ m, t })));
 const words = t => Math.max(1, Math.round(plain(JSON.stringify(t.blocks)).split(/\s+/).length / 200));
 
-// ---------------------------------------------------------------- shell: tab bar, top bar, toast, sheet
+// ---------------------------------------------------------------- shell: app core's top bar, tab bar, toasts and sheets
 const ICON = {
   learn: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
   drugs: '<path d="M10.5 3.5a4.2 4.2 0 0 1 6 6l-7 7a4.2 4.2 0 0 1-6-6zM7.2 7.2l6 6"/>',
@@ -40,60 +44,38 @@ const ICON = {
   practice: '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/>',
 };
 const NAV = [['learn', 'Learn'], ['drugs', 'Drugs'], ['tools', 'Tools'], ['crisis', 'Crisis'], ['practice', 'Practice']];
-// drawn once; the router marks the tab of the screen showing (aria-current) and opens each tab where it was left
+// app core's tab bar (nav.ui-tabbar, drawn once); the router marks the tab of the screen showing (aria-current) and
+// opens each tab where it was left
 function renderNav() {
-  $('#nav').innerHTML = NAV.map(([k, t]) => `<a class="app-tab" href="#/${k}" data-route-tab="${k}"><span class="app-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg></span><span>${t}</span></a>`).join('');
+  $('#tabbar').innerHTML = NAV.map(([k, t]) => `<a class="ui-tab" href="#/${k}" data-route-tab="${k}"><svg class="ui-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${t}</a>`).join('');
 }
 
-/** Top bar: a back button naming the screen it returns to (pushed screens), and the title that fades in once the large one scrolls away. */
+/** Top bar (app core's .ui-bar): a back button naming the screen it returns to (pushed screens); the title shows once the large one scrolls under the bar (largeTitle). */
 function setBar(titleText, back) {
   // Back goes to the screen before (history), else the screen above (a shared link): router.back()
-  $('#bar-lead').innerHTML = back ? `<a class="app-bar-btn app-back" href="#${esc(back.url)}" data-route="off">${esc(back.label)}</a>` : '';
-  $('#bar-lead').querySelector('.app-back')?.addEventListener('click', e => { e.preventDefault(); router.back(); });
+  $('#bar-lead').innerHTML = back ? `<a class="ui-back" href="#${esc(back.url)}" data-route="off"><span>${esc(back.label)}</span></a>` : '';
+  $('#bar-lead').querySelector('.ui-back')?.addEventListener('click', e => { e.preventDefault(); router.back(); });
   $('#bar-title').textContent = titleText || '';
 }
-let titleWatch = null;
-function watchTitle(screen) {
-  titleWatch?.disconnect();
-  const bar = $('#bar'), h = screen.querySelector('.app-large-title');
-  if (!h || !('IntersectionObserver' in window)) { bar.classList.add('mo-instant'); bar.classList.toggle('is-collapsed', !h); void bar.offsetWidth; requestAnimationFrame(() => bar.classList.remove('mo-instant')); return; }
-  // set the bar's state for the new screen at once (no fade), so it never flickers on arrival
-  bar.classList.add('mo-instant');
-  bar.classList.toggle('is-collapsed', h.getBoundingClientRect().bottom < 56);
-  void bar.offsetWidth;
-  requestAnimationFrame(() => bar.classList.remove('mo-instant'));
-  titleWatch = new IntersectionObserver(([e]) => bar.classList.toggle('is-collapsed', !e.isIntersecting), { rootMargin: '-56px 0px 0px 0px' });
-  titleWatch.observe(h);
-}
+const barTitle = largeTitle($('#bar'), null);
+const watchTitle = screen => barTitle.watch(screen.querySelector('.ui-large-title'));
 
-let toastTimer;
-function toast(msg) {
-  const t = $('#toast');
-  $('#toast-text').textContent = msg;
-  t.classList.add('is-visible'); clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('is-visible'), 4000);
-}
+const toasts = toaster(document.body);
+const toast = msg => toasts.show(msg);
 
-/** A bottom sheet that asks before something is lost. Opens with showModal (focus stays inside, Esc closes), and takes a history entry so Back closes it. */
+/** Asks before something is lost, in app core's sheet (Back, Esc, the backdrop or a drag down cancel it). -> true once the action is pressed */
 function confirmSheet({ heading, text, action, danger = true }) {
-  const opener = document.activeElement;
-  const d = document.createElement('dialog');
-  d.className = 'app-sheet';
-  d.setAttribute('aria-labelledby', 'sheet-h');
-  d.innerHTML = `<span class="app-sheet-grabber" aria-hidden="true"></span><div class="app-sheet-head"><h2 class="app-sheet-title" id="sheet-h">${esc(heading)}</h2><button type="button" class="app-bar-btn" data-close>Cancel</button></div><div class="app-sheet-body"><p class="app-confirm-text">${esc(text)}</p></div><div class="app-sheet-foot"><button type="button" class="app-btn app-btn--block ${danger ? 'app-btn--danger' : 'app-btn--primary'}" data-go>${esc(action)}</button></div>`;
-  document.body.append(d);
-  let done = false;
-  const finish = ok => { if (done) return; done = true; if (d.open) d.close(); d.remove(); window.removeEventListener('popstate', onPop); if (history.state?.sheet) history.back(); opener?.focus?.(); if (ok) ok(); };
-  const onPop = () => { if (!done) { done = true; if (d.open) d.close(); d.remove(); window.removeEventListener('popstate', onPop); opener?.focus?.(); } };
-  d.addEventListener('close', () => finish());
-  d.addEventListener('click', e => { if (e.target === d) finish(); });
-  d.querySelector('[data-close]').addEventListener('click', () => finish());
-  d.querySelector('[data-go]').addEventListener('click', () => finish(() => action_()));
-  const action_ = () => d.dispatchEvent(new CustomEvent('confirmed'));
-  history.pushState({ ...history.state, sheet: 1 }, '');   // the screen's own entry with a mark: Back over it stays on this screen
-  window.addEventListener('popstate', onPop);
-  d.showModal();
-  return d;
+  const say = document.createElement('p');
+  say.className = 'app-confirm-text';
+  say.textContent = text;
+  const go = document.createElement('button');
+  go.type = 'button';
+  go.className = `app-btn app-btn--block ${danger ? 'app-btn--danger' : 'app-btn--primary'}`;
+  go.textContent = action;
+  const { close, closed } = popSheet({ title: heading, body: [say, go], done: 'Cancel', className: 'mo-confirm' });
+  let yes = false;
+  go.addEventListener('click', () => { yes = true; close(); });
+  return closed.then(() => yes);
 }
 
 function moduleProgress(m) {
@@ -121,8 +103,7 @@ function learnHome() {
     const ms = MODULES.filter(m => m.group === g); if (!ms.length) return '';
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
   }).join('')}
-  ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}
-  ${APPVER}`;
+  ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/settings', title: 'Settings', sub: 'Version, updates, install' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}`;
 }
 
 function moduleScreen(m) {
@@ -220,11 +201,10 @@ function about() {
   <p class="app-text">It is a learning aid. It supports, and never replaces, the consultant you work with. In your first month you never start, end or extubate on your own: if you are unsure, ask, and if something is going wrong, call.</p>
   <p class="app-text">Doses are for adults unless a page says otherwise. Check every drug, dose, dilution and route before you give it.</p>
   <h2 class="app-h2">Using it on your phone</h2><p class="app-text">It works without signal once opened. To keep it on your home screen: on Android, open the browser menu and choose <em>Install app</em>; on iPhone, tap Share, then <em>Add to Home Screen</em>.</p>
-  <p class="app-muted app-small install" hidden></p>
-  <h2 class="app-h2">What it keeps</h2><p class="app-text">Your progress (topics read, ticks, flashcards) stays on this phone. The patient weight you enter is kept only in this browser tab, for 6 hours. Nothing is sent anywhere.</p>
+    <h2 class="app-h2">What it keeps</h2><p class="app-text">Your progress (topics read, ticks, flashcards) stays on this phone. The patient weight you enter is kept only in this browser tab, for 6 hours. Nothing is sent anywhere.</p>
   <h2 class="app-h2">Something wrong?</h2><p class="app-text">Tell the consultant who looks after MO teaching, or write to <a href="mailto:contact@anantf.com">contact@anantf.com</a>.</p>
   ${section('Related', row({ href: '../../babymo/', title: 'Baby MO test' }) + row({ href: '../../spinal/', title: 'Spinal anaesthesia' }) + row({ href: '../../airway.html', title: 'Airway' }) + row({ href: '../../regional.html', title: 'Regional anaesthesia' }))}
-  ${APPVER}`;
+  ${section('', row({ href: '#/settings', title: 'Version and updates', sub: 'In Settings' }))}`;
 }
 
 const notFound = () => `${title('Not found')}<p class="app-text">That page is not in the guide.</p><div class="app-btn-stack"><a class="app-btn app-btn--primary app-btn--block" href="#/learn">Go to Learn</a></div>`;
@@ -254,7 +234,7 @@ function mountEmbeds(root) {
 const LEARN_UP = () => '/learn';
 const ok = (test, o) => p => (test(p) ? o(p) : null);
 const SCREENS = {
-  '/learn': { tab: 'learn', title: () => 'Learn', html: () => learnHome(), after: root => paintVersion(root) },
+  '/learn': { tab: 'learn', title: () => 'Learn', html: () => learnHome() },
   '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[p.m], m => ({ title: m.title, html: () => moduleScreen(m) })) },
   '/learn/:m/:t': {
     tab: 'learn', parent: p => `/learn/${p.m}`, last: true,
@@ -295,8 +275,7 @@ const SCREENS = {
   '/progress': {
     tab: 'learn', parent: LEARN_UP, title: () => 'Progress', html: () => progressScreen(),
     after: root => root.querySelector('#reset').addEventListener('click', () => {
-      confirmSheet({ heading: 'Clear your progress?', text: 'This removes topics read, ticks, answers and flashcard boxes from this phone. It cannot be undone.', action: 'Clear progress' })
-        .addEventListener('confirmed', () => { resetAll(); redraw(); toast('Progress cleared'); });
+      clearProgress();
     }),
   },
   '/search': {
@@ -307,7 +286,8 @@ const SCREENS = {
       root.querySelector('#sform').addEventListener('submit', e => e.preventDefault());
     },
   },
-  '/about': { tab: 'learn', parent: LEARN_UP, title: () => 'About', html: () => about(), after: root => paintVersion(root) },
+  '/about': { tab: 'learn', parent: LEARN_UP, title: () => 'About', html: () => about() },
+  '/settings': { tab: 'learn', parent: LEARN_UP, title: () => 'Settings', html: () => title('Settings'), after: (root, p, signal) => mountSettings(root, signal) },
   // anything else: Not found (an address with no screen; '#/' and no address at all go to Learn)
   '/:x': { parent: LEARN_UP, ...notFoundScreen() },
   '/:x/*rest': { parent: LEARN_UP, ...notFoundScreen() },
@@ -323,14 +303,13 @@ function notFoundScreen() { return { title: () => 'Not found', html: () => notFo
 // back to a kept place (a reload, Back or Forward to a screen no longer drawn) returns a promise that ends once it has
 // been laid out and the kit's fonts it asked for have loaded, so the router sets the scroll on text of its final size
 // (set at once, a font arriving after moved the place a few lines).
-function render(screen, m, { how }) {
+function render(screen, m, { how, signal }) {
   const r = m.route;
   if (r.session) leaveSessions(r.path);
   screen.innerHTML = r.html(m.params, m.query);
-  r.after?.(screen, m.params);
+  r.after?.(screen, m.params, signal);
   screen.dataset.v = stampOf(r);
   screen.querySelector('h1')?.setAttribute('tabindex', '-1');
-  paintInstall(screen);
   if (how === 'start' || how === 'back' || how === 'forward') return laidOut();
 }
 const laidOut = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
@@ -348,6 +327,7 @@ function leaveSessions(keep = '') {
 const routes = Object.entries(SCREENS).map(([path, r]) => ({ path, ...r }));
 const tabbar = $('#tabbar');
 renderNav();
+tabBarRoom(tabbar);
 // '#/' and no address at all are Learn (the tab bar's address for it)
 if (!location.hash || location.hash === '#/') history.replaceState(history.state, '', '#/learn');
 const router = createRouter({ host: app, routes, render, fallback: '/learn', tabs: tabbar, onShow });   // started at the end
@@ -435,21 +415,60 @@ async function setupPwa() {
   });
 }
 
-// App version and "Get the latest version" (foot of the start page and About). Clears only this app's offline copy
-// (its worker and mo- caches), never progress, and only after checking there is a signal.
-const APPVER = '<section class="app-section appver"><ul class="app-list"><li class="appver-line" hidden><div class="app-row"><span class="app-row-body"><span class="app-row-title app-small app-muted appver-text"></span></span></div></li><li><button type="button" class="app-row app-row--action getlatest"><span class="app-row-body"><span class="app-row-title">Not updating? Get the latest version</span></span></button></li></ul><p class="app-section-footer appver-msg" role="status"></p></section>';
-async function paintVersion(root = app) {
-  const el = root.querySelector('.appver-line'), btn = root.querySelector('.getlatest'); if (!el) return;
-  btn.addEventListener('click', getLatest);
-  try {
-    const k = (await caches.keys()).find(k => k.startsWith('mo-')); if (!k) return;
-    const v = k.slice(3), m = v.match(/^(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
-    root.querySelector('.appver-text').textContent = 'App version ' + (m ? `${m[1]} (${m[2]})` : v); el.hidden = false;
-  } catch { /* no caches: no line */ }
+// ---------------------------------------------------------------- Settings (app core's settings screen)
+// The guide keeps no options of its own; its Settings are app core's About group (Install this app, the Version, Check
+// for updates, the About sheet), "Get the latest version" and clearing progress. The screen's code loads on first use.
+const NO_OPTIONS = { get: () => undefined, set: async () => {}, watch: () => () => {}, activeProfile: () => null, profile: async () => {},
+  isCustom: () => false, profiles: () => [], exportFile: () => '{}', importFile: async () => ({ changed: [], dropped: [] }), addable: () => null };
+async function mountSettings(root, signal) {
+  const { settingsScreen } = await import('@core/ui/settings-screen');
+  if (signal?.aborted || !root.isConnected) return;
+  const host = document.createElement('div');
+  host.className = 'mo-settings';
+  root.append(host);
+  const stop = settingsScreen(host, {
+    settings: NO_OPTIONS, file: false,
+    sections: [{ title: 'Your progress', mount: part => {
+      part.innerHTML = '<ul class="ui-list"><li><button type="button" class="ui-row ui-danger mo-clear">Clear my progress</button></li></ul><p class="ui-small small">Removes topics read, ticks, answers and flashcard boxes from this phone.</p>';
+      part.querySelector('.mo-clear').addEventListener('click', clearProgress);
+    } }],
+    about: { name: 'MO guide', update: updateApi, labels: {}, rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not your progress', value: 'Get latest', run: getLatest }] },
+    labels: { installSub: 'Opens from your home screen and works with no signal' },
+  });
+  signal?.addEventListener('abort', stop, { once: true });   // the screen was dropped or drawn again
 }
-async function getLatest(e) {
-  const btn = e.currentTarget, msg = btn.closest('.appver').querySelector('.appver-msg');
-  btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); msg.textContent = '';
+
+function clearProgress() {
+  confirmSheet({ heading: 'Clear your progress?', text: 'This removes topics read, ticks, answers and flashcard boxes from this phone. It cannot be undone.', action: 'Clear progress' })
+    .then(yes => { if (!yes) return; resetAll(); router.invalidate(); redraw(); toast('Progress cleared'); });
+}
+
+// app core's update api over this app's own worker (sw.js: one mo-<date>-<hash> cache per version)
+const updateApi = {
+  async versionLabel() {
+    const k = (await caches.keys()).find(n => n.startsWith('mo-'));
+    const m = k?.slice(3).match(/^(\d{4}-\d{2}-\d{2})-([0-9a-f]+)$/);
+    return m ? `${m[1]} (${m[2]})` : k ? k.slice(3) : '';
+  },
+  /** -> true when a new version installed (it takes over, and the page reloads once that is safe) */
+  async checkNow() {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    if (!reg) return false;
+    await reg.update();
+    const w = reg.installing || reg.waiting;
+    if (!w) return false;
+    return new Promise(resolve => {
+      const done = () => { if (w.state === 'activated' || w.state === 'redundant') { w.removeEventListener('statechange', done); resolve(w.state === 'activated'); } };
+      w.addEventListener('statechange', done); done();
+      setTimeout(() => resolve(false), 15000);
+    });
+  },
+  retryUpdate: () => applyUpdate(),
+};
+
+// "Get the latest version": clears only this app's offline copy (its worker and mo- caches), never progress, and only
+// after checking there is a signal
+async function getLatest() {
   try {
     const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
     const url = new URL(reg?.active?.scriptURL || new URL('sw.js', location.href));
@@ -459,21 +478,13 @@ async function getLatest(e) {
     for (const k of await caches.keys()) if (k.startsWith('mo-')) await caches.delete(k);
     location.reload();
   } catch {
-    msg.textContent = 'No signal: nothing was changed. Try again with signal.'; btn.disabled = false; btn.removeAttribute('aria-disabled');
+    toast('No signal: nothing was changed. Try again with signal.');
   }
 }
 
-let installEvent = null;
-window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEvent = ev; paintInstall(topScreen()); });
-window.addEventListener('appinstalled', () => { installEvent = null; paintInstall(topScreen()); });
-function paintInstall(root) {
-  const el = root.querySelector('.install'); if (!el) return;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (standalone) { el.hidden = true; return; }
-  if (installEvent) { el.hidden = false; el.innerHTML = '<button type="button" class="app-btn app-btn--secondary app-btn--compact" id="doinstall">Install this guide on your phone</button>'; el.querySelector('#doinstall').addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice.catch(() => {}); installEvent = null; paintInstall(root); }); }
-  else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { el.hidden = false; el.textContent = 'To keep this on your phone: tap Share, then Add to Home Screen.'; }
-  else el.hidden = true;
-}
+// the browser's install prompt is kept for app core's Install this app row (never shown unasked)
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); globalThis.coreInstallPrompt = ev; });
+window.addEventListener('appinstalled', () => { globalThis.coreInstallPrompt = null; });
 
 router.start();   // last: the first screen's render and onShow use everything above
 setupPwa();

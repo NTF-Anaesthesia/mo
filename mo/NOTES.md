@@ -31,8 +31,13 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
   outside the kit's tokens. Clinical colours keep their meaning: crisis red, warning amber, monitor colours in scenarios,
   syringe label colours (ISO 26825) on drug cards.
 - Phone first (390 px; checked at 360 and 320 too). Every screen has a link (hash routes, Back works). Pushed screens
-  have a back button naming the screen they return to; practice sessions hide the tab bar. Screens slide in and out with
-  View Transitions where the browser has them (not in automated tests, and not with reduced motion).
+  have a back button naming the screen they return to; practice sessions hide the tab bar.
+- **App core's shell** (app-ui, one pinned version at core.anawj.com/ui/, named in `index.html` and `kit.js`): the
+  router (screens, Back, Forward, each screen's scroll, tab places, a shared link's parent trail, the edge swipe), the
+  top bar with the collapsing large title, the tab bar, toasts, the confirm sheet (Back closes it) and Settings
+  (Install, Version, Check for updates, "Not updating? Get latest", Clear my progress). Its stylesheets come first,
+  then `theme/app-tokens.css` (the kit's type, corners and spacing on core's parts), then the kit's `app.css` and
+  `style.css`. The tab bar is drawn along the bottom edge in `style.css` (the theme's look marks it float).
 - **Doses:** adults unless a page says otherwise. The patient's weight (and optional height and sex, for ideal, lean and
   adjusted weight) is kept for the browser tab only and cleared after 6 hours, so yesterday's patient is never used.
   Without height, lean/ideal-weight doses fall back to total weight and say so.
@@ -44,7 +49,7 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
 
 ## Code map
 
-- `js/app.js` screens, router, tab bar, top bar, sheet and toast; `js/ui.js` kit markup helpers (titles, grouped rows); `js/render.js` content blocks; `js/drugs-ui.js` drug cards and the patient panel;
+- `js/app.js` screens and routes on app core's shell (router, bar, tab bar, sheet, toasts, Settings); `js/ui.js` kit markup helpers (titles, grouped rows); `js/render.js` content blocks; `js/drugs-ui.js` drug cards and the patient panel;
   `js/tools.js` calculators and builders; `js/practice.js` scenarios, flashcards, check yourself, drawer game;
   `js/search.js`; `js/store.js` progress and patient; `js/md.js` inline markup; `js/figures.js` drawings;
   `js/calc.js` every sum (pure, tested).
@@ -67,9 +72,9 @@ updates when it comes to the front. It also caches the shared app kit stylesheet
 `tools/stamp.mjs` from the page's links and `tools/app-kit.mjs`) so the guide looks right with no signal.
 
 **After changing any file in `mo/guide/` (content included) run `node mo/guide/tools/stamp.mjs`**: it rewrites the file lists and
-`VERSION` (`mo-<date>-<hash>`) in `sw.js`. `node mo/guide/test/version.test.mjs` fails if you forget. The start page and About
-end with "App version <date> (<hash>)" and "Not updating? Get the latest version", which clears only this app's worker
-and `mo-` caches (never progress) after checking for a signal.
+`VERSION` (`mo-<date>-<hash>`) in `sw.js`. `node mo/guide/test/version.test.mjs` fails if you forget. Settings (from
+Learn's More list and About) show the version (<date> (<hash>)), Check for updates and "Not updating? Get latest", which
+clears only this app's worker and `mo-` caches (never progress) after checking for a signal.
 
 ## Status
 
