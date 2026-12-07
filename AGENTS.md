@@ -22,7 +22,8 @@ repo; never copy anything from there into this repo, a PR or an issue (neutral p
 - The shared look comes from the app kit at `https://design.anantf.com/v1/` (never copy it here). Each page links `tokens.css` first, then `app.css`, and loads its own `kit.js` (the same file in `mo/`, `mo/guide/`,
   `babymo/`, `qbank/`; `tools/check.mjs` compares them), which takes the app core's theme from one pinned version of
   `core.anawj.com/ui/` (named in `kit.js` and `tools/app-kit.mjs`; bump both, then run every app's stamp). Fix gaps in the
-  core's own repos, never here. Pages of anantf.com
+  core's own repos, never here (tell the owner; he releases a new version, then a PR here bumps the pin). Which core
+  parts the apps use, how to pin them and where the pin is written: `docs/core.md`. Pages of anantf.com
   (spinal, regional, airway ...) are linked relatively; the Worker forwards them to anantf.com.
 - The MO guide teaches the department handbook's clinical content as a learning app; it is not the handbook. Rosters,
   leave, MC, who to email, names and phone numbers must not be added to it.
