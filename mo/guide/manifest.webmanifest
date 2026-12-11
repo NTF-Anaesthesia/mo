@@ -1,7 +1,7 @@
 {
-  "name": "MO guide · NTF Anaesthesia",
-  "short_name": "MO guide",
-  "description": "Practical anaesthesia for new medical officers in the NTFGH anaesthesia department.",
+  "name": "Anaesthesia Clinical Handbook · NTF Anaesthesia",
+  "short_name": "Anaesthesia Handbook",
+  "description": "Practical anaesthesia for new NTFGH MOs.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

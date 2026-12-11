@@ -102,7 +102,7 @@ const oneRow = async sel => {
 try {
   await step('home', async () => {
     await go('');
-    assert.equal(await text('h1'), 'Learn');
+    assert.equal(await text('h1'), 'Anaesthesia Clinical Handbook');
     assert.equal(await page.locator('.ui-tab').count(), 5);
     assert.equal(await page.getAttribute('.ui-tab[aria-current=page]', 'href'), '#/learn');
     await oneRow('.ui-tabbar'); await noSideScroll('home');
@@ -204,7 +204,7 @@ try {
     const y1 = await y();
     assert.ok(y1 > 500, `drug list too short (${y1})`);
     await page.click('.ui-tab[href="#/learn"]'); await settle();
-    assert.equal(await text('h1'), 'Learn');
+    assert.equal(await text('h1'), 'Anaesthesia Clinical Handbook');
     await page.click('.ui-tab[href="#/drugs"]'); await settle();
     assert.equal(await text('h1'), 'Drug doses');
     assert.equal(await y(), y1, 'the Drugs tab where it was left');
@@ -222,7 +222,7 @@ try {
     assert.equal(new URL(page.url()).hash, `#/learn/${longest.id}`, 'Back: the module');
     assert.equal(await text('h1'), longest.title);
     await page.goBack(); await settle();
-    assert.equal(await text('h1'), 'Learn', 'Back again: Learn');
+    assert.equal(await text('h1'), 'Anaesthesia Clinical Handbook', 'Back again: Learn');
   });
 
   await step('a reload keeps the place; Back after it shows the topic read, at the list\'s place', async () => {
@@ -492,7 +492,7 @@ try {
   await step('skip link moves focus to the content without leaving the screen', async () => {
     await go('#/learn');
     await page.focus('.app-skip'); await page.keyboard.press('Enter');
-    assert.equal(await text('h1'), 'Learn');
+    assert.equal(await text('h1'), 'Anaesthesia Clinical Handbook');
     assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'H1');
   });
 
