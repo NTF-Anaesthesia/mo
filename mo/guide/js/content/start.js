@@ -163,7 +163,7 @@ export default {
         { t: 'callout', kind: 'tip', text: 'Introduce yourself to the AU nurse and the OTT at the start of every list, and learn their names. They have helped many new MOs before you, and they are often the first to spot a problem.' },
 
         { t: 'h', text: 'Calls and the Baby MO test' },
-        { t: 'p', text: 'In your first month you do not do calls. You join the on-call team for four tag calls to learn how the emergency list and the evening work run. You start calls once you have passed the [Baby MO test](../../babymo/), the department\'s test for new MOs.' },
+        { t: 'p', text: 'In your first month you do no calls on your own. You join the on-call team for four tag calls to learn how the emergency list and the evening work run. You start calls once you have passed the [Baby MO test](../../babymo/), the department\'s test for new MOs.' },
 
         { t: 'check', id: 'start-first-week', title: 'Find it in your first week', items: [
           'The drug trolley, and what is in each drawer ([try the trolley game](#/practice/drawers)).',
