@@ -9,6 +9,8 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 11 Dec 2026: the guide is now titled Anaesthesia Clinical Handbook (same address); its home screen links to the members' onboarding page (sign-in).
+
 - 16 Oct: `mo.anantf.com` is live (landing page, `/guide/`) and the Baby MO test is served there at `/test/` too (`MO.md`). The Baby MO test's Firebase authorised domains
   need `mo.anantf.com` for faculty sign-in there (setup is the owner's: ask).
 - 16 Oct: the guide moved to `mo/guide/` (anantf.com/mo/guide/) and `anantf.com/mo/` is now a landing page for new MOs
