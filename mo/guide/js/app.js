@@ -96,14 +96,15 @@ function learnHome() {
     ? { kicker: 'Carry on', head: last.title, sub: '', href: last.route, cta: 'Continue' }
     : next ? { kicker: read ? 'Next up' : 'Start here', head: next.t.title, sub: next.m.title, href: `#/learn/${next.m.id}/${next.t.id}`, cta: read ? 'Open' : 'Begin' }
       : { kicker: 'All read', head: 'You have read every topic', sub: 'Keep practising.', href: '#/practice', cta: 'Practise' };
-  return `${title('Learn', 'Practical anaesthesia for new medical officers.')}
+  return `${title('Anaesthesia Clinical Handbook', 'Practical anaesthesia for new NTFGH MOs.')}
   <div class="app-card app-card--accent"><p class="app-kicker">${esc(lead.kicker)}</p><p class="app-card-title">${esc(lead.head)}</p>${lead.sub ? `<p class="app-small app-muted" style="margin:0">${esc(lead.sub)}</p>` : ''}<div class="app-card-actions"><a class="app-btn app-btn--primary" href="${esc(lead.href)}">${esc(lead.cta)}</a></div></div>
   <div class="app-card"><p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}<p class="app-small app-muted" style="margin:var(--app-s3) 0 0">Kept on this phone only. <span class="app-badge">Core</span> is what you need in your first month; <span class="app-badge beyond">Beyond</span> takes you further.</p></div>
   ${Object.entries(GROUPS).map(([g, name]) => {
     const ms = MODULES.filter(m => m.group === g); if (!ms.length) return '';
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
   }).join('')}
-  ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/settings', title: 'Settings', sub: 'Version and updates' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}`;
+  ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/settings', title: 'Settings', sub: 'Version and updates' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}
+  <p class="app-small"><a href="https://guides.anantf.com/new-mo">Looking for rosters, leave or first-day instructions?</a></p>`;
 }
 
 function moduleScreen(m) {
@@ -197,7 +198,7 @@ function searchScreen(q) {
 
 function about() {
   return `${title('About this guide')}
-  <p class="app-text">The MO guide is the NTFGH anaesthesia department's practical guide for new medical officers. It covers the department's MO handbook (4th edition, 2026) and goes beyond it: drug doses worked out for your patient, crisis cards, calculators, case scenarios and flashcards.</p>
+  <p class="app-text">The Anaesthesia Clinical Handbook is the NTFGH anaesthesia department's practical guide for new medical officers. It covers the department's MO handbook (4th edition, 2026) and goes beyond it: drug doses worked out for your patient, crisis cards, calculators, case scenarios and flashcards.</p>
   <p class="app-text">It is a learning aid. It supports, and never replaces, the consultant you work with. In your first month you never start, end or extubate on your own: if you are unsure, ask, and if something is going wrong, call.</p>
   <p class="app-text">Doses are for adults unless a page says otherwise. Check every drug, dose, dilution and route before you give it.</p>
   <h2 class="app-h2">Using it on your phone</h2><p class="app-text">It works without signal once opened. To keep it on your home screen: on Android, open the browser menu and choose <em>Install app</em>; on iPhone, tap Share, then <em>Add to Home Screen</em>.</p>
@@ -347,7 +348,7 @@ function onShow(screen, m, how) {
   setBar(title, r.parent && up ? { url: up, label: shortOf(up) } : null);
   tabbar.hidden = !!r.session;
   document.body.classList.toggle('app-has-tabbar', !r.session);
-  document.title = `${title} · MO guide · NTF Anaesthesia`;
+  document.title = `${r.path === '/' || r.path === '/learn' ? '' : `${title} · `}Anaesthesia Clinical Handbook · NTF Anaesthesia`;
   if (r.path === '/search' && how === 'push') screen.querySelector('#sq')?.focus();
   watchTitle(screen);
   if (r.last && r.found?.(m.params)) setLast('#' + m.url, title);
@@ -436,7 +437,7 @@ async function mountSettings(root, signal) {
       part.innerHTML = '<ul class="ui-list"><li><button type="button" class="ui-row ui-danger mo-clear">Clear my progress</button></li></ul><p class="ui-small small">Removes topics read, ticks, answers and flashcard boxes from this phone.</p>';
       part.querySelector('.mo-clear').addEventListener('click', clearProgress);
     } }],
-    about: { name: 'MO guide', update: updateApi, install: false, rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not your progress', value: 'Get latest', run: getLatest }] },
+    about: { name: 'Anaesthesia Clinical Handbook', update: updateApi, install: false, rows: [{ label: 'Not updating?', sub: 'Clears the offline copy, not your progress', value: 'Get latest', run: getLatest }] },
   });
   signal?.addEventListener('abort', stop, { once: true });   // the screen was dropped or drawn again
 }
