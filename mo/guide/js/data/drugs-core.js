@@ -203,7 +203,7 @@ export const DRUGS_CORE = [
     prep: '`10 mg` made up to `10 mL` with saline',
     conc: { value: 1, unit: 'mg/mL' },
     doses: [
-      { label: 'During surgery', per: [0.1, 0.2], unit: 'mg/kg', weight: 'TBW', note: 'In divided doses, well before the end, so it is working on waking. Less (often `0.05 mg/kg`) for the elderly and in kidney disease.' },
+      { label: 'During surgery', per: [0.1], unit: 'mg/kg', weight: 'TBW', note: 'In divided doses, well before the end, so it is working on waking. Use a lower dose in elderly patients and in kidney disease.' },
       { label: 'PACU titration', text: '`1–2 mg` (`1–2 mL`) every `5–10 min` until comfortable (`0.5–1 mg` in the elderly). Stop if the patient is drowsy or breathing fewer than `10` times a minute.', note: 'Read the anaesthetic chart first: how much opioid has already been given, and when.' },
       { label: 'PCA', text: 'A common setting: bolus `1 mg`, lockout `5 min`, no background infusion.', note: 'The acute pain service (APS) or your consultant sets it.' },
     ],
@@ -252,7 +252,6 @@ export const DRUGS_CORE = [
     prep: 'Dissolve, then make up to `50 mL` with saline. How much goes in varies (`1 mg` in `50 mL` is `20 mcg/mL`; `2 mg` is `40 mcg/mL`): ask your consultant, write the strength on the syringe and enter it in the pump.',
     doses: [
       { label: 'TIVA (TCI pump)', text: 'Effect-site target `0.5–5 ng/mL` (Minto or Eleveld model): the upper end for laryngoscopy and strong stimulation, the lower end for light stimulation.', note: 'Your consultant chooses the model and the target.' },
-      { label: 'Manual infusion', text: '`0.1–0.25 mcg/kg/min` for most surgery, adjusted to the stimulation.', note: 'Your consultant decides.' },
     ],
     onset: '1–1.5 min', duration: '3–10 min after stopping, however long it ran',
     notes: [
