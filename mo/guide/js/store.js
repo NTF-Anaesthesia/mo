@@ -44,6 +44,7 @@ export function setCheck(id, i, on) {
     if (!S.checks[id].length) delete S.checks[id];
   });
 }
+export function clearChecks(id) { change(S => { delete S.checks[id]; }); }
 
 /** Record a check-yourself answer: key = `${quizId}:${index}`. */
 export function setQuiz(key, correct) { change(S => { S.quiz[key] = { ok: !!correct, at: today() }; }); }

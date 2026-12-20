@@ -3,11 +3,12 @@ import { md, esc } from './md.js';
 import { SCENARIOS } from './data/scenarios.js';
 import { DECKS, CARDS } from './data/cards.js';
 import { MODULES } from './content/index.js';
-import { quizItem, markQuiz, collectQuizzes } from './render.js';
+import { quizItem, markQuiz, clearQuizMark, collectQuizzes } from './render.js';
 import { title, row, section, choices } from './ui.js';
 import { setQuiz, getScenario, setScenario, gradeCard, isDue, getCard } from './store.js';
 
 export const scenarioById = Object.assign(Object.create(null), Object.fromEntries(SCENARIOS.map(s => [s.id, s])));
+export const deckById = Object.assign(Object.create(null), Object.fromEntries(DECKS.map(d => [d.id, d])));
 
 // ---------------------------------------------------------------- hub
 export function practiceHub() {
@@ -114,11 +115,14 @@ export function quizScreen(moduleId) {
 export function wireQuizScreen(root, moduleId) {
   const m = MODULES.find(x => x.id === moduleId); if (!m) return;
   const all = {}; m.topics.forEach(t => collectQuizzes(t.blocks, all));
-  root.querySelectorAll('form.qitem').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault();
-    const q = all[f.dataset.quizid]?.[+f.dataset.q]; if (!q) return;
-    const ok = markQuiz(f, q); if (ok != null) setQuiz(`${f.dataset.quizid}:${f.dataset.q}`, ok);
-  }));
+  root.querySelectorAll('form.qitem').forEach(f => {
+    f.addEventListener('change', () => clearQuizMark(f));
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = all[f.dataset.quizid]?.[+f.dataset.q]; if (!q) return;
+      const ok = markQuiz(f, q); if (ok != null) setQuiz(`${f.dataset.quizid}:${f.dataset.q}`, ok);
+    });
+  });
 }
 
 // ---------------------------------------------------------------- drawer game
@@ -138,9 +142,10 @@ export function drawersScreen() {
     game = { q: pool.map((x, i) => ({ ...x, k: (i * 7 + round * 3) % pool.length })).sort((a, b) => a.k - b.k).slice(0, 8), i: 0, right: 0, last: null };
   }
   const head = title('Find it in the trolley');
-  if (game.i >= game.q.length) return `${head}<p class="score-line" id="dr-q" tabindex="-1">You found <b>${game.right} of ${game.q.length}</b>.</p>${drawerList()}<div class="app-btn-stack"><button type="button" class="app-btn app-btn--primary app-btn--block" id="dr-again">Play again</button></div>`;
+  const lastFb = game.last ? `<p class="${game.last.ok ? 'ok-text' : 'warn-text'}">${game.last.ok ? 'Right.' : `Not quite: ${esc(game.last.it)} is in the ${esc(DRAWERS[game.last.n - 1].name.toLowerCase())}.`}</p>` : '';
+  if (game.i >= game.q.length) return `${head}<div id="dr-q" tabindex="-1">${lastFb}<p class="score-line">You found <b>${game.right} of ${game.q.length}</b>.</p></div>${drawerList()}<div class="app-btn-stack"><button type="button" class="app-btn app-btn--primary app-btn--block" id="dr-again">Play again</button></div>`;
   const q = game.q[game.i];
-  return `${head}<div id="dr-q" tabindex="-1"><p class="app-muted app-small">${game.i + 1} of ${game.q.length}</p>${game.last ? `<p class="${game.last.ok ? 'ok-text' : 'warn-text'}">${game.last.ok ? 'Right.' : `Not quite: ${esc(game.last.it)} is in the ${esc(DRAWERS[game.last.n - 1].name.toLowerCase())}.`}</p>` : ''}
+  return `${head}<div id="dr-q" tabindex="-1"><p class="app-muted app-small">${game.i + 1} of ${game.q.length}</p>${lastFb}
   <p class="flash-q">Where is: <strong>${esc(q.it)}</strong>?</p></div>${choices(DRAWERS.map(d => esc(d.name)), 'data-n')}`;
 }
 const drawerList = () => `<ol class="list">${DRAWERS.map(d => `<li><strong>${esc(d.name)}:</strong> ${esc(d.items.join(', '))}</li>`).join('')}</ol>`;

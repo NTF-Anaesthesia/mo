@@ -115,7 +115,7 @@ export default {
         { t: 'list', items: [
           "A score of 0–2 is low risk, 3–4 intermediate, 5–8 high. Tell your consultant about intermediate and high scores.",
           "Known OSA: how severe (the sleep study result), the CPAP pressure, and whether they really use it every night.",
-          "Look for complications: an oxygen saturation (SpO2) below `94%` on air, a raised bicarbonate on the blood tests (above about `28 mmol/L`, a clue to daytime hypoventilation), signs of right heart strain, poorly controlled hypertension or atrial fibrillation.",
+          "Look for complications: an oxygen saturation (SpO2) below `94%` on air, a raised serum bicarbonate (above `27 mmol/L`, a clue to obesity hypoventilation syndrome), signs of right heart strain, poorly controlled hypertension or atrial fibrillation.",
           "Suspected but undiagnosed OSA: treat as OSA on the day. Whether to delay for a sleep study is the consultant's decision, usually only when those complications are present.",
         ] },
         { t: 'callout', kind: 'local', text: "Remind patients who use CPAP to bring their machine and mask. Patients with OSA are excluded from nurse-led discharge in the post-anaesthesia care unit (PACU): the PACU MO decides when they are ready to go." },
@@ -246,7 +246,7 @@ export default {
             ['Metformin', 'Usually continued for a short fast; omitted if kidney function is poor, contrast is planned or the fast is long'],
             ['SGLT2 inhibitors (dapagliflozin, empagliflozin, canagliflozin)', 'Stop 3 days before (ertugliflozin 4 days); restart when eating and drinking normally'],
             ['DPP-4 (dipeptidyl peptidase-4) inhibitors such as sitagliptin', 'Usually continued'],
-            ['GLP-1 drugs and tirzepatide', 'Tell your consultant: the stomach may empty slowly, so they may treat it as full'],
+            ['GLP-1 and dual GIP/GLP-1 drugs (semaglutide, dulaglutide, liraglutide, tirzepatide)', 'Flag early (weekly, daily or oral): food can remain even without stomach symptoms or after holding a dose; your consultant decides on holding vs continuing with a 24-hour clear-fluid diet, gastric ultrasound, regional anaesthesia or full-stomach precautions'],
             ['Long-acting insulin (glargine, detemir, degludec)', 'Usually about 80% of the usual dose; **never stop it in type 1 diabetes**'],
             ['Mealtime insulin', 'Omit while fasting'],
             ['Premixed insulin', 'Often half the usual morning dose'],
@@ -265,7 +265,7 @@ export default {
         ] },
         { t: 'callout', kind: 'stop', title: 'Glucose below 4 mmol/L: treat now', items: [
           "Awake, able to swallow and the plan allows it: `15–20 g` of fast sugar as a sugary clear drink.",
-          "Cannot swallow, anaesthetised or about to go to theatre: intravenous dextrose, `15–20 g` (for example `150–200 mL` of 10% or `30–40 mL` of 50% into a large, running vein).",
+          "Cannot swallow, anaesthetised or about to go to theatre: intravenous dextrose, `15–20 g` — prefer 10% (`150–200 mL`) or 20% (`75–100 mL`); use 50% (`30–40 mL` into a large, running vein) only if 10% or 20% is unavailable.",
           "Recheck after `15 min` and repeat if still below `4 mmol/L`; then find the cause (missed meal, insulin, a sulphonylurea).",
           "Tell your consultant. Under anaesthesia the warning signs (sweating, shaking, confusion) are hidden, so measure.",
         ] },
@@ -330,7 +330,7 @@ export default {
           "Continue beta-blockers (stopping suddenly causes rebound tachycardia and ischaemia) and calcium channel blockers. Angiotensin-converting enzyme (ACE) inhibitors and angiotensin receptor blockers (the “-prils” and “-sartans”) are often omitted on the morning of surgery because they cause stubborn hypotension under anaesthesia: follow the guideline.",
         ] },
         { t: 'h', text: 'Ischaemic heart disease and stents' },
-        { t: 'p', text: "Ask about angina, heart attacks, bypass grafts and stents. After a stent, patients take two antiplatelets (aspirin with clopidogrel, ticagrelor or prasugrel) for months. Stopping them early risks stent thrombosis, a heart attack with a high death rate. Elective surgery is usually delayed until at least 6 months after a planned stent for stable angina, and 12 months after a stent put in for a heart attack or unstable angina (acute coronary syndrome); sooner only with cardiology input." },
+        { t: 'p', text: "Ask about angina, heart attacks, bypass grafts and stents. After a stent, patients take two antiplatelets (aspirin with clopidogrel, ticagrelor or prasugrel) for months. Stopping them early risks stent thrombosis, a heart attack with a high death rate. Elective surgery is avoided within 30 days of any stent, and ideally delayed at least 3–6 months after a planned stent for stable angina and 12 months after an acute coronary syndrome; sooner only with cardiology input." },
         { t: 'callout', kind: 'local', text: "The surgeon decides when blood thinners stop (with cardiology for anyone with a stent), using the handbook's times ([medicines before surgery](#/learn/preop/medicines)). Aspirin is usually continued in patients with stents, heart disease or a past stroke unless the surgeon asks otherwise. For spinals and deep blocks the times differ: see the [spinal guide](../../spinal/#tq-anticoag)." },
         { t: 'h', text: 'Heart failure' },
         { t: 'p', text: "Ask about breathlessness, lying flat (how many pillows), ankle swelling and the ejection fraction on the last echo. Uncompensated heart failure (breathless at rest, crackles, new swelling) is high risk: elective surgery waits until it is treated. In theatre, induce slowly, give fluid in small boluses and have a vasopressor ready: these hearts tolerate neither too much fluid nor a sudden fall in BP." },
@@ -650,8 +650,9 @@ export default {
           "Parents: explain simply and let them ask. Consent comes from a parent or legal guardian; talk to the child at their level too. Often one parent comes in for induction. A sedative premedication is the consultant's call.",
         ] },
         { t: 'h', text: 'Normal values' },
-        { t: 'table', caption: 'Normal values in an awake child (APLS)', rowHead: true, head: ['Age', 'Heart rate', 'Systolic pressure', 'Breaths per min'], rows: [
-          ['Under 1 year', '`110–160`', '`70–90`', '`30–40`'],
+        { t: 'table', caption: 'Normal values in an awake child (APLS; minimum acceptable systolic BP from 1–10 years is `70 + 2 × age`)', rowHead: true, head: ['Age', 'Heart rate', 'Systolic pressure', 'Breaths per min'], rows: [
+          ['Newborn (under 1 month)', '`110–160`', '`60–80`', '`30–60`'],
+          ['1–12 months', '`110–160`', '`70–90`', '`30–40`'],
           ['1–2 years', '`100–150`', '`80–95`', '`25–35`'],
           ['2–5 years', '`95–140`', '`80–100`', '`25–30`'],
           ['5–12 years', '`80–120`', '`90–110`', '`20–25`'],
@@ -739,7 +740,7 @@ export default {
         ] },
         { t: 'p', text: "Antacid prophylaxis before a general anaesthetic usually means an H2 blocker or proton pump inhibitor beforehand, and sodium citrate `30 mL` by mouth just before induction. Failed intubation is more common in pregnancy, so the consultant leads the airway and the difficult airway trolley is close." },
         { t: 'h', text: 'Spinal for caesarean section' },
-        { t: 'p', text: "Most caesarean sections are done under spinal anaesthesia with heavy bupivacaine and an opioid. The block must reach about T4 (nipple level) to cold, so the sympathetic nerves are blocked widely and the BP falls in most women. Low BP cuts blood flow to the placenta and makes the mother feel sick: nausea is often the first sign." },
+        { t: 'p', text: "Most caesarean sections are done under spinal anaesthesia with heavy bupivacaine and an opioid. The block should reach loss of light touch to `T5` (usually with cold to `T4`, nipple level), so the sympathetic nerves are blocked widely and the BP falls in most women. Low BP cuts blood flow to the placenta and makes the mother feel sick: nausea is often the first sign." },
         { t: 'list', items: [
           "Keep the left uterine displacement, and check the BP every `1–2 min` until delivery.",
           "Phenylephrine is the drug of choice. Many consultants start an infusion (often `25–50 mcg/min`) straight after the spinal and give `50–100 mcg` boluses (the handbook's bolus dose), aiming to keep the systolic BP near her baseline.",

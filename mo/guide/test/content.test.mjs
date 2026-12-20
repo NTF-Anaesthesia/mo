@@ -173,7 +173,7 @@ for (const d of DRUGS) {
     if (!Array.isArray(x.per) || !x.per.length || x.per.some(n => typeof n !== 'number' || !(n >= 0))) err(wd, `per ${JSON.stringify(x.per)}`);
     if (x.per?.length === 2 && x.per[0] > x.per[1]) err(wd, 'per min > max');
     if (!DOSE_UNITS.includes(x.unit)) err(wd, `unit "${x.unit}"`);
-    if (x.weight && !['TBW', 'IBW', 'LBW', 'ABW'].includes(x.weight)) err(wd, `weight "${x.weight}"`);
+    if (x.weight && !['TBW', 'IBW', 'LBW', 'LBW30', 'ABW'].includes(x.weight)) err(wd, `weight "${x.weight}"`);
     if (x.infusion && !d.conc && !d.infusionConc) err(wd, 'infusion dose needs the drug infusionConc or conc');
     if (x.max && (!(x.max.value > 0) || !isStr(x.max.unit))) err(wd, 'max needs value and unit');
     else if (x.max && !x.infusion && convertAmount(1, x.max.unit, String(x.unit).split('/')[0]) == null) err(wd, `max unit ${x.max.unit} can't be compared with ${x.unit}`);

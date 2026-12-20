@@ -11,7 +11,9 @@ export const weightsNow = () => bodyWeights(patient());
 export const LABELS = {
   induction: { name: 'Induction agents', css: 'background:#ffe14d' },
   benzo: { name: 'Benzodiazepines', css: 'background:#ff8a1f' },
+  'benzo-antagonist': { name: 'Benzodiazepine antagonists', css: 'background:repeating-linear-gradient(135deg,#ff8a1f 0 5px,#fff 5px 10px)' },
   opioid: { name: 'Opioids', css: 'background:#6cc4ea' },
+  'opioid-antagonist': { name: 'Opioid antagonists', css: 'background:repeating-linear-gradient(135deg,#6cc4ea 0 5px,#fff 5px 10px)' },
   nmb: { name: 'Muscle relaxants', css: 'background:#ff5a5f' },
   reversal: { name: 'Muscle relaxant reversal', css: 'background:repeating-linear-gradient(135deg,#ff5a5f 0 5px,#fff 5px 10px)' },
   anticholinergic: { name: 'Anticholinergics', css: 'background:#9fd25b' },
@@ -22,15 +24,16 @@ export const LABELS = {
   other: { name: 'Other drugs', css: 'background:#fff' },
 };
 
-export function labelChip(d) {
+export function labelChip(d, announce = false) {
   const l = LABELS[d.label];
-  return l ? `<span class="chip-label" style="${l.css}" title="Syringe label: ${esc(l.name)}" aria-hidden="true"></span>` : '<span class="chip-label none" aria-hidden="true"></span>';
+  if (!l) return '<span class="chip-label none" aria-hidden="true"></span>';
+  return `<span class="chip-label" style="${l.css}" title="Syringe label: ${esc(l.name)}" aria-hidden="true"></span>${announce ? `<span class="app-sr">Syringe label: ${esc(l.name)}. </span>` : ''}`;
 }
 
 const range = (a, b) => (fmt(a) === fmt(b) ? fmt(a) : `${fmt(a)}–${fmt(b)}`);
 // a prescribed value is shown exactly as written in the data; only worked-out amounts are rounded
 const asWritten = (a, b) => (b == null || a === b ? String(a) : `${a}–${b}`);
-const short = basis => WEIGHT_NAMES[basis].split(' ')[0];
+const short = basis => (WEIGHT_NAMES[basis] || basis).split(' ')[0];
 function fallbackNote(dose, r) {
   if (!r.fallback) return '';
   const want = esc(WEIGHT_NAMES[dose.weight]);
@@ -48,7 +51,7 @@ export function doseLine(d, dose, w = weightsNow()) {
     const ic = d.infusionConc || d.conc;
     const r = ic ? infusionFor(dose, w, ic) : null;
     if (r) {
-      const on = !r.perKg ? '' : dose.weight && dose.weight !== 'TBW' && !r.fallback ? ` on ${short(r.basis)} weight ${fmt(r.kg)} kg` : ` for ${fmt(r.kg)} kg`;
+      const on = !r.perKg ? '' : r.basis !== 'TBW' && !r.fallback ? ` on ${short(r.basis)} weight ${fmt(r.kg)} kg` : ` for ${fmt(r.kg)} kg`;
       calc = `<span class="dl-calc">= <b>${range(r.lo, r.hi)} mL/h</b> at ${fmt(ic.value)} ${esc(ic.unit)}${on}</span>${fallbackNote(dose, r)}`;
     }
   } else {
@@ -56,7 +59,7 @@ export function doseLine(d, dose, w = weightsNow()) {
     if (r) {
       const vlo = volumeFor(r.min, r.unit, d.conc), vhi = volumeFor(r.max, r.unit, d.conc);
       const vol = vlo != null ? ` = <b>${range(vlo, vhi)} mL</b>` : '';
-      const basis = dose.weight && dose.weight !== 'TBW' && !r.fallback ? ` on ${short(r.basis)} weight ${fmt(r.kg)} kg` : ` for ${fmt(r.kg)} kg`;
+      const basis = r.basis !== 'TBW' && !r.fallback ? ` on ${short(r.basis)} weight ${fmt(r.kg)} kg` : ` for ${fmt(r.kg)} kg`;
       calc = `<span class="dl-calc">= <b>${range(r.min, r.max)} ${r.unit}</b>${vol}${basis}${r.capped ? ` (capped at ${dose.max.value} ${esc(dose.max.unit)})` : ''}</span>${fallbackNote(dose, r)}`;
     }
   }
@@ -74,7 +77,7 @@ export function drugCard(d, { full = true, link = false, level = 3, panel = '', 
   // on the drug's own screen the name is the large title, so the card keeps just the syringe label and other names
   const head = level === 1
     ? `<header class="druglabel">${labelChip(d)}<p class="app-muted app-small">${d.aka?.length ? `Also called ${esc(d.aka.join(', '))}. ` : ''}${d.label && LABELS[d.label] ? `Syringe label: ${esc(LABELS[d.label].name.toLowerCase())}.` : ''}</p></header>`
-    : `<header>${labelChip(d)}<div><h3>${name}</h3><p class="app-muted app-small">${esc(d.cls || g)}${d.aka?.length ? ` · also ${esc(d.aka.join(', '))}` : ''}</p></div></header>`;
+    : `<header>${labelChip(d, true)}<div><h3>${name}</h3><p class="app-muted app-small">${esc(d.cls || g)}${d.aka?.length ? ` · also ${esc(d.aka.join(', '))}` : ''}</p></div></header>`;
   return `<article class="drugcard${level === 1 ? ' page' : ''}" data-drugcard="${esc(d.id)}">
   ${head}${panel}
   <dl class="facts">${d.presentation ? `<dt>Comes as</dt><dd>${md(d.presentation)}</dd>` : ''}${d.prep ? `<dt>Draw up</dt><dd>${md(d.prep)}${d.conc ? ` → <span class="v">${fmt(d.conc.value)} ${esc(d.conc.unit)}</span>` : ''}</dd>` : ''}${d.infusionPrep ? `<dt>Infusion</dt><dd>${md(d.infusionPrep)}${d.infusionConc ? ` → <span class="v">${fmt(d.infusionConc.value)} ${esc(d.infusionConc.unit)}</span>` : ''}</dd>` : ''}${d.onset ? `<dt>Onset</dt><dd>${md(d.onset)}</dd>` : ''}${d.duration ? `<dt>Lasts</dt><dd>${md(d.duration)}</dd>` : ''}</dl>
@@ -88,7 +91,7 @@ export function drugCard(d, { full = true, link = false, level = 3, panel = '', 
 /** Compact dose table for several drugs (topic `drugs` blocks, crisis cards). */
 export function drugTable(ids, title = '', w = weightsNow()) {
   const ds = ids.map(id => drugById[id]).filter(Boolean);
-  return `<div class="drugtable-in">${title ? `<h3>${md(title)}</h3>` : ''}<ul class="dtable">${ds.map(d => `<li>${labelChip(d)}<div><a class="dname" href="#/drugs/${esc(d.id)}">${esc(d.name)}</a><ul class="doses">${(d.doses || []).slice(0, 3).map(x => doseLine(d, x, w)).join('')}</ul></div></li>`).join('')}</ul></div>`;
+  return `<div class="drugtable-in">${title ? `<h3>${md(title)}</h3>` : ''}<ul class="dtable">${ds.map(d => `<li>${labelChip(d, true)}<div><a class="dname" href="#/drugs/${esc(d.id)}">${esc(d.name)}</a><ul class="doses">${(d.doses || []).slice(0, 4).map(x => doseLine(d, x, w)).join('')}</ul></div></li>`).join('')}</ul></div>`;
 }
 
 // ---------------------------------------------------------------- the patient panel
@@ -123,9 +126,12 @@ export function patientPanel() {
 }
 
 export function weightsLine(w) {
-  if (w.lbw == null) return '<p class="app-muted app-small weights-line">Add height and sex for ideal and lean weight.</p>';
+  const paedsBanner = (w.tbw != null && w.tbw < 40) || w.why === 'child'
+    ? '<p class="app-small warn-text weights-line">Adult doses shown. For children, use the <a href="#/tools/paeds">children\'s quick sheet</a>.</p>' : '';
+  const warnHtml = w.warnings.filter(x => !/children's quick sheet/.test(x)).map(x => `<p class="app-small warn-text weights-line">${esc(x)}</p>`).join('');
+  if (w.lbw == null) return `<p class="app-muted app-small weights-line">Add height and sex for ideal and lean weight.</p>${paedsBanner}${warnHtml}`;
   const bits = [w.ibw != null ? `Ideal <span class="v">${fmt(w.ibw)} kg</span>` : '', `lean <span class="v">${fmt(w.lbw)} kg</span>`, w.abw != null ? `adjusted <span class="v">${fmt(w.abw)} kg</span>` : ''].filter(Boolean);
-  return `<p class="app-muted app-small weights-line">${bits.join(' · ')}</p>${w.warnings.map(x => `<p class="app-small warn-text weights-line">${esc(x)}</p>`).join('')}`;
+  return `<p class="app-muted app-small weights-line">${bits.join(' · ')}</p>${paedsBanner}${warnHtml}`;
 }
 
 /** Wire a patient panel inside root; onChange redraws whatever shows doses. */

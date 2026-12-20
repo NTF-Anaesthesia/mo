@@ -44,7 +44,12 @@ export const TOOLS = {
       if (w.tbw == null) return '<p class="app-muted">Enter the weight.</p>';
       if (w.bmi == null) return '<p class="app-muted">Add height and sex.</p>';
       const band = w.bmi < 18.5 ? 'underweight' : w.bmi < 25 ? 'normal' : w.bmi < 30 ? 'overweight' : w.bmi < 40 ? 'obese' : 'severely obese (40 or more)';
-      return `<dl class="result"><dt>BMI</dt><dd><b>${fmt(w.bmi)}</b> kg/m² <span class="app-muted">${band}</span></dd><dt>Ideal body weight</dt><dd><b>${fmt(w.ibw)}</b> kg</dd><dt>Lean body weight</dt><dd><b>${fmt(w.lbw)}</b> kg</dd><dt>Adjusted body weight</dt><dd><b>${fmt(w.abw)}</b> kg</dd></dl>${w.warnings.map(x => `<p class="warn-text">${esc(x)}</p>`).join('')}<p class="app-muted app-small">Ideal: Devine. Lean: Janmahasatian. Adjusted: ideal + 0.4 × (total − ideal). See [obesity](#/learn/patients/obesity) for which drug uses which weight.</p>`;
+      const asian = w.bmi >= 27.5 ? 'high Asian risk (27.5 or more)' : w.bmi >= 23 ? 'raised Asian risk (23–27.4)' : '';
+      const pbwRow = w.pbw != null && fmt(w.pbw) !== fmt(w.ibw)
+        ? `<dt>Predicted body weight</dt><dd><b>${fmt(w.pbw)}</b> kg <span class="app-muted">(uncapped, for lung size)</span></dd>` : '';
+      const tvRow = w.pbw != null
+        ? `<dt>Tidal volume (6–8 mL/kg PBW)</dt><dd><b>${fmt(w.pbw * 6)}–${fmt(w.pbw * 8)} mL</b></dd>` : '';
+      return `<dl class="result"><dt>BMI</dt><dd><b>${fmt(w.bmi)}</b> kg/m² <span class="app-muted">${band}${asian ? ` · ${asian}` : ''}</span></dd><dt>Ideal body weight</dt><dd><b>${fmt(w.ibw)}</b> kg</dd>${pbwRow}<dt>Lean body weight</dt><dd><b>${fmt(w.lbw)}</b> kg</dd><dt>Adjusted body weight</dt><dd><b>${fmt(w.abw)}</b> kg</dd>${tvRow}</dl>${w.warnings.map(x => `<p class="warn-text">${esc(x)}</p>`).join('')}<p class="app-muted app-small">Ideal: Devine (capped at actual weight for dosing; predicted body weight stays uncapped for tidal volumes). Lean: Janmahasatian. Adjusted: ideal + 0.4 × (total − ideal). See [obesity](#/learn/patients/obesity) for which drug uses which weight.</p>`;
     },
   },
 
@@ -57,26 +62,76 @@ export const TOOLS = {
     calc: (h, p) => {
       const w = C.bodyWeights({ weight: num(h.querySelector(`#${p}w`).value), height: num(h.querySelector(`#${p}h`).value), sex: val(h, `${p}s`) });
       if (w.tbw == null) return '<p class="app-muted">Enter the weight.</p>';
-      const pick = (id, label = 'RSI') => { const d = drugById[id]; if (!d) return ''; const dose = d.doses.find(x => x.label === label) || d.doses.find(x => x.per); return dose ? `<li class="rsi-row">${labelChip(d)}<div><strong>${esc(d.name)}</strong><ul class="doses">${doseLine(d, dose, w)}</ul></div></li>` : ''; };
+      if (w.why === 'child') return '<p class="warn-text">Height under 120 cm: adult RSI dosing does not apply. Use the [children’s quick sheet](#/tools/paeds) and confirm with your consultant.</p>';
+      const obese = C.isObeseBmi(w.bmi) && w.lbw != null;
+      const pick = (id, label = 'RSI', forceLbw = false) => {
+        const d = drugById[id]; if (!d) return '';
+        const base = d.doses.find(x => x.label === label);
+        if (!base) return '';
+        const dose = forceLbw && base.per ? { ...base, weight: 'LBW' } : base;
+        return `<li class="rsi-row">${labelChip(d, true)}<div><strong>${esc(d.name)}</strong><ul class="doses">${doseLine(d, dose, w)}</ul></div></li>`;
+      };
       const nmb = val(h, `${p}nmb`);
-      return `<ul class="dtable">${pick(h.querySelector(`#${p}ind`).value)}${pick('fentanyl')}${pick(nmb)}${nmb === 'rocuronium' ? pick('sugammadex', 'Immediate reversal') : ''}</ul>
-      <p class="app-muted app-small">Doses are a starting point your consultant will adjust: less for the elderly, frail or shocked. Check each syringe against the label with a second person.</p>`;
+      const nmbDose = drugById[nmb]?.doses.find(x => x.label === 'RSI');
+      const nmbDw = nmbDose ? C.dosingWeight(nmbDose.weight, w) : null;
+      const nmbSummary = nmbDw ? `${drugById[nmb].name.toLowerCase()} uses ${C.WEIGHT_NAMES[nmbDw.basis] || 'total body weight'} (${fmt(nmbDw.kg)} kg)` : '';
+      const obeseBanner = obese
+        ? `<div class="callout warn" role="note"><p class="callout-t">BMI ${fmt(w.bmi)} (30 or more)</p><p>Induction agent and fentanyl are worked out on lean body weight (${fmt(w.lbw)} kg)${nmbSummary ? `; ${nmbSummary}` : ''}.</p></div>`
+        : w.tbw >= 70 && w.bmi == null
+          ? `<p class="warn-text app-small">Weight ${fmt(w.tbw)} kg: add height and sex so obese induction doses (BMI 30 or more) use lean weight and rocuronium uses ideal weight.</p>` : '';
+      return `${obeseBanner}<ul class="dtable">${pick(h.querySelector(`#${p}ind`).value, 'RSI', obese)}${pick('fentanyl', 'RSI', obese)}${pick(nmb)}${nmb === 'rocuronium' ? pick('sugammadex', 'Immediate reversal') : ''}</ul>
+      <p class="app-muted app-small">${nmb === 'suxamethonium' ? 'Avoid suxamethonium with high potassium, >24–48 h after burns/crush/spinal cord injury/prolonged immobility, MH history or muscular dystrophy. ' : ''}Doses are a starting point your consultant will adjust (less for the elderly, frail or shocked). Keep E-drugs at hand (phenylephrine 50–100 mcg, ephedrine 5 mg, atropine 0.6 mg) and check every syringe with a second person.</p>`;
     },
   },
 
   'la-max': {
     title: 'Local anaesthetic maximum dose', group: 'dosing',
-    summary: 'The most local anaesthetic for this patient, in mg and in mL at a given strength.',
+    summary: 'The most local anaesthetic for this patient, in mg and in mL, with an optional mixture check.',
     form: p => `<div class="mo-fields three">${field(`${p}w`, 'Weight', 'kg', P().weight, 'min="1" max="400" step="0.1"')}${field(`${p}h`, 'Height', 'cm', P().height, 'min="100" max="250"')}${seg(`${p}s`, 'Sex', sexOpts, P().sex)}</div>
-      ${select(`${p}d`, 'Drug', Object.entries(C.LA).map(([k, v]) => [k, v.name]))}
-      ${select(`${p}pc`, 'Strength', [['0.25', '0.25%'], ['0.375', '0.375%'], ['0.5', '0.5%'], ['0.75', '0.75%'], ['1', '1%'], ['2', '2%']], '0.5')}`,
-    calc: (h, p) => {
+      ${select(`${p}d`, 'Drug', Object.entries(C.LA).map(([k, v]) => [k, v.name]), 'lignocaine')}
+      ${select(`${p}pc`, 'Strength', C.LA.lignocaine.concs.map(c => [String(c), `${c}%`]), String(C.LA.lignocaine.defaultConc))}
+      <details class="more la-mix"><summary>Already given another local anaesthetic? (mixture check)</summary><div class="more-body">
+        ${select(`${p}d2`, 'First drug already given', Object.entries(C.LA).map(([k, v]) => [k, v.name]), 'lignocaine')}
+        <div class="mo-fields">${select(`${p}pc2`, 'Strength', C.LA.lignocaine.concs.map(c => [String(c), `${c}%`]), String(C.LA.lignocaine.defaultConc))}${field(`${p}ml2`, 'Volume given', 'mL', '', 'min="0" max="200" step="0.5"')}</div>
+      </div></details>`,
+    calc: (h, p, ev) => {
+      const syncConcs = (drugId, concId) => {
+        const drugSel = h.querySelector(`#${drugId}`), concSel = h.querySelector(`#${concId}`);
+        const spec = C.LA[drugSel.value]; if (!spec) return;
+        const cur = concSel.value, valid = spec.concs.map(String);
+        if (ev?.target === drugSel || !valid.includes(cur)) {
+          concSel.innerHTML = spec.concs.map(c => `<option value="${c}">${c}%</option>`).join('');
+          concSel.value = valid.includes(cur) ? cur : String(spec.defaultConc);
+        }
+      };
+      syncConcs(`${p}d`, `${p}pc`);
+      syncConcs(`${p}d2`, `${p}pc2`);
+      const ml2El = h.querySelector(`#${p}ml2`);
+      if (ev?.target === h.querySelector(`#${p}d2`)) ml2El.value = '';
       const w = C.bodyWeights({ weight: num(h.querySelector(`#${p}w`).value), height: num(h.querySelector(`#${p}h`).value), sex: val(h, `${p}s`) });
-      const r = C.laMax({ drug: h.querySelector(`#${p}d`).value, w, percent: num(h.querySelector(`#${p}pc`).value) });
+      const drug = h.querySelector(`#${p}d`).value, pc = num(h.querySelector(`#${p}pc`).value);
+      const r = C.laMax({ drug, w, percent: pc });
       if (!r) return '<p class="app-muted">Enter the weight.</p>';
-      const d = C.LA[h.querySelector(`#${p}d`).value];
-      return `<dl class="result"><dt>Maximum</dt><dd><b>${fmt(r.mg)} mg</b>${r.capped ? ` <span class="app-muted">(the ${d.cap} mg ceiling)</span>` : ''}</dd><dt>At ${esc(h.querySelector(`#${p}pc`).value)}%</dt><dd><b>${fmt(r.ml)} mL</b> <span class="app-muted">(${fmt(r.mgml)} mg/mL)</span></dd><dt>Based on</dt><dd>${d.mgkg} mg/kg × ${fmt(r.kg)} kg ${r.basis === 'LBW' ? 'lean body weight (BMI 30 or more)' : 'total body weight'}</dd></dl>
-      <div class="callout warn" role="note"><p class="callout-t">Caution</p><ul><li>Doses of different local anaesthetics add up: if you use two, the total must stay under the limit.</li><li>This is a ceiling, not a target. Use the least that works; take more care in the elderly, frail, and in heart, liver or kidney disease.</li><li>Know the signs of toxicity and where the lipid is: [local anaesthetic toxicity](#/crisis/last).</li></ul></div>`;
+      if (w.why === 'child') return '<p class="warn-text">Height under 120 cm: confirm paediatric local anaesthetic doses with your consultant.</p>';
+      const d = C.LA[drug];
+      let mixHtml = '';
+      const ml2 = num(ml2El.value);
+      if (ml2 != null && ml2 < 0) {
+        mixHtml = '<p class="warn-text">Volume already given cannot be negative.</p>';
+      } else if (ml2 != null && ml2 > 0) {
+        const d2 = h.querySelector(`#${p}d2`).value, pc2 = num(h.querySelector(`#${p}pc2`).value);
+        const mix = C.laMix([{ drug: d2, percent: pc2, ml: ml2 }], w);
+        if (mix) {
+          const remMg = r.mg * mix.remainingFraction;
+          const remMl = r.mgml ? remMg / r.mgml : null;
+          mixHtml = mix.exceeded
+            ? `<div class="callout stop" role="alert"><p class="callout-t">Limit already exceeded (${fmt(mix.usedPct)}%)</p><p>${fmt(ml2)} mL of ${esc(C.LA[d2].name)} ${pc2}% (${fmt(mix.parts[0].mg)} mg) already exceeds the maximum safe dose (${fmt(mix.parts[0].maxMg)} mg). Give no more local anaesthetic and watch for [local anaesthetic toxicity](#/crisis/last).</p></div>`
+            : `<div class="callout note" role="note"><p class="callout-t">After ${fmt(ml2)} mL of ${esc(C.LA[d2].name)} ${pc2}% (${fmt(mix.usedPct)}% of limit used)</p><p>Remaining safe headroom for ${esc(d.name)} ${pc}%: <b>${fmt(remMg)} mg</b>${remMl != null ? ` = <b>${fmt(remMl)} mL</b>` : ''}.</p></div>`;
+        }
+      }
+      const obeseWarn = w.tbw >= 70 && w.bmi == null ? '<p class="warn-text app-small">Weight 70 kg or more: add height and sex so obese patients (BMI 30 or more) are dosed on lean body weight.</p>' : '';
+      return `<dl class="result"><dt>Maximum</dt><dd><b>${fmt(r.mg)} mg</b>${r.capped ? ` <span class="app-muted">(the ${d.cap} mg ceiling)</span>` : ''}</dd><dt>At ${esc(pc)}%</dt><dd><b>${fmt(r.ml)} mL</b> <span class="app-muted">(${fmt(r.mgml)} mg/mL)</span></dd><dt>Based on</dt><dd>${d.mgkg} mg/kg × ${fmt(r.kg)} kg ${r.basis === 'LBW' ? 'lean body weight (BMI 30 or more)' : 'total body weight'}</dd></dl>${obeseWarn}${mixHtml}
+      <div class="callout warn" role="note"><p class="callout-t">Caution</p><ul><li>Doses of different local anaesthetics add up: if you use two (including surgeon infiltration), keep the combined percentage under 100%.</li><li>This is a ceiling, not a target. Use the least that works; take more care in the elderly, frail, and in heart, liver or kidney disease.</li><li>Know the signs of toxicity and where the lipid is: [local anaesthetic toxicity](#/crisis/last).</li></ul></div>`;
     },
   },
 
@@ -125,11 +180,18 @@ export const TOOLS = {
     title: 'Allowable blood loss', group: 'fluids',
     summary: 'How much blood can be lost before reaching a chosen haematocrit.',
     form: p => `${field(`${p}w`, 'Weight', 'kg', P().weight, 'min="0.5" max="400" step="0.1"')}<label class="app-field" for="${p}g"><span class="app-field-label">Patient</span><select class="app-input" id="${p}g">${Object.entries(C.BLOOD_VOLUME).map(([k, v]) => `<option value="${k}"${k === (P().sex === 'f' ? 'woman' : 'man') ? ' selected' : ''}>${esc(v.label)} (${v.mlkg} mL/kg)</option>`).join('')}</select></label>
-      <div class="mo-fields">${field(`${p}a`, 'Starting haematocrit', '%', '', 'min="10" max="70" step="0.5"')}${field(`${p}b`, 'Lowest acceptable', '%', '', 'min="10" max="70" step="0.5"')}</div>`,
+      <div class="mo-fields">${field(`${p}a`, 'Starting haematocrit', '%', '', 'min="0" max="70" step="any"')}${field(`${p}b`, 'Lowest acceptable', '%', '', 'min="0" max="70" step="any"')}</div>
+      ${field(`${p}h`, 'Height (optional, adjusts blood volume in obesity)', 'cm', P().height, 'min="100" max="250"')}`,
     calc: (h, p) => {
-      const r = C.abl({ weight: num(h.querySelector(`#${p}w`).value), group: h.querySelector(`#${p}g`).value, hctStart: num(h.querySelector(`#${p}a`).value), hctTarget: num(h.querySelector(`#${p}b`).value) });
+      const wt = num(h.querySelector(`#${p}w`).value), ht = num(h.querySelector(`#${p}h`).value);
+      const a = num(h.querySelector(`#${p}a`).value), b = num(h.querySelector(`#${p}b`).value);
+      const bmi = wt > 0 && ht >= 100 ? wt / ((ht / 100) ** 2) : null;
+      if (a != null && b != null && ((a > 1 && b > 0 && b <= 1) || (a <= 1 && b > 1))) {
+        return '<p class="warn-text">Use the same units for both values (e.g. 40 and 30, or 0.40 and 0.30).</p>';
+      }
+      const r = C.abl({ weight: wt, group: h.querySelector(`#${p}g`).value, hctStart: a, hctTarget: b, bmi });
       if (!r) return '<p class="app-muted">Enter the weight and both haematocrits.</p>';
-      return `<dl class="result"><dt>Blood volume</dt><dd><b>${fmt(r.ebv)} mL</b></dd><dt>Allowable loss</dt><dd><b>${fmt(r.abl)} mL</b></dd></dl><p class="app-muted app-small">ABL = blood volume × (start − lowest) ÷ start. Haemoglobin works in place of haematocrit. A guide only: watch the patient, the surgery and the trend.</p>`;
+      return `<dl class="result"><dt>Blood volume</dt><dd><b>${fmt(r.ebv)} mL</b>${r.obeseAdjusted ? ` <span class="app-muted">(BMI ${fmt(bmi)}: adjusted to ${fmt(r.mlkg)} mL/kg)</span>` : ''}</dd><dt>Allowable loss</dt><dd><b>${fmt(r.abl)} mL</b></dd></dl><p class="app-muted app-small">ABL = blood volume × (start − lowest) ÷ start. Haemoglobin works in place of haematocrit. In obesity (BMI 30 or more), blood volume per kg falls (Lemmens adjustment). A guide only: watch the patient, the surgery and the trend.</p>`;
     },
   },
 
@@ -153,10 +215,10 @@ export const TOOLS = {
   stopbang: {
     title: 'STOP-BANG', group: 'scores',
     summary: 'Screening for obstructive sleep apnoea before surgery.',
-    form: p => ticks(`${p}i`, 'STOP-BANG: tick each one that applies', [['snore', '**S**nore loudly (heard through a closed door)'], ['tired', '**T**ired, fatigued or sleepy in the day'], ['observed', '**O**bserved to stop breathing or choke in sleep'], ['pressure', 'High blood **p**ressure, treated or not'], ['bmi', '**B**MI over 35'], ['age', '**A**ge over 50'], ['neck', '**N**eck circumference over 40 cm'], ['male', 'Male **g**ender']]),
+    form: p => ticks(`${p}i`, 'STOP-BANG: tick each one that applies', [['snore', '**S**nore loudly (heard through a closed door)'], ['tired', '**T**ired, fatigued or sleepy in the day'], ['observed', '**O**bserved to stop breathing or choke in sleep'], ['pressure', 'High blood **p**ressure, treated or not'], ['bmi', '**B**MI over 35'], ['age', '**A**ge over 50'], ['neck', '**N**eck circumference over 40 cm'], ['male', 'Male sex (**g**ender)']]),
     calc: (h, p) => {
       const r = C.stopBang(checked(h, `${p}i`));
-      return `<p class="score-line"><b>${r.score} of 8</b>: <span class="band ${r.band}">${r.band} risk</span> of moderate to severe sleep apnoea</p><p class="app-muted app-small">0–2 low, 3–4 intermediate, 5–8 high. Also high if 2 or more of the first four plus male, BMI over 35 or a large neck. Tell your consultant about intermediate or high scores: they change the plan for opioids, sedation and where the patient goes after.</p>`;
+      return `<p class="score-line"><b>${r.score} of 8</b>: <span class="band ${r.band}">${r.band} risk</span> of moderate to severe sleep apnoea</p><p class="app-muted app-small">0–2 low, 3–4 intermediate, 5–8 high. Also high if 2 or more of the first four plus male, BMI over 35 or a large neck. Asian patients often develop sleep apnoea at lower BMIs (around 27.5–30) than the standard 35 cut-off. Tell your consultant about intermediate or high scores.</p>`;
     },
   },
 
@@ -197,24 +259,51 @@ export const TOOLS = {
     form: p => `<div class="mo-fields">${field(`${p}y`, 'Age', 'years', '', 'min="1" max="14" step="1"')}${field(`${p}m`, 'or age under 1', 'months', '', 'min="0" max="11" step="1"')}</div>${field(`${p}w`, 'Weight if known', 'kg', '', 'min="0.5" max="80" step="0.1"')}`,
     calc: (h, p) => {
       const years = num(h.querySelector(`#${p}y`).value), months = num(h.querySelector(`#${p}m`).value);
+      const known = num(h.querySelector(`#${p}w`).value);
       const est = C.paedsWeight({ months, years });
-      const w = num(h.querySelector(`#${p}w`).value) ?? est;
-      if (!C.okNum(w, 0.5, 80)) return '<p class="app-muted">Enter the age or the weight.</p>';
-      const t = years != null ? C.paedsTube(years) : null;
+      const w = known ?? est;
+      const t = C.paedsTubeGuide({ years, months });
+      const tubeRow = t ? `<dt>Tracheal tube</dt><dd>cuffed <b>${esc(t.cuffed)}</b> mm, uncuffed ${esc(t.uncuffed)} mm; oral length about <b>${esc(t.oral)} cm</b> at the lips${t.note ? ` <span class="app-muted">(${esc(t.note)})</span>` : ''} <span class="app-muted">(have 0.5 mm above and below ready)</span></dd>` : '';
+      if (!C.okNum(w, 0.5, 80)) {
+        if (years != null && years > 12) return `${tubeRow ? `<dl class="result">${tubeRow}</dl>` : ''}<p class="warn-text">Over 12 years: weigh the patient for weight-based doses (APLS weight formulas stop at 12 years).</p>`;
+        return '<p class="app-muted">Enter the age or the weight.</p>';
+      }
       // per-kg dose with an adult ceiling: "10 mcg/kg = 150 mcg" or "= 1 mg (adult maximum)"
       const kg = (x, cap, unit) => { const v = x * w; return cap != null && v > cap ? `${fmt(cap)} ${unit} (adult maximum)` : `${fmt(v)} ${unit}`; };
-      return `<dl class="result"><dt>Weight</dt><dd><b>${fmt(w)} kg</b>${num(h.querySelector(`#${p}w`).value) == null ? ' <span class="app-muted">estimated</span>' : ''}</dd>
-        ${t ? `<dt>Tracheal tube</dt><dd>cuffed <b>${fmt(t.cuffed)}</b> mm, uncuffed ${fmt(t.uncuffed)} mm; oral length about <b>${fmt(t.oral)} cm</b> at the lips</dd>` : ''}
+      const adrMcg = Math.min(10 * w, 1000);
+      const adrMl = adrMcg / 100; // 1:10,000 = 100 mcg/mL
+      const imAnaph = years >= 1
+        ? (years > 12 ? '500 mcg (0.5 mL; 300 mcg if small or prepubertal)' : years >= 6 ? '300 mcg (0.3 mL)' : '150 mcg (0.15 mL)')
+        : months != null ? (months < 6 ? '100–150 mcg (0.1–0.15 mL)' : '150 mcg (0.15 mL)')
+          : 'Under 6 mo: 100–150 mcg; 6 mo–6 y: 150 mcg; 6–12 y: 300 mcg; >12 y: 500 mcg (300 mcg if small or prepubertal)';
+      let pcmIvMg, pcmIvNote;
+      if (w <= 10) {
+        pcmIvMg = 7.5 * w;
+        pcmIvNote = '7.5 mg/kg (max 30 mg/kg/day up to 10 kg; term newborns/infants — consult senior in preterm)';
+      } else if (w <= 33) {
+        pcmIvMg = 15 * w;
+        pcmIvNote = '15 mg/kg (max 60 mg/kg/day, up to 2 g/day)';
+      } else if (w <= 50) {
+        pcmIvMg = 15 * w;
+        pcmIvNote = '15 mg/kg (max 60 mg/kg/day, up to 3 g/day)';
+      } else {
+        pcmIvMg = 1000;
+        pcmIvNote = '1 g per dose over 50 kg (max 4 g/day; 3 g/day with risk factors)';
+      }
+      return `<dl class="result"><dt>Weight</dt><dd><b>${fmt(w)} kg</b>${known == null ? ' <span class="app-muted">estimated</span>' : ''}</dd>
+        ${tubeRow}
         <dt>LMA size</dt><dd><b>${C.lmaSize(w)}</b></dd>
         <dt>Maintenance</dt><dd>${fmt(C.maintenance421(w))} mL/h</dd></dl>
         <table class="mini"><caption>Doses for ${fmt(w)} kg</caption><tbody>
-        <tr><th scope="row">Adrenaline (cardiac arrest)</th><td>10 mcg/kg = <b>${kg(10, 1000, 'mcg')}</b></td></tr>
+        <tr><th scope="row">Adrenaline (cardiac arrest)</th><td>10 mcg/kg = <b>${kg(10, 1000, 'mcg')}</b> (${fmt(adrMl)} mL of 1:10,000)</td></tr>
+        <tr><th scope="row">Adrenaline IM (anaphylaxis)</th><td><b>${imAnaph}</b> of 1:1,000 IM</td></tr>
         <tr><th scope="row">Atropine</th><td>20 mcg/kg = <b>${kg(20, 600, 'mcg')}</b></td></tr>
         <tr><th scope="row">Suxamethonium</th><td>2 mg/kg = <b>${kg(2, 150, 'mg')}</b></td></tr>
         <tr><th scope="row">Fluid bolus</th><td>10 mL/kg = <b>${kg(10, 500, 'mL')}</b> balanced crystalloid</td></tr>
         <tr><th scope="row">Glucose for low sugar</th><td>2 mL/kg of 10% = <b>${kg(2, 200, 'mL')}</b></td></tr>
         <tr><th scope="row">Defibrillation</th><td>4 J/kg = <b>${kg(4, 200, 'J')}</b></td></tr>
-        <tr><th scope="row">Paracetamol</th><td>15 mg/kg = <b>${kg(15, 1000, 'mg')}</b></td></tr></tbody></table>
+        <tr><th scope="row">Paracetamol IV</th><td>${pcmIvNote} = <b>${fmt(pcmIvMg)} mg</b> (${fmt(pcmIvMg / 10)} mL of 10 mg/mL)</td></tr>
+        <tr><th scope="row">Paracetamol oral</th><td>15 mg/kg = <b>${kg(15, 1000, 'mg')}</b> (max 60 mg/kg/day)</td></tr></tbody></table>
         <p class="app-muted app-small">Weight estimate (APLS): under 1 year (0.5 × months) + 4; 1–5 years (2 × age) + 8; 6–12 years (3 × age) + 7. Weigh the child whenever you can. Children are anaesthetised with a consultant: use this to prepare and to check.</p>`;
     },
   },
@@ -261,7 +350,7 @@ const PREMED = [
   ['meds', 'Medicines and allergies', 'Amlodipine, insulin glargine; NKDA'],
   ['airway', 'Airway', 'Mallampati 3, mouth opening 3 fingers, full neck movement'],
   ['ix', 'Results', 'Hb 13.2, K 4.1, creatinine 98, HbA1c 7.9%, ECG sinus rhythm'],
-  ['fast', 'Fasting', 'Fasted from midnight'],
+  ['fast', 'Fasting', 'Light meal at 02:00; clear fluids until 06:30'],
   ['plan', 'Plan and issues to flag', 'GA with ETT; insulin plan; CPAP to bring; ward bed after PACU'],
 ];
 const HANDOVER = [

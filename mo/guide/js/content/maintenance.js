@@ -100,7 +100,7 @@ export default {
         ] },
         { t: 'h', text: 'The three inhaled agents' },
         { t: 'dl', items: [
-          { term: 'Sevoflurane: 1 MAC `2–2.2%`', def: "Our usual agent. Sweet smelling and non-irritant, so it is the one used for gas induction (mostly children). The handbook warns that it forms compound A at fresh gas flows below `2 L/min` (kidney damage in rats; see [Ventilator basics](#/learn/maintenance/ventilation))." },
+          { term: 'Sevoflurane: 1 MAC `2–2.2%`', def: "Our usual agent. Sweet smelling and non-irritant, so it is the one used for gas induction (mostly children). The handbook warns that it forms compound A at fresh gas flows below `2 L/min` (kidney damage in rats, though never shown to harm human kidneys with modern absorbents; see [Ventilator basics](#/learn/maintenance/ventilation))." },
           { term: 'Desflurane: 1 MAC `6–6.6%`', def: "Fastest on and off. Not kept in theatre: it must be requested. Irritates the airway (coughing, laryngospasm, bronchospasm), is expensive, and is the worst greenhouse gas of the three." },
           { term: 'Nitrous oxide: 1 MAC `104%`', def: "Too weak to use alone. Cheap, depresses the heart less, and cuts the volatile agent you need. But it expands gas-filled spaces (bowel, pneumothorax, middle ear), raises the pressure in the lung arteries, causes nausea and vomiting, limits the oxygen you can give, and lasts about 109 years in the atmosphere." },
         ] },
@@ -145,7 +145,7 @@ export default {
               'Any patient given a muscle relaxant',
             ],
             answer: [0, 1, 3],
-            explain: "Muscle relaxants remove the warning movement; RSI has a gap before the agent reaches its level, and shocked patients get small doses; TIVA fails silently if the drug isn't reaching the vein. A patient breathing on their own at 1 MAC would move long before waking.",
+            explain: "Muscle relaxants remove the warning movement; RSI has a gap before the agent reaches its level, and shocked patients get small doses; TIVA fails silently if the drug isn't reaching the vein. One MAC stops movement in half of patients (not a guarantee on its own), but a patient breathing on their own at 1 MAC would move long before waking, making awareness far less likely.",
           },
           {
             q: 'An 82-year-old woman is on end-tidal sevoflurane `2.0%`, the textbook 1 MAC. Her BP has drifted down to 82/45 and the machine shows `1.3 MAC`. What explains the gap, and what does it mean?',
@@ -179,7 +179,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           "Volume control sets the breath size and lets pressure vary; pressure control sets the pressure and lets the volume vary. Watch whichever one you did not set.",
-          "Start with a tidal volume of `6–8 mL/kg` ideal body weight, positive end-expiratory pressure (PEEP) of `5 cmH2O`, and a rate that gives an end-tidal CO2 (EtCO2) of `35–45 mmHg`.",
+          "Start with a tidal volume of `6–8 mL/kg` predicted body weight (PBW), positive end-expiratory pressure (PEEP) of `5 cmH2O`, and a rate that gives an end-tidal CO2 (EtCO2) of `35–45 mmHg`.",
           "In a well patient, an inspired oxygen fraction (FiO2) of `0.3–0.5` is usually enough; go to `1.0` for any problem.",
           "A sudden change in pressure, volume or EtCO2 is a problem with the patient, the tube or the circuit until proven otherwise.",
           "Fresh gas flow: high to change the agent level fast, low to save agent and the planet. Your consultant chooses.",
@@ -187,7 +187,7 @@ export default {
         { t: 'compare', cols: [
           { title: 'Volume control', items: [
             'You set the tidal volume and rate',
-            'The machine gives that volume whatever pressure it takes',
+            'The machine gives that volume up to the pressure limit you set',
             'Watch the peak pressure (the highest airway pressure in each breath): a kink, bronchospasm or pneumoperitoneum sends it up',
             'Good for steady CO2 when the lungs stiffen',
           ] },
@@ -198,11 +198,11 @@ export default {
             'Good with leaks and supraglottic airways, as the pressure stays capped',
           ] },
         ] },
-        { t: 'p', text: "Many machines also have pressure control with a volume guarantee (a blend of both) and pressure support for patients breathing on their own through a supraglottic airway (SGA): the machine boosts each breath the patient starts, with a backup rate if they stop." },
+        { t: 'p', text: "Many machines also have pressure control with a volume guarantee (a blend of both) and pressure support for patients breathing on their own through a supraglottic airway (SGA): the machine boosts each breath the patient starts, with a backup apnoea mode if they stop (check that backup ventilation is switched on)." },
         { t: 'table', caption: 'Starting settings for an adult (adjust with your consultant)',
           head: ['Setting', 'Start with', 'Why'],
           rows: [
-            ['Tidal volume', '`6–8 mL/kg` ideal body weight', 'Bigger breaths injure lungs. Use ideal, not actual, weight (calculator below)'],
+            ['Tidal volume', '`6–8 mL/kg` predicted body weight (PBW)', 'Bigger breaths injure lungs. Lung size tracks height, not actual weight (use PBW in the calculator below)'],
             ['PEEP', '`5 cmH2O`', 'Keeps small airways open and limits lung collapse (atelectasis)'],
             ['Rate', '`10–14` per minute', 'Then adjust to the EtCO2'],
             ['EtCO2', '`35–45 mmHg`', 'Raise the rate or volume to bring it down; laparoscopy often needs more'],
@@ -281,8 +281,8 @@ export default {
           "Hourly maintenance by the 4-2-1 rule: `4 mL/kg/h` for the first 10 kg, `2 mL/kg/h` for the next 10, `1 mL/kg/h` for every kg after that.",
           "Patients now drink clear fluids until 2 hours before surgery, so the handbook's deficit and large 'insensible loss' figures overestimate what they need.",
           "Replace what is actually lost, give modest maintenance, and avoid overload: too much fluid harms as much as too little.",
-          "The handbook replaces blood loss `1:1` with colloid or `1:3` with crystalloid. Know the allowable blood loss before you start.",
-          "Use a balanced crystalloid (Hartmann's) by default. Transfusion is your consultant's decision, usually around haemoglobin `7 g/dL` (`8 g/dL` with heart disease).",
+          "The handbook quotes the classic blood-loss ratios (`1:1` colloid, `1:3` crystalloid); modern practice uses smaller balanced crystalloid boluses (about `1:1.5`, i.e. `1.5 mL` per `1 mL` lost), guided by response. Know the allowable blood loss before you start.",
+          "Use a balanced crystalloid (Hartmann's) by default. Transfusion is your consultant's decision: usually around haemoglobin `7 g/dL` (`8 g/dL` with heart disease or orthopaedic surgery), and individualised in active bleeding or acute myocardial ischaemia.",
         ] },
         { t: 'table', caption: 'The handbook numbers (they overestimate: see below)',
           head: ['What', 'Rule, and a 70 kg example'],
@@ -290,7 +290,7 @@ export default {
             ['Maintenance (4-2-1)', '`4`, then `2`, then `1 mL/kg/h`. At 70 kg: 40 + 20 + 50 = `110 mL/h`'],
             ['Fasting deficit', 'Hours fasted × hourly maintenance. At 70 kg after 8 hours: `880 mL`'],
             ['Insensible ("third space") losses', '`3–15 mL/kg/h`, by size of surgery. At 70 kg: `210–1050 mL/h`'],
-            ['Blood loss', '`1:1` with colloid or `1:3` with crystalloid. `500 mL` lost: `500 mL` colloid or `1.5 L` crystalloid'],
+            ['Blood loss (classic handbook rule)', '`1:1` with colloid or `1:3` with crystalloid (modern practice uses about `1:1.5`, i.e. `1.5 mL` balanced crystalloid per `1 mL` lost, guided by response)'],
           ] },
         { t: 'tool', id: 'fluids' },
         { t: 'h', text: 'Why we now give less' },
@@ -299,7 +299,7 @@ export default {
           "Patients who drank clear fluids until 2 hours before have little real deficit. Don't pour in the whole sum.",
           "The 4-2-1 rule overestimates adult needs: adults need nearer `25–30 mL/kg` a day (about `75–90 mL/h` at 70 kg).",
           "The 'third space' loss behind the `3–15 mL/kg/h` figure is now thought to be small: even an open abdomen loses only about `1 mL/kg/h` by evaporation. The old amounts add litres of salt water: swollen tissues, a slow gut, poor wound healing and lung problems.",
-          "Aim for a near-zero balance: maintenance plus replacement of real losses. Give more only for a reason (low blood pressure (BP) with a fast heart, ongoing bleeding, low urine output with other signs), as boluses of about `250 mL`, and look at the response.",
+          "Aim for a near-zero balance: maintenance plus replacement of real losses (about `1.5 mL` balanced crystalloid per `1 mL` of modest blood loss rather than the old `3 mL`). Give more only for a reason (low blood pressure (BP) with a fast heart, ongoing bleeding, low urine output with other signs), as boluses of about `250 mL`, and look at the response.",
           "Balanced crystalloids such as Hartmann's are the default; large volumes of normal saline cause a high-chloride acidosis.",
           "Colloid, if your consultant wants one, is usually gelatin or albumin. Starch solutions are now restricted because they harm the kidneys, and gelatin is a known cause of anaphylaxis.",
           "Urine output of `0.5 mL/kg/h` is the usual target if catheterised, but it often falls during surgery from stress hormones alone: don't chase it with fluid without other signs.",
@@ -314,7 +314,7 @@ export default {
         { t: 'callout', kind: 'warn', title: 'Blood volume: the handbook figures look low', text: "The handbook gives adult blood volumes of `60 mL/kg` for men and `50 mL/kg` for women. Most texts, and this guide's calculator, use `70 mL/kg` and `65 mL/kg`. The handbook's figures give a smaller, more cautious ABL. For children the handbook gives `90 mL/kg` for newborns and `80 mL/kg` for infants. Either way the ABL is a guide: watch the patient and the bleeding." },
         { t: 'tool', id: 'abl' },
         { t: 'h', text: 'When blood is needed' },
-        { t: 'p', text: "Transfusion is your consultant's decision. Most stable patients are transfused around a haemoglobin of `7 g/dL`, or `8 g/dL` with heart disease, and sooner if bleeding fast. Point-of-care haemoglobin and the trend help. Check every unit at the bedside with a second person ([Blood products and transfusion reactions](#/learn/maintenance/blood)), and warm it through the fluid warmer. If bleeding is massive, call for help early and use the [haemorrhage card](#/crisis/haemorrhage)." },
+        { t: 'p', text: "Transfusion is your consultant's decision. Most stable patients are transfused around a haemoglobin of `7 g/dL`, or `8 g/dL` with cardiovascular disease or orthopaedic surgery, and sooner if bleeding fast or with acute myocardial ischaemia. Point-of-care haemoglobin and the trend help. Check every unit at the bedside with a second person ([Blood products and transfusion reactions](#/learn/maintenance/blood)), and warm it through the fluid warmer. If bleeding is massive, call for help early and use the [haemorrhage card](#/crisis/haemorrhage)." },
         { t: 'quiz', id: 'maintenance-fluids-q', items: [
           {
             q: 'Using the 4-2-1 rule, what is the hourly maintenance for a 60 kg adult?',
@@ -416,11 +416,11 @@ export default {
           rows: [
             ['Wrong blood (ABO incompatible)', 'Low BP, fast heart, fever, dark red urine, oozing from wounds and drips; awake patients feel pain at the drip, back pain or dread', 'Within minutes, even after a few mL'],
             ['Allergic or anaphylactic', 'From an itchy rash to wheeze, high airway pressure and low BP', 'Minutes'],
-            ['Febrile', 'Fever and shivering, otherwise stable', 'During or within hours'],
-            ['Fluid overload (TACO)', 'Breathlessness or falling saturation, high BP, fluid on the lungs; elderly, small, heart or kidney disease', 'Within 12 hours'],
-            ['Lung injury (TRALI)', 'Falling saturation and fluid on the lungs without overload, often with fever and low BP', 'Within 6 hours'],
+            ['Febrile (non-haemolytic)', 'Fever and shivering, otherwise stable (diagnosis of exclusion: still stop and check for haemolysis or sepsis)', 'During or within hours'],
+            ['Fluid overload (TACO)', 'Breathlessness or falling saturation, high BP, fluid on the lungs; elderly, small, heart or kidney disease (responds to oxygen, sitting up and diuretics)', 'Within 12 hours'],
+            ['Lung injury (TRALI)', 'Falling saturation and fluid on the lungs without overload, often with fever and low BP (supportive oxygen or ventilation; diuretics do not fix it)', 'Within 6 hours'],
           ] },
-        { t: 'callout', kind: 'warn', text: "A fever with low BP is not 'just febrile': it may be wrong blood or a contaminated bag (especially platelets). Stop the transfusion and treat it as serious." },
+        { t: 'callout', kind: 'warn', text: "A fever with low BP or rigors is not 'just febrile': it may be wrong blood or a contaminated bag (especially platelets). Always stop the transfusion, keep the vein open with saline, call your consultant and blood bank, and never restart the unit without blood bank and senior clearance." },
         { t: 'steps', items: [
           { title: 'Stop the transfusion', text: 'and keep the intravenous (IV) access.' },
           { title: 'Call for help', text: 'and tell your consultant.' },
@@ -453,9 +453,9 @@ export default {
       summary: 'Keeping the patient warm, and protecting nerves, eyes and skin in each position.',
       blocks: [
         { t: 'key', items: [
-          "Keep core temperature at `36 °C` or above, and measure it in any case over 30 minutes.",
+          "Keep core temperature at `36 °C` or above: check it before induction and monitor continuously (or at least every 30 minutes) in cases over 30 minutes.",
           "Warm actively: forced-air warming (Bair Hugger), warmed fluids, skin kept covered.",
-          "Most heat is lost in the first hour as warm blood moves to the skin, so start warming early.",
+          "Most heat is lost in the first hour by core-to-peripheral redistribution (warm core blood spreading to cold limbs), so start warming early.",
           "Positioning is a team job: the anaesthetist holds the head and tube, leads the move, and looks after lines and pressure points.",
           "After every move, recheck the tube, ventilation, lines, eyes and pressure points.",
           "Arms out from the body at less than `90°`, elbows and knees padded, nothing pressing on the eyes.",
@@ -463,7 +463,7 @@ export default {
         { t: 'h', text: 'Why warmth matters' },
         { t: 'p', text: "Anaesthesia switches off the body's defences against cold. In the first hour, skin vessels open and core heat spreads to the cold arms and legs, so the core drops about `1–1.5 °C`. After that, heat leaks away to the cold theatre, cold fluids, open body cavities and wet skin preparation. Even mild hypothermia (below `36 °C`) means more bleeding, more wound infection, more heart problems, slower drug breakdown (muscle relaxants last longer), shivering and a longer stay in the post-anaesthesia care unit (PACU)." },
         { t: 'list', items: [
-          "Measure core temperature in any case over 30 minutes: a nasopharyngeal or oesophageal probe, or a bladder catheter probe.",
+          "Measure temperature before induction and continuously (or every 30 minutes) in any case over 30 minutes: a nasopharyngeal or oesophageal probe, or a bladder catheter probe.",
           "Forced-air warming on from the start for any case over 30 minutes, and before induction for a patient who is already cold.",
           "Warm the fluids when giving more than about `500 mL`, and always for blood.",
           "Keep the patient covered; uncover only what the surgeon needs.",
@@ -552,14 +552,15 @@ export default {
         { t: 'table', caption: 'Reading the monitor (non-depolarising block)',
           head: ['You see', 'Block', 'Reversal (your consultant decides)'],
           rows: [
-            ['PTC 0', 'Intense', 'Too deep to reverse routinely: wait, or sugammadex `16 mg/kg` in an emergency'],
-            ['TOF 0, PTC 1 or more', 'Deep', 'Sugammadex `4 mg/kg`'],
-            ['TOF count 1', 'Moderate', 'Sugammadex `4 mg/kg`, or wait for a count of 2; too early for neostigmine'],
-            ['TOF count 2–3', 'Moderate', 'Sugammadex `2 mg/kg`; too early for neostigmine'],
-            ['TOF count 4, ratio below 0.9', 'Shallow', 'Neostigmine with glycopyrrolate or atropine, or sugammadex `2 mg/kg`'],
-            ['Measured ratio above 0.9', 'Recovered', 'No reversal needed'],
+            ['PTC 0', 'Intense', 'Too deep to reverse routinely: wait, or sugammadex `16 mg/kg` (rocuronium only) in an emergency'],
+            ['TOF 0, PTC 1 or more', 'Deep', 'Sugammadex `4 mg/kg` (rocuronium or vecuronium)'],
+            ['TOF count 1', 'Moderate', 'Sugammadex `4 mg/kg` (or wait for count 2); too deep for neostigmine'],
+            ['TOF count 2–3', 'Moderate', 'Sugammadex `2 mg/kg`; too deep for reliable neostigmine reversal'],
+            ['TOF count 4, ratio below `0.4`', 'Shallow', 'Sugammadex `2 mg/kg` preferred (rocuronium or vecuronium); wait for ratio `0.4` or more before neostigmine'],
+            ['TOF count 4, ratio `0.4–0.9`', 'Minimal', 'Neostigmine with glycopyrrolate or atropine, or sugammadex `2 mg/kg` (rocuronium or vecuronium)'],
+            ['Measured ratio above `0.9`', 'Recovered', 'No reversal needed'],
           ] },
-        { t: 'p', text: "Sugammadex reverses rocuronium, not atracurium: after atracurium, wait for a TOF count of 4 and then give neostigmine. More in [Reversal](#/learn/emergence/reversal)." },
+        { t: 'p', text: "Sugammadex reverses rocuronium and vecuronium, not atracurium: after atracurium, wait for a TOF count of 4 (ideally a measured ratio of `0.4` or more) and then give neostigmine, confirming a ratio above `0.9` before extubation. More in [Reversal](#/learn/emergence/reversal)." },
         { t: 'h', text: 'Top-ups' },
         { t: 'p', text: "A top-up is a fraction of the intubating dose (for rocuronium `0.1–0.2 mg/kg`, often about `10 mg` in an adult), only when the block is wearing off and more relaxation is truly needed. Ask your consultant every time: a top-up near the end means a deep block at extubation. When the surgeon says the patient is 'tight', check depth too: a light patient strains." },
         { t: 'h', text: 'Residual block' },
@@ -613,7 +614,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           "Give prophylaxis within 60 minutes before incision; cefazolin can go in at induction.",
-          "Cefazolin `2 g` intravenously (IV) for most adults, `3 g` at `120 kg` or more. Redose after 4 hours, or after more than `1.5 L` of blood loss.",
+          "Cefazolin `2 g` intravenously (IV) for most adults, `3 g` at `120 kg` or more. Redose after 4 hours (assuming normal kidney function), or after more than `1.5 L` of blood loss.",
           "The surgical protocol decides the drug; you make sure it goes in on time and is charted.",
           "Take a proper allergy history: an upset stomach or an old mild rash is not anaphylaxis.",
           "Give it slowly and watch: antibiotics are among the commonest causes of anaphylaxis in theatre.",
@@ -625,7 +626,7 @@ export default {
             ['Routine case', 'Within 60 minutes before incision; at or just after induction is usual'],
             ['Tourniquet', 'Finish giving it before the tourniquet goes up'],
             ['Vancomycin', 'Start the infusion 60–120 minutes before incision and run it no faster than `10 mg/min` (at least 60 minutes, longer for bigger doses): fast infusion causes flushing and low blood pressure (BP)'],
-            ['Long case', 'Redose cefazolin every 4 hours from the first dose'],
+            ['Long case', 'Redose cefazolin every 4 hours from the first dose (assuming normal kidney function)'],
             ['Blood loss over `1.5 L`', 'Redose cefazolin'],
             ['Weight `120 kg` or more', 'Cefazolin `3 g`'],
           ] },
@@ -641,7 +642,7 @@ export default {
         { t: 'h', text: 'Giving it safely' },
         { t: 'list', items: [
           "Check allergies again at sign in and before you give it.",
-          "Give IV bolus antibiotics over 3–5 minutes and watch for the next 10 minutes: flushing, rash, falling BP, rising airway pressure, wheeze.",
+          "Give bolus antibiotics (such as cefazolin or amoxicillin–clavulanate) slowly over 3–5 minutes; others (clindamycin, vancomycin, metronidazole) must be infused over 20–60 minutes (at least 60 minutes for vancomycin), never pushed. Watch for 10 minutes: flushing, rash, falling BP, rising airway pressure, wheeze.",
           "Under drapes the first sign is often low BP or high airway pressure, not a rash. Think anaphylaxis early.",
           "Chart the drug, dose and time: the redose time counts from it.",
         ] },
@@ -716,7 +717,7 @@ export default {
           { title: 'Is it real?', text: 'A good pulse oximeter trace on a warm finger? Check the probe, but treat the number as real.' },
           { title: 'Hand-ventilate.', text: "Switch to the bag and feel it: stiff (kink, bronchospasm, tube in a bronchus), leaking (disconnection, cuff leak) or normal. Watch both sides of the chest." },
           { title: 'Work through DOPES.', text: 'Look at the capnograph shape, listen to both sides, check the tube depth at the teeth, pass a suction catheter down the tube.' },
-          { title: 'Still not better?', text: 'Ventilate with a self-inflating bag on oxygen, off the machine: if things improve, suspect the machine. Follow the hypoxia card.' },
+          { title: 'Still not better?', text: 'Disconnect the circuit, filter, angle piece and catheter mount, and ventilate with a self-inflating bag on oxygen straight onto the tube connector: if things improve, suspect the machine or circuit. Follow the hypoxia card.' },
         ] },
         { t: 'dl', items: [
           { term: 'D: displacement', def: 'Tube out of the larynx or in the oesophagus, or too deep (one lung only, so the other side goes quiet). Head-down tilt and gas in the abdomen push the tube deeper; moving the head or the patient can pull it out.' },
@@ -780,7 +781,7 @@ export default {
               'Tube in the oesophagus',
             ],
             answer: 1,
-            explain: "Inspired CO2 of 0 rules out an exhausted absorbent. CO2 used to inflate the abdomen is absorbed into the blood, so ventilation usually needs to go up. Malignant hyperthermia brings a rising heart rate and temperature, stiff muscles and a CO2 that more ventilation can't control.",
+            explain: "Inspired CO2 of 0 rules out an exhausted absorbent. CO2 used to inflate the abdomen is absorbed into the blood, so ventilation usually needs to go up. Malignant hyperthermia causes an unexplained rise in CO2 that more ventilation cannot control, usually with a fast heart (and later muscle stiffness or fever; not every sign appears at once).",
           },
         ] },
         { t: 'links', items: [
@@ -840,8 +841,8 @@ export default {
         { t: 'steps', items: [
           "Tell the surgeon: 'Please stop, the heart rate is 35.' It usually settles within seconds.",
           'Check the BP and saturation, and tell your consultant.',
-          'Not settling, or BP low: atropine (adults `0.6 mg` IV, repeated every 3–5 minutes up to `3 mg`) or glycopyrrolate (`0.2–0.4 mg` IV, slower to work), as your consultant directs.',
-          'Under 40 with low BP, or any pause: call for help now ([bradycardia card](#/crisis/bradycardia)).',
+          'Not settling, or BP low: atropine first for acute or unstable bradycardia (adults `0.6 mg` IV, repeated every 3–5 minutes up to `3 mg`); glycopyrrolate (`0.2–0.4 mg` IV, slower to work) for milder vagal slowing, as your consultant directs.',
+          'Any bradycardia with low BP, shock, ischaemia, or pauses (not just under 40): call for help now ([bradycardia card](#/crisis/bradycardia)).',
         ] },
         { t: 'drugs', ids: ['atropine', 'glycopyrrolate', 'labetalol', 'esmolol', 'hydralazine'], title: 'Heart rate and BP drugs' },
         { t: 'h', text: 'Arrhythmias' },

@@ -87,6 +87,7 @@ export const DRUGS_CORE = [
     ],
     cautions: [
       'Suppresses cortisol production by the adrenal glands for `6–24 h` or more, even after one dose: never give it by infusion or in repeated doses. A concern in sepsis.',
+      'Acute porphyria: avoid (it can trigger an attack).',
       'Pain on injection (less with the lipid form).',
     ],
     source: 'handbook',
@@ -119,11 +120,11 @@ export const DRUGS_CORE = [
   {
     id: 'midazolam', name: 'Midazolam', aka: ['Dormicum', 'Hypnovel'], group: 'induction', label: 'benzo',
     cls: 'Benzodiazepine',
-    presentation: '`5 mg` in `5 mL` (`1 mg/mL`) or `5 mg` in `1 mL` (`5 mg/mL`) ampoules: check the label.',
-    prep: 'Draw up neat at `1 mg/mL`. From a `5 mg/mL` ampoule, dilute `5 mg` to `5 mL` with saline.',
+    presentation: '`5 mg` in `5 mL` (`1 mg/mL`), `10 mg` in `5 mL` (`2 mg/mL`) or `5 mg` in `1 mL` (`5 mg/mL`) ampoules: check the label.',
+    prep: 'Draw up neat at `1 mg/mL`. From a stronger ampoule, dilute to `1 mg/mL` with saline.',
     conc: { value: 1, unit: 'mg/mL' },
     doses: [
-      { label: 'Sedation or co-induction', text: '`1–2 mg` to start (`0.5–1 mg` in the elderly), then `0.5–1 mg` every `2–3 min` as needed. Most adults need `2–5 mg` in all.', note: 'Ask your senior the sedation plan before drawing up.' },
+      { label: 'Sedation or co-induction', text: '`1–2 mg` to start (`0.5–1 mg` in the elderly), then `0.5–1 mg` every `3–5 min` as needed. Most adults need `2–5 mg` in all.', note: 'Ask your senior the sedation plan before drawing up.' },
       { label: 'Hypnotic dose', per: [0.05, 0.15], unit: 'mg/kg', weight: 'TBW', note: 'The department range: a dose that puts the patient to sleep, not a sedation dose. The top end puts most adults to sleep, slowly (over `2–3 min`) and for a long time, so it is rarely used alone to induce: give it in small steps, with your consultant.' },
       { label: 'Seizure', text: '`2–5 mg` IV, repeated after `5 min` if needed; `10 mg` IM or buccal if there is no IV access.' },
     ],
@@ -251,7 +252,7 @@ export const DRUGS_CORE = [
     presentation: '`1 mg`, `2 mg` or `5 mg` of powder in a vial: check the label.',
     prep: 'Dissolve, then make up to `50 mL` with saline. How much goes in varies (`1 mg` in `50 mL` is `20 mcg/mL`; `2 mg` is `40 mcg/mL`): ask your consultant, write the strength on the syringe and enter it in the pump.',
     doses: [
-      { label: 'TIVA (TCI pump)', text: 'Effect-site target `0.5–5 ng/mL` (Minto or Eleveld model): the upper end for laryngoscopy and strong stimulation, the lower end for light stimulation.', note: 'Your consultant chooses the model and the target.' },
+      { label: 'TIVA (TCI pump)', text: 'Effect-site target `0.5–6 ng/mL` (Minto or Eleveld model): typically `3–6 ng/mL` for laryngoscopy and strong stimulation, and `1–4 ng/mL` for lighter stimulation.', note: 'Your consultant chooses the model and the target.' },
     ],
     onset: '1–1.5 min', duration: '3–10 min after stopping, however long it ran',
     notes: [
@@ -317,6 +318,7 @@ export const DRUGS_CORE = [
     cls: 'Opioid',
     presentation: '`50 mg` in `1 mL` or `100 mg` in `2 mL` ampoules: check the label.',
     prep: 'Dilute, e.g. `50 mg` to `10 mL` with saline (`5 mg/mL`), so small doses are easy to give.',
+    conc: { value: 5, unit: 'mg/mL' },
     doses: [
       { label: 'Shivering after anaesthesia', text: '`12.5–25 mg` IV, once; repeat once if needed.' },
       { label: 'Pain', text: '`25–50 mg` IV every `3–4 h`.', note: 'Rarely the first choice now.' },
@@ -342,7 +344,7 @@ export const DRUGS_CORE = [
     conc: { value: 50, unit: 'mg/mL' },
     doses: [
       { label: 'RSI', per: [1, 1.5], unit: 'mg/kg', weight: 'TBW', note: 'The department RSI dose, on total body weight (in obesity too). The dose table allows up to `2 mg/kg`.' },
-      { label: 'Laryngospasm', per: [0.1, 0.5], unit: 'mg/kg', weight: 'TBW', note: 'A small dose breaks the spasm; a full dose (`1 mg/kg`) if you need to intubate. Be ready to ventilate and to give atropine. No IV access: `4 mg/kg` IM (no more than `150 mg`). The full drill: [laryngospasm](#/crisis/laryngospasm).' },
+      { label: 'Laryngospasm', per: [0.25, 0.5], unit: 'mg/kg', weight: 'TBW', note: 'A small dose (`0.25–0.5 mg/kg`, handbook `0.1–0.5 mg/kg`) breaks the spasm; a full intubating dose (`1–1.5 mg/kg`) if you need to intubate. Be ready to ventilate and to give atropine. No IV access: `4 mg/kg` IM (no more than `150 mg`). The full drill: [laryngospasm](#/crisis/laryngospasm).' },
     ],
     onset: '30–60 s (after the fasciculations)', duration: '5–10 min',
     notes: [
@@ -366,13 +368,13 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
-      { label: 'Intubation', per: [0.6, 1.2], unit: 'mg/kg', weight: 'IBW', note: '`0.6 mg/kg` for a routine intubation (good conditions in about `2 min`); towards `1.2 mg/kg` for a faster onset. Give it only once you have shown you can bag the patient.' },
-      { label: 'RSI', per: [1, 1.2], unit: 'mg/kg', weight: 'IBW', note: 'On ideal body weight, which is close to the real weight unless the patient is obese. The handbook writes `1 mg/kg` of lean body weight, but in a patient of normal build that is only about `0.65–0.8 mg/kg` of real weight: too little, and too slow, for an RSI. In obesity your consultant may choose ideal or lean weight. Have [sugammadex](#/drugs/sugammadex) `16 mg/kg` worked out and ready.' },
+      { label: 'Intubation', per: [0.6, 1.2], unit: 'mg/kg', weight: 'IBW', note: '`0.6 mg/kg` for a routine intubation (good conditions in about `2 min`); towards `1.2 mg/kg` for a faster onset. The department induction sequence checks facemask ventilation first, though modern difficult airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation: follow your consultant\'s plan.' },
+      { label: 'RSI', per: [1, 1.2], unit: 'mg/kg', weight: 'IBW', note: 'On ideal body weight, which is close to real weight unless the patient is obese. Using lean body weight in a non-obese adult gives a smaller, slower dose (about `0.65–0.8 mg/kg` of real weight); in obesity your consultant decides between ideal and lean weight. Have [sugammadex](#/drugs/sugammadex) `16 mg/kg` worked out and ready.' },
       { label: 'Top-up', per: [0.1, 0.2], unit: 'mg/kg', weight: 'IBW', note: 'Guided by the train-of-four (TOF) count, and only after checking with your consultant.' },
     ],
     onset: '60 s at `1.2 mg/kg`; about `90–120 s` at `0.6 mg/kg`', duration: '30–40 min at `0.6 mg/kg`; `60 min` or more at `1.2 mg/kg`',
     notes: [
-      'Reversal: [sugammadex](#/drugs/sugammadex) at any depth (the dose depends on the depth), or [neostigmine](#/drugs/neostigmine) once the TOF count is back to 4.',
+      'Reversal: [sugammadex](#/drugs/sugammadex) at any depth (the dose depends on the depth), or [neostigmine](#/drugs/neostigmine) once the TOF count is 4 and ideally the TOF ratio is `0.4` or more.',
       'This card uses ideal body weight for every dose, which matters most in obesity: set height and sex in the patient panel.',
       'Stings if injected before the patient is asleep.',
       'Lasts longer in the elderly and in liver disease.',
@@ -392,7 +394,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
-      { label: 'Intubation', per: [0.5], unit: 'mg/kg', weight: 'IBW', note: 'Give it slowly (over `30–60 s`) to limit histamine release, and only once you have shown you can bag the patient.' },
+      { label: 'Intubation', per: [0.5], unit: 'mg/kg', weight: 'IBW', note: 'Give it slowly (over `30–60 s`) to limit histamine release. Follow your consultant\'s plan on whether to test mask ventilation first.' },
       { label: 'Top-up', per: [0.1, 0.2], unit: 'mg/kg', weight: 'IBW', note: 'Guided by the train-of-four (TOF) count, and only after checking with your consultant.' },
     ],
     onset: '2–3 min', duration: '30–45 min',
@@ -419,13 +421,13 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 2.5, unit: 'mg/mL' },
     doses: [
-      { label: 'Reversal', per: [0.05], unit: 'mg/kg', weight: 'TBW', max: { value: 2.5, unit: 'mg' }, note: 'The department adult dose is `2.5 mg`, always with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`; never more than `5 mg`. Give it only once the train-of-four (TOF) count is back to 4, and only when your consultant says so.' },
+      { label: 'Reversal', per: [0.05], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'Maximum `5 mg`; the usual department dose for an average adult is `2.5 mg`, always with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Give it only once the train-of-four (TOF) count is 4 (ideally a quantitative TOF ratio of `0.4` or more), and only when your consultant says so.' },
     ],
     onset: '1–2 min; peak at `7–10 min`', duration: '45–60 min',
     notes: [
       'Stops the breakdown of acetylcholine, so more reaches the muscle. Acetylcholine also acts on the heart, gut, glands and airways: salivation, sweating, bowel activity, small pupils, bronchospasm and bradycardia. The anticholinergic given with it blocks these.',
-      'At a TOF count under 4 it is slow and unreliable, and it cannot reverse a deep block; a bigger dose adds side effects, not strength. Wait, or use [sugammadex](#/drugs/sugammadex) for rocuronium.',
-      'Check that the TOF ratio is over `0.9` before waking and extubation.',
+      'Below a TOF count of 4 it is slow and unreliable, and fade cannot be judged reliably by eye or touch. At a shallow block (TOF ratio under `0.4`), [sugammadex](#/drugs/sugammadex) is preferred after rocuronium; a bigger neostigmine dose adds side effects, not strength.',
+      'Confirm a quantitative TOF ratio above `0.9` before waking and extubation.',
     ],
     cautions: [
       'Bradycardia, heart block and asthma: always give the anticholinergic with it.',
@@ -484,7 +486,7 @@ export const DRUGS_CORE = [
     source: 'handbook',
   },
   {
-    id: 'naloxone', name: 'Naloxone', aka: ['Narcan'], group: 'reversal',
+    id: 'naloxone', name: 'Naloxone', aka: ['Narcan'], group: 'reversal', label: 'opioid-antagonist',
     cls: 'Opioid antagonist',
     presentation: '`400 mcg` in `1 mL` ampoule',
     prep: 'Dilute `400 mcg` to `10 mL` with saline',
@@ -498,7 +500,7 @@ export const DRUGS_CORE = [
     onset: '1–2 min IV; `3–5 min` IM', duration: '30–60 min: shorter than most opioids, so sedation can come back',
     notes: [
       'Reverses the slow breathing and sedation, but also the pain relief: give small doses and stop when breathing is adequate.',
-      'Watch the patient for at least `1 h` after the last dose (longer after morphine, oxycodone or intrathecal morphine).',
+      'Watch the patient for at least `2 h` after the last dose (longer after morphine, oxycodone, slow-release or intrathecal opioids).',
       'Reverses opioids only: think of other causes too (benzodiazepines, leftover muscle relaxant, carbon dioxide build-up, low glucose).',
     ],
     cautions: [
@@ -508,7 +510,7 @@ export const DRUGS_CORE = [
     source: 'beyond',
   },
   {
-    id: 'flumazenil', name: 'Flumazenil', aka: ['Anexate'], group: 'reversal',
+    id: 'flumazenil', name: 'Flumazenil', aka: ['Anexate'], group: 'reversal', label: 'benzo-antagonist',
     cls: 'Benzodiazepine antagonist',
     presentation: '`500 mcg` in `5 mL` (`100 mcg/mL`) ampoule',
     prep: 'Draw up neat',
@@ -536,8 +538,8 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat. The volumes worked out here are for 1%.',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
-      { label: 'Maximum, plain', per: [3], unit: 'mg/kg', weight: 'TBW', max: { value: 200, unit: 'mg' }, note: 'Worked out here on total body weight. If the BMI is 30 or more, use lean body weight, which gives less: the [maximum dose calculator](#/tools/la-max) does it for you.' },
-      { label: 'Maximum, with adrenaline', per: [7], unit: 'mg/kg', weight: 'TBW', max: { value: 500, unit: 'mg' }, note: 'Only for solutions that contain adrenaline (read the label). Lean body weight if the BMI is 30 or more.' },
+      { label: 'Maximum, plain', per: [3], unit: 'mg/kg', weight: 'LBW30', max: { value: 200, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
+      { label: 'Maximum, with adrenaline', per: [7], unit: 'mg/kg', weight: 'LBW30', max: { value: 500, unit: 'mg' }, note: 'Only for solutions that contain adrenaline (read the label). Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
       { label: 'Before propofol', text: '`20–40 mg` IV (`2–4 mL` of 1%) just before or with propofol, to ease the pain on injection.' },
       { label: 'IV, to blunt coughing and the pressor response', per: [1, 1.5], unit: 'mg/kg', weight: 'TBW', note: '`2–3 min` before laryngoscopy or extubation. It counts towards the maximum.' },
     ],
@@ -563,7 +565,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat. The volumes worked out here are for 0.5%.',
     conc: { value: 5, unit: 'mg/mL' },
     doses: [
-      { label: 'Maximum', per: [2], unit: 'mg/kg', weight: 'TBW', max: { value: 150, unit: 'mg' }, note: 'Worked out here on total body weight. If the BMI is 30 or more, use lean body weight, which gives less: the [maximum dose calculator](#/tools/la-max) does it for you.' },
+      { label: 'Maximum', per: [2], unit: 'mg/kg', weight: 'LBW30', max: { value: 150, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
       { label: 'Wound infiltration', text: "Usually 0.25%, within the maximum, counting every other local anaesthetic given (the surgeon's too)." },
     ],
     onset: '10–20 min (slower than lignocaine)', duration: '4–8 h; longer in nerve blocks',
@@ -606,7 +608,7 @@ export const DRUGS_CORE = [
     presentation: '0.2% (`2 mg/mL`), 0.75% (`7.5 mg/mL`) and 1% (`10 mg/mL`) ampoules and bags: check the label.',
     prep: 'Draw up neat, or dilute with saline to the strength your consultant asks for.',
     doses: [
-      { label: 'Maximum', per: [3], unit: 'mg/kg', weight: 'TBW', max: { value: 200, unit: 'mg' }, note: 'Worked out here on total body weight. If the BMI is 30 or more, use lean body weight, which gives less: the [maximum dose calculator](#/tools/la-max) does it for you.' },
+      { label: 'Maximum', per: [3], unit: 'mg/kg', weight: 'LBW30', max: { value: 200, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
       { label: 'Nerve and wound catheters', text: 'Usually 0.2% by infusion, at a rate set by the acute pain service (APS).' },
     ],
     onset: '10–25 min', duration: '4–8 h; longer in nerve blocks',
@@ -625,7 +627,7 @@ export const DRUGS_CORE = [
     presentation: '0.25% (`2.5 mg/mL`), 0.5% (`5 mg/mL`) and 0.75% (`7.5 mg/mL`): check the label.',
     prep: 'Draw up neat, or dilute with saline as your consultant asks.',
     doses: [
-      { label: 'Maximum', per: [2], unit: 'mg/kg', weight: 'TBW', max: { value: 150, unit: 'mg' }, note: 'Worked out here on total body weight. If the BMI is 30 or more, use lean body weight, which gives less: the [maximum dose calculator](#/tools/la-max) does it for you.' },
+      { label: 'Maximum', per: [2], unit: 'mg/kg', weight: 'LBW30', max: { value: 150, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
     ],
     onset: '10–20 min', duration: '4–8 h; longer in nerve blocks',
     notes: [
@@ -646,13 +648,13 @@ export const DRUGS_CORE = [
     conc: { value: 0.6, unit: 'mg/mL' },
     doses: [
       { label: 'With neostigmine', per: [0.02], unit: 'mg/kg', weight: 'TBW', max: { value: 0.9, unit: 'mg' }, note: 'The department adult dose is `0.9 mg` (one and a half ampoules) with neostigmine `2.5 mg`.' },
-      { label: 'Slow heart rate', text: '`0.6 mg` IV (`1 mL`), repeated every `3–5 min` up to `3 mg` in all. For a mild vagal slowing under anaesthesia your consultant may ask for `0.3 mg` (`0.5 mL`).', note: 'Treat the cause too, e.g. ask the surgeon to pause traction on the peritoneum or the eye.' },
+      { label: 'Slow heart rate', text: '`0.6 mg` IV (`1 mL`), repeated every `3–5 min` up to `3 mg` in all. For mild vagal slowing under anaesthesia your consultant may ask for `0.3 mg` (`0.5 mL`).', note: 'Treat the cause too, e.g. ask the surgeon to pause traction on the peritoneum or the eye.' },
     ],
     onset: '30–60 s IV', duration: '30–60 min',
     notes: [
       'Blocks the vagus nerve: a faster heart rate, a dry mouth and bigger pupils.',
       'Faster than glycopyrrolate, so it is the one for an urgent bradycardia.',
-      'Small doses (under `0.5 mg`) can briefly slow the heart further before it speeds up: if a small dose does not work, give the full `0.6 mg`.',
+      'Small doses (under `0.5 mg`) can occasionally slow the heart briefly before it speeds up: if the heart rate falls further or does not recover after `0.3 mg`, give the full `0.6 mg` at once.',
       'Crosses into the brain: it can confuse the elderly (central anticholinergic syndrome).',
     ],
     cautions: [
@@ -688,9 +690,9 @@ export const DRUGS_CORE = [
     source: 'handbook',
   },
   {
-    id: 'dantrolene', name: 'Dantrolene', aka: ['Dantrium', 'Ryanodex'], group: 'emergency', label: 'other',
+    id: 'dantrolene', name: 'Dantrolene', aka: ['Dantrium', 'Ryanodex', 'Agilus'], group: 'emergency', label: 'other',
     cls: 'Antidote for malignant hyperthermia (MH)',
-    presentation: '`20 mg` powder vial (with `3 g` mannitol). A concentrated `250 mg` vial (Ryanodex) also exists: check the label.',
+    presentation: '`20 mg` powder vial (with `3 g` mannitol). Faster-mixing concentrated vials also exist: `120 mg` (Agilus, mixed with `20 mL` water) and `250 mg` (Ryanodex, mixed with `5 mL` water). Check the label.',
     prep: 'Add `60 mL` water for injection (not saline or glucose) to each `20 mg` vial and shake until clear. It is slow: give one or two helpers just this job. The volumes worked out here are for the `20 mg` vials.',
     conc: { value: 20 / 60, unit: 'mg/mL' },
     doses: [
@@ -766,7 +768,7 @@ export const DRUGS_CORE = [
     doses: [
       { label: 'Steroid cover', text: '`100 mg` IV at induction. After major surgery, `200 mg` a day (by infusion, or `50 mg` every `6 h`) until eating and drinking, then double the usual dose for `48 h`.', note: 'For patients on long-term steroids or with adrenal insufficiency; ask your consultant for minor surgery.' },
       { label: 'Adrenal crisis', text: '`100 mg` IV now, then `200 mg` over `24 h` (by infusion, or `50 mg` every `6 h`), with IV fluids.' },
-      { label: 'Anaphylaxis', text: '`200 mg` IV once adrenaline and fluids are under way.', note: 'Not a first-line drug.' },
+      { label: 'Anaphylaxis (refractory bronchospasm)', text: 'No longer routine in acute anaphylaxis. Your consultant may consider `200 mg` IV for refractory bronchospasm or known severe asthma.', note: 'Never delay adrenaline.' },
       { label: 'Severe asthma', text: '`100 mg` IV every `6 h`.' },
     ],
     onset: 'Hours (the anti-inflammatory effect)', duration: '8–12 h',
@@ -870,11 +872,11 @@ export const DRUGS_CORE = [
   {
     id: 'dextrose', name: 'Glucose (dextrose)', aka: ['dextrose', 'D10', 'D50'], group: 'emergency', label: 'other',
     cls: 'Sugar solution',
-    presentation: '10% (`100 mg/mL`) and 50% (`500 mg/mL`) solutions; 5% bags for fluids and infusions.',
-    prep: 'Give 10% from the bag by drip or pump, or by `50 mL` syringe. Give 50% only into a large vein that runs freely, and flush it afterwards.',
+    presentation: '10% (`100 mg/mL`), 20% (`200 mg/mL`) and 50% (`500 mg/mL`) solutions; 5% bags for fluids and infusions.',
+    prep: 'Prefer 10% (from the bag by drip, pump or `50 mL` syringe) or 20% if stocked. Use 50% only if 10% and 20% are unavailable, into a large free-running vein, and flush well afterwards.',
     doses: [
-      { label: 'Low glucose (under 4 mmol/L)', text: '`15–25 g` IV: `150–250 mL` of 10%, or `30–50 mL` of 50%. Recheck the glucose after `10–15 min`.' },
-      { label: 'High potassium (with insulin)', text: '`25 g` glucose (`250 mL` of 10%, or `50 mL` of 50%) with soluble insulin `10 units`, over `15–30 min`. Check the glucose hourly for `6 h`: low glucose afterwards is common.' },
+      { label: 'Low glucose (under 4 mmol/L)', text: '`15–20 g` IV: `150–200 mL` of 10% (or `75–100 mL` of 20%) over `15 min`; if neither is available, `30–40 mL` of 50% into a large vein. Recheck the glucose after `10–15 min`.' },
+      { label: 'High potassium (with insulin)', text: '`25 g` glucose (`250 mL` of 10%, or `50 mL` of 50% into a large vein) with soluble insulin `10 units`, over `15–30 min`. Check the glucose hourly for `6 h`: low glucose afterwards is common.' },
     ],
     onset: 'Minutes',
     notes: [

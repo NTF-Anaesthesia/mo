@@ -117,7 +117,7 @@ export default {
         { t: 'callout', kind: 'warn', title: 'Pain that doesn’t fit', text: 'Pain out of proportion, rising despite opioid, or in the wrong place can be a complication: bleeding, a tight cast or compartment syndrome, a full bladder, a leak or perforation, or a heart attack (chest pain). Look and examine before the next dose, and tell the primary anaesthetist and the surgeon.' },
         { t: 'h', text: 'Treat, step by step' },
         { t: 'steps', items: [
-          { title: 'Paracetamol', text: '`1 g` IV (`15 mg/kg` if under `50 kg`) if none was given in the last `6 h` and the day’s total stays within `4 g`. Count every route, combination tablets and the ward chart too.' },
+          { title: 'Paracetamol', text: '`1 g` IV for adults `50 kg` or more (maximum `4 g` in `24 h` from all routes; `3 g` in liver disease, malnutrition or heavy alcohol use). Under `50 kg`: `15 mg/kg` (maximum `60 mg/kg` a day, up to `3 g` a day). Give only if none was given in the last `6 h`, counting every route, combination tablets and the ward chart too.' },
           { title: 'Parecoxib', text: '`40 mg` IV (`20 mg` if over 65 and under `50 kg`) if no anti-inflammatory was given, including tablets before surgery, and there is no reason to avoid it: kidney impairment, dehydration or low blood volume, bleeding, an ulcer, NSAID-sensitive asthma, heart disease, or the surgeon has asked for none. Ask if unsure.' },
           { title: 'Comfort:', text: 'position, warmth, reassurance, and a bladder scan if the lower abdomen hurts.' },
           { title: 'Titrate IV opioid:', text: 'morphine `1–2 mg` every `5–10 min` (`0.5–1 mg` in the elderly), or fentanyl `10–25 mcg` every `5 min`. Recheck pain, sedation and breathing before each dose.' },
@@ -143,7 +143,7 @@ export default {
         { t: 'scenario', id: 'pacu-pain-ponv' },
         { t: 'quiz', id: 'pacu-pain-q', items: [
           {
-            q: 'A 40-year-old woman, `80 kg`, has pain `8/10` after a laparoscopic appendicectomy. The chart: fentanyl `100 mcg` at induction, morphine `4 mg` 30 minutes ago, paracetamol `1 g`. No NSAID. Normal kidneys. Best plan?',
+            q: 'A 40-year-old woman, `80 kg`, has pain `8/10` after a laparoscopic appendicectomy. The chart: fentanyl `100 mcg` at induction, morphine `4 mg` 1 hour ago, paracetamol `1 g` 1 hour ago. No NSAID. Normal kidneys. Best plan?',
             options: ['Morphine `10 mg` IV now', 'Parecoxib `40 mg` IV if nothing rules it out, and morphine `2 mg` IV every `5–10 min`, checking sedation and breathing between doses', 'Paracetamol `1 g` IV again', 'Tramadol `100 mg` IV'],
             answer: 1,
             explain: 'Add the layer that is missing (the NSAID), then titrate opioid in small steps. Paracetamol isn’t due again for 6 hours; tramadol is too weak for this pain and adds nausea.',
@@ -180,10 +180,10 @@ export default {
       blocks: [
         { t: 'key', items: [
           'Postoperative nausea and vomiting (PONV) is common and miserable, and partly preventable. Score the risk with the **Apfel score**.',
-          'Prevention starts in theatre: dexamethasone `4–8 mg` after induction, ondansetron `4 mg` near the end. More risk factors, more drugs from different classes.',
+          'Prevention starts in theatre: most adults at risk get at least two preventive drugs from different classes (commonly dexamethasone `4–8 mg` after induction and ondansetron `4 mg` near the end), with more for higher risk.',
           'In the post-anaesthesia care unit (PACU), look for a cause you can treat before reaching for a drug: low blood pressure (BP), low oxygen, pain, opioids, swallowed blood, anxiety.',
           'Rescue with a drug from a **different class** from those already given: metoclopramide `10 mg` IV, or haloperidol `0.5–1 mg` IV after asking your senior.',
-          'No metoclopramide or haloperidol in [Parkinson’s disease](#/learn/patients/neuro) (they block dopamine): use ondansetron.',
+          'No metoclopramide or haloperidol in [Parkinson’s disease](#/learn/patients/neuro) (they block dopamine): use ondansetron (unless the patient takes apomorphine, where ondansetron is also avoided).',
           'A drowsy patient who vomits can aspirate: turn them on their side and suction.',
         ] },
         { t: 'p', text: 'PONV affects about 1 in 3 patients, and up to 4 in 5 at the highest risk. It delays discharge, strains wounds, causes dehydration, and is often what patients remember most about their anaesthetic.' },
@@ -232,7 +232,7 @@ export default {
             explain: 'Choose a class she hasn’t had. Repeating ondansetron within 6 hours adds little, and dexamethasone is too slow for rescue.',
           },
           {
-            q: 'Which antiemetic is safe for a patient with Parkinson’s disease?',
+            q: 'Which antiemetic is safe for a patient with Parkinson’s disease (not taking apomorphine)?',
             options: ['Metoclopramide', 'Haloperidol', 'Ondansetron', 'Prochlorperazine'],
             answer: 2,
             explain: 'Metoclopramide, haloperidol and prochlorperazine block dopamine and worsen Parkinson’s disease. Ondansetron doesn’t (but not with apomorphine: ask your senior).',
@@ -267,8 +267,8 @@ export default {
         { t: 'h', text: 'Low oxygen saturation' },
         { t: 'list', items: [
           '**Blocked airway:** snoring, a see-saw chest. Jaw thrust, chin lift, sit up, an oral airway (only if they tolerate it) or a nasal airway (not after nose or skull-base surgery); their own continuous positive airway pressure (CPAP) machine if they have sleep apnoea.',
-          '**Opioid:** slow breathing, pinpoint pupils. Wake them, oxygen, naloxone `40 mcg` IV every `2 min` until they breathe and rouse, and tell the primary anaesthetist ([Opioid overdose](#/crisis/opioid-overdose)).',
-          '**Leftover muscle relaxant:** awake but shallow, jerky breathing, a weak head lift or grip, frightened. Sit up, oxygen, reassure, check the train-of-four (TOF) ratio (it must be above `0.9`) and tell the primary anaesthetist: more reversal or sugammadex is their decision.',
+          '**Opioid:** slow breathing, pinpoint pupils. Wake them, open the airway, give oxygen (assist with bag-mask ventilation immediately if apnoeic or breathing very slowly), give naloxone `40 mcg` IV every `2 min` until they breathe and rouse, and tell the primary anaesthetist ([Opioid overdose](#/crisis/opioid-overdose)).',
+          '**Leftover muscle relaxant:** awake but shallow, jerky breathing, a weak head lift or grip, frightened. Sit up, oxygen, reassure (support ventilation by bag-mask if needed), check the quantitative train-of-four (TOF) ratio (it must be above `0.9`) and tell the primary anaesthetist: more reversal or sugammadex is their decision.',
           '**Lung collapse (atelectasis):** sit up, deep breaths, cough.',
           '**Less common:** laryngospasm or stridor (noisy breathing in), bronchospasm (wheeze), aspiration, fluid on the lungs, pneumothorax (after a central line or a block near the lung), pulmonary embolism. Call for help.',
         ] },
@@ -282,13 +282,13 @@ export default {
         { t: 'h', text: 'Blood pressure and heart rate' },
         { t: 'p', text: 'Compare with the patient’s usual readings, not with normal values.' },
         { t: 'table', head: ['Problem', 'Think of', 'First steps'], rowHead: true, rows: [
-          ['Low BP', 'Bleeding, too little fluid, a spinal or epidural, drugs, sepsis, anaphylaxis, the heart', 'Lie flat, legs up, oxygen, fluid bolus `250 mL`; check drains, wound and chart; tell the primary anaesthetist'],
+          ['Low BP', 'Bleeding, too little fluid, a spinal or epidural, drugs, sepsis, anaphylaxis, the heart', 'Lie flat, legs up, oxygen, fluid bolus `250 mL` if likely hypovolaemic (not in heart failure or fluid overload); check drains, wound and chart; tell the primary anaesthetist'],
           ['High BP', 'Pain, a full bladder, high CO2 or low oxygen, cold, missed usual BP medicines', 'Treat the cause and recheck. Still above about `180/110`, or symptoms: primary anaesthetist (labetalol or hydralazine as they ask)'],
           ['Fast heart', 'Pain, bleeding, fever or sepsis, low oxygen, atrial fibrillation, atropine', 'Treat the cause; 12-lead ECG if irregular or new; tell the primary anaesthetist'],
           ['Slow heart', 'Low oxygen (a late, dangerous sign), opioids, neostigmine, beta-blockers, a high spinal, vomiting', 'Check the airway, oxygen and BP first. Low BP or unwell: call for help; atropine or glycopyrrolate as the anaesthetist advises'],
         ] },
         { t: 'h', text: 'Cold and shivering' },
-        { t: 'p', text: 'Below `36 °C` is hypothermia: it causes bleeding, wound infection, slow waking and misery. Warm with a forced-air warmer (Bair Hugger), warm blankets and warm fluids. Shivering raises oxygen use: give oxygen. Shivering that persists despite warming: pethidine `12.5–25 mg` IV (the lower dose in the elderly), once, repeated once if needed (not with monoamine oxidase inhibitors, or in kidney failure). Shivering with a high temperature, or during or after a transfusion, is a rigor, not post-anaesthetic shivering: think sepsis or a transfusion reaction and tell the primary anaesthetist.' },
+        { t: 'p', text: 'Below `36 °C` is hypothermia: it causes bleeding, wound infection, slow waking and misery. Warm with a forced-air warmer (Bair Hugger), warm blankets and warm fluids. Shivering raises oxygen use: give oxygen. Shivering that persists despite warming: pethidine `12.5–25 mg` IV (the lower dose in the elderly), once, repeated once if needed (never with monoamine oxidase inhibitors or linezolid, and avoid in kidney failure). Shivering with a high temperature, or during or after a transfusion, is a rigor, not post-anaesthetic shivering: if blood is running, **stop the transfusion immediately**, keep the IV line open with saline, check airway, breathing, circulation and patient/unit identity, and call the primary anaesthetist and blood bank.' },
         { t: 'drug', id: 'pethidine' },
         { t: 'h', text: 'A swelling neck' },
         { t: 'crisis', id: 'neck-haematoma' },
@@ -333,7 +333,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           'Every patient stays in the post-anaesthesia care unit (PACU) at least `30 min` after a GA or a regional anaesthetic. It is a minimum, not a target.',
-          '**Fast track:** stable monitored anaesthesia care (MAC) eye cases who received no medication during the procedure (no sedation) may leave before `30 min`, if the primary anaesthetist says so.',
+          '**Fast track:** stable monitored anaesthesia care (MAC) eye cases who received topical eye drops only (no sedation or systemic medication) may leave before `30 min`, if the primary anaesthetist says so.',
           '**Nurse-led discharge:** ASA (physical status) grade I–II patients (general anaesthetic (GA), regional or MAC) who meet the criteria. ASA III patients are excluded, **except ASA III cataract patients** under MAC.',
           'Everyone else is discharged by **you**, once stable. If unsure, check with the primary anaesthetist or the OT coordinator (OTC).',
           'Patients going to high dependency (HD) are taken by the primary anaesthetic MO, and still need a PACU discharge note.',
@@ -342,13 +342,13 @@ export default {
         { t: 'p', text: 'Leaving PACU means fewer eyes on the patient. Before anyone goes, ask: is this patient safe for where they are going?' },
         { t: 'h', text: 'The ways out of PACU' },
         { t: 'table', head: ['Route', 'Who', 'Who decides'], rowHead: true, rows: [
-          ['Fast track (before `30 min`)', 'Stable MAC eye cases who received no medication during the procedure', 'The primary anaesthetist says if it applies'],
+          ['Fast track (before `30 min`)', 'Stable MAC eye cases with topical eye drops only (no sedation or systemic medication)', 'The primary anaesthetist says if it applies'],
           ['Nurse-led discharge', 'ASA I–II after GA, regional or MAC; ASA III cataract patients under MAC. Meets the criteria, none of the exclusions', 'The PACU nurse, using the criteria list in PACU'],
           ['MO discharge', 'Everyone else', 'You; if unsure, the primary anaesthetist or OTC'],
           ['To HD or ICU', 'Patients who need closer care', 'A senior; the primary anaesthetic MO transports'],
         ] },
         { t: 'callout', kind: 'local', title: 'Not for nurse-led discharge (handbook)', items: [
-          'ASA III or IV (except ASA III cataract patients)',
+          'ASA III or IV (except ASA III cataract patients under MAC)',
           'Obstructive sleep apnoea (OSA)',
           'A high BMI',
           'Ear, nose and throat (ENT), major abdominal, chest or vascular surgery',
@@ -393,7 +393,7 @@ export default {
             q: 'A 74-year-old woman, ASA 3 (diabetes, heart disease), has had cataract surgery under MAC: the surgeon’s anaesthetic eye drops only, no sedation or other medication. Stable after 10 minutes. What applies?',
             options: ['She must stay 30 minutes and you discharge her', 'She may be fast-tracked if the primary anaesthetist agrees, and ASA III cataract patients can have nurse-led discharge', 'ASA 3 patients can never have nurse-led discharge', 'She must go to HD'],
             answer: 1,
-            explain: 'Fast track is for stable MAC eye cases who had no drugs, when the primary anaesthetist says so. Cataract patients are the one ASA III group allowed nurse-led discharge.',
+            explain: 'Fast track is for stable MAC eye cases with topical eye drops only (no sedation or systemic medication), when the primary anaesthetist says so. ASA III cataract patients under MAC are the one ASA III group allowed nurse-led discharge.',
           },
           {
             q: 'A patient moves all four limbs, breathes deeply and coughs, has a BP within 20% of baseline, opens his eyes only when spoken to, and has an SpO2 of `91%` on oxygen. Aldrete score?',

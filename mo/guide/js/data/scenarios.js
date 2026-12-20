@@ -26,7 +26,7 @@ export const SCENARIOS = [
         vitals: { HR: 80, BP: '144/88', SpO2: 100, RR: 14 },
         choices: [
           { text: 'Give propofol `150 mg` (about `1.8 mg/kg`) steadily over about 30 seconds, talking to him, and watch him go off.', next: 'c', good: true, feedback: 'The handbook dose is `1–2 mg/kg`; for a fit `85 kg` man `150 mg` is about right. Give it steadily, not as a slam, and watch: the eyelash reflex going and his breathing slowing tell you it is working.' },
-          { text: 'Give rocuronium `50 mg` first, then the propofol, so the airway is easier.', next: 'b', good: false, feedback: 'Never paralyse an awake patient: it is terrifying and dangerous. And the department’s order (handbook step 8) is to give the muscle relaxant only after you have shown you can bag. Your consultant stops you.' },
+          { text: 'Give rocuronium `50 mg` first, then the propofol, so the airway is easier.', next: 'b', good: false, feedback: 'Never paralyse an awake patient: it is terrifying and dangerous. Induce anaesthesia first; then follow your consultant\'s plan for the relaxant. Your consultant stops you.' },
           { text: 'Give propofol `300 mg` quickly so he is definitely asleep.', next: 'b', good: false, feedback: '`300 mg` is about `3.5 mg/kg`, well above the `1–2 mg/kg` range, and a fast push drops the blood pressure hard. Your consultant stops you: give a sensible dose and titrate to effect.' },
         ],
       },
@@ -35,7 +35,7 @@ export const SCENARIOS = [
         vitals: { HR: 76, BP: '118/72', SpO2: 99, EtCO2: 8 },
         choices: [
           { text: 'Say it out loud: “I’m finding this hard to bag.” Then fix the basics: head tilt, chin lift, a firm jaw thrust and a better mask seal.', next: 'd', good: true, feedback: 'Saying it early is the most useful thing you can do: your consultant can only help with a problem they know about. Then the basics: head position, jaw thrust and a good seal fix most difficult mask ventilation.' },
-          { text: 'Reach for the rocuronium: once he is relaxed, bagging will be easier.', next: 'c2', good: false, feedback: 'Your consultant stops your hand. The handbook rule is the reverse: give the relaxant only after you have shown you can bag (step 8). In experienced hands a relaxant sometimes makes bagging easier, but that is your consultant’s decision after the basics, not yours. Meanwhile the saturation is falling.' },
+          { text: 'Reach for the rocuronium: once he is relaxed, bagging will be easier.', next: 'c2', good: false, feedback: 'Your consultant stops your hand: “Fix the mask seal and jaw thrust first — don’t give the relaxant without asking me.” Although modern airway guidance notes that relaxation often improves difficult mask ventilation, as a baby MO you optimise airway positioning and get your consultant’s go-ahead before giving the relaxant. Meanwhile the saturation is falling.' },
           { text: 'Close the APL valve fully and squeeze hard to force gas in.', next: 'c2', good: false, feedback: 'High pressure blows gas into the stomach rather than the lungs. That makes regurgitation and aspiration more likely, and a full stomach makes bagging even harder. Keep the APL valve around `20 cmH2O` and fix the airway instead.' },
           { text: 'Keep trying quietly with one hand; you don’t want to look as if you can’t do it.', next: 'c2', good: false, feedback: 'Everyone finds some patients hard to bag. Struggling in silence spends the oxygen you built up. The department rule: when anything is out of the ordinary, the first step is to call for help.' },
         ],
@@ -53,7 +53,7 @@ export const SCENARIOS = [
         text: 'With a firm jaw thrust and a better seal the chest moves a little and the capnograph shows small waves, but it is still hard work.',
         vitals: { HR: 78, BP: '116/70', SpO2: 97, EtCO2: 22 },
         choices: [
-          { text: 'Put in an oropharyngeal airway (sized from the corner of the mouth to the angle of the jaw) and switch to two hands on the mask while your consultant squeezes the bag.', next: 'e', good: true, feedback: 'Exactly. The oral airway lifts the tongue off the back of the throat, and two hands give the best seal and jaw thrust.' },
+          { text: 'Put in an oropharyngeal airway (sized from the front teeth to the angle of the jaw) and switch to two hands on the mask while your consultant squeezes the bag.', next: 'e', good: true, feedback: 'Exactly. The oral airway lifts the tongue off the back of the throat, and two hands give the best seal and jaw thrust.' },
           { text: 'Put in a nasopharyngeal airway.', next: 'e', good: 'ok', feedback: 'It helps too, but in a deeply unconscious patient an oral airway is quicker and doesn’t risk a nosebleed. The nasal airway is useful when the jaw is clenched or the patient is lighter.' },
           { text: 'Ask the AU (anaesthetic unit) nurse for a supraglottic airway straight away.', next: 'd', good: 'ok', feedback: 'Your consultant: “Get it ready, but let’s try an oral airway and two hands first.” A supraglottic airway is the right rescue if the basics fail, and having it ready is good thinking.' },
           { text: 'Stop and let the propofol wear off so he wakes up.', next: 'd', good: false, feedback: 'Propofol can’t be reversed, and while it wears off he still needs oxygen. Waking up is a plan for a failed airway, but only while you keep oxygenating. Keep ventilating and improve the airway.' },
@@ -63,7 +63,7 @@ export const SCENARIOS = [
         text: 'With the airway adjunct in and two hands on the mask, the chest rises well, the bag feels soft and the capnograph shows a square trace. Your consultant: “Good. Now what?”',
         vitals: { HR: 74, BP: '114/70', SpO2: 99, EtCO2: 36 },
         choices: [
-          { text: 'Give rocuronium `50 mg` (about `0.6 mg/kg`) and keep bagging for about 3 minutes until it has fully worked, then laryngoscopy.', next: 'f', good: true, feedback: 'The handbook order exactly: show you can bag, then give the relaxant (step 8), and keep bagging while it takes effect, about 3 minutes (step 9).' },
+          { text: 'Give rocuronium `50 mg` (about `0.6 mg/kg`) and keep bagging for about 3 minutes until it has fully worked, then laryngoscopy.', next: 'f', good: true, feedback: 'The department induction order: confirm you can bag, give the relaxant (handbook step 8), and keep bagging while it takes effect, about 3 minutes (step 9). Note that modern difficult airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation, so some consultants give it straight after induction — always follow your consultant’s plan.' },
           { text: 'Give rocuronium and intubate straight away.', next: 'e', good: false, feedback: 'Rocuronium at `0.6 mg/kg` takes 2–3 minutes to give good intubating conditions. Going in early means a cough, moving cords and a poor view. Your consultant asks you to wait and keep bagging.' },
           { text: 'Give rocuronium, then stop bagging while it works so the stomach doesn’t fill with gas.', next: 'e', good: false, feedback: 'Gentle bagging at `20 cmH2O` through a clear airway sends gas to the lungs, not the stomach. Stopping now wastes the oxygen reserve you have just rebuilt. Keep bagging (step 9).' },
         ],
@@ -92,7 +92,7 @@ export const SCENARIOS = [
       'Preoxygenate until the EtO2 is above `80%` (the handbook’s minimum), aiming for `90%` or more. A leak is the usual reason it won’t rise: fix the seal.',
       'Predict a hard mask before you start: beard, obesity, no teeth, age over 55, snoring or sleep apnoea. Tell your consultant.',
       'When bagging is hard, say so out loud early. Then: head tilt and jaw thrust, an oral airway, two hands on the mask with someone else squeezing. Keep the APL valve around `20 cmH2O`.',
-      'Muscle relaxant only after you have shown you can bag, then keep bagging for about 3 minutes while it works (handbook steps 8–9).',
+      'The department sequence checks mask ventilation before giving the relaxant, then keeps bagging for about 3 minutes while it works (handbook steps 8–9). Modern airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation: follow your consultant’s plan.',
       'Every tube: sustained capnography. No trace, wrong place. Read [Bag-mask ventilation](#/learn/induction/mask-ventilation).',
     ],
   },
@@ -219,8 +219,8 @@ export const SCENARIOS = [
         text: 'A 78-year-old woman, `55 kg`, for a cystoscopy and resection of a bladder tumour under GA with a supraglottic airway. She takes amlodipine and losartan and took both this morning. Before induction her BP was `165/85`. Because of her age your consultant asked you to draw up phenylephrine and ephedrine. Your consultant induced with fentanyl `50 mcg` and propofol `70 mg`, the airway went in easily, and she is breathing sevoflurane at `2.5%`. Your consultant has stepped next door to help a colleague (“Call me if anything changes”). As she is put into lithotomy the next BP reads `72/40`.',
         vitals: { HR: 56, BP: '72/40', SpO2: 99, EtCO2: 34, RR: 14 },
         choices: [
-          { text: 'Ask the AU nurse to call your consultant now; turn the sevoflurane down; set the BP to cycle every minute and recheck it.', next: 'b', good: true, feedback: 'Do both at once: get help coming and start the simple fixes. Too much anaesthetic for an elderly patient is the commonest cause: `2.5%` sevoflurane is well over 1 MAC (minimum alveolar concentration) at 78, when 1 MAC is only about `1.6%` (about `2%` in a 40-year-old).' },
-          { text: 'Give phenylephrine `100 mcg` first, and call if it doesn’t work.', next: 'b', good: 'ok', feedback: 'Treating quickly is good, but the handbook’s first step when anything is out of the ordinary is to call for help. You can do both: ask the nurse to call while you act. And with a heart rate of `56`, ephedrine suits her better than phenylephrine.' },
+          { text: 'Ask the anaesthetic nurse to call your consultant now; turn the sevoflurane down; set the BP to cycle every minute and recheck it.', next: 'b', good: true, feedback: 'Do both at once: get help coming and start the simple fixes. Too much anaesthetic for an elderly patient is the commonest cause: `2.5%` sevoflurane is well over 1 MAC (minimum alveolar concentration) at 78, when 1 MAC is only about `1.6%` (about `2%` in a 40-year-old).' },
+          { text: 'Give phenylephrine `100 mcg` first, and call if it doesn’t work.', next: 'b', good: 'ok', feedback: 'Treating quickly is good, but the handbook’s first step when anything is out of the ordinary is to call for help. The anaesthetic nurse calls your consultant anyway and you turn the sevoflurane down to `1.5%`. With a heart rate of `56`, ephedrine suits her better than phenylephrine.' },
           { text: 'Wait for the next automatic reading in 5 minutes: cuff readings are often wrong in lithotomy.', next: 'a2', good: false, feedback: 'Assume a low reading is real until you have proved otherwise. Recheck it now, not in 5 minutes.' },
           { text: 'Turn the sevoflurane off completely.', next: 'a', good: false, feedback: 'Turning it off risks awareness. Turn it down to about 1 MAC for her age (about `1.5–1.6%`) and support the blood pressure. Try again.' },
         ],
@@ -323,7 +323,7 @@ export const SCENARIOS = [
         choices: [
           { text: 'Call it anaphylaxis, call for help, `100%` oxygen, stop the drugs, and give adrenaline `50 mcg` IV now.', next: 'c', good: true, feedback: 'The right treatment, a minute late. Adrenaline in `50 mcg` steps, repeated every 1–2 minutes, until the BP responds.' },
           { text: 'More phenylephrine.', next: 'arrest', good: false, feedback: 'Phenylephrine can’t keep up with the mediators flooding out of his mast cells. His circulation fails.' },
-          { text: 'Hydrocortisone `200 mg` and chlorphenamine `10 mg` IV.', next: 'arrest', good: false, feedback: 'Neither raises the BP or opens the airways in time: they are given later, once he is stable. Without adrenaline his circulation fails.' },
+          { text: 'Hydrocortisone `200 mg` and chlorphenamine `10 mg` IV.', next: 'arrest', good: false, feedback: 'Neither raises the BP or opens the airways, and they are no longer routine acute treatments (IV chlorphenamine can drop BP further). Without adrenaline his circulation fails.' },
         ],
       },
       b: {
@@ -332,8 +332,8 @@ export const SCENARIOS = [
         choices: [
           { text: 'Adrenaline `50 mcg` IV (`0.5 mL` of 1:10,000), repeated every 1–2 minutes as needed.', next: 'c', good: true, feedback: 'IV adrenaline in `50 mcg` steps is the treatment in theatre, where there is IV access and full monitoring.' },
           { text: 'Adrenaline `1 mg` IV.', next: 'b', good: false, feedback: 'That is the cardiac arrest dose. In a patient with a pulse it can cause severe hypertension, dangerous arrhythmias and heart damage. Your consultant stops you: `50 mcg` IV.' },
-          { text: 'Adrenaline `0.5 mg` IM into the thigh.', next: 'c', good: 'ok', feedback: 'The right drug at the right IM dose, and the choice when there is no IV. In theatre, with a drip and monitoring, small IV doses act faster and are easier to control.' },
-          { text: 'Hydrocortisone `200 mg` IV and an antihistamine first.', next: 'a2', good: false, feedback: 'These are not first-line: they don’t raise the BP or open the airways in time. Adrenaline first.' },
+          { text: 'Adrenaline `0.5 mg` IM into the thigh.', next: 'c', good: 'ok', feedback: 'The right drug at the right IM dose, and the choice when there is no IV. In theatre, with a drip and monitoring, your consultant switches straight to small IV boluses (`50 mcg`) which act faster and are easier to control.' },
+          { text: 'Hydrocortisone `200 mg` IV and an antihistamine first.', next: 'a2', good: false, feedback: 'These are not acute treatments for anaphylaxis and never replace adrenaline (IV antihistamines can even worsen hypotension). Adrenaline first.' },
         ],
       },
       c: {
@@ -383,7 +383,7 @@ export const SCENARIOS = [
       },
       arrestEnd: {
         end: true, outcome: 'ok',
-        text: 'After 6 minutes of CPR, three doses of adrenaline and `2 L` of fluid his circulation returns. He goes to the intensive care unit (ICU) on an adrenaline infusion and recovers over several days.',
+        text: 'After 6 minutes of CPR, two doses of adrenaline and `2 L` of fluid his circulation returns. He goes to the intensive care unit (ICU) on an adrenaline infusion and recovers over several days.',
         vitals: { HR: 124, BP: '92/50', SpO2: 94, EtCO2: 30 },
       },
     },
@@ -391,7 +391,7 @@ export const SCENARIOS = [
       'Anaphylaxis under GA: a low BP, a fast heart rate, flushing or hives, rising airway pressure or wheeze, often within minutes of an antibiotic or muscle relaxant. The skin signs may be missing.',
       'Say it, call for help, stop the trigger, `100%` oxygen, then adrenaline `50 mcg` IV (`0.5 mL` of 1:10,000), repeated every 1–2 minutes. `1 mg` is only for cardiac arrest.',
       'Start chest compressions if the systolic BP falls below `50 mmHg`, even if there is a pulse.',
-      'Then fluids, salbutamol for wheeze, and steroids and antihistamines later. Many patients need an adrenaline infusion.',
+      'Then fluids, salbutamol for wheeze, and an adrenaline infusion if boluses keep being needed (or vasopressin/noradrenaline for refractory shock). Steroids and IV antihistamines are no longer routine acute treatments.',
       'Tryptase as soon as he is stable, at 1–2 hours and after 24 hours. Refer to the allergy clinic and list every suspect drug. See the [anaphylaxis card](#/crisis/anaphylaxis).',
     ],
   },
@@ -513,7 +513,7 @@ export const SCENARIOS = [
         text: 'Ten minutes after the morphine `10 mg` she is very drowsy and snoring, breathing `8` a minute, SpO2 `89%` on `2 L/min` nasal oxygen.',
         vitals: { HR: 82, BP: '118/70', SpO2: 89, RR: 8, T: 36.4 },
         choices: [
-          { text: 'Wake her with a loud voice and a shake, jaw thrust, face-mask oxygen, ask the nurse to call the primary anaesthetist and get naloxone; if her breathing stays slow, naloxone `40 mcg` IV steps.', next: 'c', good: true, feedback: 'Stimulate, open the airway, oxygen, help, and small doses of naloxone if needed: enough to restore breathing without taking away all her pain relief.' },
+          { text: 'Wake her with a loud voice and a shake, jaw thrust, face-mask oxygen, ask the nurse to call the primary anaesthetist and get naloxone; if her breathing stays slow, naloxone `40 mcg` IV steps.', next: 'c', good: true, feedback: 'Stimulate, open the airway, oxygen, help, and small doses of naloxone if needed: enough to restore breathing without taking away all her pain relief. If naloxone is given, she must stay monitored for at least 2 hours after the last dose because naloxone wears off before morphine.' },
           { text: 'Leave her to sleep: at least she is comfortable now.', next: 'bad', good: false, feedback: 'A snoring patient breathing 8 a minute with falling saturation is not comfortable: she is in danger.' },
           { text: 'Give naloxone `400 mcg` IV at once.', next: 'b', good: false, feedback: 'She wakes, but a full dose takes away all her pain relief: she is back to pain `8/10` and retching, and now you start again. Small steps of `40 mcg` restore breathing without that.' },
         ],
@@ -615,7 +615,7 @@ export const SCENARIOS = [
         text: 'Now he is awake, breathing `12` a minute and talking, pain `3/10`. But his breaths are shallow and jerky, he can’t lift his head off the pillow for 5 seconds, and his grip is weak.',
         vitals: { HR: 74, BP: '138/78', SpO2: 94, RR: 12, T: 36.1 },
         choices: [
-          { text: 'Suspect muscle relaxant still working: check the train-of-four (TOF) with a nerve stimulator and tell the primary anaesthetist. Further reversal is their decision.', next: 'e', good: true, feedback: 'Shallow, jerky breathing, a weak head lift and a weak grip after a top-up of rocuronium with no TOF recorded: residual block until proven otherwise. Neostigmine works reliably only once the TOF count is 4; given at a lower count, or without checking, it can leave the patient weak.' },
+          { text: 'Suspect muscle relaxant still working: check the train-of-four (TOF) with a nerve stimulator and tell the primary anaesthetist. Further reversal is their decision.', next: 'e', good: true, feedback: 'Shallow, jerky breathing, a weak head lift and a weak grip after a top-up of rocuronium with no TOF recorded: residual block until proven otherwise. Neostigmine works reliably only once the TOF count is 4 (ideally a quantitative TOF ratio of `0.4` or more; below that, sugammadex is preferred for rocuronium).' },
           { text: 'More naloxone.', next: 'd', good: false, feedback: 'The opioid effect is already reversed: he is awake and breathing faster. Weakness with shallow breathing points to muscle relaxant still working.' },
           { text: 'Another dose of neostigmine `2.5 mg`.', next: 'd', good: false, feedback: 'Neostigmine has a ceiling: beyond about `0.05 mg/kg` (`5 mg` at most) it adds side effects, not strength. Further reversal is the primary anaesthetist’s decision.' },
         ],
@@ -650,7 +650,7 @@ export const SCENARIOS = [
       'Read the chart before giving a new drug. Morphine’s breakdown products build up in kidney disease (handbook).',
       'Naloxone in small steps: `40 mcg` IV every 2 minutes, to restore breathing, not to wake him fully. A big dose brings back severe pain and a high BP, and rarely fluid on the lungs.',
       'Naloxone wears off before morphine: keep the patient monitored for at least 2 hours after the last dose, longer after morphine in kidney disease.',
-      'Shallow, jerky breathing and a weak head lift after reversal mean residual block: check the TOF ratio (it must be over `0.9`). Neostigmine is given only once the TOF count is 4; further reversal is the primary anaesthetist’s decision. See the [opioid overdose card](#/crisis/opioid-overdose) and [Other PACU problems](#/learn/pacu/pacu-problems).',
+      'Shallow, jerky breathing and a weak head lift after reversal mean residual block: check the quantitative TOF ratio (it must be over `0.9`). Neostigmine needs a TOF count of 4 (ideally a TOF ratio of `0.4` or more); further reversal is the primary anaesthetist’s decision. See the [opioid overdose card](#/crisis/opioid-overdose) and [Other PACU problems](#/learn/pacu/pacu-problems).',
     ],
   },
 
@@ -808,7 +808,7 @@ export const SCENARIOS = [
         ],
       },
       g: {
-        text: 'Surgery goes well. At the end your consultant asks how he should be woken up.',
+        text: 'Rocuronium was given for laparoscopic relaxation, and surgery goes well. At the end your consultant asks how he should be woken up.',
         vitals: { HR: 84, BP: '126/76', SpO2: 99, EtCO2: 38, RR: 12, T: 37.6 },
         choices: [
           { text: 'Empty the stomach through an orogastric tube, make sure the block is fully reversed (TOF ratio over `0.9`), and extubate with your consultant once he is fully awake, obeying commands and sitting up.', next: 'good', good: true, feedback: 'A full-stomach patient needs his protective reflexes back before the tube comes out: fully awake and sitting up.' },
@@ -874,7 +874,7 @@ export const SCENARIOS = [
         ],
       },
       b2: {
-        text: 'Ten minutes later he says his hands are tingling and his breathing feels heavy. The block is now at T2 to cold.',
+        text: 'Ten minutes later he says his hands are tingling and his breathing feels heavy. The block has risen to C8–T1 to cold.',
         vitals: { HR: 52, BP: '82/46', SpO2: 94, RR: 20 },
         choices: [
           { text: 'Level the table, call your consultant (this is a high block), oxygen, ephedrine, reassure him, and be ready to support his breathing.', next: 'c', good: true, feedback: 'Stop the spread, get help, support the BP and the breathing. Most high blocks settle with support; a few need help with breathing until the block wears off.' },
@@ -1117,7 +1117,7 @@ export const SCENARIOS = [
         text: 'A 50-year-old man, `110 kg`, `175 cm` (BMI 36), for an elective laparoscopic cholecystectomy. Mallampati 3, thick neck. Your consultant induced with propofol, fentanyl and rocuronium after showing that mask ventilation was easy. Their third attempt at intubation, with a video laryngoscope and a bougie, has just failed. SpO2 `91%`. Your consultant: “Can’t get it.”',
         vitals: { HR: 104, BP: '146/90', SpO2: 91 },
         choices: [
-          { text: 'Say “Failed intubation”. Call for more help, bring the difficult airway trolley, and hand over a second-generation supraglottic airway (an i-gel size 5), with face-mask oxygen meanwhile.', next: 'b', good: true, feedback: 'Saying “failed intubation” moves everyone to plan B: oxygenate with a supraglottic airway. Getting more help and the trolley are jobs you can do straight away.' },
+          { text: 'Say “Failed intubation”. Call for more help, bring the difficult airway trolley and emergency front of neck airway (eFONA) kit into the room, and hand over a second-generation supraglottic airway (an i-gel size 5), with face-mask oxygen meanwhile.', next: 'b', good: true, feedback: 'Saying “failed intubation” moves everyone to Plan B (oxygenate with a supraglottic airway) and brings the eFONA kit into the room early. Getting more help and the trolley are jobs you can do straight away.' },
           { text: 'Offer to try yourself.', next: 'a2', good: false, feedback: 'After three failed attempts by your consultant, more attempts (especially by someone less experienced) cause swelling and bleeding and can turn “can oxygenate” into “can’t”. Move to plan B.' },
           { text: 'Start drawing up sugammadex so he can be woken.', next: 'b', good: 'ok', feedback: 'Waking him up may well be the plan, and sugammadex for a `110 kg` man takes several vials, so starting it is useful. But oxygen comes first: someone must also call for help and pass the supraglottic airway. Your consultant asks the nurse for the i-gel.' },
         ],
@@ -1193,7 +1193,7 @@ export const SCENARIOS = [
       },
     },
     debrief: [
-      'The Difficult Airway Society plan: A (laryngoscopy: at most 3 attempts, plus 1 by a more experienced person), B (a second-generation supraglottic airway), C (face mask, then wake up), D (front of neck access).',
+      'The Difficult Airway Society plan: A (videolaryngoscope first-line: at most 3 attempts, plus 1 by a more experienced person; bring the eFONA kit if Plan A fails), B (a second-generation supraglottic airway, open the eFONA kit if it fails), C (final optimised two-person face mask with full paralysis, then wake up), D (front of neck access, vertical midline skin incision default).',
       'After a failed intubation, stop and think. If you can oxygenate, the usual answer for elective surgery is to wake the patient up. Sugammadex `16 mg/kg` reverses rocuronium within about 3 minutes; in a big patient that is several vials, so start drawing it up early. It is a way to wake the patient, not a guaranteed airway rescue.',
       'Repeated attempts make swelling and bleeding worse and can turn “can oxygenate” into CICO.',
       'Can’t intubate, can’t oxygenate: say “CICO” out loud and move to scalpel–bougie–tube. Anyone in the team can say it.',
@@ -1243,7 +1243,7 @@ export const SCENARIOS = [
         choices: [
           { text: 'Atropine `0.6 mg` IV (`1 mL` of `600 mcg/mL`).', next: 'c', good: true, feedback: 'Atropine blocks the vagal effect within a minute.' },
           { text: 'Glycopyrrolate `0.2–0.4 mg` IV.', next: 'c', good: 'ok', feedback: 'It works too, but more slowly than atropine. It suits slower, less urgent bradycardia.' },
-          { text: 'Atropine `0.1 mg` IV.', next: 'b', good: false, feedback: 'Too small: in adults, very small doses (under about `0.3 mg`) can briefly slow the heart further. For a sudden vagal bradycardia give `0.6 mg` (one ampoule).' },
+          { text: 'Atropine `0.1 mg` IV.', next: 'b', good: false, feedback: 'Too small: in adults, small doses (under `0.5 mg`) can occasionally slow the heart briefly before it speeds up. For a sudden vagal bradycardia give `0.6 mg` (one ampoule).' },
         ],
       },
       c: {
