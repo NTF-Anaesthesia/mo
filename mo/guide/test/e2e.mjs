@@ -314,7 +314,7 @@ try {
     }
   });
 
-  await step('a checklist tick is kept', async () => {
+  await step('a checklist tick is kept and bedside checklists can be cleared', async () => {
     const hit = MODULES.flatMap(m => m.topics.map(t => ({ m, t, b: t.blocks.find(x => x.t === 'check') }))).find(x => x.b);
     if (!hit) return;
     await go(`#/learn/${hit.m.id}/${hit.t.id}`);
@@ -323,6 +323,13 @@ try {
     await go(`#/learn/${hit.m.id}/${hit.t.id}`);
     assert.equal(await S(`fieldset[data-check="${hit.b.id}"] input`).first().isChecked(), true);
     assert.match(await text(`fieldset[data-check="${hit.b.id}"] .check-count`), /^1 of/);
+    // bedside clinical checklist has Clear ticks
+    await go('#/learn/induction/rsi');
+    await S('fieldset[data-check="induction-rsi-check"] label.app-row').first().click({ position: { x: 8, y: 8 } });
+    assert.equal(await S('fieldset[data-check="induction-rsi-check"] .check-clear').isVisible(), true);
+    await S('fieldset[data-check="induction-rsi-check"] .check-clear').click();
+    assert.match(await text('fieldset[data-check="induction-rsi-check"] .check-count'), /^0 of/);
+    assert.equal(await S('fieldset[data-check="induction-rsi-check"] .check-clear').isVisible(), false);
   });
 
   await step('check yourself: answer, feedback, explanation', async () => {
@@ -336,6 +343,14 @@ try {
     for (const a of ans) await f.locator('label.app-choice').nth(a).click();
     await f.locator('button[type=submit]').click();
     assert.match(await f.locator('.qfb').innerText(), /^Right\./);
+    // changing the selected option clears stale grading immediately
+    const other = q.options.findIndex((_, i) => !ans.includes(i));
+    if (other >= 0) {
+      await f.locator('label.app-choice').nth(other).click();
+      assert.equal((await f.locator('.qfb').innerText()).trim(), '');
+      for (const a of ans) await f.locator('label.app-choice').nth(a).click();
+      await f.locator('button[type=submit]').click();
+    }
     await axe('quiz answered');
   });
 
@@ -383,11 +398,58 @@ try {
     await S('form.tool select >> nth=1').first().selectOption('0.5');
     assert.match(await text('.tool-out'), /120 mg/); assert.match(await text('.tool-out'), /24 mL/);
     await shot('la-max'); await axe('la-max');
+    // mixture check: 9 mL of 1% lignocaine = 50% of 180 mg limit → 60 mg / 12 mL of 0.5% bupivacaine remaining
+    await S('.la-mix summary').click();
+    await S('.la-mix input[type=number]').fill('9');
+    assert.match(await text('.tool-out'), /50% of limit used/);
+    assert.match(await text('.tool-out'), /60 mg/);
+    assert.match(await text('.tool-out'), /12 mL/);
+    await shot('la-mix');
     await go('#/tools/rsi');
     await S('form.tool input[type=number] >> nth=0').first().fill('70');
     assert.match(await text('.tool-out'), /Propofol/);
     await S('form.tool select').first().selectOption('ketamine');
     assert.match(await text('.tool-out'), /Ketamine/);
+    // obese RSI switches induction + fentanyl to lean weight with banner (and rocuronium to IBW)
+    await S('form.tool input[type=number] >> nth=0').first().fill('120');
+    await S('form.tool input[type=number] >> nth=1').first().fill('170');
+    await S('.app-seg', { hasText: /^Male$/ }).click();
+    assert.match(await text('.tool-out'), /BMI 41\.5/);
+    assert.match(await text('.tool-out'), /lean body weight/i);
+    assert.match(await text('.tool-out'), /suxamethonium uses total body weight/i);
+    await S('.app-seg', { hasText: /^Rocuronium$/ }).click();
+    assert.match(await text('.tool-out'), /rocuronium uses ideal body weight/i);
+    await S('.app-seg', { hasText: /^Suxamethonium$/ }).click();
+    await shot('rsi-obese');
+    // ABL: blank target guard, mixed-unit warning and Lemmens obesity adjustment
+    await go('#/tools/abl');
+    await S('form.tool input[type=number] >> nth=0').first().fill('130');
+    await S('form.tool input[type=number] >> nth=1').first().fill('40');
+    await S('form.tool input[type=number] >> nth=2').first().fill('');
+    assert.match(await text('.tool-out'), /Enter the weight and both haematocrits/i);
+    await S('form.tool input[type=number] >> nth=2').first().fill('0.30');
+    assert.match(await text('.tool-out'), /same units/i);
+    await S('form.tool input[type=number] >> nth=2').first().fill('30');
+    await S('form.tool input[type=number] >> nth=3').first().fill('170');
+    assert.match(await text('.tool-out'), /BMI 45/);
+    assert.match(await text('.tool-out'), /adjusted to/i);
+    // children's quick sheet: route-specific IV paracetamol (all bands) and 0.5 mm ETT guide
+    await go('#/tools/paeds');
+    await S('form.tool input[type=number] >> nth=1').first().fill('6');
+    assert.match(await S('tr', { hasText: 'Paracetamol IV' }).innerText(), /7\.5 mg\/kg/);
+    assert.match(await text('.tool-out'), /3\.0–3\.5/);
+    await S('form.tool input[type=number] >> nth=1').first().fill('');
+    await S('form.tool input[type=number] >> nth=0').first().fill('3');
+    assert.match(await text('.tool-out'), /4\.0–4\.5/);
+    await S('form.tool input[type=number] >> nth=0').first().fill('4');
+    assert.match(await S('tr', { hasText: 'Paracetamol IV' }).innerText(), /15 mg\/kg.*2 g\/day/);
+    assert.match(await text('.tool-out'), /4\.5/);
+    await shot('paeds');
+    await S('form.tool input[type=number] >> nth=2').first().fill('60');
+    assert.match(await S('tr', { hasText: 'Paracetamol IV' }).innerText(), /1000 mg/);
+    // capture updated syringe labels & trolley drawers figures
+    await go('#/learn/setup/trolley');
+    await shot('syringe-labels');
     await go('#/practice/scenario/first-induction');
     assert.equal(await page.locator('.ui-tabbar').isVisible(), false, 'tab bar hidden in a practice session');
     await go('#/tools/stopbang');
@@ -421,7 +483,17 @@ try {
       }
       assert.ok(await S('#scen-again').count(), `${s.id}: did not reach an end`);
     }
-    if (SCENARIOS[0]) { await go(`#/practice/scenario/${SCENARIOS[0].id}`); await shot('scenario'); await axe('scenario'); }
+    if (SCENARIOS[0]) {
+      await go(`#/practice/scenario/${SCENARIOS[0].id}`);
+      await shot('scenario'); await axe('scenario');
+      // mid-scenario reference jump + Back preserves progress
+      const choices = S('.scen .app-choice');
+      await choices.first().click();
+      assert.ok(await S('#scen-next').count(), 'feedback shown after choice');
+      await go('#/drugs/propofol');
+      await page.goBack(); await settle();
+      assert.ok(await S('#scen-next').count(), 'scenario progress kept after reference jump and Back');
+    }
   });
 
   await step('flashcards: show, grade, finish', async () => {
@@ -439,8 +511,13 @@ try {
     await go('#/search?q=propofol'); assert.ok(await S('#sres .app-row').count() > 0); await axe('search');
     await S('#sq').first().fill('epinephrine'); await page.waitForTimeout(300);
     if (DRUGS.some(d => d.id === 'adrenaline')) assert.match(await text('#sres'), /Adrenaline/);
+    for (const [term, expectRe] of [['ozempic', /GLP-1|semaglutide|Stopping/i], ['clexane', /enoxaparin|anticoag|Stopping|Epidural/i], ['txa', /Tranexamic/i], ['low blood pressure', /Hypotension/i]]) {
+      await S('#sq').first().fill(term); await page.waitForTimeout(260);
+      assert.match(await text('#sres'), expectRe, `search synonym "${term}"`);
+    }
     await go('#/about'); await axe('about'); assert.match(await text('main'), /Version and updates/);
     await go('#/nowhere'); assert.match(await text('h1'), /Not found/);
+    await go('#/practice/scenario/nope'); assert.match(await text('h1'), /Not found/);
   });
 
   await step("app core's shell: bar, tab bar, the clear-progress sheet, Settings", async () => {

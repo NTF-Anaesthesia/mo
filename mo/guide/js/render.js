@@ -1,8 +1,10 @@
 // Content blocks (CONTENT.md, "Blocks") → HTML, and wire() for the interactive ones (checklists, check-yourself,
 // drug cards and calculators drawn inside a topic).
 import { md, esc } from './md.js';
-import { getChecks, setCheck, setQuiz, getQuiz } from './store.js';
+import { getChecks, setCheck, clearChecks, setQuiz, getQuiz } from './store.js';
 import { FIGURES } from './figures.js';
+
+const KEEP_CHECKS = new Set(['start-first-week', 'start-first-week-do', 'start-comp-preop', 'start-comp-intraop', 'start-comp-postop', 'good-learning-month1']);
 
 const CALLOUT = { stop: 'Stop', warn: 'Caution', local: 'At NTFGH', tip: 'Tip', note: 'Note', key: 'Key point' };
 let uid = 0;
@@ -44,7 +46,13 @@ function block(b, ctx) {
     case 'scenario': return `<div class="embed scen-link" data-scenario="${esc(b.id)}"></div>`;
     case 'figure': {
       const f = FIGURES[b.id];
-      return f ? `<figure class="fig">${f.svg}<figcaption>${md(b.caption || f.caption || '')}</figcaption></figure>` : '';
+      if (!f) return '';
+      const p = nid('f') + '-';
+      const svg = f.svg.replace(/(?<![\w-])id="([^"]+)"/g, (_, id) => `id="${p}${id}"`)
+        .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${p}${id})`)
+        .replace(/(?<![\w-])((?:xlink:)?href=")#([^"]+)"/g, (_, a, id) => `${a}#${p}${id}"`)
+        .replace(/(?<![\w-])(aria-(?:labelledby|describedby)=")([^"]+)"/g, (_, a, ids) => `${a}${ids.trim().split(/\s+/).map(id => p + id).join(' ')}"`);
+      return `<figure class="fig">${svg}<figcaption>${md(b.caption || f.caption || '')}</figcaption></figure>`;
     }
     case 'details':
       return `<details class="more"><summary>${md(b.title || 'More')}</summary><div class="more-body">${renderBlocks(b.blocks, ctx)}</div></details>`;
@@ -65,10 +73,14 @@ export function table(b) {
 function check(b) {
   const done = new Set(getChecks(b.id));
   const n = (b.items || []).length;
+  const reset = !KEEP_CHECKS.has(b.id);
+  const foot = reset
+    ? `<div class="check-foot"><p class="check-count" aria-live="polite">${done.size} of ${n} done</p><button type="button" class="app-btn app-btn--outline app-btn--compact check-clear"${done.size ? '' : ' hidden'}>Clear ticks</button></div>`
+    : `<p class="check-count" aria-live="polite">${done.size} of ${n} done</p>`;
   return `<fieldset class="check" data-check="${esc(b.id)}"><legend>${md(b.title || 'Checklist')}</legend><ul class="app-list">${(b.items || []).map((t, i) => {
     const id = `${b.id}-${i}`;
     return `<li><label class="app-row" for="${esc(id)}"><input type="checkbox" id="${esc(id)}" data-i="${i}"${done.has(i) ? ' checked' : ''}><span class="app-row-body"><span class="app-row-title">${md(t)}</span></span></label></li>`;
-  }).join('')}</ul><p class="check-count" aria-live="polite">${done.size} of ${n} done</p></fieldset>`;
+  }).join('')}</ul>${foot}</fieldset>`;
 }
 
 function quiz(b) {
@@ -80,6 +92,16 @@ export function quizItem(qid, q, i) {
   const name = `${qid}-${i}`;
   const prev = getQuiz(`${qid}:${i}`);
   return `<form class="qitem" data-q="${i}" data-quizid="${esc(qid)}" novalidate><fieldset><legend><span class="qn">${i + 1}</span> ${md(q.q)}${multi ? ' <span class="app-muted">(choose all that apply)</span>' : ''}</legend><div class="app-choices">${q.options.map((o, j) => `<label class="app-choice"><input type="${multi ? 'checkbox' : 'radio'}" name="${esc(name)}" value="${j}"><span class="app-choice-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span class="app-choice-text">${md(o)}</span><span class="app-choice-tag"></span></label>`).join('')}</div></fieldset><div class="qrow"><button type="submit" class="app-btn app-btn--outline app-btn--compact">Check answer</button>${prev ? `<span class="app-muted app-small">Last time: ${prev.ok ? 'right' : 'not quite'}</span>` : ''}</div><div class="qfb" role="status" aria-live="polite"></div></form>`;
+}
+
+/** Clear stale grading on a check-yourself question when the user changes their answer. */
+export function clearQuizMark(form) {
+  form.querySelectorAll('.app-choice').forEach(l => {
+    l.classList.remove('is-correct', 'is-incorrect', 'is-answer');
+    const tag = l.querySelector('.app-choice-tag'); if (tag) tag.textContent = '';
+  });
+  const fb = form.querySelector('.qfb');
+  if (fb) { fb.className = 'qfb'; fb.innerHTML = ''; }
 }
 
 /** Mark a check-yourself answer and show the explanation. */
@@ -98,7 +120,7 @@ export function markQuiz(form, q) {
     l.querySelector('.app-choice-tag').textContent = got && right ? 'Correct' : got ? 'Your answer' : right ? 'Answer' : '';
   });
   fb.className = 'qfb ' + (ok ? 'ok' : 'no');
-  fb.innerHTML = `<p><strong>${ok ? 'Right.' : 'Not quite.'}</strong> ${want.length > 1 ? 'The answers are' : 'The answer is'}: ${want.map(j => md(q.options[j])).join('; ')}.</p>${q.explain ? `<p>${md(q.explain)}</p>` : ''}`;
+  fb.innerHTML = `<p><strong>${ok ? 'Right.' : 'Not quite.'}</strong> ${want.length > 1 ? 'The answers are' : 'The answer is'}: ${want.map(j => md(q.options[j]).replace(/\.$/, '')).join('; ')}.</p>${q.explain ? `<p>${md(q.explain)}</p>` : ''}`;
   return ok;
 }
 
@@ -106,13 +128,25 @@ export function markQuiz(form, q) {
 export function wire(root, { quizzes = {}, mount } = {}) {
   root.querySelectorAll('fieldset.check').forEach(fs => {
     const id = fs.dataset.check, n = fs.querySelectorAll('input').length;
+    const clearBtn = fs.querySelector('.check-clear');
+    const sync = () => {
+      const done = fs.querySelectorAll('input:checked').length;
+      fs.querySelector('.check-count').textContent = `${done} of ${n} done`;
+      if (clearBtn) clearBtn.hidden = !done;
+    };
     fs.addEventListener('change', e => {
       const box = e.target.closest('input[type=checkbox]'); if (!box) return;
       setCheck(id, +box.dataset.i, box.checked);
-      fs.querySelector('.check-count').textContent = `${fs.querySelectorAll('input:checked').length} of ${n} done`;
+      sync();
+    });
+    clearBtn?.addEventListener('click', () => {
+      clearChecks(id);
+      fs.querySelectorAll('input[type=checkbox]').forEach(b => { b.checked = false; });
+      sync();
     });
   });
   root.querySelectorAll('form.qitem').forEach(form => {
+    form.addEventListener('change', () => clearQuizMark(form));
     form.addEventListener('submit', e => {
       e.preventDefault();
       const q = quizzes[form.dataset.quizid]?.[+form.dataset.q]; if (!q) return;

@@ -126,7 +126,7 @@ export default {
           "A bleeding risk: coagulopathy, low platelets, or surgery where bleeding would be disastrous (ask the surgeon).",
           "Asthma made worse by aspirin or other NSAIDs. Most people with asthma take NSAIDs safely: ask.",
           "Late pregnancy (third trimester).",
-          "A previous reaction to an NSAID; for parecoxib, also a sulfonamide allergy.",
+          "A previous reaction to an NSAID; for parecoxib, also a sulphonamide allergy.",
           "COX-2 drugs (cyclo-oxygenase-2 inhibitors) such as parecoxib, also: after coronary bypass surgery, and with ischaemic heart disease, stroke or heart failure.",
         ] },
         { t: 'callout', kind: 'tip', text: "Older patients: NSAIDs are harder on the kidneys and stomach, and tramadol and opioids cause confusion. Start low, go slow, and keep the paracetamol regular." },
@@ -347,7 +347,7 @@ export default {
         { t: 'callout', kind: 'warn', title: 'Wrong-route errors', text: "Nothing goes into an epidural except what is prescribed for it. Epidural lines are clearly labelled and have no injection ports. Never give an IV drug through one, and never run epidural solution into a vein." },
         { t: 'h', text: 'Taking a catheter out' },
         { t: 'steps', items: [
-          { title: 'Check it is time.', text: "The APS consultant agrees, pain relief afterwards is planned, and anticoagulant timing is safe: for example at least `12 h` after a prophylactic dose of low molecular weight heparin (LMWH), or `24 h` after a treatment dose, with the next dose no sooner than `4 h` after removal. Look up every drug in the [anticoagulant table](../../spinal/#tq-anticoag)." },
+          { title: 'Check it is time.', text: "The APS consultant agrees, pain relief afterwards is planned, and anticoagulant timing is safe: for example at least `12 h` after a low-dose (prophylactic) low molecular weight heparin (LMWH) dose, or `24 h` after a high-dose (treatment) dose, with the next dose no sooner than `4 h` after removal (high-dose LMWH is normally avoided while an epidural catheter is in place). Look up every drug in the [anticoagulant table](../../spinal/#tq-anticoag)." },
           { title: 'Prepare.', text: "Stop the infusion and explain. Sit the patient curled forward, or lying on their side curled up, to open the spaces between the vertebrae." },
           { title: 'Remove.', text: "Hand hygiene and gloves, dressing off, then a gentle, steady pull. If it sticks, stop: curl the patient more and try again. Never pull hard: the catheter can break. Still stuck: call the consultant." },
           { title: 'Check the tip.', text: "Look for the intact, marked tip and show it to the nurse. A missing tip: tell the consultant." },
@@ -521,13 +521,13 @@ export default {
         { t: 'list', items: [
           "Regular paracetamol, and an NSAID if safe; an antiemetic for nausea.",
           "Keep drinking: dehydration makes it worse, though extra IV fluid does not cure it.",
-          "Caffeine (coffee or tea, two or three cups a day) can ease it for a while. Avoid it with pre-eclampsia or a seizure risk.",
+          "Caffeine (coffee or tea, two or three cups a day; stay under `300 mg` a day if breastfeeding) can ease it for a while. Avoid it with pre-eclampsia or a seizure risk.",
           "Lie flat when that helps. Bed rest does not shorten it, and getting up when they can is fine.",
           "Avoid straining: a laxative if they are on opioids. Opioids help little and add side effects: not first-line.",
         ] },
         { t: 'p', text: "Most PDPH settles on its own within one to two weeks, but it can be disabling: a new mother may be unable to care for her baby, and others cannot get out of bed. Take it seriously." },
         { t: 'h', text: 'Escalation and the blood patch' },
-        { t: 'p', text: "Tell the APS consultant the same day, document it, and explain to the patient what you think is happening. If the headache is severe, keeps them in bed, or is not improving after 24–48 h, or there is double vision or hearing loss, the consultant may offer an **epidural blood patch**: usually `15–20 mL` of the patient's own blood, taken aseptically and injected into the epidural space near the puncture, where it seals the leak. It helps most patients, sometimes needs repeating, and is always a consultant decision and procedure." },
+        { t: 'p', text: "Tell the APS consultant the same day, document it, and explain to the patient what you think is happening. If the headache is severe, keeps them in bed, or is not improving after 24–48 h, or there is double vision or hearing loss, the consultant may offer an **epidural blood patch**: usually `15–20 mL` of the patient's own blood, taken aseptically and injected into the epidural space near the puncture, where it seals the leak. Blood patches done within `48 h` of the puncture more often need repeating, though severe symptoms still warrant consultant review early. It helps most patients and is always a consultant decision and procedure." },
         { t: 'callout', kind: 'tip', items: [
           "After a known wet tap, the anaesthetist tells the APS so the patient is followed up daily.",
           "Patients going home after a spinal: tell them what PDPH feels like, and to come back with a severe headache, or with fever, neck stiffness, confusion, weakness or a fit.",

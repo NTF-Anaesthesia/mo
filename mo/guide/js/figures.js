@@ -145,7 +145,7 @@ const drugDrawers = svg(440, 'The anaesthetic drug trolley and its five drawers'
 <rect x="24" y="26" width="312" height="392" fill="#e2ddd2" stroke="${STRONG}" stroke-width="1.2"/>
 ${drawer(1, 32, 64, 'Top drawer', ['Common drugs: propofol,', 'antiemetics, reversal agents'])}
 ${drawer(2, 102, 64, 'Second drawer', ['Antibiotics, lignocaine 1%,', 'BP “uppers and downers”'], 'High-alert')}
-${drawer(3, 172, 64, 'Third drawer', ['KCl 10 mmol, salbutamol,', 'paracetamol'])}
+${drawer(3, 172, 64, 'Third drawer', ['KCl 10 mmol, salbutamol,', 'paracetamol'], 'High-alert')}
 ${drawer(4, 242, 82, 'Fourth drawer', ['IV set-up: infusion tubing,', '3-way taps, 50 mL syringes', 'for TIVA'])}
 ${drawer(5, 330, 82, 'Last drawer', ['Bair Hugger (forced-air', 'warmer), tourniquet, drug', 'trays, sevoflurane liquid'])}
 <circle cx="56" cy="428" r="8" fill="${MUTED}"/><circle cx="304" cy="428" r="8" fill="${MUTED}"/>`);
@@ -155,8 +155,11 @@ ${drawer(5, 330, 82, 'Last drawer', ['Bair Hugger (forced-air', 'warmer), tourni
 const LABEL_ROWS = [
   ['#ffe14d', 'PROPOFOL', 'Induction agents', 'propofol, ketamine'],
   ['#ff8a1f', 'MIDAZOLAM', 'Benzodiazepines', 'midazolam'],
+  ['url(#sl-bza)', 'FLUMAZENIL', 'Benzo antagonists', 'flumazenil'],
   ['#6cc4ea', 'FENTANYL', 'Opioids', 'fentanyl, morphine'],
-  ['#ff5a5f', 'ROCURONIUM', 'Muscle relaxants', 'suxamethonium, rocuronium'],
+  ['url(#sl-opa)', 'NALOXONE', 'Opioid antagonists', 'naloxone'],
+  ['#ff5a5f', 'ROCURONIUM', 'Muscle relaxants', 'rocuronium, atracurium'],
+  ['sux', 'SUXAMETHONIUM', 'Depolarising relaxant', 'suxamethonium (black band)'],
   ['url(#sl-rev)', 'NEOSTIGMINE', 'Relaxant reversal', 'neostigmine, sugammadex'],
   ['#9fd25b', 'GLYCOPYRROLATE', 'Anticholinergics', 'atropine, glycopyrrolate'],
   ['#d7bde2', 'PHENYLEPHRINE', 'Vasopressors', 'phenylephrine, ephedrine'],
@@ -166,14 +169,20 @@ const LABEL_ROWS = [
   ['#ffffff', 'CEFAZOLIN', 'Other drugs (white)', 'antibiotics, steroids'],
 ];
 
-const syringeLabels = svg(410, 'Syringe label colours by drug class (ISO 26825)',
-  'Eleven syringe labels. Yellow: induction agents. Orange: benzodiazepines. Blue: opioids. Fluorescent red: muscle relaxants. Red and white stripes: muscle relaxant reversal. Green: anticholinergics. Violet: vasopressors. Violet and white stripes: hypotensive agents. Grey: local anaesthetics. Salmon: antiemetics. White: other drugs.',
+const syringeLabels = svg(516, 'Syringe label colours by drug class (ISO 26825)',
+  'Fourteen syringe labels. Yellow: induction agents. Orange: benzodiazepines. Orange and white stripes: benzodiazepine antagonists (flumazenil). Blue: opioids. Blue and white stripes: opioid antagonists (naloxone). Fluorescent red: muscle relaxants; suxamethonium has a black band with white letters on red. Red and white stripes: muscle relaxant reversal. Green: anticholinergics. Violet: vasopressors. Violet and white stripes: hypotensive agents. Grey: local anaesthetics. Salmon: antiemetics. White: other drugs.',
   `<defs>
+<pattern id="sl-bza" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#ff8a1f"/></pattern>
+<pattern id="sl-opa" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#6cc4ea"/></pattern>
 <pattern id="sl-rev" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#ff5a5f"/></pattern>
 <pattern id="sl-hyp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#b48ac7"/></pattern>
 </defs>
 ${LABEL_ROWS.map(([fill, drug, cls, eg], i) => {
     const y = 6 + i * 36;
+    if (fill === 'sux') {
+      return `<rect x="6" y="${y + 2}" width="150" height="26" rx="3" fill="#ff5a5f" stroke="${STRONG}" stroke-width="1"/><rect x="6" y="${y + 2}" width="150" height="19" rx="3" fill="#1d1f1c"/><text x="14" y="${y + 16}" font-size="12" font-weight="700" fill="#ffffff">${drug}</text>
+<text x="168" y="${y + 13}" font-weight="600">${cls}</text><text x="168" y="${y + 28}" font-size="12" fill="${MUTED}">${eg}</text>`;
+    }
     const striped = fill.startsWith('url');
     const name = striped
       ? `<rect x="12" y="${y + 6}" width="${drug.length * 8.6 + 10}" height="18" fill="#fff"/><text x="17" y="${y + 19.5}" font-size="12.5" font-weight="700">${drug}</text>`
@@ -306,7 +315,7 @@ const capnography = svg(540, 'Capnograph shapes, normal and abnormal',
 </g>
 <path d="M 0 250 H 360" stroke="${LINE}" stroke-width="1"/>
 ${capPanel(0, 258, 'Shark fin', 'M 6 76 L 16 76 C 22 52 40 42 70 38 L 74 76 L 92 76 C 98 52 116 42 146 38 L 150 76 L 170 76', ['Obstruction: bronchospasm,', 'COPD, kinked or partly', 'blocked tube'])}
-${capPanel(184, 258, 'Sudden loss to zero', 'M 6 76 L 14 76 C 17 76 18 46 23 44 L 50 40 L 54 76 L 66 76 C 69 76 70 46 75 44 L 102 40 L 106 76 L 170 76', ['Disconnection, tube out or', 'in the oesophagus, blocked', 'tube. Check now.'])}
+${capPanel(184, 258, 'Sudden loss to zero', 'M 6 76 L 14 76 C 17 76 18 46 23 44 L 50 40 L 54 76 L 66 76 C 69 76 70 46 75 44 L 102 40 L 106 76 L 170 76', ['Disconnection, tube out or', 'oesophageal, blocked tube', 'or no circulation.'])}
 ${capPanel(0, 400, 'Rising baseline', 'M 6 76 L 12 76 C 15 76 16 48 21 46 L 46 43 L 50 70 L 62 70 C 65 70 66 42 71 40 L 96 37 L 100 64 L 112 64 C 115 64 116 36 121 34 L 146 31 L 150 58 L 170 58', ['Rebreathing CO2: exhausted', 'absorber or a one-way', 'valve stuck open'], `<path d="M 6 76 H 170" stroke="#6b6a64" stroke-width="1" stroke-dasharray="3 3"/>`)}
 ${capPanel(184, 400, 'Curare cleft', 'M 6 76 L 14 76 C 17 76 18 46 23 44 L 42 42 L 46 54 L 50 42 L 70 40 L 74 76 L 92 76 C 95 76 96 46 101 44 L 120 42 L 124 54 L 128 42 L 148 40 L 152 76 L 170 76', ['Patient breathing against', 'the ventilator: the block is', 'wearing off'])}`);
 

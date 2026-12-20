@@ -85,8 +85,9 @@ Each topic is one screen on a phone: aim for 300–900 words. Start every topic 
 {
   id: 'propofol', name: 'Propofol', aka: ['Diprivan'],
   group: 'induction',                 // see DRUG_GROUPS in drugs.js
-  label: 'induction',                 // syringe label colour (ISO 26825): induction, benzo, opioid, nmb, reversal,
-                                      // anticholinergic, vasopressor, hypotensive, la, antiemetic, other; omit if none
+  label: 'induction',                 // syringe label colour (ISO 26825): induction, benzo, benzo-antagonist, opioid,
+                                      // opioid-antagonist, nmb, reversal, anticholinergic, vasopressor, hypotensive, la,
+                                      // antiemetic, other; omit if none
   cls: 'Intravenous anaesthetic',
   presentation: '200 mg in 20 mL ampoule',
   prep: 'Draw up neat',                // how to draw it up; local dilution from the handbook where given
@@ -107,8 +108,9 @@ Each topic is one screen on a phone: aim for 300–900 words. Start every topic 
 `per` is `[min, max]` or `[single]`. Units: `mg/kg`, `mcg/kg`, `mL/kg`, `U/kg`, `mmol/kg`, `g/kg`, `J/kg` (a bolus: the app
 works out the amount and, with `conc`, the mL), or with `infusion: true`: `mcg/kg/min`, `mcg/kg/h`, `mg/kg/h`, `mcg/min`,
 `mg/h`, `U/h`, `U/min`, `mL/kg/h` (the app works out mL/h). Anything else (fixed doses, TCI targets in ng/mL or
-mcg/mL, percentages) goes in `text`. `weight` is `TBW` (total), `IBW` (ideal), `LBW` (lean) or `ABW` (adjusted); the app
-uses the patient's height to work out IBW/LBW/ABW and falls back to total weight with a warning if no height is set.
+mcg/mL, percentages) goes in `text`. `weight` is `TBW` (total), `IBW` (ideal), `LBW` (lean), `LBW30` (lean when BMI is
+30 or more, otherwise total) or `ABW` (adjusted); the app uses the patient's height to work out IBW/LBW/ABW and falls
+back to total weight with a warning if no height is set.
 
 ## Crisis cards (`js/data/crises.js`)
 

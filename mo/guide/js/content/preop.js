@@ -85,7 +85,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           "For each disease, find out three things: how bad it is, how well controlled, and what has been done (tests, treatment, follow-up).",
-          "Effort tolerance: can they climb more than two flights of stairs without stopping? That is roughly 4 metabolic equivalents (METs) or more.",
+          "Effort tolerance: can they climb two flights of stairs without stopping? That is roughly 4 metabolic equivalents (METs) or more.",
           "High cardiac risk: heart attack (MI) within 6 months, unstable angina, severe aortic or mitral stenosis, or uncompensated heart failure. Tell your consultant the same day.",
           "A recent cold or chest infection, or a recent flare of asthma or chronic obstructive pulmonary disease (COPD): discuss with your consultant.",
           "Always ask about allergies, previous anaesthetics, family history of anaesthetic problems and fasting.",
@@ -102,7 +102,7 @@ export default {
           { term: 'Everything else', def: "Allergies and what happened; previous anaesthetics and any problems; family history of anaesthetic problems; fasting; possible pregnancy; loose teeth. **Flag:** a true allergy, a previous difficult airway, a family history of anaesthetic problems." },
         ] },
         { t: 'h', text: 'Effort tolerance' },
-        { t: 'p', text: "Ask what they can do, not how they feel. Two flights of stairs without stopping is the department's threshold. A patient who stops because of knee pain has an **unknown** effort tolerance, not a good one: ask what else they manage (brisk walking, carrying shopping, housework)." },
+        { t: 'p', text: "Ask what they can do, not how they feel. Two flights of stairs without stopping is the department's threshold. Self-reported stairs can still miss poor fitness, so structured tools such as the Duke Activity Status Index (DASI) help when the history is unclear. A patient who stops because of knee pain has an **unknown** effort tolerance, not a good one: ask what else they manage (brisk walking, carrying shopping, housework)." },
         { t: 'script', title: 'Questions that work', lines: [
           "Can you climb two flights of stairs without stopping? What stops you: your breathing, chest pain or your legs?",
           "Do you get chest pain or breathlessness when you walk? Can you lie flat at night, or do you need extra pillows?",
@@ -144,7 +144,7 @@ export default {
           "Blood thinners: the surgeon decides when to stop them, with your consultant. Know the usual intervals, and that aspirin for heart disease or stroke is usually continued.",
           "Never tell a patient with a coronary stent to stop their antiplatelets yourself: flag it. Stopping antiplatelets after a recent stent needs cardiology.",
           "Diabetes medicines need a plan. Sodium–glucose co-transporter 2 (SGLT2) inhibitors stop 3 days before surgery (ertugliflozin 4 days).",
-          "Ask by name about weekly glucagon-like peptide-1 (GLP-1) injections, long-term steroids and herbal medicines.",
+          "Ask by name about daily, weekly or oral glucagon-like peptide-1 (GLP-1) and dual GIP/GLP-1 medicines, long-term steroids and herbal medicines.",
         ] },
         { t: 'table', head: ['Medicine', 'Usual plan'], rowHead: true, caption: 'Medicines that continue', rows: [
           ['Inhalers', "Continue, and bring them to theatre"],
@@ -159,34 +159,34 @@ export default {
         { t: 'p', text: "**Blood pressure tablets** follow the pre-operative evaluation clinic (PEC) hypertension guideline. As a rule (beyond the handbook):" },
         { t: 'list', items: [
           "**Take on the morning:** beta blockers and calcium channel blockers (e.g. amlodipine).",
-          "**Often withheld on the morning:** angiotensin-converting enzyme (ACE) inhibitors (e.g. lisinopril) and angiotensin receptor blockers (ARBs, e.g. losartan), which deepen the fall in blood pressure after induction; and diuretics, which dry the patient out and lower the potassium.",
+          "**Often withheld on the morning:** angiotensin-converting enzyme (ACE) inhibitors (e.g. lisinopril) and angiotensin receptor blockers (ARBs, e.g. losartan) when taken for hypertension (they deepen the fall in blood pressure after induction; when taken for heart failure with reduced ejection fraction they are often continued — follow PEC or your consultant); and diuretics, which dry the patient out and lower the potassium.",
         ] },
         { t: 'h', text: 'Blood thinners' },
-        { t: 'table', head: ['Drug', 'Stop before surgery'], rowHead: true, caption: "The handbook's general surgical timings (rows marked 'not in the handbook' are current practice)", rows: [
+        { t: 'table', head: ['Drug', 'Stop before surgery'], rowHead: true, caption: "The handbook's general surgical timings, with current surgical-risk practice noted alongside", rows: [
           ['Aspirin', "Usually **continued** for a stent, heart disease or stroke. If the surgeon wants it stopped: `5–7 days`"],
-          ['Clopidogrel', "`7–10 days`"],
-          ['Prasugrel', "`7–10 days`"],
+          ['Clopidogrel', "Handbook `7–10 days` (`5–7 days` in current surgical guidelines)"],
+          ['Prasugrel', "`7–10 days` (`7 days` in current surgical guidelines)"],
           ['Ticlopidine', "`10–14 days` (rarely seen now)"],
-          ['Ticagrelor', "`5 days` when the surgeon and cardiologist agree (`3–5 days` in some guidance; not in the handbook)"],
-          ['Dabigatran', "`5 days`; longer when kidney function is poor"],
-          ['Rivaroxaban, apixaban', "`2 days`"],
-          ['Edoxaban', "`2–3 days` (not in the handbook)"],
+          ['Ticagrelor', "`3–5 days` (`5 days` in many centres) when the surgeon and cardiologist agree (not in the handbook)"],
+          ['Dabigatran', "Handbook `5 days`; modern bleeding-risk protocols use `1–2 days` if creatinine clearance (CrCl) `50 mL/min` or more, `2–4 days` if below `50`"],
+          ['Rivaroxaban, apixaban', "Handbook `2 days` (`1 day` for low–moderate bleeding risk, `2 days` for high bleeding risk)"],
+          ['Edoxaban', "`1–2 days` by bleeding risk (`2–3 days` with kidney impairment; not in the handbook)"],
           ['Low molecular weight heparin (LMWH), treatment dose', "`24 h`"],
           ['LMWH, prophylactic dose', "`12 h`"],
-          ['Warfarin', "The handbook: may need heparin cover. In practice it is usually stopped `5 days` before, with the international normalised ratio (INR) checked on the day of surgery. Some patients (a mechanical heart valve, a recent clot) need heparin cover while it is off: the surgical and medical teams decide."],
+          ['Warfarin', "Usually stopped `5 days` before, with the international normalised ratio (INR) checked on the day of surgery. Bridging with heparin is selective (e.g. mechanical heart valves or very high clot risk, not routine atrial fibrillation): the surgical and medical teams decide."],
         ] },
         { t: 'callout', kind: 'local', text: "The surgeon decides when to stop (and restart) a blood thinner, with your consultant: the risk of bleeding is weighed against the risk of a clot. Record the drug, the dose, why it is taken, the time of the last dose and who told the patient to stop." },
         { t: 'callout', kind: 'stop', title: 'Coronary stents', text: "Never tell a patient with a coronary stent to stop their antiplatelets on your own, even if a note says so. Stopping them early can block the stent and cause a heart attack. Flag it to your consultant: after a recent stent, the surgeon and cardiology must agree first." },
-        { t: 'callout', kind: 'warn', text: "Direct oral anticoagulants (rivaroxaban, apixaban, edoxaban, dabigatran) need longer gaps when kidney function is poor (especially dabigatran) and before surgery with a high bleeding risk. Spinals, epidurals, deep blocks and catheter removal have their own, often longer, intervals: use the [spinal page's anticoagulant table](../../spinal/#tq-anticoag), not the table above." },
+        { t: 'callout', kind: 'warn', text: "Direct oral anticoagulants (rivaroxaban, apixaban, edoxaban, dabigatran) need longer gaps when kidney function is poor (especially dabigatran) and before surgery with a high bleeding risk. A normal PT or APTT does not exclude active DOAC effect. Spinals, epidurals, deep blocks and catheter removal have their own, often longer, intervals (and a normal INR for warfarin): use the [spinal page's anticoagulant table](../../spinal/#tq-anticoag), not the table above." },
         { t: 'h', text: 'Diabetes and weight-loss medicines (beyond the handbook)' },
         { t: 'list', items: [
-          "**SGLT2 inhibitors** (dapagliflozin, empagliflozin, canagliflozin): stop 3 days before surgery; ertugliflozin 4 days. They can cause **euglycaemic diabetic ketoacidosis** (DKA with a near-normal glucose). They are also prescribed for heart failure and kidney disease in people without diabetes: the same rule applies, so ask about them by name. If one was taken late, tell your consultant.",
-          "**Metformin, sulphonylureas and insulin**: the department's diabetes guideline (used in PEC) sets the plan. As a rule, sulphonylureas such as gliclazide and mealtime insulin are not taken while fasting (hypoglycaemia), and long-acting insulin continues at a reduced dose.",
-          "**GLP-1 agonists** (semaglutide, liraglutide, dulaglutide, tirzepatide; often weekly injections for diabetes or weight loss) slow stomach emptying, so food can remain after a normal fast. Tell your consultant, especially if the dose was recently started or increased, or the patient feels sick or bloated.",
+          "**SGLT2 inhibitors** (dapagliflozin, empagliflozin, canagliflozin): stop 3 days before surgery; ertugliflozin 4 days. They can cause **euglycaemic diabetic ketoacidosis** (DKA with a near-normal glucose). They are also prescribed for heart failure and kidney disease in people without diabetes: the same rule applies, so ask about them by name. If one was taken late, tell your consultant — check blood ketones and a blood gas if the patient is unwell or fasted.",
+          "**Metformin, sulphonylureas and insulin**: the department's diabetes guideline (used in PEC) sets the plan. As a rule, sulphonylureas such as gliclazide and mealtime insulin are not taken while fasting (hypoglycaemia), and long-acting insulin continues at a reduced dose. A patient with type 1 diabetes must **never** be left without basal insulin.",
+          "**GLP-1 and dual GIP/GLP-1 agonists** (semaglutide, liraglutide, dulaglutide, tirzepatide — weekly, daily or oral, for diabetes or weight loss) slow stomach emptying, and food can remain even without stomach symptoms or after holding a dose. Guidance varies between continuing with a 24-hour clear-fluid diet and holding a dose beforehand. Ask about the drug, dose, last dose, recent dose changes and any nausea or fullness, and flag early: your consultant decides on holding or continuing, a 24-hour clear-fluid diet, gastric ultrasound, regional anaesthesia or full-stomach precautions.",
         ] },
         { t: 'h', text: 'Steroids and herbal medicines (beyond the handbook)' },
-        { t: 'p', text: "Patients on long-term steroids (e.g. prednisolone `5 mg` a day or more for over 4 weeks) may not make enough cortisol for the stress of surgery. They take their usual morning dose, and your consultant may give [hydrocortisone](#/drugs/hydrocortisone) `100 mg` IV at induction." },
-        { t: 'p', text: "Ask by name about traditional Chinese medicine, herbs and supplements: many patients don't count them as medicines. Some (ginkgo, garlic, ginseng, dong quai, fish oil) increase bleeding; they are usually stopped about 2 weeks before." },
+        { t: 'p', text: "Patients on long-term steroids (e.g. prednisolone `5 mg` a day or more for over 4 weeks) or with primary adrenal insufficiency may not make enough cortisol for the stress of surgery. They take their usual morning dose, and for moderate or major surgery your consultant may give [hydrocortisone](#/drugs/hydrocortisone) `100 mg` IV at induction followed by `200 mg` over 24 hours (continuous infusion or `50 mg` 6-hourly) until eating and back on oral steroids." },
+        { t: 'p', text: "Ask by name about traditional Chinese medicine, herbs and supplements: many patients don't count them as medicines. Some (ginkgo, garlic, ginseng, dong quai, vitamin E) increase bleeding and are usually stopped about 2 weeks before; standard fish oil carries a much lower bleeding risk, though surgeons still differ on it." },
         { t: 'script', title: 'Telling the patient what to take', lines: [
           "Tomorrow at 6 am, take your amlodipine and your inhaler with a small sip of water, and bring the inhaler with you.",
           "Don't take your gliclazide or your losartan tomorrow morning. Let me write that down for you.",
@@ -212,7 +212,7 @@ export default {
               "Flag it to your consultant: stopping antiplatelets this soon after a stent needs cardiology input",
             ],
             answer: 3,
-            explain: "Stopping dual antiplatelet therapy early after a stent risks stent thrombosis and a heart attack, and heparin does not protect a stent. The surgeon, your consultant and cardiology decide together; elective surgery may wait.",
+            explain: "Stopping dual antiplatelet therapy early after a stent risks stent thrombosis and a heart attack, and heparin does not protect a stent. Elective surgery is ideally delayed at least 3–6 months (longer after an acute coronary syndrome), and the surgeon, your consultant and cardiology decide together.",
           },
           {
             q: "A patient on apixaban for atrial fibrillation is listed for a hip replacement under spinal anaesthesia. Where do you look for when apixaban should stop?",
@@ -244,19 +244,20 @@ export default {
       summary: 'The 6–4–2 rule, what counts as a clear fluid, and who is a full stomach even after fasting.',
       blocks: [
         { t: 'key', items: [
-          "Food (including milk and infant formula): 6 hours. Breast milk: 4 hours. Clear fluids: 2 hours.",
+          "Light food (including milk and infant formula): 6 hours (`8 h` for a heavy or fatty meal). Breast milk: 4 hours. Clear fluids: 2 hours.",
           "Clear fluids are water, pulp-free juice, and black tea or coffee without milk.",
           "Encourage clear fluids until 2 hours before: long fasts cause thirst, low blood pressure after induction and low glucose.",
           "Some patients have a full stomach whatever the clock says, and usually need a rapid sequence induction (RSI). Tell your consultant.",
           "A patient who has eaten too recently is your consultant's decision: never just carry on.",
         ] },
         { t: 'table', head: ['What', 'Minimum time before anaesthesia'], rowHead: true, caption: 'Fasting times for elective surgery', rows: [
-          ['Solid food, milk (including milk in tea), infant formula', "`6 h`"],
+          ['Heavy, fried or fatty meal', "`8 h`"],
+          ['Light solid food, milk (including milk in tea), infant formula', "`6 h`"],
           ['Breast milk', "`4 h`"],
           ['Clear fluids: water, pulp-free juice, black tea or coffee, clear carbohydrate drinks', "`2 h`"],
           ['Usual medicines with a sip of water', "Allowed, even within 2 hours"],
         ] },
-        { t: 'p', text: "Children's teams often allow clear fluids until 1 hour before: follow your consultant. Chewing gum should be spat out before coming to theatre; it is not usually a reason to delay surgery, but tell your consultant. Anything chewed and swallowed (sweets, chocolate) counts as food." },
+        { t: 'p', text: "Modern paediatric pathways often allow clear fluids until 1 hour before (and breast milk until 3 hours in some centres): follow your consultant. Chewing gum should be spat out before coming to theatre; it is not usually a reason to delay surgery, but tell your consultant. Anything chewed and swallowed (sweets, chocolate) counts as food." },
         { t: 'p', text: "In enhanced recovery after surgery (ERAS) pathways a clear carbohydrate drink up to 2 hours before reduces hunger, thirst and the stress response. It is not usually given to patients with diabetes unless the consultant says so." },
         { t: 'callout', kind: 'tip', title: "Don't starve patients", text: "'Nil by mouth from midnight' for an afternoon case means 15 hours without water. Give the actual times: food until 6 hours before, clear fluids until 2 hours before. If the list order changes, the ward can let a later patient drink." },
         { t: 'script', title: 'Fasting instructions for a first case at 8.30 am', lines: [
@@ -265,7 +266,7 @@ export default {
           "Take your usual morning tablets at 6 am with a small sip of water, except the ones we talked about.",
         ] },
         { t: 'h', text: 'A full stomach despite fasting' },
-        { t: 'p', text: "The handbook lists these patients as at high risk of aspiration, and advises an RSI for them (your consultant makes the final choice):" },
+        { t: 'p', text: "The handbook flags these patients for aspiration-risk assessment and possible RSI (your consultant makes the final choice; obesity alone without reflux or other risk factors does not automatically require an RSI):" },
         { t: 'list', items: [
           "Not fasted long enough",
           "Obesity",
@@ -273,7 +274,7 @@ export default {
           "An acute abdomen: appendicitis, bowel or gastric outlet obstruction",
           "Significant reflux",
         ] },
-        { t: 'p', text: "Others are at risk too (beyond the handbook): pregnancy from mid-pregnancy (the valve at the top of the stomach is lax), labour, opioids and severe pain (which slow emptying), and glucagon-like peptide-1 (GLP-1) drugs such as semaglutide. Tell your consultant, who decides on the technique." },
+        { t: 'p', text: "Others are at risk too (beyond the handbook): pregnancy from mid-pregnancy (the valve at the top of the stomach is lax), labour, opioids and severe pain (which slow emptying), and GLP-1 or dual GIP/GLP-1 medicines such as semaglutide or tirzepatide (retained food can persist even without symptoms or after holding a dose). Tell your consultant, who decides on diet modification, gastric ultrasound, regional anaesthesia or RSI." },
         { t: 'callout', kind: 'warn', title: 'Ate too recently?', text: "If an elective patient ate 3 hours ago, tell your consultant before the patient is sent for. Options include moving the case later in the list or postponing it. An emergency case that cannot wait usually goes ahead with an RSI: your consultant decides." },
         { t: 'quiz', id: 'preop-fasting-q', items: [
           {
@@ -300,7 +301,7 @@ export default {
             explain: "An acute abdomen, GLP-1 drugs, poorly controlled diabetes, trauma and opioids all slow stomach emptying: tell your consultant, who may plan an RSI. Black coffee is a clear fluid, and 3 hours is more than the 2 needed.",
           },
           {
-            q: "A patient is listed for 2 pm. At 10 am you find the ward has kept him nil by mouth since midnight. What is best?",
+            q: "A healthy adult with no aspiration risk is confirmed for a 2 pm elective list. At 10 am you find the ward has kept him nil by mouth since midnight. What is best?",
             options: [
               "Leave it: fasting from midnight is safest",
               "Tell the ward he may drink clear fluids until 12 noon",
@@ -345,8 +346,9 @@ export default {
           { title: 'Teeth.', text: "Poor or loose teeth, crowns, bridges, dentures (which are removable?), prominent upper incisors." },
           { title: 'Mallampati.', text: "Patient sitting up, head neutral, mouth open as wide as possible, tongue fully out, no 'ah'. Look from their eye level." },
           { title: 'Upper lip bite.', text: "Ask them to bite their upper lip with their lower teeth. Class I: the lower incisors reach the red border of the lip (normal). Class II: they bite the lip but not up to the border. Class III: they cannot bite the upper lip at all, which suggests difficulty." },
-          { title: 'Thyromental distance.', text: "Neck fully extended, from the tip of the chin to the thyroid notch: `6 cm` (3 finger breadths) or more is normal." },
-          { title: 'Neck movement.', text: "Look up at the ceiling and down at the chest: atlanto-occipital extension should reach `35°` or more. Ask about pain, numbness or tingling in the arms on neck movement, and document it. Never move the neck of a patient with a suspected neck injury (in a collar). With rheumatoid arthritis or known neck disease, let them move only as far as is comfortable, and tell your consultant." },
+          { title: 'Check for neck danger first.', text: "Before asking anyone to move their neck: never move the neck of a patient with a suspected cervical spine injury (in a collar). With rheumatoid arthritis, Down syndrome or known neck disease, let them move only as far as is comfortable and ask about arm pain, numbness or tingling." },
+          { title: 'Thyromental distance.', text: "If safe to extend the neck, measure from the tip of the chin to the thyroid notch with the neck extended: `6 cm` (3 finger breadths) or more is normal." },
+          { title: 'Neck movement.', text: "If safe, ask them to look up at the ceiling and down at the chest: atlanto-occipital extension should reach `35°` or more. Document any pain, numbness or tingling in the arms, and tell your consultant." },
           { title: 'Lying flat.', text: "Can they lie flat for the operation? Breathlessness, back pain or a stiff spine all matter." },
         ] },
         { t: 'figure', id: 'airway-tests', caption: 'Thyromental distance, mouth opening and the upper lip bite test.' },
@@ -448,7 +450,7 @@ export default {
           ['Clotting screen', "Prothrombin time (PT) with INR, and activated partial thromboplastin time (APTT): for warfarin, liver disease, a bleeding history, or when a spinal or epidural is planned and clotting is in doubt"],
           ['Group and screen', "Operations that may need blood"],
           ['HbA1c', "Everyone with diabetes"],
-          ['Pregnancy test', "Women who could be pregnant"],
+          ['Pregnancy test', "Offer with consent to women of childbearing potential when pregnancy cannot be ruled out and would change management"],
           ['Echo', "New murmur, unexplained breathlessness, suspected heart failure or valve disease with no recent echo (ask your consultant)"],
         ] },
         { t: 'p', text: "Recent results (usually within 3 months) are fine if nothing has changed. Repeat them if the patient is unwell, the disease has changed, or after dialysis, bleeding or a change in medicines that affect potassium or kidneys. A group and screen sample expires after a few days (sooner if the patient was recently transfused or pregnant): check it will still be valid on the day of surgery." },
@@ -462,7 +464,7 @@ export default {
           ["ECG: new ischaemia, new or fast atrial fibrillation, heart block", "May need a cardiology review first"],
         ] },
         { t: 'callout', kind: 'local', text: "Patients on dialysis should have it the day before elective surgery. Check the potassium after that session, on the morning of surgery." },
-        { t: 'callout', kind: 'warn', text: "Potassium above `6.0 mmol/L`, or any high potassium with ECG changes, is urgent: tell your consultant now, not at the end of your premeds." },
+        { t: 'callout', kind: 'warn', text: "Potassium of `6.0 mmol/L` or more, or any high potassium with ECG changes, is urgent: tell your consultant now, not at the end of your premeds." },
         { t: 'callout', kind: 'tip', text: "More tests are not safer. Unneeded tests bring borderline results, delays and cancellations. If you are unsure whether a test is needed, ask." },
         { t: 'quiz', id: 'preop-tests-q', items: [
           {
@@ -485,7 +487,7 @@ export default {
               "Give insulin and dextrose yourself",
             ],
             answer: 1,
-            explain: "Potassium above `6.0 mmol/L` is urgent: it can cause arrhythmias, and suxamethonium raises it further. Your consultant needs to know now, to arrange treatment or extra dialysis with the renal team and to decide about tomorrow's operation.",
+            explain: "Potassium of `6.0 mmol/L` or more is urgent: it can cause arrhythmias, and suxamethonium raises it further. Your consultant needs to know now, to arrange treatment or extra dialysis with the renal team and to decide about tomorrow's operation.",
           },
         ] },
         { t: 'crisis', id: 'hyperkalaemia' },
@@ -514,10 +516,10 @@ export default {
         ] },
         { t: 'table', head: ['Grade', 'Means', 'Examples'], rowHead: true, caption: 'ASA physical status grades', rows: [
           ['ASA 1', "Healthy", "Fit, non-smoker, not obese, good effort tolerance, no disease"],
-          ['ASA 2', "Mild systemic disease, no functional limitation", "Well-controlled hypertension or diabetes without organ damage, current smoker, social drinker, BMI 30–40, mild lung disease"],
+          ['ASA 2', "Mild systemic disease, no functional limitation", "Well-controlled hypertension or diabetes without organ damage, current smoker, social drinker, BMI 30 to under 40, mild lung disease"],
           ['ASA 3', "Severe systemic disease, some functional limitation", "Poorly controlled disease, chronic obstructive pulmonary disease (COPD), BMI 40 or more, kidney failure on regular dialysis, pacemaker or implantable defibrillator, heart attack, stroke or transient ischaemic attack (TIA) more than 3 months ago, previous coronary stent"],
           ['ASA 4', "Severe systemic disease that is a constant threat to life", "Heart attack, stroke or stent within 3 months, ongoing cardiac ischaemia, severe valve disease, severely reduced ejection fraction, shock, sepsis, disseminated intravascular coagulation, kidney failure not on regular dialysis"],
-          ['ASA 5', "Moribund: not expected to survive 24 hours without surgery", "Ruptured aortic aneurysm, major trauma, brain haemorrhage with mass effect, ischaemic bowel with multi-organ failure"],
+          ['ASA 5', "Moribund: not expected to survive without the operation", "Ruptured aortic aneurysm, major trauma, brain haemorrhage with mass effect, ischaemic bowel with multi-organ failure"],
           ['ASA 6', "Declared brain-dead organ donor", "Organ retrieval"],
         ] },
         { t: 'p', text: "The **E** goes after the number: a 60-year-old with well-controlled hypertension for an emergency laparotomy is **ASA 2E**. Grading is a judgement, so two anaesthetists may differ by one grade. What matters is that you can say why." },
@@ -550,7 +552,7 @@ export default {
             explain: "MI or a stent within 3 months is ASA 4. More than 3 months ago it would be ASA 3. Elective surgery this soon after a stent also raises the antiplatelet question: tell your consultant.",
           },
           {
-            q: "A fit 25-year-old woman for an emergency appendicectomy. ASA grade?",
+            q: "A fit 25-year-old woman with uncomplicated appendicitis and normal observations for an emergency appendicectomy. ASA grade?",
             options: ['ASA 1', 'ASA 1E', 'ASA 2E', 'ASA 3E'],
             answer: 1,
             explain: "Her health is ASA 1, and E marks the emergency. Appendicitis doesn't change her physical status grade, although it does make her a full stomach.",
@@ -592,7 +594,7 @@ export default {
           "Record what you discussed.",
         ] },
         { t: 'table', head: ['Technique', 'Risks to explain'], rowHead: true, caption: "The handbook's risks by technique", rows: [
-          ['General anaesthesia (GA)', "Common: damage to teeth or lips, sore throat, nausea and vomiting, dizziness, headache, confusion in older people. Rare: severe allergy (anaphylaxis), awareness. Very rare: heart attack, stroke, death."],
+          ['General anaesthesia (GA)', "Common: sore throat, minor lip or tongue bruising, nausea and vomiting, dizziness, headache, confusion in older people. Uncommon: dental injury needing treatment. Rare: severe allergy (anaphylaxis), awareness. Very rare: heart attack, stroke, death."],
           ['Spinal or epidural', "Bleeding, infection, haematoma, post-dural puncture headache (PDPH), nerve damage or paralysis, the block not working, needing a GA."],
           ['Nerve block', "Bleeding, infection, damage to nearby structures, nerve injury, local anaesthetic systemic toxicity (LAST), the block not working, needing a GA."],
         ] },
@@ -619,7 +621,7 @@ export default {
         { t: 'p', text: "Match the plan to the operation: simple analgesics (paracetamol, non-steroidal anti-inflammatory drugs or NSAIDs), a weak opioid (tramadol), strong opioids (morphine, oxycodone), or a PCA with fentanyl or morphine. Nerve blocks and spinals add to these." },
         { t: 'script', title: 'Explaining a PCA', lines: [
           "After the operation you'll have a pump with a button. When you have pain, press it, and it gives a small dose of painkiller into your drip.",
-          "It is set so that you can't give yourself too much: after each dose it locks for a few minutes. Only you should press it: never your family or friends, not even when you're asleep.",
+          "After each dose it locks for a few minutes to reduce the risk of getting too much. Only you should press it: never your family or friends, not even when you're asleep.",
           "It can make you feel sick, itchy, giddy or sleepy, and it can slow your breathing. That's why you'll have oxygen and the nurses will check on you often.",
           "If you feel sick or itchy, tell the nurse: we can treat it.",
         ] },
@@ -669,7 +671,7 @@ export default {
         { t: 'h', text: 'When a patient may need optimising (beyond the handbook)' },
         { t: 'p', text: "These findings may mean surgery should wait while something is treated. Flag them; the consultant decides." },
         { t: 'table', head: ['Finding', 'Why it matters'], rowHead: true, rows: [
-          ['BP `180/110 mmHg` or more on repeat readings', "Elective surgery may wait for better control"],
+          ['Systolic BP `180 mmHg` or more, or diastolic `110 mmHg` or more, on repeat readings', "Elective surgery may wait for better control"],
           ['Poorly controlled diabetes (HbA1c above about `8.5%`)', "Infection, poor healing, unstable glucose"],
           ['Anaemia', "Find the cause; iron before major surgery may avoid a transfusion"],
           ['Active heart problems: new or worsening chest pain, a recent heart attack, uncompensated heart failure, a new murmur, fast or irregular pulse', "May need cardiology review or an echo first"],
@@ -693,7 +695,7 @@ export default {
               "Start amlodipine and pass her",
             ],
             answer: 2,
-            explain: "BP of 180/110 or more may mean elective surgery should wait. That decision, and any referral, is the consultant's. Discuss while the patient is still there, so a plan can be made in one visit.",
+            explain: "Systolic BP of 180 mmHg or more, or diastolic of 110 mmHg or more, may mean elective surgery should wait. That decision, and any referral, is the consultant's. Discuss while the patient is still there, so a plan can be made in one visit.",
           },
           {
             q: "You're unsure whether a patient is fit, and the PEC consultant isn't in the clinic room. What do you do?",

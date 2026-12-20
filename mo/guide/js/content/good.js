@@ -172,7 +172,7 @@ export default {
 
         { t: 'h', text: 'Spinals, epidurals and central lines: full asepsis' },
         { t: 'p', text: 'Infection here means meningitis, an epidural abscess or a bloodstream infection. The operator scrubs and wears a cap, mask, sterile gown and sterile gloves, with a large sterile drape. Everyone near the sterile field wears a mask: bacteria from the mouth can cause meningitis after a spinal.' },
-        { t: 'callout', kind: 'warn', title: 'Chlorhexidine and the spinal tray', text: 'The skin is cleaned with chlorhexidine in alcohol and **left to dry fully** before the needle goes in. Keep it away from the spinal needle and drugs: chlorhexidine is toxic to nerves. Apply it before the spinal pack is opened, or keep it well apart, as your consultant shows you.' },
+        { t: 'callout', kind: 'warn', title: 'Chlorhexidine and the spinal tray', text: 'For spinals and epidurals, `0.5%` chlorhexidine in alcohol is preferred over the `2%` solution used for central lines — **leave it to dry fully** before the needle goes in. Keep it away from the spinal needle and drugs: chlorhexidine is toxic to nerves. Apply it before the spinal pack is opened, or keep it well apart, as your consultant shows you.' },
 
         { t: 'h', text: 'Personal protective equipment (PPE)' },
         { t: 'p', text: '**Standard precautions** apply to every patient: gloves for contact with blood, body fluids, mucous membranes or broken skin, and eye protection where splashes are likely. **Aerosol-generating procedures** include mask ventilation, intubation, extubation, open suctioning, high-flow nasal oxygen and bronchoscopy.' },
@@ -495,7 +495,7 @@ export default {
           '**Clinical Anesthesia Procedures of the Massachusetts General Hospital**: practical, step by step.',
           '**BJA Education** (bjaed.org): short, evidence-based reviews.',
           '**WFSA tutorial of the week** (wfsahq.org): free tutorials, one topic each.',
-          '**NYSORA** (nysora.com) and **USRA** (usra.ca): regional anaesthesia.',
+          '**NYSORA** (nysora.com) and **RA-UK** (ra-uk.org): regional anaesthesia.',
         ] },
         { t: 'p', text: 'This site also has teaching pages on the [airway](../../airway.html) and [regional anaesthesia](../../regional.html), including interactive guides to [spinal anaesthesia](../../spinal/) and nerve blocks.' },
 

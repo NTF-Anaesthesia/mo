@@ -18,7 +18,7 @@ export default {
           'You induce only with your consultant, and to their plan for this patient. Never start on your own.',
           'Be ready before any drug goes in: monitors on, a working intravenous (IV) line, labelled drugs, a checked machine, suction on, airway kit at hand and the anaesthetic unit (AU) nurse ready.',
           'Preoxygenate. The handbook\'s minimum is an end-tidal oxygen (EtO2) above `80%`; aim for `90%` or more.',
-          'Show you can bag the patient **before** the muscle relaxant goes in (a rapid sequence induction is the exception).',
+          'The department sequence checks facemask ventilation before giving the muscle relaxant (handbook step 8); modern difficult airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation. Follow your consultant\'s plan.',
           'Check every airway device: chest rising on both sides, air entry on both sides and a capnography trace that keeps going.',
           'If anything is not going to plan, say it out loud and call for help.',
         ] },
@@ -32,8 +32,8 @@ export default {
           { title: 'Give the IV induction drugs.', text: 'In the order and doses your consultant asks for (usually an opioid, then the induction agent), slowly, watching the patient and the monitor.' },
           { title: 'Wait for unconsciousness.', text: 'Gently call the patient\'s name or tap their shoulder, or lightly stroke the eyelashes: no blink (loss of the eyelash reflex) means they are asleep.' },
           { title: 'Support breathing by bagging.', text: 'Adjustable pressure-limiting (APL) valve at about `20 cmH2O`, tidal volumes of `6–8 mL/kg` (of ideal body weight).' },
-          { title: 'Muscle relaxant only after you can bag.', text: 'Give it once you have shown you can ventilate adequately. If bagging is hard, say so at once: what happens next is your consultant\'s decision.' },
-          { title: 'Keep bagging while it works.', text: 'Around `3 min` for the relaxant to take full effect. Keep the seal and the oxygen going the whole time.' },
+          { title: 'Muscle relaxant (handbook step 8).', text: 'The department sequence checks that you can bag adequately first, then gives the relaxant. Modern difficult airway guidance advises not delaying neuromuscular block to test mask ventilation, as relaxation usually improves bagging, so many consultants give it straight after the induction agent. Follow your consultant\'s plan, and say at once if bagging is hard.' },
+          { title: 'Keep bagging and maintain anaesthesia while it works.', text: 'Around `2–3 min` for rocuronium `0.6 mg/kg` to take full effect. Keep the seal, oxygen and anaesthesia (volatile or propofol) going so the patient does not wake while paralysed.' },
           { title: 'Insert the LMA or ETT.', text: 'See [supraglottic airways](#/learn/induction/sga) and [tracheal intubation](#/learn/induction/intubation).' },
           { title: 'Check it.', text: 'Bag by hand: chest rising on both sides, air entry on both sides when you listen, and a capnography trace that keeps going.' },
           { title: 'Switch to the ventilator.', text: 'Then set the inspired oxygen (FiO2), the total fresh gas flow, the end-tidal sevoflurane (if using gas) and the ventilator settings.' },
@@ -57,10 +57,10 @@ export default {
         { t: 'scenario', id: 'first-induction' },
         { t: 'quiz', id: 'induction-ga-steps-q', items: [
           {
-            q: 'The patient has lost the eyelash reflex after propofol. Your consultant has asked for rocuronium. What do you do next?',
-            options: ['Give the rocuronium straight away so it starts working', 'Bag the patient and show you can ventilate, then give the rocuronium', 'Insert the LMA first, then give the rocuronium', 'Wait for the patient to breathe on their own again'],
+            q: 'Following the department\'s standard 16-step induction sequence, the patient has lost the eyelash reflex after propofol and your consultant has asked for rocuronium after checking ventilation. What do you do next?',
+            options: ['Give the rocuronium straight away without bagging', 'Bag the patient and confirm you can ventilate, then give the rocuronium and keep maintaining anaesthesia while it works', 'Insert the LMA first, then give the rocuronium', 'Wait for the patient to breathe on their own again'],
             answer: 1,
-            explain: 'The handbook rule: muscle relaxant only after you have confirmed you can bag adequately. Once the patient is paralysed they can no longer breathe for themselves, so you need to know you can do it for them. A rapid sequence induction is the exception.',
+            explain: 'In the department\'s 16-step sequence (handbook step 8), you check you can bag before giving the relaxant, then keep bagging and maintaining anaesthesia while it works. Note that modern difficult airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation, so some consultants give it straight after the induction agent — always follow your consultant\'s agreed plan.',
           },
           {
             q: 'After 3 minutes of preoxygenation the EtO2 is only `72%` and the reservoir bag is barely moving. What do you do?',
@@ -186,7 +186,7 @@ export default {
         { t: 'h', text: 'Which drug, when' },
         { t: 'dl', items: [
           { term: 'Propofol', def: '**Good for:** most patients. It dulls the airway reflexes, so a laryngeal mask goes in easily. **Watch for:** low blood pressure (BP), stopping breathing (apnoea), pain on injection.' },
-          { term: 'Ketamine', def: '**Good for:** shocked patients; asthma (it opens the airways); it keeps the patient breathing. **Watch for:** a raised heart rate and BP, secretions, vivid dreams on waking.' },
+          { term: 'Ketamine', def: '**Good for:** shocked patients; asthma (it opens the airways); it usually preserves breathing. **Watch for:** a raised heart rate and BP, secretions, vivid dreams on waking — and in severe catecholamine-depleted shock it can still cause hypotension or apnoea.' },
           { term: 'Etomidate', def: '**Good for:** sick or cardiac patients: the BP stays steadier. **Watch for:** jerky movements, nausea, pain on injection, suppression of the adrenal glands.' },
           { term: 'Thiopentone', def: '**Good for:** the classic rapid sequence induction drug; it stops seizures. **Watch for:** low BP; severe tissue damage if injected outside the vein or into an artery; dangerous in porphyria.' },
         ] },
@@ -216,7 +216,7 @@ export default {
           { title: 'Flush the line.', text: 'Drug left in the cannula or extension can be flushed in later by accident, sometimes in the post-anaesthesia care unit (PACU).' },
           { title: 'Watch the next few minutes.', text: 'The blood pressure is often lowest a few minutes after induction, before surgery starts: keep watching.' },
         ] },
-        { t: 'callout', kind: 'warn', title: 'Blood pressure falls after induction', text: 'Common, and expected in older patients. Say it out loud ("BP 75/40"), turn down the volatile or propofol, and give what your consultant asks for: at NTFGH phenylephrine `50–100 mcg` or ephedrine `5 mg` boluses, and fluid. Phenylephrine suits a normal or fast heart rate; ephedrine suits a slow one.' },
+        { t: 'callout', kind: 'warn', title: 'Blood pressure falls after induction', text: 'Common, and expected in older patients. Say it out loud ("BP 75/40"), turn down the volatile or propofol if anaesthesia is deeper than needed (without risking awareness), and give what your consultant asks for: at NTFGH phenylephrine `50–100 mcg` or ephedrine `5 mg` boluses, and fluid. Phenylephrine suits a normal or fast heart rate; ephedrine suits a slow one.' },
         { t: 'callout', kind: 'stop', text: 'Never give an induction dose without your consultant\'s go-ahead for that patient, and never to a sick, bleeding or septic patient unless your consultant is in the room.' },
         { t: 'quiz', id: 'induction-drugs-q', items: [
           {
@@ -259,7 +259,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           'Bagging keeps the patient oxygenated from the moment they go to sleep until the airway is secured. It is the most important airway skill you will learn.',
-          'Show you can bag **before** the muscle relaxant is given (handbook), except in a rapid sequence induction.',
+          'The department sequence checks you can bag before the muscle relaxant (handbook step 8); modern difficult airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation. Follow your consultant\'s plan.',
           'Adjustable pressure-limiting (APL) valve at about `20 cmH2O`, tidal volumes of `6–8 mL/kg` (handbook).',
           'Working ventilation: chest rising, a square capnography trace, the bag emptying and refilling, oxygen saturation (SpO2) steady.',
           'When it is hard: reposition, add an airway, use two hands, and call. Don\'t struggle alone.',
@@ -303,7 +303,7 @@ export default {
           { title: 'Can\'t ventilate and the SpO2 is falling?', text: 'Say "I can\'t ventilate" loudly. This is an emergency: [failed intubation](#/crisis/failed-intubation), then [can\'t intubate, can\'t oxygenate (CICO)](#/crisis/cico).' },
         ] },
         { t: 'callout', kind: 'warn', title: 'Don\'t push hard', text: 'Pressures above about `20 cmH2O` blow gas into the stomach. That makes bagging harder and raises the risk of regurgitation. If you need high pressures, something is wrong: reposition, adjunct, two hands, call.' },
-        { t: 'callout', kind: 'note', title: 'Beyond the handbook', text: 'The handbook says relaxant only after you can bag. Current difficult airway guidance adds that, when bagging is hard, a muscle relaxant can make it easier (it removes laryngospasm and chest stiffness). Whether to give it then is always your consultant\'s call.' },
+        { t: 'callout', kind: 'note', title: 'Beyond the handbook', text: 'The handbook checks mask ventilation before giving the relaxant (step 8). Modern difficult airway guidance recommends not delaying neuromuscular block to test mask ventilation, because relaxation usually improves bagging and removes laryngospasm or chest stiffness. Follow your consultant\'s plan — and never give a relaxant without their go-ahead.' },
         { t: 'crisis', id: 'laryngospasm' },
         { t: 'quiz', id: 'induction-mask-q', items: [
           {
@@ -354,15 +354,15 @@ export default {
         { t: 'table', head: ['Size', 'LMA', 'i-gel'], rows: [
           ['3', '`30–50 kg`', '`30–60 kg`'],
           ['4', '`50–70 kg`', '`50–90 kg`'],
-          ['5', '`70–100 kg`', '`90 kg` or more'],
+          ['5', '`70–100 kg`', 'Over `90 kg`'],
         ], caption: 'Weight ranges as printed by the makers. They overlap: if the seal is poor, your consultant may change size.' },
         { t: 'h', text: 'Putting it in' },
         { t: 'steps', items: [
-          { title: 'Prepare.', text: 'LMA: cuff fully deflated and flat. Lubricate the back only: gel on the front can block it or set off coughing.' },
+          { title: 'Prepare.', text: 'LMA: cuff fully deflated and flat; lubricate the back only (gel inside the bowl can block it or set off coughing). i-gel: non-inflatable gel cuff — lubricate the back, sides and front as the packet shows, keeping gel out of the airway opening.' },
           { title: 'Check depth.', text: 'No eyelash reflex, regular breathing, no response to a firm jaw thrust. Propofol suppresses airway reflexes well.' },
           { title: 'Open the mouth', text: 'with the head in the sniffing position (or ask for a jaw thrust).' },
           { title: 'Insert.', text: 'Press the tip up against the hard palate and slide it along the palate and back of the throat in one smooth movement until you feel firm resistance. Hold an LMA like a pen where the tube meets the cuff; hold an i-gel along its bite block.' },
-          { title: 'Inflate the LMA cuff', text: 'to no more than `60 cmH2O` on a cuff pressure gauge: usually far less air than the maximum printed on the tube. The i-gel has no cuff.' },
+          { title: 'Inflate the LMA cuff', text: 'to no more than `60 cmH2O` on a cuff pressure gauge: usually far less air than the maximum printed on the tube. The i-gel has a non-inflatable gel cuff.' },
           { title: 'Check.', text: 'Gentle hand ventilation: chest rise, square capnography trace, no leak heard at normal tidal volumes.' },
           { title: 'Secure.', text: 'Bite block if it has none built in, then tape.' },
         ] },
@@ -446,14 +446,14 @@ export default {
         { t: 'dl', items: [
           { term: 'Grade 1', def: 'Most of the glottis seen.' },
           { term: 'Grade 2', def: 'Only the back of the glottis (or just the cartilages behind it) seen.' },
-          { term: 'Grade 3', def: 'Only the epiglottis: use a bougie and tell your consultant.' },
+          { term: 'Grade 3', def: 'Only the epiglottis: optimise position and external laryngeal manipulation, tell your consultant, and switch to a videolaryngoscope rather than passing a bougie blindly.' },
           { term: 'Grade 4', def: 'Not even the epiglottis: stop and oxygenate.' },
         ] },
         { t: 'h', text: 'Improving the view' },
         { t: 'list', items: [
-          '**External laryngeal pressure:** your assistant presses the thyroid cartilage back, up and to the right (BURP: backward, upward, rightward pressure). Find the best spot with your own right hand first, then hand it over.',
-          '**Bougie:** for a grade 2 or 3 view. Pass it angled tip up under the epiglottis. You may feel clicks over the tracheal rings, and it stops as it reaches a small airway (never force it past that point); if it slides in all the way without stopping, it is probably in the oesophagus. Keep the laryngoscope in, slide the tube over and turn it a quarter-turn anticlockwise as it reaches the cords.',
-          '**Video laryngoscope:** a better view, especially in difficult airways, but the tube can be harder to steer: use a stylet shaped to match the blade. Your consultant\'s choice.',
+          '**Videolaryngoscope (first-line where available):** improves the glottic view and first-pass success. Use a stylet or bougie matched to the blade, and watch the tip pass the cords on screen.',
+          '**External laryngeal manipulation:** move the thyroid cartilage with your own right hand until the view improves, then ask your assistant to hold that exact spot.',
+          '**Bougie (under vision only):** helpful for a restricted view (such as grade 2b) or with a videolaryngoscope. Pass the tip under direct or video vision — **never blindly** into an unseen larynx, and **never advance to "hold-up"** (risk of airway trauma and pneumothorax). Keep the laryngoscope in, railroad the tube over the bougie, and turn the tube a quarter-turn anticlockwise if it catches on the cords.',
         ] },
         { t: 'h', text: 'Confirming and securing' },
         { t: 'steps', items: [
@@ -492,10 +492,10 @@ export default {
             explain: '`20–30 cmH2O` seals without harming the trachea. Above `30` the cuff squeezes the lining of the trachea and causes sore throats and, rarely, lasting damage; below `20` it leaks and lets secretions past. Check it again if nitrous oxide is used: it diffuses into the cuff and raises the pressure.',
           },
           {
-            q: 'Your first look shows only the epiglottis. The SpO2 is `99%`. What is the best next step?',
-            options: ['Keep looking and try to pass the tube blindly', 'Ask for external laryngeal pressure and a bougie and tell your consultant; if it doesn\'t work, stop and bag', 'Take the laryngoscope out and wake the patient up', 'Ask for a smaller tube and try again harder'],
+            q: 'Your first direct laryngoscopy shows only the epiglottis (grade 3). The SpO2 is `99%`. What is the best next step?',
+            options: ['Advance a bougie blindly under the epiglottis until it stops (hold-up)', 'Tell your consultant, optimise head position and external laryngeal manipulation, and switch to a videolaryngoscope (oxygenating by mask first if needed)', 'Take the laryngoscope out and wake the patient up straight away', 'Ask for a smaller tube and push harder'],
             answer: 1,
-            explain: 'A grade 3 view: improve it (external pressure, bougie) and tell your consultant. If that doesn\'t work, stop and oxygenate. Blind or forceful attempts cause bleeding and swelling and can turn a difficult airway into a failed one.',
+            explain: 'Do not pass a bougie or tube blindly into an unseen larynx, and never seek "hold-up" (which risks bronchial trauma). Tell your consultant, optimise position and external laryngeal manipulation, oxygenate by mask between attempts, and use a videolaryngoscope so the bougie or tube is passed under vision.',
           },
         ] },
         { t: 'scenario', id: 'desat-intubated' },
@@ -531,12 +531,12 @@ export default {
           'Acute abdomen: appendicitis, bowel obstruction, gastric outlet obstruction.',
           'Significant gastro-oesophageal reflux disease (GORD).',
         ] },
-        { t: 'p', text: 'Others your consultant will think about: pregnancy from mid-pregnancy, opioids given for pain, and weight-loss or diabetes injections such as semaglutide (GLP-1 agonists) that slow the stomach. The decision is the consultant\'s: some obese or reflux patients have a standard induction after careful assessment.' },
+        { t: 'p', text: 'Others your consultant will think about: pregnancy from mid-pregnancy, opioids given for pain, and GLP-1 or dual GIP/GLP-1 agonists (such as semaglutide, dulaglutide, liraglutide or tirzepatide) that delay gastric emptying — retained stomach contents can still occur even without symptoms or after holding a dose. The decision is the consultant\'s: some obese or reflux patients have a standard induction after careful assessment.' },
         { t: 'table', head: ['', 'Standard induction', 'RSI'], rowHead: true, rows: [
           ['Preoxygenation', 'End-tidal oxygen (EtO2) above `80%`; aim `90%`', 'As good as you can get: `90%` or more'],
           ['Drugs', 'Given and titrated', 'Precalculated, given in quick succession'],
-          ['Relaxant', 'After you show you can bag', 'Straight after the induction agent'],
-          ['Bagging', 'Yes', 'None until the tube is confirmed (handbook); gentle bagging if your consultant decides'],
+          ['Relaxant', 'Follow consultant plan (handbook checks mask first)', 'Straight after the induction agent'],
+          ['Bagging', 'Yes', 'None until the tube is confirmed (handbook); gentle bagging (`15 cmH2O` or less) if your consultant decides'],
           ['Cricoid pressure', 'No', 'Usually'],
           ['Airway', 'Laryngeal mask or tube', 'Cuffed tracheal tube'],
         ] },
@@ -546,13 +546,13 @@ export default {
           'Drugs precalculated, drawn up and labelled; vasopressor ready',
           'Sugammadex dose worked out and in the room if rocuronium is used',
           'Bougie, smaller tube, video laryngoscope and supraglottic airway (SGA) at hand',
-          'Head up `20–30°`; nasogastric tube aspirated if one is in',
+          'Head up `20–30°` (aim for `30°` when feasible); nasogastric tube aspirated if one is in',
           'Preoxygenated to EtO2 `90%` or more',
         ] },
         { t: 'h', text: 'Step by step' },
         { t: 'steps', items: [
           { title: 'Induction agent, then the relaxant straight after;', text: 'an opioid first if your consultant wants one. Flush between and after. Cricoid pressure: `10 N` as the drugs go in, `30 N` once the patient is unconscious.' },
-          { title: 'No bagging', text: 'until the tube is confirmed (handbook). Current practice allows gentle mask ventilation (below `20 cmH2O`, cricoid pressure kept on) in a patient who is desaturating or likely to. Your consultant decides.' },
+          { title: 'No bagging', text: 'until the tube is confirmed (handbook). Current practice allows gentle mask ventilation (aiming `15 cmH2O` or less, and always below `20 cmH2O`) in a patient who is desaturating or likely to. Your consultant decides.' },
           { title: 'Intubate when fully relaxed:', text: 'about `45–60 s` after suxamethonium, once the twitching stops (it is not always seen); about `60–90 s` after rocuronium.' },
           { title: 'Cuff up and confirm:', text: 'a capnography trace that keeps going, air entry on both sides. Cricoid pressure comes off only when the person intubating says so.' },
           { title: 'If intubation fails,', text: 'say it and follow the agreed plan: oxygenate by mask or SGA; your consultant decides whether to wake the patient. [Failed intubation](#/crisis/failed-intubation) card.' },
@@ -574,7 +574,7 @@ export default {
             'Reversed within minutes by [sugammadex](#/drugs/sugammadex) `16 mg/kg`.',
           ] },
         ] },
-        { t: 'callout', kind: 'warn', title: 'Rocuronium for RSI: the handbook and the current aim', text: 'The handbook says `1 mg/kg` of lean body weight. Lean weight is often only `65–80%` of the actual weight in an adult who is not obese, so that dose can be too small and slow to work. Current practice is `1–1.2 mg/kg` of ideal body weight, which is about the actual weight in an adult who is not obese; in obesity, ideal or lean weight (your consultant decides). Suxamethonium stays on total body weight. Ask which dose your consultant wants, and use the [weights calculator](#/tools/weights) for ideal and lean weight. The RSI drug sheet below uses the handbook dose.' },
+        { t: 'callout', kind: 'warn', title: 'Rocuronium for RSI: the handbook and the current aim', text: 'The handbook says `1 mg/kg` of lean body weight. Lean weight is often only `65–80%` of the actual weight in an adult who is not obese, so that dose can be too small and slow to work. Current practice is `1–1.2 mg/kg` of ideal body weight, which is about the actual weight in an adult who is not obese; in obesity, ideal or lean weight (your consultant decides). Suxamethonium stays on total body weight. Enter height and sex in the RSI drug sheet below: it calculates rocuronium at `1–1.2 mg/kg` of ideal body weight, and switches induction agents and fentanyl to lean body weight when BMI is `30` or more. Always confirm the weight basis and dose with your consultant.' },
         { t: 'tool', id: 'rsi' },
         { t: 'details', title: 'Drug cards: suxamethonium, rocuronium', blocks: [
           { t: 'drug', id: 'suxamethonium' },
@@ -584,7 +584,7 @@ export default {
         { t: 'list', items: [
           '**What:** the anaesthetic unit (AU) nurse presses the cricoid cartilage (the complete ring just below the thyroid cartilage) back against the spine to close off the oesophagus.',
           '**How hard:** about `10 N` (1 kg) as the patient goes off to sleep, then `30 N` (3 kg) once they are unconscious.',
-          '**When it comes off:** when the person intubating asks; if it spoils the view or stops an SGA going in; if the patient actively vomits (it can tear the oesophagus).',
+          '**When it comes off:** when the person intubating asks after confirming the tube; or earlier if it impedes mask ventilation, laryngoscopy or tube passage, before inserting a rescue SGA, or if the patient actively vomits (it can tear the oesophagus).',
           '**Why "usually":** how much it protects is debated, so your consultant decides whether to use it.',
         ] },
         { t: 'scenario', id: 'rsi-appendix' },
@@ -597,9 +597,9 @@ export default {
           },
           {
             q: 'During an RSI, after propofol and rocuronium, the oxygen saturation (SpO2) falls to `91%` before the tube is in. What is the right response?',
-            options: ['Keep going: you never bag during an RSI', 'Tell your consultant; gentle mask ventilation at low pressure with cricoid pressure kept on is reasonable if they decide', 'Release cricoid pressure and bag hard', 'Put in a laryngeal mask without asking'],
+            options: ['Keep going: you never bag during an RSI', 'Tell your consultant; gentle mask ventilation (aiming `15 cmH2O` or less) is reasonable if they decide, easing cricoid pressure if it impedes ventilation', 'Release cricoid pressure and bag hard', 'Put in a laryngeal mask without asking'],
             answer: 1,
-            explain: 'The handbook\'s "no bagging" rule avoids blowing gas into the stomach. Current practice accepts gentle mask ventilation (below `20 cmH2O`) when a patient is desaturating, because oxygen comes first. It is your consultant\'s decision: say the number out loud.',
+            explain: 'The handbook\'s "no bagging" rule avoids blowing gas into the stomach. Current practice accepts gentle mask ventilation (aiming `15 cmH2O` or less, always below `20 cmH2O`) when a patient is desaturating, easing cricoid pressure if it blocks ventilation, because oxygen comes first. It is your consultant\'s decision: say the number out loud.',
           },
           {
             q: 'A `70 kg`, `1.75 m` man who is not obese (ideal weight about `70 kg`, lean weight about `56 kg`) needs an RSI with rocuronium. Which dose does current practice aim for?',
@@ -636,14 +636,14 @@ export default {
           'Plan A: intubation, no more than 3 attempts (plus 1 by the most experienced person). Plan B: a supraglottic airway (SGA). Plan C: the face mask, then wake up. Plan D: front of neck access.',
           'Can\'t intubate, can\'t oxygenate (CICO) is declared out loud. Then front of neck access (scalpel, bougie, tube) by the most skilled person.',
           'Your job: call for help early, bring the difficult airway trolley, count attempts and time, keep the oxygen going and read out the monitor.',
-          'Most difficult airways can be predicted: tell your consultant what your pre-op assessment found.',
+          'Many difficult airways are unexpected — bedside screening misses some, so always have a plan, and tell your consultant what your pre-op assessment finds.',
         ] },
         { t: 'p', text: 'The Difficult Airway Society (DAS) guideline is the widely used plan for when intubation turns out to be difficult. Learn its shape now, so that on the day you know what comes next and what to have ready.' },
         { t: 'dl', items: [
-          { term: 'Plan A: intubation', def: 'The best first attempt: good position, full relaxation, video laryngoscope, bougie, external pressure; oxygen throughout. No more than 3 attempts (plus 1 by the most experienced person). **If it fails:** say "failed intubation" and go to plan B.' },
-          { term: 'Plan B: supraglottic airway (SGA)', def: 'A second-generation SGA to oxygenate; no more than 3 attempts. If it works, stop and think: wake the patient up, intubate through it with a scope, or carry on if your consultant judges it safe. **If it fails:** plan C.' },
-          { term: 'Plan C: face mask', def: 'A final try with the mask: two hands, oral airway, full relaxation. If it works, wake the patient up (sugammadex if rocuronium was used). **If it fails:** say "CICO" and go to plan D.' },
-          { term: 'Plan D: front of neck access', def: 'Scalpel cricothyroidotomy: a cut through the cricothyroid membrane, a bougie through it, then a cuffed `6.0` tube over the bougie. Keep trying oxygen from above meanwhile. **Then:** ventilate through the new tube, confirm with capnography, and the team plans what comes next.' },
+          { term: 'Plan A: intubation', def: 'Best first attempt with a **videolaryngoscope first-line** where available, good position, full relaxation, bougie or stylet under vision, external laryngeal manipulation, and nasal oxygen (`15 L/min` or high-flow) throughout. No more than 3 attempts (plus 1 by a more experienced operator). **If it fails:** declare "failed intubation", bring the emergency front of neck airway (eFONA) kit into the room, and move to Plan B.' },
+          { term: 'Plan B: supraglottic airway (SGA)', def: 'A second-generation SGA to oxygenate; no more than 3 attempts. If it works, stop and think: **waking the patient is the default** for elective surgery; other options are intubating through it with a scope, or carrying on only if your consultant judges it safe. **If it fails:** declare failed Plan B, open the eFONA kit, and move to Plan C.' },
+          { term: 'Plan C: face mask', def: 'One final optimised attempt at two-person facemask ventilation with oral or nasal airways, adequate anaesthetic depth and **full paralysis**. If it works, wake the patient up (sugammadex if rocuronium was used). **If it fails:** declare "CICO" and move straight to Plan D.' },
+          { term: 'Plan D: emergency front of neck airway (eFONA)', def: 'Scalpel–bougie–tube cricothyroidotomy: a **vertical midline skin incision** (about `8–10 cm`, caudad to cephalad) is the safest default, blunt finger dissection to identify the membrane, horizontal stab through the membrane, turn 90°, bougie, then a cuffed `6.0` tube. Keep trying oxygen from above meanwhile. **Then:** ventilate, confirm with waveform capnography, and plan ICU/surgical review.' },
         ] },
         { t: 'h', text: 'Your role as the MO' },
         { t: 'steps', items: [

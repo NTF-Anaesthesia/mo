@@ -258,8 +258,9 @@ export const DRUGS_MORE = [
   {
     id: 'ondansetron', name: 'Ondansetron', aka: ['Zofran'], group: 'antiemetic', label: 'antiemetic',
     cls: 'Serotonin (5-HT3) antagonist antiemetic',
-    presentation: '`4 mg` and `8 mg` ampoules (the strength per mL varies by brand: check the label)',
+    presentation: '`4 mg` in `2 mL` or `8 mg` in `4 mL` (`2 mg/mL`) ampoules: check the label',
     prep: 'Neat',
+    conc: { value: 2, unit: 'mg/mL' },
     doses: [
       { label: 'Nausea and vomiting', text: '`4 mg` or `8 mg` IV, usually near the end of surgery' },
       { label: 'Rescue in PACU', text: '`4 mg` IV, only if none was given in the past 6 h; otherwise choose a drug from another class' },
@@ -372,7 +373,7 @@ export const DRUGS_MORE = [
       'Avoid in kidney impairment, hypovolaemia or major bleeding, especially with angiotensin-converting enzyme (ACE) inhibitors, angiotensin receptor blockers or diuretics.',
       'Do not give after coronary artery bypass surgery, or with ischaemic heart disease, stroke, peripheral arterial disease or moderate to severe heart failure.',
       'Avoid with an active peptic ulcer or gut bleeding, severe liver disease, and in the third trimester of pregnancy.',
-      'Avoid in sulfonamide allergy and in asthma made worse by aspirin or other NSAIDs.',
+      'Avoid in sulphonamide allergy and in asthma made worse by aspirin or other NSAIDs.',
       'Moderate liver impairment: halve the dose (max `40 mg` a day).',
     ],
     source: 'beyond',
@@ -470,7 +471,7 @@ export const DRUGS_MORE = [
     presentation: 'Powder vial (`500 mg` or `1 g`: check the label)',
     prep: 'Dissolve, then dilute to no stronger than `5 mg/mL` (for example `1 g` in `200 mL` saline); infuse no faster than `10 mg/min`',
     doses: [
-      { label: 'Prophylaxis', per: [15], unit: 'mg/kg', weight: 'TBW', note: 'Start within 120 min before incision: at no faster than `10 mg/min`, `1 g` takes at least 100 min to run in. Many protocols cap a single dose at `2 g`.' },
+      { label: 'Prophylaxis', per: [15], unit: 'mg/kg', weight: 'TBW', max: { value: 2000, unit: 'mg' }, note: 'Start within 120 min before incision: at no faster than `10 mg/min`, `1 g` takes at least 100 min to run in. Usual maximum single dose `2 g`.' },
       { label: 'Redose', text: 'Not usually needed: long half-life (4–6 h with normal kidneys)' },
     ],
     notes: [
@@ -543,7 +544,7 @@ export const DRUGS_MORE = [
     prep: 'Neat by slow IV injection, or diluted in `100 mL` saline over 10 min',
     conc: { value: 100, unit: 'mg/mL' },
     doses: [
-      { label: 'Major bleeding or trauma', text: '`1 g` IV over 10 min, then `1 g` over 8 h' },
+      { label: 'Major bleeding or trauma', text: '`1 g` IV over 10 min within 3 h of injury, then `1 g` over 8 h' },
       { label: 'To reduce surgical bleeding', per: [10, 15], unit: 'mg/kg', weight: 'TBW', note: 'Or a fixed `1 g`, slowly at the start of surgery, as the surgeon or your consultant asks.' },
       { label: 'Postpartum haemorrhage', text: '`1 g` IV over 10 min; a second `1 g` after 30 min if bleeding continues' },
     ],

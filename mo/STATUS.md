@@ -1,6 +1,6 @@
 # MO guide status
 
-Last updated 17 Oct 2026 (the MO guide session). Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
+Last updated 21 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
 Pick up from "Not done yet".
 
 ## Open check
@@ -9,6 +9,10 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 21 Dec 2026: full clinical fact-check and UX upgrade across all modules, drugs, crisis cards, scenarios, flashcards, figures and calculators:
+  - Updated airway and crisis guidance (DAS 2025 video laryngoscopy first-line, CICO vertical midline cut default, RCUK anaphylaxis without routine steroids/antihistamines, NAP6 vasopressin, ASA/ESAIC 2023 quantitative NMB reversal at TOFR ≥ 0.4, AHA/ACC 2024 antiplatelet/DOAC/stent holds, 2024–2026 GLP-1/dual GIP-GLP-1 guidance, ASRA 2025 neuraxial LMWH wording, APLS 7th ed paediatric vitals, 0.5% chlorhexidine for neuraxial vs 2% central lines, 10%/20% dextrose preference, Agilus dantrolene).
+  - Reconciled cross-module consistency across modules, drug cards, crisis cards, scenarios and flashcards (suxamethonium laryngospasm dose, atropine paradoxical bradycardia, LA lean weight at BMI ≥ 30, ephedrine/phenylephrine dilutions, ASA BMI 40 boundary, ISO 26825 antagonist syringe labels).
+  - Upgraded calculators and UX: uncapped PBW tidal volumes, LA cumulative mixture toxicity checker and drug-valid strengths, obese RSI lean-weight dosing with banner, Lemmens obesity-adjusted EBV and mixed-unit guard in ABL, route-specific paediatric IV paracetamol (`7.5 mg/kg` ≤ 10 kg) and all-age ETT guide, broader synonym/phrase search, resettable bedside checklists, SVG ID scoping, stale quiz-mark clearing, preserved practice sessions across reference links, and dead CSS clean-up.
 - 11 Dec 2026: the guide is now titled Anaesthesia Clinical Handbook (same address); its home screen links to the members' onboarding page (sign-in).
 
 - 16 Oct: `mo.anantf.com` is live (landing page, `/guide/`) and the Baby MO test is served there at `/test/` too (`MO.md`). The Baby MO test's Firebase authorised domains
@@ -43,11 +47,8 @@ Pick up from "Not done yet".
 
 ## Not done yet
 
-1. **Cross-module consistency review:** the same fact stated differently across modules, drugs, crisis cards,
-   flashcards and scenarios (doses, thresholds, rules for baby MOs). One known small gap: suxamethonium for
-   laryngospasm is `1 mg/kg` in the topic and crisis card but `1–1.5 mg/kg` in the scenario and drug card.
-2. **Faculty read-through** before sharing widely. Points for a consultant to decide:
-   - rocuronium RSI dose basis (below)
+1. **Faculty read-through** before sharing widely. Points for a consultant to decide:
+   - rocuronium RSI dose basis (ideal vs lean weight)
    - whether the longest crisis cards should be shorter, and whether to keep the recruitment manoeuvre on the hypoxia card
    - whether a junior may give suxamethonium for laryngospasm before the consultant arrives
    - atropine dose in cardiac arrest (0.6 mg up to 3 mg, vagal cause) as the department's preference
@@ -55,11 +56,8 @@ Pick up from "Not done yet".
    - scenario pacu-drowsy gives sugammadex 2 mg/kg after neostigmine (TOF ratio 0.6)
    - the needlestick pathway wording (where NTFGH sends staff)
    - some core topics run 1,200-1,400 words with quizzes; split into two screens?
-3. Optional: a link from the Baby MO test start page to the guide (needs `node babymo/tools/stamp.mjs`; the Baby MO
+2. Optional: a link from the Baby MO test start page to the guide (needs `node babymo/tools/stamp.mjs`; the Baby MO
    session owns that app, so ask it).
-4. Small clean-up: drop `.mo-instant` and the `.app-back`, `.app-bar-title`, `.app-bar-btn` and `[hidden]` overrides at the
-   end of `mo/guide/style.css` and `js/app.js`; the kit now has them (`.app-bar--instant`). Re-stamp (`node mo/guide/tools/stamp.mjs`)
-   and run all `mo` tests afterwards.
 
 ## The handbook (source)
 

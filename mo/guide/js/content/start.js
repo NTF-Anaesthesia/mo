@@ -237,7 +237,7 @@ export default {
         { t: 'h', text: 'Between cases' },
         { t: 'list', items: [
           'Discard every syringe and open ampoule from the last patient. Never use a syringe drawn up for one patient on another.',
-          'Replace the single-patient parts of the breathing system (filter, catheter mount, face mask) and check the suction.',
+          'Replace the single-patient parts of the breathing system (filter, catheter mount, face mask), run a quick two-bag test through the new filter and catheter mount, and check the suction.',
           'Restock what you used, then prepare the drug tray for the next patient once your consultant has said what they want.',
           'Separate the recycling: clean plastic and paper only, IV fluid bags beside the recycling bags, nothing stained with blood.',
           'Finish the anaesthetic chart for the last patient before the next one comes in.',
@@ -384,13 +384,13 @@ export default {
           { title: 'Draw up and dilute as the department does.', text: 'Each drug card in the [Drugs](#/drugs) tab shows the preparation and the strength you end up with.' },
           { title: 'Label at once.', text: 'Drug name and strength, for example `ephedrine 5 mg/mL`, on the coloured label for its class.' },
           { title: 'Keep the ampoule.', text: 'Leave the empty ampoule with its syringe on the tray until the case is over, so anyone can check what you drew up.' },
-          { title: 'Before you give it.', text: 'Read the label again, say the dose in mg and in mL, give it at the right speed, and record it on the chart.' },
+          { title: 'Before you give it.', text: 'Read the label again, say the dose in the prescribed units (mg, mcg or units) and in mL, give it at the right speed, and record it on the chart.' },
         ] },
         { t: 'figure', id: 'syringe-labels', caption: 'Syringe label colours (ISO 26825). The colour tells you the class of drug, never which drug: always read the name.' },
 
         { t: 'callout', kind: 'warn', title: 'Do the sum, every time', items: [
           '`1 mg` in `10 mL` is `100 mcg/mL`. `1 mg` in `100 mL` is `10 mcg/mL`.',
-          'Ephedrine: a `30 mg` vial plus `5 mL` of saline makes `6 mL` of `5 mg/mL`, so `5 mg` is `1 mL`.',
+          'Ephedrine: a `30 mg` in `1 mL` ampoule plus `5 mL` of saline makes `6 mL` of `5 mg/mL`, so `5 mg` is `1 mL`.',
           'If a dose comes out ten times bigger or smaller than you expected, stop and recheck.',
           "Phenylephrine: the handbook's table prints `1 mg` in `100 mL` as `100 mcg/mL`, but the sum gives `10 mcg/mL`. The bolus strength is `100 mcg/mL`: `1 mg` made up to `10 mL`, or `10 mg` in a `100 mL` bag ([phenylephrine](#/drugs/phenylephrine)). Pharmacy syringes have the strength on the label: read it.",
         ] },
@@ -429,21 +429,21 @@ export default {
             explain: 'Clear drugs look identical, and “fairly sure” is how wrong-drug errors happen. An unlabelled syringe always goes in the bin.',
           },
           {
-            q: 'You add `1 mg` of phenylephrine to a `100 mL` bag of saline. What strength do you write on the label?',
+            q: 'You dilute `1 mg` of phenylephrine to a total volume of `100 mL` with saline. What strength do you write on the label?',
             options: ['`1 mcg/mL`', '`10 mcg/mL`', '`100 mcg/mL`', '`1 mg/mL`'],
             answer: 1,
             explain: '`1 mg` is `1000 mcg`, and `1000 mcg` in `100 mL` is `10 mcg/mL`: a tenth of the usual bolus strength of `100 mcg/mL` (`1 mg` made up to `10 mL`, or `10 mg` in a `100 mL` bag). If you labelled it `100 mcg/mL`, every “`100 mcg`” bolus would really be `10 mcg`. The handbook\'s table makes exactly this slip, which is why you do the sum yourself.',
           },
           {
-            q: 'You draw up `10 mL` of bupivacaine for the surgeon to infiltrate the wound, and a `10 mL` saline flush, in identical syringes. What do you do?',
+            q: 'You need `10 mL` of bupivacaine for the surgeon to infiltrate the wound and a `10 mL` saline flush, in identical syringes. What is the safe habit?',
             options: [
               'Label the bupivacaine; the saline is harmless, so it does not need a label',
-              'Label both at once, and keep the bupivacaine apart from the IV syringes',
-              'Keep one in each hand until the surgeon asks for it',
+              'Draw up and label one syringe at a time (including the saline), and keep the bupivacaine apart from the IV syringes',
+              'Draw up both first, then keep one in each hand until the surgeon asks for it',
               'Put them side by side on the tray: you will remember which is which',
             ],
             answer: 1,
-            explain: 'Every syringe gets a label, even saline: an unlabelled syringe is a guess, and the next person cannot tell them apart. Local anaesthetic pushed into a vein by mistake can cause local anaesthetic systemic toxicity (LAST), so it is the right route that you are protecting. See the [LAST crisis card](#/crisis/last).',
+            explain: 'Draw up and label one drug at a time, even saline: an unlabelled syringe is a guess, and the next person cannot tell them apart. Local anaesthetic pushed into a vein by mistake can cause local anaesthetic systemic toxicity (LAST), so keeping block and infiltration syringes separate protects the right route. See the [LAST crisis card](#/crisis/last).',
           },
           {
             q: 'In PACU, a nurse asks you to push a `10 mmol` ampoule of potassium chloride into the cannula because the potassium is `3.1 mmol/L`. What do you do?',
@@ -593,7 +593,7 @@ export default {
               'A comfortable, stable patient with pain of 2 out of 10 who has had paracetamol',
             ],
             answer: [0, 1, 2],
-            explain: 'Simple pain and nausea are yours to manage. Persistent or severe problems go to the primary anaesthetist, HD and ICU decisions go to a senior, and a drowsy patient breathing slowly needs help now (stimulate, oxygen, and see the [opioid overdose card](#/crisis/opioid-overdose)).',
+            explain: 'Simple pain and nausea are yours to manage. Persistent or severe problems go to the primary anaesthetist, HD and ICU decisions go to a senior, and a drowsy patient breathing slowly needs help now (stimulate, open the airway, give oxygen, assist ventilation with a bag and mask if breathing is inadequate, and see the [opioid overdose card](#/crisis/opioid-overdose)).',
           },
         ] },
 

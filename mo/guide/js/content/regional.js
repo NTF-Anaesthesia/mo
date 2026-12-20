@@ -34,7 +34,7 @@ export default {
         { t: 'callout', kind: 'stop', title: 'Never on your own at first', text: 'Do not attempt a spinal, an epidural or a nerve block on your own, even one you have watched many times. Your consultant decides who gets a block, which block, and when you are ready to place one under supervision.' },
         { t: 'h', text: 'Before the block' },
         { t: 'steps', items: [
-          { title: 'Read up.', text: 'When you update your consultant after the premed visit, ask which block is planned, then read about it the night before: the site\'s block guides (links below), nysora.com and usra.ca. Ask too whether they want the block or spinal trolley and the ultrasound machine, so both are ready before the patient comes in.' },
+          { title: 'Read up.', text: 'When you update your consultant after the premed visit, ask which block is planned, then read about it the night before: the site\'s block guides (links below), nysora.com and ra-uk.org. Ask too whether they want the block or spinal trolley and the ultrasound machine, so both are ready before the patient comes in.' },
           { title: 'Check the patient.', text: 'Consent for the block as well as the anaesthetic. Allergy, infection at the site, blood thinners and the time of the last dose, clotting ([contraindications](#/learn/regional/block-contraindications)). Document any weakness or numbness already there.' },
           { title: 'Check the side.', text: 'The site mark is on the correct limb and matches the consent form and the list.' },
           { title: 'IV and monitoring.', text: 'A well-running IV line, then electrocardiogram (ECG), non-invasive blood pressure (NIBP) and oxygen saturation (SpO2) before any needle. Oxygen on if sedated.' },
@@ -118,7 +118,7 @@ export default {
           { text: 'Lower-limb blocks', href: '../../lower-limb/' },
           { text: 'Head and neck blocks', href: '../../head-neck/' },
           { text: 'NYSORA', href: 'https://www.nysora.com', note: 'block guides' },
-          { text: 'USRA', href: 'https://www.usra.ca', note: 'ultrasound block guides' },
+          { text: 'RA-UK', href: 'https://ra-uk.org/', note: 'regional anaesthesia guides' },
         ] },
       ],
     },
@@ -144,10 +144,10 @@ export default {
           { title: 'Checks.', text: 'Consent, contraindications and the timing of any blood thinner ([contraindications](#/learn/regional/block-contraindications)). Baseline blood pressure and heart rate.' },
           { title: 'IV line and monitors.', text: 'A well-running intravenous (IV) line (usually `18 G` or bigger) with fluid connected. Electrocardiogram (ECG), non-invasive blood pressure (NIBP) and oxygen saturation (SpO2).' },
           { title: 'Vasopressor.', text: 'Ask your consultant what to draw up before the spinal: usually phenylephrine. Ephedrine and atropine are on the emergency drug (E-drug) tray.' },
-          { title: 'Kit.', text: 'Spinal pack, hat, mask, sterile gown and gloves, chlorhexidine in alcohol, a fine pencil-point spinal needle (`25–27 G`), a filter needle, lignocaine 1% for the skin, and the spinal drug your consultant chooses.' },
+          { title: 'Kit.', text: 'Spinal pack, hat, mask, sterile gown and gloves, `0.5%` chlorhexidine in alcohol (neuraxial strength), a fine pencil-point spinal needle (`25–27 G`), a filter needle, lignocaine 1% for the skin, and the spinal drug your consultant chooses.' },
         ] },
         { t: 'callout', kind: 'local', text: 'At NTFGH the spinal trolley is set up only when your consultant asks for it. Ask when you update them after the premed visit, so it is ready before the patient comes in.' },
-        { t: 'callout', kind: 'warn', title: 'Chlorhexidine and the spinal tray', text: 'Chlorhexidine is toxic to nerves. The skin is cleaned before the spinal tray is opened or well away from it, left to dry fully, and no chlorhexidine goes near the drug pots or needles.' },
+        { t: 'callout', kind: 'warn', title: 'Chlorhexidine and the spinal tray', text: 'Chlorhexidine is toxic to nerves (`0.5%` chlorhexidine in alcohol is preferred for spinals and epidurals over the `2%` solution used for central lines). The skin is cleaned before the spinal tray is opened or well away from it, left to dry fully, and no chlorhexidine goes near the drug pots or needles.' },
         { t: 'h', text: 'Positioning' },
         { t: 'compare', cols: [
           { title: 'Sitting', items: [
@@ -204,7 +204,7 @@ export default {
         { t: 'h', text: 'How high is the block?' },
         { t: 'table', head: ['Level', 'Landmark', 'What it means'], rows: [
           ['`C6–T1`', 'Hands and arms', 'Too high: a high spinal'],
-          ['`T4`', 'Nipple line', 'High (the aim for a caesarean section): watch breathing and heart rate'],
+          ['`T4–T5`', 'Nipple line (`T4`) to just below (`T5`)', 'High (caesarean section needs loss of light touch to `T5`, usually with cold to `T4`): watch breathing and heart rate'],
           ['`T10`', 'Umbilicus', 'Enough for hip, knee and TURP'],
           ['`S2–S4`', 'Perineum (saddle area)', 'A saddle block, for perianal surgery'],
         ], caption: 'Each level is the band of skin one spinal nerve supplies (a dermatome). Test cold on both sides and compare with the arm.' },

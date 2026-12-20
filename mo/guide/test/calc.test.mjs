@@ -8,6 +8,7 @@ const near = (a, b, tol = 0.05, msg = '') => assert.ok(Math.abs(a - b) <= tol, `
 
 t('nice rounding', () => {
   assert.equal(C.nice(140), 140); assert.equal(C.nice(14.04), 14); assert.equal(C.nice(1.26), 1.3); assert.equal(C.nice(0.456), 0.46); assert.equal(C.nice(0.0456), 0.046);
+  assert.equal(C.nice(0.000456), 0.00046);
   assert.equal(C.nice(NaN), null); assert.equal(C.fmt(null), '–');
 });
 t('body weights: man 80 kg 175 cm', () => {
@@ -18,12 +19,14 @@ t('body weights: woman 120 kg 160 cm', () => {
   const w = C.bodyWeights({ weight: 120, height: 160, sex: 'f' });
   near(w.bmi, 46.875, 0.001); near(w.ibw, 45.5 + 0.91 * 7.6, 0.01); near(w.lbw, 9270 * 120 / (8780 + 244 * 46.875), 0.01); near(w.abw, 52.416 + 0.4 * (120 - 52.416), 0.01);
 });
-t('body weights: ideal never above real weight; no height gives total only', () => {
-  const w = C.bodyWeights({ weight: 50, height: 185, sex: 'm' }); assert.equal(w.ibw, 50); assert.equal(w.abw, 50);
-  const x = C.bodyWeights({ weight: 70 }); assert.equal(x.tbw, 70); assert.equal(x.ibw, null); assert.equal(x.bmi, null);
+t('body weights: ideal never above real weight; pbw stays uncapped for ventilation; no height gives total only', () => {
+  const w = C.bodyWeights({ weight: 50, height: 185, sex: 'm' }); assert.equal(w.ibw, 50); assert.equal(w.abw, 50); near(w.pbw, 50 + 0.91 * (185 - 152.4), 0.01);
+  const x = C.bodyWeights({ weight: 70 }); assert.equal(x.tbw, 70); assert.equal(x.ibw, null); assert.equal(x.pbw, null); assert.equal(x.bmi, null);
   assert.equal(C.bodyWeights({ weight: -1 }).tbw, null); assert.equal(C.bodyWeights({ weight: 'abc' }).tbw, null);
   const short = C.bodyWeights({ weight: 40, height: 140, sex: 'f' });
   assert.ok(short.warnings.length); near(short.ibw, 45.5 + 0.91 * (140 - 152.4), 1e-9);
+  const light = C.bodyWeights({ weight: 32, height: 150, sex: 'f' });
+  assert.ok(light.warnings.some(m => /under 40 kg/i.test(m)));
 });
 t('a short adult (under 150 cm) still gets ideal and adjusted weight, never total weight', () => {
   const w = C.bodyWeights({ weight: 90, height: 148, sex: 'f' });
@@ -31,13 +34,26 @@ t('a short adult (under 150 cm) still gets ideal and adjusted weight, never tota
   const r = C.doseFor({ per: [0.6, 1.2], unit: 'mg/kg', weight: 'IBW' }, w);
   assert.equal(r.fallback, false); near(r.max, 1.2 * 41.496, 1e-6);
   const child = C.bodyWeights({ weight: 20, height: 110, sex: 'm' });
-  assert.equal(child.ibw, null); assert.equal(child.why, 'child');
+  assert.equal(child.ibw, null); assert.equal(child.lbw, null); assert.equal(child.why, 'child');
   assert.equal(C.doseFor({ per: [1], unit: 'mg/kg', weight: 'IBW' }, child).why, 'child');
+  assert.deepEqual(C.dosingWeight('LBW30', child), { kg: 20, basis: 'TBW', fallback: false, why: 'child' });
 });
-t('dosing weight falls back to total weight with a flag', () => {
+t('dosing weight falls back to total weight with a flag; LBW30 switches at BMI 30 (including exact float boundary)', () => {
   const w = C.bodyWeights({ weight: 100 });
   assert.deepEqual(C.dosingWeight('LBW', w), { kg: 100, basis: 'TBW', fallback: true, why: 'no-height' });
   assert.deepEqual(C.dosingWeight('TBW', w), { kg: 100, basis: 'TBW', fallback: false });
+  assert.deepEqual(C.dosingWeight('LBW30', w), { kg: 100, basis: 'TBW', fallback: true, why: 'no-height' });
+  assert.deepEqual(C.dosingWeight('LBW30', C.bodyWeights({ weight: 80 })), { kg: 80, basis: 'TBW', fallback: true, why: 'no-height' });
+  assert.deepEqual(C.dosingWeight('LBW30', C.bodyWeights({ weight: 65 })), { kg: 65, basis: 'TBW', fallback: false, why: 'no-height' });
+  const lean = C.bodyWeights({ weight: 70, height: 175, sex: 'm' });
+  assert.deepEqual(C.dosingWeight('LBW30', lean), { kg: 70, basis: 'TBW', fallback: false });
+  // 76.8 / (1.6 * 1.6) = 29.999999999999996 in IEEE-754; must still trigger BMI >= 30
+  const exact30 = C.bodyWeights({ weight: 76.8, height: 160, sex: 'f' });
+  assert.equal(C.isObeseBmi(exact30.bmi), true);
+  assert.equal(C.dosingWeight('LBW30', exact30).basis, 'LBW');
+  const obese = C.bodyWeights({ weight: 120, height: 170, sex: 'm' });
+  const r = C.dosingWeight('LBW30', obese);
+  assert.equal(r.basis, 'LBW'); assert.equal(r.fallback, false); near(r.kg, obese.lbw, 1e-9);
 });
 t('doseFor: propofol 1–2 mg/kg at 70 kg', () => {
   const r = C.doseFor({ per: [1, 2], unit: 'mg/kg', weight: 'TBW' }, C.bodyWeights({ weight: 70 }));
@@ -97,14 +113,27 @@ t('4-2-1 rule', () => {
   assert.equal(C.maintenance421(20), 60); assert.equal(C.maintenance421(70), 110); assert.equal(C.maintenance421(0), null);
   assert.equal(C.fastingDeficit(70, 8), 880); assert.equal(C.fastingDeficit(70, -1), null);
 });
-t('allowable blood loss', () => {
+t('allowable blood loss (with Lemmens obesity adjustment and mixed-unit guard)', () => {
   const r = C.abl({ weight: 70, group: 'man', hctStart: 40, hctTarget: 30 });
-  assert.equal(r.ebv, 4900); near(r.abl, 1225, 1e-9);
+  assert.equal(r.ebv, 4900); near(r.abl, 1225, 1e-9); assert.equal(r.obeseAdjusted, false);
+  const bmi = 130 / (1.7 * 1.7);
+  const ob = C.abl({ weight: 130, group: 'man', hctStart: 40, hctTarget: 30, bmi });
+  near(ob.mlkg, 70 / Math.sqrt(bmi / 22), 0.05); assert.equal(ob.obeseAdjusted, true); assert.ok(ob.ebv < 130 * 70);
+  // Lemmens 2006 uses fixed 70 / sqrt(BMI / 22), including extreme BMI > 120
+  const obW = C.abl({ weight: 130, group: 'woman', hctStart: 40, hctTarget: 30, bmi });
+  near(obW.mlkg, 70 / Math.sqrt(bmi / 22), 0.05); assert.equal(obW.obeseAdjusted, true);
+  assert.equal(C.abl({ weight: 300, group: 'man', hctStart: 40, hctTarget: 30, bmi: 130 }).obeseAdjusted, true);
+  assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 40, hctTarget: null }), null);
+  assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 40, hctTarget: 0.3 }), null);
+  assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 40, hctTarget: 1 }), null);
+  assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 0.4, hctTarget: 30 }), null);
+  near(C.abl({ weight: 70, group: 'man', hctStart: 0.4, hctTarget: 0.3 }).abl, 1225, 1e-9);
+  assert.equal(C.abl({ weight: 25, group: 'child', hctStart: 36, hctTarget: 27, bmi: 35 }).obeseAdjusted, false);
   assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 30, hctTarget: 35 }).abl, 0);
   assert.equal(C.abl({ weight: 70, group: 'dragon', hctStart: 40, hctTarget: 30 }), null);
   assert.equal(C.BLOOD_VOLUME.neonate.mlkg, 90); assert.equal(C.BLOOD_VOLUME.infant.mlkg, 80);
 });
-t('local anaesthetic maximum', () => {
+t('local anaesthetic maximum and cumulative mixture check', () => {
   const lean = C.bodyWeights({ weight: 60 });
   const r = C.laMax({ drug: 'bupivacaine', w: lean, percent: 0.5 });
   assert.equal(r.mg, 120); assert.equal(r.ml, 24); assert.equal(r.basis, 'TBW');
@@ -115,6 +144,16 @@ t('local anaesthetic maximum', () => {
   const obese = C.bodyWeights({ weight: 130, height: 165, sex: 'f' });
   const ro = C.laMax({ drug: 'ropivacaine', w: obese, percent: 0.375 }); assert.equal(ro.basis, 'LBW'); near(ro.kg, obese.lbw, 1e-9);
   assert.equal(C.laMax({ drug: 'cocaine', w: lean }), null);
+  const mixOk = C.laMix([{ drug: 'lignocaine', percent: 1, ml: 9 }, { drug: 'bupivacaine', percent: 0.5, ml: 10 }], lean);
+  near(mixOk.usedPct, 91.67, 0.2); assert.equal(mixOk.exceeded, false);
+  const mixOver = C.laMix([{ drug: 'lignocaine', percent: 1, ml: 10 }, { drug: 'bupivacaine', percent: 0.5, ml: 15 }], lean);
+  assert.equal(mixOver.exceeded, true); assert.ok(mixOver.usedPct > 110);
+  const mixMg = C.laMix([{ drug: 'lignocaine', mg: 90 }, { drug: 'bupivacaine', mg: 60 }], lean);
+  near(mixMg.usedPct, 100, 1e-9); assert.equal(mixMg.exceeded, false);
+  const mixObese = C.laMix([{ drug: 'ropivacaine', mg: 100 }], obese);
+  near(mixObese.parts[0].maxMg, Math.min(3 * obese.lbw, 200), 1e-9);
+  assert.equal(C.laMix([{ drug: 'lignocaine', percent: 1, ml: null }], lean), null);
+  assert.equal(C.laMix([null], lean), null);
 });
 t('strength conversions', () => {
   assert.equal(C.percentToMgMl(1), 10); assert.equal(C.percentToMgMl(0.5), 5);
@@ -143,10 +182,15 @@ t('Aldrete', () => {
   assert.equal(C.aldrete({ activity: 2 }).complete, false);
 });
 t('children', () => {
-  assert.equal(C.paedsWeight({ months: 6 }), 7); assert.equal(C.paedsWeight({ years: 3 }), 14); assert.equal(C.paedsWeight({ years: 8 }), 31);
-  assert.equal(C.paedsWeight({ years: 20 }), null);
+  assert.equal(C.paedsWeight({ months: 6 }), 7); assert.equal(C.paedsWeight({ years: 3 }), 14); assert.equal(C.paedsWeight({ years: 5.5 }), 19); assert.equal(C.paedsWeight({ years: 8 }), 31); assert.equal(C.paedsWeight({ years: 12 }), 43);
+  assert.equal(C.paedsWeight({ years: 12.5 }), null); assert.equal(C.paedsWeight({ years: 13 }), null); assert.equal(C.paedsWeight({ years: 20 }), null);
   assert.deepEqual(C.paedsTube(4), { cuffed: 4.5, uncuffed: 5, oral: 14, nasal: 17 });
   assert.equal(C.paedsTube(1), null);
+  assert.equal(C.paedsTubeGuide({ months: 0 }).cuffed, '3.0');
+  assert.equal(C.paedsTubeGuide({ months: 6 }).cuffed, '3.0–3.5');
+  assert.equal(C.paedsTubeGuide({ years: 1 }).cuffed, '3.5–4.0');
+  assert.equal(C.paedsTubeGuide({ years: 3 }).cuffed, '4.0–4.5');
+  assert.equal(C.paedsTubeGuide({ years: 4 }).cuffed, '4.5');
   assert.equal(C.lmaSize(3), '1'); assert.equal(C.lmaSize(7), '1.5'); assert.equal(C.lmaSize(15), '2'); assert.equal(C.lmaSize(25), '2.5'); assert.equal(C.lmaSize(40), '3'); assert.equal(C.lmaSize(60), '4'); assert.equal(C.lmaSize(80), '5');
 });
 console.log(process.exitCode ? '' : `ok   calc (${n} tests)`);

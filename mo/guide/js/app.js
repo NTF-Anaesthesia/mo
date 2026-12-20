@@ -33,7 +33,13 @@ const hasTool = id => id != null && Object.hasOwn(TOOLS, id);
 
 const topicKey = (m, t) => `${m}/${t}`;
 const allTopics = () => MODULES.flatMap(m => m.topics.map(t => ({ m, t })));
-const words = t => Math.max(1, Math.round(plain(JSON.stringify(t.blocks)).split(/\s+/).length / 200));
+const blockText = b => {
+  if (!b) return '';
+  if (typeof b === 'string') return b;
+  if (Array.isArray(b)) return b.map(blockText).join(' ');
+  return [b.text, b.title, b.caption, b.term, b.def, b.q, b.explain, b.items, b.lines, b.head, b.rows, b.cols, b.blocks, b.options].map(blockText).join(' ');
+};
+const words = t => Math.max(1, Math.round(plain(blockText(t.blocks)).trim().split(/\s+/).filter(Boolean).length / 200));
 
 // ---------------------------------------------------------------- shell: app core's top bar, tab bar, toasts and sheets
 const ICON = {
@@ -90,7 +96,6 @@ const rowmeta = (r, n) => `<span>${r} of ${n} read</span>`;
 function learnHome() {
   const tops = allTopics(), read = tops.filter(({ m, t }) => isRead(topicKey(m.id, t.id))).length;
   const last = progress().last;
-  const first = MODULES[0];
   const next = tops.find(({ m, t }) => !isRead(topicKey(m.id, t.id)));
   const lead = last && last.route !== '#/' && last.route !== '#/learn'
     ? { kicker: 'Carry on', head: last.title, sub: '', href: last.route, cta: 'Continue' }
@@ -191,9 +196,14 @@ function progressScreen() {
 }
 
 function searchScreen(q) {
-  const res = search(q);
+  const qt = (q || '').trim();
+  const res = search(qt);
+  const body = !qt ? '' : qt.length < 2
+    ? '<p class="app-muted app-small">Type at least 2 letters to search.</p>'
+    : res.length ? `<p class="app-muted app-small">${res.length} result${res.length === 1 ? '' : 's'}</p>${section('', res.map(r => row({ href: r.route, title: r.title, sub: r.sub, meta: `<span class="kind">${esc(r.kind)}</span>${r.snippet ? `<span class="snip">${r.snippet}</span>` : ''}` })).join(''))}`
+      : '<p>No results. Try another word.</p>';
   return `${title('Search')}<form id="sform" role="search"><label class="app-field" for="sq"><span class="app-sr">Search the guide</span><input class="app-input" id="sq" type="search" value="${esc(q)}" placeholder="Search topics, drugs, crises, calculators" autocomplete="off" enterkeyhint="search"></label></form>
-  <div id="sres" aria-live="polite">${q ? (res.length ? `<p class="app-muted app-small">${res.length} result${res.length === 1 ? '' : 's'}</p>${section('', res.map(r => row({ href: r.route, title: r.title, sub: r.sub, meta: `<span class="kind">${esc(r.kind)}</span>${r.snippet ? `<span class="snip">${r.snippet}</span>` : ''}` })).join(''))}` : '<p>No results. Try another word.</p>') : ''}</div>`;
+  <div id="sres" aria-live="polite">${body}</div>`;
 }
 
 function about() {
@@ -233,7 +243,6 @@ function mountEmbeds(root) {
 //   after: wires it (root = the screen); session: a practice session (no tab bar; drawn anew whenever it shows again);
 //   last: remembered for "Carry on".
 const LEARN_UP = () => '/learn';
-const ok = (test, o) => p => (test(p) ? o(p) : null);
 const SCREENS = {
   '/learn': { tab: 'learn', title: () => 'Learn', html: () => learnHome() },
   '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[p.m], m => ({ title: m.title, html: () => moduleScreen(m) })) },
@@ -269,9 +278,9 @@ const SCREENS = {
   '/crisis': { tab: 'crisis', title: () => 'Crisis cards', short: () => 'Crisis', html: () => crisisList() },
   '/crisis/:id': { tab: 'crisis', parent: () => '/crisis', last: true, ...each(p => crisisById[p.id], c => ({ title: c.title, html: () => crisisScreen(c) })) },
   '/practice': { tab: 'practice', title: () => 'Practice', html: () => PR.practiceHub() },
-  '/practice/scenario/:id': { parent: () => '/practice', session: true, title: p => PR.scenarioById[p.id]?.title || 'Scenario', html: p => PR.scenarioScreen(p.id), after: (root, p) => PR.wireScenario(root, p.id, (k, sel) => redraw(sel || 'h1')) },
-  '/practice/cards/:id': { parent: () => '/practice', session: true, title: () => 'Flashcards', html: p => PR.cardsScreen(p.id), after: root => PR.wireCards(root, (k, sel) => redraw(sel || 'h1')) },
-  '/practice/quiz/:id': { tab: 'practice', parent: () => '/practice', title: () => 'Check yourself', html: p => PR.quizScreen(p.id), after: (root, p) => PR.wireQuizScreen(root, p.id) },
+  '/practice/scenario/:id': { parent: () => '/practice', session: true, ...each(p => PR.scenarioById[p.id], s => ({ title: s.title, html: () => PR.scenarioScreen(s.id), after: root => PR.wireScenario(root, s.id, (k, sel) => redraw(sel || 'h1')) })) },
+  '/practice/cards/:id': { parent: () => '/practice', session: true, ...each(p => PR.deckById[p.id], d => ({ title: d.title, html: () => PR.cardsScreen(d.id), after: root => PR.wireCards(root, (k, sel) => redraw(sel || 'h1')) })) },
+  '/practice/quiz/:id': { tab: 'practice', parent: () => '/practice', ...each(p => modById[p.id], m => ({ title: `${m.title}: check yourself`, html: () => PR.quizScreen(m.id), after: root => PR.wireQuizScreen(root, m.id) })) },
   '/practice/drawers': { parent: () => '/practice', session: true, title: () => 'Find it in the trolley', html: () => PR.drawersScreen(), after: root => PR.wireDrawers(root, (k, sel) => redraw(sel || 'h1')) },
   '/progress': {
     tab: 'learn', parent: LEARN_UP, title: () => 'Progress', html: () => progressScreen(),
@@ -283,7 +292,7 @@ const SCREENS = {
     parent: LEARN_UP, title: () => 'Search', html: (p, q) => searchScreen(q.get('q') || ''),
     after: root => {
       const inp = root.querySelector('#sq');
-      let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { router.setUrl(`/search?q=${encodeURIComponent(inp.value)}`); const tmp = document.createElement('div'); tmp.innerHTML = searchScreen(inp.value); root.querySelector('#sres').innerHTML = tmp.querySelector('#sres').innerHTML; }, 150); });
+      let t; inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { const q = inp.value.trim(); router.setUrl(q ? `/search?q=${encodeURIComponent(q)}` : '/search'); const tmp = document.createElement('div'); tmp.innerHTML = searchScreen(inp.value); root.querySelector('#sres').innerHTML = tmp.querySelector('#sres').innerHTML; }, 150); });
       root.querySelector('#sform').addEventListener('submit', e => e.preventDefault());
     },
   },
@@ -341,7 +350,7 @@ const router = createRouter({ host: app, routes, render, fallback: '/learn', tab
 function onShow(screen, m, how) {
   const r = m.route;
   if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== stampOf(r))) { router.refresh(); }
-  if (!r.session) leaveSessions();
+  if (!r.parent) leaveSessions();
   const title = r.title(m.params);
   const up = router.backTarget();
   // a tab's first screen has no back button; any other names the screen Back goes to

@@ -104,10 +104,10 @@ export const CRISES = [
         'Your consultant decides whether to stop or finish surgery quickly.',
       ] },
       { title: 'If not improving', items: [
-        'Add a noradrenaline or vasopressin infusion (your consultant decides).',
+        'Add a noradrenaline infusion, or vasopressin `1–2 units` IV bolus followed by an infusion (your consultant decides).',
         'On a beta-blocker: glucagon `1 mg` IV, repeated as needed.',
         'Think again: bleeding, tension pneumothorax, high spinal, embolism, a blocked tube.',
-        'Once stable: hydrocortisone `200 mg` IV, and chlorphenamine `10 mg` IV slowly for skin symptoms. Neither is a first-line treatment.',
+        'Steroids and IV antihistamines are no longer routine in acute anaphylaxis (IV chlorphenamine can worsen hypotension). Once stable, your consultant may consider hydrocortisone for refractory bronchospasm or asthma, or a non-sedating oral antihistamine for persisting skin symptoms.',
       ] },
     ],
     doses: [
@@ -116,12 +116,11 @@ export const CRISES = [
       { label: 'Adrenaline infusion', text: '`4 mg` made up to `50 mL` saline (`80 mcg/mL`). Start around `0.05–0.1 mcg/kg/min`, range `0.01–0.2 mcg/kg/min`. Rates: [infusion calculator](#/tools/infusions).', drug: 'adrenaline' },
       { label: 'Crystalloid', text: '`20 mL/kg` IV fast (`1.4 L` for a 70 kg adult); repeat as needed.' },
       { label: 'Salbutamol', text: 'For bronchospasm: see the [bronchospasm](#/crisis/bronchospasm) card.', drug: 'salbutamol' },
+      { label: 'Vasopressin', text: 'Refractory shock: `1–2 units` IV bolus, then an infusion if needed (your consultant decides).', drug: 'vasopressin' },
       { label: 'Glucagon', text: 'Patient on a beta-blocker and not responding to adrenaline: `1 mg` IV, repeated as needed.' },
-      { label: 'Hydrocortisone', text: '`200 mg` IV, after the first resuscitation.', drug: 'hydrocortisone' },
-      { label: 'Chlorphenamine', text: '`10 mg` IV slowly, once the blood pressure is stable.' },
     ],
     pitfalls: [
-      'Adrenaline is the treatment. Steroids and antihistamines are not: never let them delay adrenaline.',
+      'Adrenaline is the treatment. Steroids and antihistamines are not routine acute treatments: never let them delay adrenaline, and IV chlorphenamine can drop blood pressure further.',
       'Never give the cardiac arrest dose (`1 mg` IV) to a patient with a pulse. Three adrenaline strengths are in use: say the dose and the strength out loud.',
       'The rash may be missing, and drapes hide the skin. Unexplained low blood pressure or bronchospasm soon after a drug: think anaphylaxis.',
       'Sugammadex is not a treatment for rocuronium anaphylaxis.',
@@ -151,33 +150,30 @@ export const CRISES = [
       { title: 'Immediately', items: [
         'Declare it: "This is CICO. Front of neck airway now."',
         'The most experienced anaesthetist present does it. Don\'t wait for a surgeon.',
-        'Get the front of neck airway (FONA) kit: scalpel with a size 10 blade, bougie, size 6.0 cuffed tube.',
+        'Open the emergency front of neck airway (eFONA) kit: scalpel with a size 10 blade, bougie, size 6.0 cuffed tube.',
         'Keep trying to oxygenate from above while the kit comes: `100%` oxygen, two-person facemask or SGA, nasal oxygen at `15 L/min`.',
-        'Make sure the patient is fully paralysed.',
+        'Make sure the patient is fully paralysed (use suxamethonium if sugammadex has already been given).',
         'Extend the neck: a pillow or roll under the shoulders, head back.',
       ] },
-      { title: 'Scalpel, bougie, tube: membrane felt', items: [
-        'Right-handed: stand on the patient\'s left. Find the cricothyroid membrane with the laryngeal handshake.',
-        'Hold the larynx with your left hand. Stab through the skin and the membrane, blade across the neck, sharp edge towards you.',
-        'Turn the blade 90° so the sharp edge points to the feet.',
+      { title: 'Scalpel, bougie, tube (vertical cut default)', items: [
+        'Right-handed: stand on the patient\'s left. Stabilise the larynx with the laryngeal handshake.',
+        'Make a generous vertical midline skin cut (`8–10 cm`), cutting from below upwards (caudad to cephalad).',
+        'Spread the tissues with the fingers of both hands until you feel the larynx and cricothyroid membrane. Hold the larynx firmly.',
+        'Stab horizontally through the cricothyroid membrane, sharp edge towards you, then turn the blade 90° so the sharp edge points to the feet.',
         'Slide the bougie tip along the blade into the trachea.',
-        'Railroad the lubricated 6.0 cuffed tube over the bougie. Inflate the cuff, ventilate, confirm with capnography, secure it.',
-      ] },
-      { title: 'Membrane not felt', items: [
-        'Vertical midline skin cut, `8–10 cm` long, cutting from below upwards.',
-        'Spread the tissues with the fingers of both hands until you feel the larynx. Hold it.',
-        'Then as above: stab through the membrane, turn the blade, bougie, tube.',
+        'Railroad the lubricated 6.0 cuffed tube over the bougie. Inflate the cuff, ventilate, confirm with waveform capnography, secure it.',
       ] },
     ],
     doses: [
-      { label: 'Rocuronium', text: '`1 mg/kg` IV if the patient is not already fully paralysed: it helps the mask, the SGA and the cut.', drug: 'rocuronium' },
+      { label: 'Rocuronium', text: '`1–1.2 mg/kg` IV if the patient is not fully paralysed and no sugammadex has been given.', drug: 'rocuronium' },
+      { label: 'Suxamethonium', text: 'If sugammadex has already been given (rocuronium will not work): `1.5 mg/kg` IV to paralyse.', drug: 'suxamethonium' },
     ],
     pitfalls: [
       'The commonest error is waiting too long. SpO2 falling and every route from above has failed: cut.',
       'Don\'t count on sugammadex: reversing rocuronium does not guarantee the airway opens or the patient breathes in time.',
+      'A single vertical skin incision is the safest default because external landmarks are often wrong; a direct transverse stab is only for a membrane that is clearly palpable or marked by ultrasound beforehand.',
       'A cannula (needle) cricothyroidotomy fails more often and needs high-pressure oxygen. The scalpel technique is the standard.',
       'Don\'t let go of the larynx, and don\'t pull out the bougie until the tube is in.',
-      'Obese or swollen neck where you can\'t feel the membrane: go straight to the vertical cut.',
     ],
     after: [
       'The surgeons review the airway; it may become a formal tracheostomy. ICU.',
@@ -215,7 +211,7 @@ export const CRISES = [
         'Open the lungs, with your consultant: a slow breath held at `30–40 cmH2O` for several seconds, then positive end-expiratory pressure (PEEP) `5–10 cmH2O`, if the blood pressure allows. Not if you suspect a pneumothorax.',
       ] },
       { title: 'If not improving', items: [
-        'Swap to a self-inflating bag on a separate oxygen cylinder: this rules out the machine. Keep the patient asleep with IV drugs.',
+        'Swap to a self-inflating bag on a separate oxygen cylinder, disconnecting the circuit, filter, angle piece and catheter mount to attach directly to the tube connector: this rules out both the machine and any blocked attachment. Keep the patient asleep with IV drugs.',
         'Any doubt the tube is in the trachea: take it out and oxygenate with a facemask or supraglottic airway (SGA).',
         'Ask the surgeon to pause: pneumoperitoneum, position, retractors.',
         'Arterial blood gas and chest X-ray.',
@@ -248,20 +244,21 @@ export const CRISES = [
     steps: [
       { title: 'Plan A: intubation', items: [
         'First attempt failed: call your consultant now, not after the third.',
-        'Oxygenate between every attempt: facemask with `100%` oxygen. Nasal oxygen at `15 L/min` throughout.',
-        'Change something each time: head position (ear level with the sternal notch), video laryngoscope, bougie, external laryngeal pressure.',
-        'Rapid sequence induction (RSI): ease off the cricoid if the view is poor.',
-        'Three attempts at most (a fourth only by someone more experienced). Then declare failed intubation.',
-        'Keep the patient asleep and paralysed.',
+        'Use a videolaryngoscope first-line where available, with a bougie or stylet ready. Oxygenate between every attempt with `100%` oxygen, and keep nasal oxygen at `15 L/min` (or high-flow nasal oxygen) throughout.',
+        'Change something each time: head position (ear level with the sternal notch), blade type, bougie under vision, external laryngeal manipulation.',
+        'Rapid sequence induction (RSI): release cricoid pressure if it impedes the view or tube passage.',
+        'Three attempts at most (a fourth only by someone more experienced). Then declare failed intubation and bring the emergency front of neck airway (eFONA) kit into the room.',
+        'Keep the patient asleep and fully paralysed.',
       ] },
       { title: 'Plan B: supraglottic airway', items: [
         'Insert a second-generation supraglottic airway (SGA), one with a drain tube. Up to 3 attempts, changing size or type.',
-        'It works: stop and think with your consultant. Wake the patient, intubate through the SGA with a fibrescope, carry on with the SGA (rarely), or a surgical airway.',
+        'It works: stop and think with your consultant. Waking the patient is the default for elective surgery; other options are intubating through the SGA with a fibrescope, carrying on with the SGA (rarely), or a surgical airway.',
+        'SGA fails: declare failed Plan B and open the eFONA kit while moving to Plan C.',
       ] },
       { title: 'Plan C: facemask', items: [
-        'SGA fails: facemask with two people, an oral airway and `100%` oxygen.',
+        'Make one final optimised attempt at facemask ventilation with two people, oral or nasal airways, adequate anaesthetic depth, full paralysis and `100%` oxygen.',
         'Mask works: wake the patient. Reverse rocuronium fully with sugammadex.',
-        'Mask fails and SpO2 is falling: this is can\'t intubate, can\'t oxygenate (CICO). Go to the [CICO card](#/crisis/cico).',
+        'Mask fails and SpO2 is falling: declare can\'t intubate, can\'t oxygenate (CICO) and move straight to Plan D ([CICO card](#/crisis/cico)).',
       ] },
     ],
     doses: [
@@ -304,15 +301,15 @@ export const CRISES = [
         'Keep the mask and CPAP on until it breaks.',
       ] },
       { title: 'If not improving', items: [
-        'SpO2 falling or no air moving: a small dose of suxamethonium IV relaxes the cords. Your consultant decides, so ask early, before the SpO2 is very low, and have it drawn up.',
+        'Complete obstruction or SpO2 falling: do not wait for severe desaturation. A small dose of suxamethonium IV relaxes the cords. Your consultant decides, so ask early and have it drawn up.',
         'Have atropine ready: the heart slows with hypoxia and suxamethonium.',
         'Ventilate by mask until the patient breathes; intubate if needed.',
         'Afterwards pass an orogastric tube: the stomach fills with air.',
       ] },
     ],
     doses: [
-      { label: 'Propofol', text: '`0.5–1 mg/kg` IV to deepen anaesthesia.', drug: 'propofol' },
-      { label: 'Suxamethonium', text: 'A small dose, `0.1–0.5 mg/kg` IV, breaks the spasm; `1 mg/kg` if you need to intubate. No IV: `4 mg/kg` IM (no more than `150 mg`), slower to work.', drug: 'suxamethonium' },
+      { label: 'Propofol', text: '`0.25–0.5 mg/kg` IV (up to `1 mg/kg` if haemodynamically stable) to deepen anaesthesia.', drug: 'propofol' },
+      { label: 'Suxamethonium', text: 'A small dose, `0.25–0.5 mg/kg` IV (handbook `0.1–0.5 mg/kg`), breaks the spasm; `1–1.5 mg/kg` if you need to intubate. No IV: `4 mg/kg` IM (no more than `150 mg`), slower to work.', drug: 'suxamethonium' },
       { label: 'Atropine', text: '`0.6 mg` IV (`1 mL` of `600 mcg/mL`) for bradycardia.', drug: 'atropine' },
     ],
     pitfalls: [
@@ -365,7 +362,7 @@ export const CRISES = [
     doses: [
       { label: 'Salbutamol inhaler', text: '`100 mcg` a puff: 6–10 puffs into the inspiratory limb through an adaptor, repeated every few minutes.', drug: 'salbutamol' },
       { label: 'Salbutamol IV', text: '`250 mcg` IV slowly over 5–10 min (`500 mcg` made up to `10 mL`: give `5 mL`), then an infusion of `5–20 mcg/min`, when your consultant decides.', drug: 'salbutamol' },
-      { label: 'Magnesium sulfate', text: '`2 g` IV over 20 min, diluted (for example in `100 mL` saline); never 50% neat. Strengths vary: check the label.', drug: 'magnesium' },
+      { label: 'Magnesium sulphate', text: '`2 g` IV over 20 min, diluted (for example in `100 mL` saline); never 50% neat. Strengths vary: check the label.', drug: 'magnesium' },
       { label: 'Hydrocortisone', text: '`100 mg` IV, then every 6 h if it goes on.', drug: 'hydrocortisone' },
       { label: 'Adrenaline', text: '`10–50 mcg` IV (`1–5 mL` of 1:100,000) for severe bronchospasm. Anaphylaxis doses if that is the cause.', drug: 'adrenaline' },
       { label: 'Ketamine', text: '`0.5–1 mg/kg` IV, a bronchodilator: when your consultant asks.', drug: 'ketamine' },
@@ -555,7 +552,7 @@ export const CRISES = [
         'Send blood: crossmatch, full blood count, clotting, fibrinogen, blood gas (haemoglobin, lactate, calcium, potassium).',
       ] },
       { title: 'Then', items: [
-        'Give blood, not lots of clear fluid: red cells and plasma together (about 1:1 at first). Group O red cells if there is no time to crossmatch.',
+        'Give blood, not lots of clear fluid: red cells and plasma together (about 1:1 at first). If there is no time to crossmatch, use Group O RhD-negative red cells for women of childbearing potential (under 50); Group O RhD-positive is acceptable for men.',
         'Warm everything: fluid warmer (Hotline), forced-air warmer. Keep the temperature above `36 °C`.',
         'Tranexamic acid, within 3 h of the start of bleeding.',
         'Calcium to keep the ionised calcium above `1.1 mmol/L`.',
@@ -823,7 +820,7 @@ export const CRISES = [
         'Dantrolene `2.5 mg/kg` IV, as fast as it can be mixed.',
         'Repeat `1 mg/kg` every 5 min until EtCO2 is below `6 kPa` (`45 mmHg`) and core temperature below `38.5 °C`.',
         'Core temperature probe, arterial line, urinary catheter. Blood gas, potassium, CK, clotting.',
-        'Cool if the core temperature is above `38.5 °C`: cold IV saline, ice packs to groins and armpits, cold washouts. Stop cooling once below `38 °C` to avoid overshooting.',
+        'Cool if the core temperature is above `38.5 °C` (especially above `39 °C`): cold IV saline, ice packs to groins and armpits, cold washouts. Stop active cooling once below `38 °C` to avoid overshooting.',
       ] },
       { title: 'If not improving', items: [
         'High potassium: calcium, insulin and glucose ([hyperkalaemia](#/crisis/hyperkalaemia)).',
@@ -834,7 +831,7 @@ export const CRISES = [
     ],
     doses: [
       { label: 'Dantrolene', text: '`2.5 mg/kg` IV (`175 mg` for 70 kg), then `1 mg/kg` every 5 min as needed, usually up to `10 mg/kg` in all.', drug: 'dantrolene' },
-      { label: 'Mixing dantrolene', text: 'Classic vials hold `20 mg`, each mixed with `60 mL` sterile water (not saline or glucose): about 9 vials for the first dose at 70 kg. A newer form is `250 mg` in `5 mL`. Check the label.' },
+      { label: 'Mixing dantrolene', text: 'Classic vials hold `20 mg`, each mixed with `60 mL` sterile water (not saline or glucose): about 9 vials for the first dose at 70 kg. Newer faster-mixing vials hold `120 mg`, mixed with `20 mL` water (Agilus), or `250 mg` in `5 mL` (Ryanodex). Check the label.' },
       { label: 'Calcium chloride 10%', text: 'High potassium: `10 mL` IV.', drug: 'calcium-chloride' },
       { label: 'Insulin and glucose', text: 'High potassium: soluble insulin `10 units` with `25 g` glucose IV.', drug: 'insulin' },
       { label: 'Amiodarone', text: 'Arrhythmias: `300 mg` IV.', drug: 'amiodarone' },
@@ -969,7 +966,7 @@ export const CRISES = [
       'Glucose below `4 mmol/L`.',
       'Awake: sweaty, shaky, hungry, confused, odd behaviour, drowsy, fits.',
       'Under anaesthesia the signs are hidden: sweating, fast heart rate, high blood pressure, slow wake-up, fits.',
-      'At risk: insulin or a sulfonylurea while fasting, an insulin infusion, insulin for hyperkalaemia, liver disease, sepsis, alcohol, small or frail patients.',
+      'At risk: insulin or a sulphonylurea while fasting, an insulin infusion, insulin for hyperkalaemia, liver disease, sepsis, alcohol, small or frail patients.',
     ],
     steps: [
       { title: 'Immediately', items: [
@@ -986,20 +983,20 @@ export const CRISES = [
       ] },
       { title: 'If not improving', items: [
         'No IV access: glucagon IM.',
-        'Keeps falling: think sulfonylurea or long-acting insulin, liver failure, adrenal insufficiency, sepsis.',
+        'Keeps falling: think sulphonylurea or long-acting insulin, liver failure, adrenal insufficiency, sepsis.',
         'Recheck glucose every 15–30 min until stable.',
       ] },
     ],
     doses: [
-      { label: 'Glucose 10%', text: '`150–200 mL` IV over 15 min (`15–20 g`).', drug: 'dextrose' },
-      { label: 'Glucose 50%', text: '`30–50 mL` IV (`15–25 g`), only into a large vein that runs freely, then flush (it damages veins if it leaks).', drug: 'dextrose' },
+      { label: 'Glucose 10% (or 20%)', text: 'Preferred: `150–200 mL` of 10% (or `75–100 mL` of 20% if stocked) IV over 15 min (`15–20 g`).', drug: 'dextrose' },
+      { label: 'Glucose 50%', text: 'Only if 10% and 20% are unavailable: `30–40 mL` IV (`15–20 g`) into a large vein that runs freely, then flush (it damages veins if it leaks).', drug: 'dextrose' },
       { label: 'Glucagon', text: 'No IV: `1 mg` IM. Works poorly in liver disease, alcohol excess or starvation.' },
       { label: 'By mouth', text: '`15–20 g` quick sugar (for example `150–200 mL` fruit juice), then a longer-acting snack.' },
     ],
     pitfalls: [
       'Hypoglycaemia under anaesthesia looks like light anaesthesia: check the glucose in any diabetic with a fast heart rate, sweating or a slow wake-up.',
       'Beta-blockers hide the warning signs.',
-      'Sulfonylurea or long-acting insulin: the low glucose can come back for 24 h or more.',
+      'Sulphonylurea or long-acting insulin: the low glucose can come back for 24 h or more.',
       'Check the anaesthetic chart: insulin given for hyperkalaemia earlier is an easy cause to miss.',
     ],
     after: [
