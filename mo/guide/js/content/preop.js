@@ -297,10 +297,6 @@ export default {
               "title": "Mallampati.",
               "text": "Sit the patient upright with the head neutral. Ask them to open wide and protrude the tongue fully without saying “ah”. Assess at eye level."
             },
-            {
-              "title": "Upper lip bite test.",
-              "text": "Ask the patient to bite the upper lip with the lower incisors. Class II reaches below the vermilion border."
-            },
             "In rheumatoid arthritis, Down syndrome or neck disease, allow only comfortable movement. Ask about arm pain, numbness or tingling.",
             {
               "title": "Thyromental distance.",
@@ -319,7 +315,7 @@ export default {
         {
           "t": "figure",
           "id": "airway-tests",
-          "caption": "Assessing thyromental distance, mouth opening and upper lip bite."
+          "caption": "Assessing thyromental distance, mouth opening and neck extension."
         },
         {
           "t": "table",
@@ -345,11 +341,6 @@ export default {
               "Thyromental distance",
               "`≥6 cm` (`3` fingerbreadths)",
               "`<6 cm`"
-            ],
-            [
-              "Upper lip bite",
-              "Class I reaches the vermilion border",
-              "Class III cannot bite the lip"
             ],
             [
               "Neck extension",

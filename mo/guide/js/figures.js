@@ -146,16 +146,15 @@ ${capPanel(184, 400, 'Curare cleft', 'M 6 76 L 14 76 C 17 76 18 46 23 44 L 42 42
 export const FIGURES = {
   mallampati: {
     caption: 'Mallampati classes I–IV: what you see with the patient sitting up, mouth wide open and tongue out. Class III and IV predict a harder laryngoscopy.',
-    credit: 'Illustration: Jmarchn, CC BY-SA 3.0 (Wikimedia Commons).',
-    src: 'img/mallampati.svg',
+    src: 'img/mallampati.webp',
     alt: 'Mallampati classes I to IV showing four open mouths with the tongue out: Class I shows the soft palate, uvula, fauces and pillars; Class II hides the pillars; Class III shows only the soft palate and base of the uvula; Class IV shows only the hard palate.',
-    width: 420,
-    height: 577,
+    width: 864,
+    height: 1152,
   },
   'airway-tests': {
-    caption: 'Three quick bedside tests: thyromental distance, mouth opening and the upper lip bite test. One poor result is a warning; several together make a difficult airway more likely.',
+    caption: 'Three quick bedside tests: thyromental distance, mouth opening and neck extension. One poor result is a warning; several together make a difficult airway more likely.',
     src: 'img/airway-tests.webp',
-    alt: 'Three bedside airway tests: thyromental distance from the chin tip to the thyroid notch with the head extended (normal at least 6 cm or 3 finger breadths), mouth opening between the incisors (normal at least 3 cm or 2 finger breadths), and the upper lip bite test showing the lower incisors reaching the red border of the upper lip.',
+    alt: 'Three bedside airway tests: thyromental distance from the chin tip to the thyroid notch with the head extended (normal at least 6 cm or 3 finger breadths), mouth opening between the incisors (normal at least 3 cm or 2 finger breadths), and atlanto-occipital neck extension (normal at least 35 degrees).',
     width: 864,
     height: 1152,
   },
