@@ -124,7 +124,7 @@ export const CARDS = [
   { id: 'asa-25', deck: 'asa', front: 'ASA grade: ruptured abdominal aortic aneurysm in shock?', back: 'ASA 5E.' },
 
   // ---------------------------------------------------------------- stopping blood thinners (handbook general surgical timings)
-  { id: 'stopping-01', deck: 'stopping', front: 'Who decides when a blood thinner is stopped before surgery?', back: 'The surgeon, with the doctor who prescribes it; for a coronary stent, cardiology must agree. If a spinal, epidural or deep block is planned, your consultant\'s intervals apply too. Tell your consultant, and never tell a patient to stop one yourself. More: [medicines before surgery](#/learn/preop/medicines).' },
+  { id: 'stopping-01', deck: 'stopping', front: 'Who decides when a blood thinner is stopped before surgery?', back: 'The surgeon, with the doctor who prescribes it; for a coronary stent, cardiology must agree. If a spinal, epidural or deep block is planned, your consultant\'s intervals apply too. Tell your consultant, and never tell a patient to stop one yourself. More: [Preoperative medications](#/learn/preop/medicines).' },
   { id: 'stopping-02', deck: 'stopping', front: 'Aspirin taken for a stent, heart disease or stroke: is it stopped before surgery?', back: 'Usually not: it is continued unless the surgeon asks for it to be stopped.' },
   { id: 'stopping-03', deck: 'stopping', front: 'Aspirin: if the surgeon wants it stopped, how long before surgery?', back: '`5–7 days`.' },
   { id: 'stopping-04', deck: 'stopping', front: 'Clopidogrel: how long before surgery is it stopped?', back: '`7–10 days` (the handbook\'s general surgical timing); many surgical guidelines now use `5 days`. If it is taken for a stent, only with cardiology\'s agreement.' },
@@ -196,7 +196,7 @@ export const CARDS = [
   { id: 'kit-18', deck: 'kit', front: 'Normal end-tidal CO2?', back: '`35–45 mmHg` (about `4.7–6 kPa`).' },
   { id: 'kit-19', deck: 'kit', front: 'When do you measure temperature, and what is the target?', back: 'Before induction and every `30 min` in any case over `30 min` (continuous probe once asleep); keep the patient above `36 °C` with a forced-air warmer (Bair Hugger) and warm fluids.' },
   { id: 'kit-20', deck: 'kit', front: 'Starting ventilator settings for a healthy adult?', back: 'Tidal volume `6–8 mL/kg` predicted body weight (from height and sex), positive end-expiratory pressure (PEEP) `5 cmH2O`, rate `12–14` a minute, adjusted to an end-tidal CO2 of `35–45 mmHg`.' },
-  { id: 'kit-21', deck: 'kit', front: 'Syringe label colour for induction agents?', back: 'Yellow. All the colours: [drug safety](#/learn/start/drug-safety).' },
+  { id: 'kit-21', deck: 'kit', front: 'Syringe label colour for induction agents?', back: 'Yellow. All the colours: [Drug safety and syringe labels](#/learn/start/drug-safety).' },
   { id: 'kit-22', deck: 'kit', front: 'Syringe label colour for opioids?', back: 'Blue.' },
   { id: 'kit-23', deck: 'kit', front: 'Syringe label colour for muscle relaxants?', back: 'Fluorescent red. Reversal agents have red and white diagonal stripes.' },
   { id: 'kit-24', deck: 'kit', front: 'Syringe label colour for vasopressors?', back: 'Violet. Drugs that lower the blood pressure have violet and white stripes.' },

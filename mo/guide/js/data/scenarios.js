@@ -93,7 +93,7 @@ export const SCENARIOS = [
       'Predict a hard mask before you start: beard, obesity, no teeth, age over 55, snoring or sleep apnoea. Tell your consultant.',
       'When bagging is hard, say so out loud early. Then: head tilt and jaw thrust, an oral airway, two hands on the mask with someone else squeezing. Keep the APL valve around `20 cmH2O`.',
       'The department sequence checks mask ventilation before giving the relaxant, then keeps bagging for about 3 minutes while it works (handbook steps 8–9). Modern airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation: follow your consultant’s plan.',
-      'Every tube: sustained capnography. No trace, wrong place. Read [Bag-mask and supraglottic airways](#/learn/induction/mask-sga).',
+      'Every tube: sustained capnography. No trace, wrong place. Read [Mask ventilation and SGAs](#/learn/induction/mask-sga).',
     ],
   },
 
@@ -295,7 +295,7 @@ export const SCENARIOS = [
       'When anything changes, the first step is to call for help. Then act: reduce the agent, recheck the BP every minute, give a vasopressor.',
       'Ephedrine `5 mg` when the heart rate is slow; phenylephrine `50–100 mcg` when it is normal or fast. In elective theatres they sit on the E-drug tray as vials, drawn up when your consultant asks. On ACE inhibitors or angiotensin receptor blockers the response can be poor: if repeated boluses aren’t working, tell your consultant, who may choose another vasopressor.',
       'Hand over in numbers: the lowest BP, what you gave and what it is now.',
-      'See the [hypotension card](#/crisis/hypotension) and [Intra-op breathing and circulation problems](#/learn/maintenance/intraop-problems).',
+      'See the [hypotension card](#/crisis/hypotension) and [Intraoperative respiratory and circulatory problems](#/learn/maintenance/intraop-problems).',
     ],
   },
 
@@ -553,7 +553,7 @@ export const SCENARIOS = [
       'Titrate IV opioid: morphine `1–2 mg` every 5–10 minutes (it peaks at 15–20 minutes), or fentanyl `10–25 mcg` every 5 minutes, checking sedation and breathing between doses. Stop if she is drowsy or breathing below `10` a minute. After about `0.1 mg/kg` of morphine in PACU, call the primary anaesthetist rather than giving more.',
       'Rescue antiemetic from a different class: metoclopramide `10 mg` after dexamethasone and ondansetron. Rule out low BP, low oxygen and pain first. Metoclopramide and haloperidol are never for patients with Parkinson’s disease.',
       'Shoulder-tip pain after laparoscopy is from gas under the diaphragm: it settles with time and simple analgesia.',
-      'Persistent or severe problems go to the primary anaesthetist. Read [Post-op pain and multimodal analgesia](#/learn/pacu/analgesics) and [Nausea and vomiting](#/learn/pacu/ponv).',
+      'Persistent or severe problems go to the primary anaesthetist. Read [Postoperative analgesia and APS](#/learn/pacu/analgesics) and [PONV](#/learn/pacu/ponv).',
     ],
   },
 
@@ -731,7 +731,7 @@ export const SCENARIOS = [
       'SGLT2 inhibitors (the “-gliflozins”) stop 3 days before surgery (ertugliflozin 4). Euglycaemic DKA happens with a normal glucose: check ketones.',
       'OSA: score STOP-BANG, ask them to bring their CPAP, plan opioid-sparing analgesia, and let the consultant decide on monitoring afterwards.',
       'Loose teeth: document, counsel and tell your consultant.',
-      'Never cancel or refer on your own: get the facts, then call with a short, numbered summary. Try the [premed builder](#/tools/premed) and read [Medicines before surgery](#/learn/preop/medicines).',
+      'Never cancel or refer on your own: get the facts, then call with a short, numbered summary. Try the [premed builder](#/tools/premed) and read [Preoperative medications](#/learn/preop/medicines).',
     ],
   },
 
@@ -832,7 +832,7 @@ export const SCENARIOS = [
       'Prepare everything first: doses worked out (suxamethonium `1–1.5 mg/kg` of total body weight, or rocuronium `1–1.2 mg/kg`: the handbook says `1 mg/kg` of lean body weight, but in an adult who isn’t obese use the actual weight, and in obesity your consultant decides), suction on, bougie, video laryngoscope, a supraglottic airway, and sugammadex `16 mg/kg` worked out if you use rocuronium (a way to wake the patient, not a guaranteed airway rescue).',
       'Preoxygenate head up to an EtO2 over `80%` (the handbook’s minimum; aim for `90%` or more). Cricoid light when awake, firm when asleep. No bagging until the tube is confirmed, unless your consultant decides on gentle mask ventilation.',
       'If you can’t see: say so, stop and hand over. One good attempt by the most experienced person beats several poor ones.',
-      'Extubate full-stomach patients fully awake, with your consultant. Use the [RSI drug sheet](#/tools/rsi) and read [Rapid sequence induction](#/learn/induction/rsi).',
+      'Extubate full-stomach patients fully awake, with your consultant. Use the [RSI drug sheet](#/tools/rsi) and read [RSI](#/learn/induction/rsi).',
     ],
   },
 
@@ -935,7 +935,7 @@ export const SCENARIOS = [
       'Ephedrine `5 mg` if the heart rate is slow; phenylephrine `50–100 mcg` if it is normal or fast. Repeat as needed, and call your consultant.',
       'Check the block height with cold on both sides. Don’t tip head-down early after heavy bupivacaine. Tingling hands, a weak voice or trouble breathing mean a high block: call for help.',
       'Use small fluid boluses, not litres, in the elderly.',
-      'TURP syndrome: confusion, nausea, blurred vision, a slow heart rate and a high BP during resection. Tell the surgeon, call for help, check the sodium. Read [Helping with a spinal](#/learn/regional/spinal-regional) and see the [high spinal card](#/crisis/high-spinal).',
+      'TURP syndrome: confusion, nausea, blurred vision, a slow heart rate and a high BP during resection. Tell the surgeon, call for help, check the sodium. Read [Assisting with a spinal](#/learn/regional/spinal-regional) and see the [high spinal card](#/crisis/high-spinal).',
     ],
   },
 
@@ -1008,7 +1008,7 @@ export const SCENARIOS = [
       'Nurse-led discharge: ASA 1–2 after GA, regional or MAC. ASA 3 patients are excluded, except ASA 3 cataract patients; ASA 4 never. Also excluded: OSA, high BMI, ENT, major abdominal, chest or vascular surgery, a difficult airway, or any complication during or expected after surgery. The full list is in PACU.',
       'Aldrete score: activity, breathing, circulation, consciousness and oxygen saturation, 0–2 each; `9` or more, with no `0`, to go. Try the [Aldrete tool](#/tools/aldrete).',
       'Patients going to HD are taken by the primary anaesthetic MO, with a PACU discharge note. The PACU MO stays in PACU, and HD or ICU decisions belong to a senior.',
-      'A patient who was ready to go can change: reassess whenever something new happens. Read [Discharge from PACU](#/learn/pacu/pacu-job).',
+      'A patient who was ready to go can change: reassess whenever something new happens. Read [PACU duties, discharge and day surgery](#/learn/pacu/pacu-job).',
     ],
   },
 
@@ -1197,7 +1197,7 @@ export const SCENARIOS = [
       'After a failed intubation, stop and think. If you can oxygenate, the usual answer for elective surgery is to wake the patient up. Sugammadex `16 mg/kg` reverses rocuronium within about 3 minutes; in a big patient that is several vials, so start drawing it up early. It is a way to wake the patient, not a guaranteed airway rescue.',
       'Repeated attempts make swelling and bleeding worse and can turn “can oxygenate” into CICO.',
       'Can’t intubate, can’t oxygenate: say “CICO” out loud and move to scalpel–bougie–tube. Anyone in the team can say it.',
-      'Your job as an MO: call for help, get the trolley, keep time, call out the SpO2, hand over kit. See the [failed intubation card](#/crisis/failed-intubation), the [CICO card](#/crisis/cico) and [When it’s difficult](#/learn/induction/difficult-airway).',
+      'Your job as an MO: call for help, get the trolley, keep time, call out the SpO2, hand over kit. See the [failed intubation card](#/crisis/failed-intubation), the [CICO card](#/crisis/cico) and [Difficult and failed airway](#/learn/induction/difficult-airway).',
     ],
   },
 
@@ -1280,7 +1280,7 @@ export const SCENARIOS = [
       'First tell the surgeon to stop and let the gas out. Then atropine `0.6 mg` IV (glycopyrrolate `0.2–0.4 mg` is slower), and call for help.',
       'Restart with slow insufflation at a low pressure, and watch the ECG.',
       'The pneumoperitoneum raises the EtCO2 and airway pressure; with head-down tilt the lungs move up and the tube can end up in a bronchus. A sudden collapse with a falling EtCO2 could be gas embolism: call for help at once.',
-      'See the [bradycardia card](#/crisis/bradycardia) and [Intra-op breathing and circulation problems](#/learn/maintenance/intraop-problems).',
+      'See the [bradycardia card](#/crisis/bradycardia) and [Intraoperative respiratory and circulatory problems](#/learn/maintenance/intraop-problems).',
     ],
   },
 ];

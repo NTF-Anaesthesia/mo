@@ -1,36 +1,36 @@
 export default {
   id: 'regional',
-  title: 'Regional and MAC',
+  title: 'RA and MAC',
   group: 'techniques',
   summary:
-    'Prepare for a block, recognise toxicity and look after awake or sedated patients, including during eye surgery.',
+    'Prepare for a block, recognise LAST and look after patients having surgery awake or under sedation, including eye cases.',
   topics: [
     {
       id: 'spinal-regional',
-      title: 'Regional role and helping with a spinal',
+      title: 'Assisting with a spinal',
       level: 'core',
-      summary: 'Prepare the patient, assist under supervision and track pressure and block height.',
+      summary: 'Prepare the patient, assist your consultant and monitor BP and block height after a spinal.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Never block alone as a beginner.** Your consultant selects the patient and performs or directly supervises the block.',
-            'Keep talking. Stop for shooting pain or tingling during placement.',
-            'After a spinal, treat nausea or yawning as possible hypotension. Check pressure immediately.',
+            '**Do not attempt a block on your own.** Your consultant selects the patient and performs or directly supervises the block.',
+            'Keep talking to the patient. Stop if they complain of shooting pain or tingling during needle placement.',
+            'Yawning or nausea after a spinal may indicate hypotension. Check BP immediately.',
           ],
         },
         {
           t: 'callout',
           kind: 'local',
-          title: 'Before arrival',
+          title: 'Before the patient comes to OT',
           items: [
-            'At the premed update, agree the block, trolley and ultrasound with your consultant. Read the [block guide](../../regional.html) overnight. Prepare the spinal trolley in advance only on request.',
-            'Your consultant decides when you are ready for supervised placement. Keep [sedation](#/learn/regional/mac-sedation) light enough for conversation.',
+            'At the premed update, confirm the block, trolley and ultrasound requirements with your consultant. Read the [block guide](../../regional.html) the night before. Prepare the spinal trolley in advance only on request.',
+            'Your consultant decides when you’re ready for supervised placement. Keep [sedation](#/learn/regional/mac-sedation) light enough for conversation.',
           ],
         },
         {
           t: 'p',
-          text: '[Discuss options](#/learn/preop/counselling) including failure and conversion to general anaesthesia. Promise no technique. Patient and anaesthetist decide together on the day.',
+          text: '[Discuss the options](#/learn/preop/counselling), including block failure and conversion to GA. Don’t promise a technique. The patient and anaesthetist decide together on the day.',
         },
         {
           t: 'details',
@@ -41,7 +41,7 @@ export default {
               title: 'Before consent',
               lines: [
                 '“We inject anaesthetic into the fluid around the nerves in your lower back. Your legs will feel heavy for several hours.”',
-                '“Risks include headache, bleeding, infection and rarely nerve damage. A clot or abscess pressing on nerves can very rarely cause paralysis.”',
+                '“Risks include headache, bleeding, infection and rarely nerve damage. Very rarely, blood or pus can collect and press on the nerves, causing paralysis.”',
               ],
             },
           ],
@@ -51,14 +51,14 @@ export default {
           id: 'regional-before-block',
           title: 'Before any block',
           items: [
-            'Consultant present and has chosen the block',
-            'Anaesthetic and block consent, risks explained',
-            '[Contraindications](#/learn/regional/la-safety) checked including allergy, site infection, last blood thinner dose and clotting',
-            'Existing weakness or numbness documented',
-            'Mark matches consent and list. Recheck patient and side together immediately before needle contact.',
-            'Running intravenous (IV) line, electrocardiogram (ECG), non-invasive blood pressure (NIBP), oxygen saturation (SpO2), oxygen if sedated',
-            'Labelled local anaesthetic syringes and [maximum dose calculated](#/tools/la-max)',
-            'Resuscitation drugs, airway kit and [lipid emulsion](#/drugs/intralipid) within reach',
+            'Confirm your consultant is present and has chosen the block.',
+            'Explain the risks and obtain consent for the anaesthetic and the block.',
+            'Check [contraindications](#/learn/regional/la-safety) including allergy, site infection, coagulation and last doses of antiplatelets or anticoagulants.',
+            'Document any pre-existing weakness or numbness.',
+            'Check the site marking against the consent and OT list. Reconfirm the patient and side together just before needle insertion.',
+            'Check the IV line runs well. Apply ECG, NIBP and SpO2 monitoring and give O2 if sedated.',
+            'Label the LA syringes and [calculate the maximum dose](#/tools/la-max).',
+            'Have resuscitation drugs, airway equipment and [lipid emulsion](#/drugs/intralipid) within reach.',
           ],
         },
         {
@@ -68,11 +68,11 @@ export default {
         {
           t: 'list',
           items: [
-            'Record baseline pulse and pressure. Connect fluid, usually through `18 G` or larger.',
-            '**Agree** pressure target (often within `20%` of baseline), permitted drugs and preparation with consultant. Usually draw up phenylephrine.',
-            '**Locate** ephedrine and atropine on emergency drug tray.',
-            '**Prepare** spinal pack, hat, mask, sterile gown and gloves, `25–27 G` pencil-point needle, filter needle, skin lignocaine `1%` and spinal drug.',
-            'Support sitting with feet on a stool, shoulders relaxed, lower back curved out. If lateral, stack hips and shoulders, knees towards chest. Maintain full asepsis.',
+            'Record baseline HR and BP. Start IV fluids, usually via an `18 G` or larger cannula.',
+            '**Agree with your consultant** on the BP target (often within `20%` of baseline) and which drugs to prepare and give. We usually draw up phenylephrine.',
+            '**Locate ephedrine and atropine** on the emergency drug tray.',
+            '**Prepare the spinal pack**, cap, mask, sterile gown and gloves, a `25–27 G` pencil-point needle, filter needle, `1%` lignocaine for skin infiltration and the spinal drug.',
+            'Support the patient sitting with feet on a stool, shoulders relaxed and lower back flexed. If lateral, align hips and shoulders with knees towards the chest. Maintain strict asepsis.',
           ],
         },
         {
@@ -80,8 +80,8 @@ export default {
           kind: 'warn',
           title: 'Chlorhexidine damages nerves',
           items: [
-            'Prefer `0.5%` chlorhexidine in alcohol for spinals and epidurals over central-line `2%`.',
-            'Clean before opening tray or well away. Dry fully. Keep clear of drug pots and needles.',
+            'For spinals and epidurals, prefer `0.5%` chlorhexidine in alcohol to the `2%` central line preparation.',
+            'Prep the skin before opening the tray or well away from it. Allow the skin to dry completely. Keep chlorhexidine away from the drug pots and needles.',
           ],
         },
         {
@@ -90,8 +90,8 @@ export default {
           title: 'Spinal drug errors are irreversible',
           items: [
             '**Never give tranexamic acid (TXA) intrathecally.** Keep TXA off the spinal tray.',
-            'Use single-use spinal ampoule and filter needle.',
-            'Read label aloud. Verify heavy/plain and strength with consultant before injection.',
+            'Use a single-use spinal ampoule and a filter needle.',
+            'Read the label aloud. Confirm the strength and preparation (heavy or plain) with your consultant before injection.',
           ],
         },
         {
@@ -100,7 +100,7 @@ export default {
           blocks: [
             {
               t: 'p',
-              text: 'Consultant selects `0.5%` bupivacaine, usually heavy (hyperbaric) `2–3 mL`, less if older or frail. Some choose plain at this strength for frail hip fracture patients.',
+              text: 'Your consultant usually selects `0.5%` heavy (hyperbaric) bupivacaine `2–3 mL`, less in elderly or frail patients. Some prefer plain at this strength for frail hip fracture patients.',
             },
             {
               t: 'drug',
@@ -115,43 +115,43 @@ export default {
         {
           t: 'steps',
           items: [
-            'Usually lie flat. Heavy drug sinks in spinal fluid. Head-down tilt risks higher spread and needs consultant direction.',
-            '**Cycle NIBP** every `2–3 min` for `20 min`, then every `3–5 min`. Watch pulse, colour and speech. Treat falls immediately.',
-            '**Test cold** (ice/spray) up both legs at `5, 10, 20 min` and before incision.',
-            'Compare with arm. Record levels both sides. Consultant confirms surgical adequacy.',
-            '**Dermatome landmarks** — perineum `S2–S4`, umbilicus `T10`, nipples `T4`. Spread to hands or arms (`C6–T1`) suggests a high spinal. Call immediately.',
-            '**Heat shifts to legs**. Use forced-air warming, warm fluids and temperature probe for longer cases.',
+            'The patient usually lies flat. Heavy bupivacaine sinks in CSF, so a head-down tilt can raise the block. Tilt head down only on your consultant’s instructions.',
+            '**Cycle NIBP** every `2–3 min` for `20 min`, then every `3–5 min`. Watch the pulse, colour and speech. Treat any fall in BP or HR promptly.',
+            '**Test sensation to cold** with ice or spray up both legs at `5 min`, `10 min` and `20 min`. Repeat before incision.',
+            'Compare with the arm and document the level on each side. Your consultant will confirm that the block is adequate for surgery.',
+            '**Dermatome landmarks** are the perineum (`S2–S4`), umbilicus (`T10`) and nipples (`T4`). Spread to the hands or arms (`C6–T1`) suggests a high spinal. Call immediately.',
+            '**Heat redistributes to the legs.** For longer cases, use forced-air warming, warmed fluids and a temperature probe.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Transurethral resection of the prostate (TURP)',
+          title: 'TURP',
           items: [
-            'Check for a bilateral `T10` level (umbilicus). New confusion, restlessness or nausea may signal irrigation fluid absorption (TURP syndrome). Alert consultant and surgeon immediately.',
-            '**Suspect TURP syndrome?** Ask the surgeon to stop irrigation, control bleeding and finish promptly. Give oxygen and check sodium and haemoglobin on a blood gas now.',
-            'Restrict IV fluid for overload while replacing blood losses. For severe hyponatraemia with seizures or coma, support the airway and give `3%` saline only under consultant direction.',
+            'Check for a bilateral `T10` block (umbilicus). New confusion, restlessness or nausea suggests irrigation fluid absorption (TURP syndrome). Inform your consultant and surgeon immediately.',
+            '**If you suspect TURP syndrome**, ask the surgeon to stop irrigation, secure haemostasis and finish promptly. Give O2 and check Na and Hb on a blood gas immediately.',
+            'Restrict IV fluids if overloaded while replacing blood loss. For severe hyponatraemia with seizures or coma, support the airway and give `3%` saline only as directed by your consultant.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Side-wall bladder tumour resection (TURBT)',
+          title: 'TURBT for a lateral wall tumour',
           items: [
-            'Diathermy can trigger forceful thigh adduction (obturator jerk) despite a spinal and perforate the bladder. Discuss an obturator block or general anaesthesia with full relaxation before resection.',
-            'If the leg jerks, alert the surgeon to stop and check for perforation. Call your consultant.',
+            'Despite a spinal, diathermy can cause forceful thigh adduction (obturator jerk) and bladder perforation. Discuss an obturator block or GA with full muscle relaxation before resection.',
+            'If the leg jerks, ask the surgeon to stop and check for perforation. Call your consultant.',
           ],
         },
         {
           t: 'table',
-          head: ['Low blood pressure', 'Do'],
+          head: ['Hypotension after a spinal', 'What to do'],
           rows: [
-            ['Normal or fast pulse', 'Phenylephrine `50–100 mcg` IV'],
-            ['Slow pulse', 'Ephedrine `5 mg` IV, then atropine `0.3–0.6 mg` IV if still slow'],
-            ['Always', 'Run fluid, elevate legs, tell consultant'],
-            ['Two failed doses or unwell', 'Call consultant to attend immediately'],
+            ['Normal or high HR', 'Give phenylephrine `50–100 mcg` IV.'],
+            ['Bradycardia', 'Give ephedrine `5 mg` IV, then atropine `0.3–0.6 mg` IV if still bradycardic.'],
+            ['In all cases', 'Run in IV fluids, elevate the legs and inform your consultant.'],
+            ['No response after `2` doses or patient unwell', 'Ask your consultant to attend immediately.'],
           ],
-          caption: 'Only give agreed drugs.',
+          caption: 'Give only the drugs agreed with your consultant.',
           rowHead: true,
         },
         {
@@ -168,12 +168,12 @@ export default {
         {
           t: 'callout',
           kind: 'stop',
-          title: 'High spinal: call for help now',
-          text: 'Declare high spinal, give `100%` oxygen and fetch crisis card.',
+          title: 'Suspected high spinal',
+          text: 'Call for help immediately, announce “High spinal”, give `100%` O2 and get the crisis card.',
           items: [
-            'Tingling, numb or weak hands/arms',
+            'Tingling, numbness or weakness in the hands or arms',
             'Breathlessness, weak voice, whisper or weak cough',
-            'Rapidly falling pulse, severe hypotension',
+            'Rapidly falling HR and severe hypotension',
             'Nausea and anxiety, then drowsiness',
           ],
         },
@@ -185,17 +185,17 @@ export default {
           t: 'callout',
           kind: 'warn',
           title: 'Spinal morphine',
-          items: ['Warn ward of respiratory depression up to `24 h` later.'],
+          items: ['Alert the ward to the risk of respiratory depression up to `24 h` after spinal morphine.'],
         },
         {
           t: 'callout',
           kind: 'local',
           title: 'After any block',
           items: [
-            '**Epic procedure note** — time, block, side, drug, strength, volume, additives, ultrasound or stimulator, needle and attempts.',
-            'Record pain, tingling or blood on aspiration.',
-            '**Instructions** — `POSTPNBINSTR1` for nerve block, `POSTSPINAL` for spinal.',
-            'Refer every single-shot block and spinal to the acute pain service for [ward review](#/learn/pacu/regional-pain).',
+            '**In the Epic procedure note**, record time, block, side, drug, strength, volume, additives, ultrasound or nerve stimulator use, needle and attempts.',
+            'Record any pain, paraesthesia or blood on aspiration.',
+            '**Give post-block instructions** using `POSTPNBINSTR1` for a PNB or `POSTSPINAL` for a spinal.',
+            'Refer all single-shot blocks and spinals to APS for [ward review](#/learn/pacu/regional-pain).',
           ],
         },
         {
@@ -207,16 +207,16 @@ export default {
           id: 'regional-spinal-q',
           items: [
             {
-              q: 'The patient turned after time out. What comes next?',
+              q: 'You’ve repositioned the patient after time out. What should you do next?',
               options: ['Proceed', 'Recheck mark and side together', 'Rely on ultrasound'],
               answer: 1,
-              explain: 'Position changes increase wrong-side risk.',
+              explain: 'Repositioning increases the risk of a wrong-sided block.',
             },
             {
-              q: 'After a spinal the patient whispers and reports tingling fingers. What first?',
+              q: 'After a spinal, the patient can only whisper and complains of tingling fingers. What do you do first?',
               options: ['Sedate', 'Tilt head down', 'Call for help and give oxygen'],
               answer: 2,
-              explain: 'Hand symptoms and voice change suggest a high spinal.',
+              explain: 'Paraesthesia in the hands with a change in voice suggests a high spinal.',
             },
           ],
         },
@@ -224,41 +224,41 @@ export default {
     },
     {
       id: 'la-safety',
-      title: 'Local anaesthetic safety and contraindications',
+      title: 'LA safety and contraindications to RA',
       level: 'core',
-      summary: 'Decide when to stop, calculate the combined dose and recognise toxicity.',
+      summary: 'Check for contraindications, work out how much LA you can give and recognise LAST.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Ask your consultant** to assess contraindications before preparing a block.',
-            'Use the minimum effective dose. Reduce for frailty, age or cardiac, liver or kidney disease.',
-            '**Local anaesthetic systemic toxicity (LAST)** can present as abrupt collapse, especially under sedation.',
+            '**Check with your consultant** for contraindications before preparing for a block.',
+            'Use the lowest effective dose. Reduce it in elderly or frail patients and in those with cardiac, liver or renal disease.',
+            '**LAST** may present with sudden collapse, especially if the patient is sedated.',
           ],
         },
         {
           t: 'compare',
           cols: [
             {
-              title: 'No block',
+              title: 'Do not proceed',
               items: [
                 'The patient refuses',
                 'Infection at the injection site',
-                'True allergy to the local anaesthetic (very rare)',
-                'Spinal or epidural: raised pressure inside the head',
-                'Spinal or epidural: severe bleeding or dehydration not yet corrected',
+                'True LA allergy (very rare)',
+                'Raised ICP if planning a spinal or epidural',
+                'Uncorrected severe bleeding or dehydration if planning a spinal or epidural',
               ],
             },
             {
-              title: 'Think carefully: consultant decides',
+              title: 'Discuss with your consultant before proceeding',
               items: [
-                'Blood thinners, a bleeding disorder or low platelets',
-                'Sepsis or fever (spinal or epidural: risk of an abscess or meningitis)',
+                'Antiplatelets, anticoagulants, coagulopathy or thrombocytopenia',
+                'Sepsis or fever (risk of abscess or meningitis with a spinal or epidural)',
                 'Existing nerve damage or neurological disease',
-                'Severe aortic stenosis (spinal: the pressure can fall suddenly)',
-                'A patient who cannot keep still or understand',
-                'Some limb fractures: a dense block could hide compartment syndrome',
-                'Previous back surgery or a very curved spine (spinal)',
+                'Severe AS (BP may fall abruptly with a spinal)',
+                'Inability to keep still or understand instructions',
+                'Limb fractures where a dense block may mask compartment syndrome',
+                'Previous back surgery or marked spinal curvature if planning a spinal',
               ],
             },
           ],
@@ -268,48 +268,48 @@ export default {
           kind: 'warn',
           title: 'Shoulder surgery',
           items: [
-            'Interscalene block almost always weakens the same-side diaphragm. Flag severe lung disease when choosing technique.',
+            'An interscalene block almost always weakens the ipsilateral diaphragm. Highlight severe lung disease when planning the block.',
           ],
         },
         {
           t: 'h',
-          text: 'Bleeding near the cord or deep tissues',
+          text: 'Neuraxial and deep bleeding',
         },
         {
           t: 'p',
-          text: 'A spinal haematoma can cause paralysis within hours. Deep bleeding may be impossible to compress. Check [blood thinners](#/learn/preop/medicines) and report indication, dose, last date and time, creatinine clearance and restart plan. Never interrupt recent stent treatment without cardiology.',
+          text: 'A spinal haematoma can cause paralysis within hours. Deep bleeding may be impossible to compress. Check [antiplatelets and anticoagulants](#/learn/preop/medicines). Report indication, dose, last dose date and time, CrCl and restart plan. Never interrupt recent stent treatment without cardiology input.',
         },
         {
           t: 'callout',
           kind: 'warn',
           title: '[Check anticoagulant intervals](../../spinal/#tq-anticoag) every time',
           items: [
-            'Handbook surgery intervals may be too short for spinals or epidurals, especially direct oral anticoagulants (DOACs).',
-            'Check insertion, catheter removal and next dose. Ultrasound never shortens intervals.',
+            'The handbook intervals for surgery may be too short for a spinal or epidural, particularly for DOACs.',
+            'Check the timing of needle insertion, catheter removal and the next dose. Ultrasound guidance does not shorten these intervals.',
           ],
         },
         {
           t: 'details',
-          title: 'Clotting results',
+          title: 'Coagulation and platelet count',
           blocks: [
             {
               t: 'list',
               items: [
-                '**Recent tests** — platelets, international normalised ratio (INR) for warfarin, liver disease or easy bleeding.',
-                '**Heparin infusion** — activated partial thromboplastin time (APTT).',
-                '**Platelets** — no universal cut-off. Stable above about `75 × 10⁹/L` usually acceptable for spinal without additional bleeding risk. Below, consultant decides.',
-                '**Normal counts** can mask dysfunction from antiplatelets, kidney or liver failure.',
+                '**Check recent results**, including platelets and INR if the patient is on warfarin, has liver disease or bleeds easily.',
+                '**If the patient is on a heparin infusion**, check the APTT.',
+                '**There’s no universal platelet cut-off.** A stable count above about `75 × 10⁹/L` usually suffices for a spinal without other bleeding risks. Below this, your consultant decides.',
+                '**A normal platelet count** may mask platelet dysfunction due to antiplatelets, renal or liver failure.',
               ],
             },
           ],
         },
         {
           t: 'h',
-          text: 'Adult systemic limits for blocks and infiltration',
+          text: 'Maximum systemic LA doses for adult blocks and infiltration',
         },
         {
           t: 'p',
-          text: 'These ceilings are not spinal doses. Use **lean body weight in obesity** and respect absolute caps at every weight. Calculator applies both. Levobupivacaine follows bupivacaine limits.',
+          text: 'These limits don’t apply to spinal doses. Use **LBW in obesity** and observe absolute caps at any weight. The calculator does both. Levobupivacaine follows bupivacaine limits.',
         },
         {
           t: 'table',
@@ -328,11 +328,11 @@ export default {
         },
         {
           t: 'p',
-          text: 'Add fractions of each maximum across all injections. Check chart and block note. With consultant, tell surgeon remaining allowance before infiltration. Half the bupivacaine maximum leaves half the lignocaine maximum.',
+          text: 'Check the chart and block note. Add the fractions of each LA maximum used across all sites. Half the bupivacaine maximum leaves at most half the lignocaine maximum. Confirm with your consultant and tell the surgeon how much is left before infiltration.',
         },
         {
           t: 'details',
-          title: 'Drug cards: lignocaine, bupivacaine, ropivacaine, levobupivacaine',
+          title: 'Lignocaine, bupivacaine, ropivacaine and levobupivacaine',
           blocks: [
             {
               t: 'drugs',
@@ -344,10 +344,10 @@ export default {
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Higher risk',
+          title: 'Who is at higher risk of LAST?',
           items: [
-            'Older, frail, small, thin or pregnant patients. Poor cardiac function, heart block or liver disease.',
-            'Vascular sites (intercostal) or large-volume fascial plane blocks.',
+            'Take care in elderly, frail, small, thin or pregnant patients and those with poor cardiac function, heart block or liver disease.',
+            'The risk is also higher with vascular sites, e.g. intercostal blocks, and large-volume fascial plane blocks.',
           ],
         },
         {
@@ -357,13 +357,13 @@ export default {
         {
           t: 'list',
           items: [
-            'Label drug and strength in grey. Separate block and intravenous syringes.',
-            '[Stop before you block](#/learn/regional/spinal-regional) — recheck mark and side immediately before needle.',
-            '**Ultrasound** shows needle and spread, reducing vascular injection risk.',
-            '**Aspirate** before each slow `3–5 mL` increment. Pause between injections. Blood? Stop and tell consultant. A clear aspirate cannot exclude intravascular placement.',
-            '**Watch** patient, electrocardiogram (ECG) and spread. Keep talking.',
-            '**Stop** for pain or marked resistance (possible intraneural injection).',
-            'Monitor at least `30 min` after large doses. Peak levels may be delayed after fascial plane blocks.',
+            'Use grey labels for the LA drug and concentration. Keep block syringes separate from IV syringes.',
+            '[Stop before you block](#/learn/regional/spinal-regional). Recheck the site marking and side immediately before needle insertion.',
+            '**Use ultrasound** to visualise the needle and LA spread and reduce the risk of intravascular injection.',
+            '**Aspirate** before each slow `3–5 mL` increment and pause between injections. If you get blood, stop and tell your consultant. Negative aspiration doesn’t exclude intravascular placement.',
+            '**Keep talking to the patient** as you observe their response, ECG and LA spread.',
+            '**Stop if there’s pain or marked resistance** as the needle may be intraneural.',
+            'Monitor for at least `30 min` after large doses. Peak levels may be delayed after fascial plane blocks.',
           ],
         },
         {
@@ -377,9 +377,9 @@ export default {
           kind: 'stop',
           title: 'Suspected LAST',
           items: [
-            'Numb lips, metallic taste, ringing ears, confusion, seizure or cardiovascular change? Stop injecting, call for help and use the [LAST crisis card](#/crisis/last).',
-            'Give `100%` oxygen and support ventilation. Start lipid promptly for arrhythmia, persistent seizures or falling pressure. Never use lignocaine for these arrhythmias. Avoid vasopressin, calcium channel blockers and beta-blockers.',
-            'In arrest, start cardiopulmonary resuscitation and limit intravenous adrenaline to `1 mcg/kg` per dose. Recovery can take over an hour.',
+            'For perioral numbness, metallic taste, tinnitus, confusion, seizures or cardiovascular changes, stop injecting, call for help and use the [LAST crisis card](#/crisis/last).',
+            'Give `100%` O2 and support ventilation. Start lipid emulsion promptly for arrhythmias, persistent seizures or falling BP. Never give lignocaine for these arrhythmias. Avoid vasopressin, calcium channel blockers and beta-blockers.',
+            'In cardiac arrest, start CPR and limit IV adrenaline to `1 mcg/kg` per dose. Recovery can take over `1 h`.',
           ],
         },
         {
@@ -388,7 +388,7 @@ export default {
         },
         {
           t: 'details',
-          title: "Intralipid drug card: the regimen for your patient's weight",
+          title: 'Intralipid dosing by patient weight',
           blocks: [
             {
               t: 'drug',
@@ -403,9 +403,9 @@ export default {
         {
           t: 'list',
           items: [
-            '**Monitor** ≥ `2 h` after isolated neurological signs, `4–6 h` after cardiac signs. Consultant selects location. Intensive care after arrest.',
-            '**After lipid** check amylase or lipase daily for two days (pancreatitis risk).',
-            'Report incident and debrief with consultant.',
+            '**Monitor for at least `2 h`** after isolated neurological signs and `4–6 h` after cardiac signs. Your consultant decides where. Arrange ICU care after arrest.',
+            '**After lipid emulsion**, check amylase or lipase daily for `2 days` as there’s a risk of pancreatitis.',
+            'Report the incident and debrief with your consultant.',
           ],
         },
         {
@@ -417,16 +417,16 @@ export default {
           id: 'regional-la-q',
           items: [
             {
-              q: 'Half the bupivacaine maximum was used. How much of the lignocaine maximum remains at most?',
+              q: 'You’ve used half the maximum dose of bupivacaine. What fraction of the maximum lignocaine dose can you still give?',
               options: ['All', 'Half', 'Three quarters'],
               answer: 1,
-              explain: 'Toxic effects add across drugs and sites.',
+              explain: 'LA toxicity is additive across drugs and injection sites.',
             },
             {
-              q: 'The surgical withholding interval has elapsed. Can a spinal proceed?',
+              q: 'The anticoagulant has been withheld long enough for surgery. Can you proceed with a spinal?',
               options: ['Yes', 'Only after ultrasound', 'Check neuraxial timing with your consultant'],
               answer: 2,
-              explain: 'Insertion, catheter removal and restarting treatment each need a plan.',
+              explain: 'Check the timing of needle insertion, catheter removal and restarting anticoagulation separately.',
             },
           ],
         },
@@ -434,16 +434,16 @@ export default {
     },
     {
       id: 'mac-sedation',
-      title: 'Monitored anaesthesia care (MAC) and sedation',
+      title: 'MAC and sedation',
       level: 'core',
-      summary: 'Judge depth, titrate cautiously and rescue breathing before reversal.',
+      summary: 'Assess the depth of sedation, titrate slowly and support ventilation before giving reversal.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Monitored anaesthesia care (MAC)** — anaesthetist supervises local or regional anaesthesia with or without sedation.',
-            '**Ask your senior** for the plan before drawing up. Usually aim for minimal or moderate sedation with verbal response.',
-            '**Monitor** as for general anaesthesia (GA), adding capnography. Prepare to rescue one level deeper.',
+            '**During MAC**, the anaesthetist supervises LA or RA with or without sedation.',
+            '**Ask your senior** about sedation before drawing up drugs. Usually aim for minimal or moderate sedation with a response to voice.',
+            '**Monitor as for GA** with capnography. Be prepared to rescue a patient one level deeper than intended.',
             'Never leave a sedated patient alone.',
           ],
         },
@@ -452,14 +452,14 @@ export default {
           id: 'sedation-mac-check',
           title: 'Before sedation starts',
           items: [
-            'Plan agreed with your consultant: which drugs, how much, how deep.',
-            'The patient knows what to expect, and is fasted as for a GA unless your consultant decides otherwise.',
-            'Intravenous (IV) cannula running freely, where you can see it.',
-            'Pulse oximeter, electrocardiogram (ECG), blood pressure every `3–5 min`, and capnography through nasal prongs or a face mask.',
-            'Oxygen and suction on; machine checked; bag and mask, oral and nasal airways and a supraglottic airway at hand.',
-            'Naloxone and flumazenil in the theatre.',
-            'You can see and reach the face under the drapes.',
-            'Pressure points padded, patient warm, bladder emptied.',
+            'Agree on drugs, doses and depth of sedation with your consultant.',
+            'Explain what to expect and check fasting as for GA unless your consultant advises otherwise.',
+            'Keep the IV cannula in view and check that the line runs well.',
+            'Monitor SpO2 and ECG, cycle BP every `3–5 min` and sample EtCO2 via nasal prongs or a face mask.',
+            'Check the machine and turn on O2 and suction. Have a bag and mask, oral and nasal airways and an SGA ready.',
+            'Have naloxone and flumazenil in OT.',
+            'Make sure you can see and reach the patient’s face under the drapes.',
+            'Pad pressure points, keep the patient warm and check that they’ve emptied their bladder.',
           ],
         },
         {
@@ -484,10 +484,10 @@ export default {
                   'May need help',
                   'May be inadequate',
                 ],
-                ['General anaesthesia', 'Not rousable, even by pain', 'Often needs help', 'Often inadequate'],
+                ['GA', 'Unrousable even to pain', 'Often needs support', 'Often inadequate'],
               ],
               caption:
-                'Withdrawal from pain is reflex. Blood pressure usually holds during lighter sedation but may fall with depth, especially in older patients.',
+                'Withdrawal from pain is a reflex. BP is usually maintained with light sedation but may fall with deeper sedation, particularly in the elderly.',
             },
           ],
         },
@@ -496,8 +496,8 @@ export default {
           kind: 'warn',
           title: 'Depth can change quickly',
           items: [
-            'Identical doses may leave one patient talking and another apnoeic. Older, frail and obstructive sleep apnoea (OSA) patients drift deeper faster.',
-            'Expect deeper sedation during pauses and restlessness when surgery resumes.',
+            'The same dose may leave one patient talking and another apnoeic. Sedation deepens faster in elderly or frail patients and those with OSA.',
+            'Watch for deeper sedation during pauses in surgery and restlessness when the surgeon resumes.',
           ],
         },
         {
@@ -505,16 +505,16 @@ export default {
           kind: 'local',
           title: 'At NTFGH',
           items: [
-            'Consultants may combine propofol target-controlled infusion (TCI), dexmedetomidine, ketamine, midazolam, fentanyl or alfentanil. Many cataracts need no sedation.',
+            'Your consultant may use a combination of TCI propofol, dexmedetomidine, ketamine, midazolam, fentanyl or alfentanil. Many patients having cataract surgery need no sedation.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Read the indication',
+          title: 'Check the indication before using a dose range',
           items: [
-            'Induction and infusion ranges may greatly exceed sedation needs. Reduce each dose when combining agents. Opioids amplify respiratory depression. Older, frail or sick patients may need half or less, given slowly.',
-            'Obstructive sleep apnoea, obesity, lung disease and liver or kidney failure.',
+            'Induction and infusion doses may far exceed sedation requirements. Reduce doses when combining drugs. Opioids potentiate respiratory depression. Elderly, frail or sick patients may need half or less, given slowly.',
+            'Take particular care in patients with OSA, obesity, lung disease or liver or renal failure.',
           ],
         },
         {
@@ -522,7 +522,7 @@ export default {
           kind: 'stop',
           title: 'Remifentanil',
           items: [
-            'Use target-controlled infusion only. Never bolus. Ask your consultant to clear residual drug safely when stopping. Flushing it into the patient can cause apnoea.',
+            'Use TCI only. Never give a bolus. When stopping the infusion, ask your consultant to clear the residual drug safely. Flushing it into the patient can cause apnoea.',
           ],
         },
         {
@@ -541,42 +541,42 @@ export default {
         },
         {
           t: 'p',
-          text: '**Start small**. Wait for peak — ketamine `1 min`, alfentanil `90 s`, propofol `1–2 min`, midazolam/fentanyl `3–5 min`, dexmedetomidine `10–20 min`.',
+          text: '**Start small and wait for peak effect.** Allow `1 min` for ketamine, `90 s` for alfentanil, `1–2 min` for propofol, `3–5 min` for midazolam or fentanyl and `10–20 min` for dexmedetomidine.',
         },
         {
           t: 'list',
           items: [
-            '**Talk** every few minutes. Responses best indicate depth.',
-            '**Capnography** — nasal prongs underestimate values. Follow waveform and rate. Oxygen may preserve saturation for minutes after apnoea.',
-            'Chart observations, doses and times. Reassess before repeating.',
-            '**Restless** — check saturation and capnography first for hypoxia or high carbon dioxide. Consider full bladder or drug disinhibition.',
-            '**Pain or movement** — request more local anaesthetic within [maximum](#/tools/la-max). Avoid deeper sedation. Tell consultant if persistent.',
+            '**Talk to the patient** every few minutes. The response is your best guide to depth of sedation.',
+            '**Follow the waveform and RR.** Nasal prongs can underestimate EtCO2. Supplemental O2 may maintain SpO2 for minutes after apnoea.',
+            'Chart the observations, doses and times. Reassess before giving more.',
+            '**If the patient is restless**, check SpO2 and capnography first for hypoxia or hypercapnia. Consider a full bladder or drug-induced disinhibition.',
+            '**For pain or movement**, ask for more LA within the [maximum dose](#/tools/la-max). Avoid deeper sedation. If symptoms persist, tell your consultant.',
           ],
         },
         {
           t: 'figure',
           id: 'capnography',
           caption:
-            'Regular trace means airflow. Flat trace? Examine for apnoea, obstruction or displaced sampling line.',
+            'A regular waveform indicates airflow. If the trace goes flat, check for apnoea, airway obstruction or a displaced sampling line.',
         },
         {
           t: 'callout',
           kind: 'warn',
           title: 'Fire risk',
           items: [
-            'Diathermy can ignite pooled oxygen under facial drapes. Use lowest adequate flow and notify surgeon.',
+            'O2 trapped under facial drapes increases fire risk with diathermy. Use the lowest adequate flow and alert the surgeon.',
           ],
         },
         {
           t: 'callout',
           kind: 'stop',
-          title: 'No response to voice and touch, flat trace, fewer than `8 breaths/min` or falling saturation',
+          title: 'No response to voice and touch, flat capnogram, RR below `8 breaths/min` or falling SpO2',
           items: [
-            'Stop sedation. Call consultant immediately.',
-            'Chin lift or jaw thrust, high-flow oxygen and bag-mask ventilation if apnoeic.',
-            '**Theatre** — consultant decides reversal. Continue support while waiting.',
-            '**Post-anaesthesia care unit (PACU)** — call for help and titrate naloxone yourself for [opioid overdose](#/crisis/opioid-overdose).',
-            'Propofol, dexmedetomidine and ketamine have no antidote. Continue support.',
+            'Stop sedation and call your consultant immediately.',
+            'Open the airway with a chin lift or jaw thrust and give high-flow O2. If apnoeic, start bag-mask ventilation.',
+            '**In OT**, your consultant decides on reversal. Continue to support ventilation while waiting.',
+            '**In PACU**, call for help and titrate naloxone yourself for [opioid overdose](#/crisis/opioid-overdose).',
+            'Continue supportive care for propofol, dexmedetomidine or ketamine as there’s no antidote.',
           ],
         },
         {
@@ -596,7 +596,7 @@ export default {
               t: 'list',
               items: [
                 'Large naloxone doses can cause severe pain, agitation, hypertension and rarely pulmonary oedema.',
-                'Flumazenil needs consultant approval. Regular benzodiazepines, epilepsy and tricyclic overdose increase seizure risk.',
+                'Check with your consultant before giving flumazenil. Seizure risk is higher with regular benzodiazepine use, epilepsy or tricyclic overdose.',
               ],
             },
           ],
@@ -604,10 +604,10 @@ export default {
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Sedation may return',
+          title: 'Watch for recurrent sedation',
           items: [
             'Naloxone (`30–60 min`) and flumazenil (`45–90 min`) wear off before many opioids and sedatives.',
-            'Monitor usually ≥ `2 h` after last dose. Consultant decides PACU discharge.',
+            'Usually monitor for at least `2 h` after the last dose. Your consultant decides when the patient can leave PACU.',
           ],
         },
         {
@@ -616,7 +616,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Hand over for [recovery and day surgery discharge](#/learn/pacu/pacu-job). Allow at least `30 min` unless eligible for [eye fast track](#/learn/regional/eye-cases). A responsible adult must escort day patients. No driving, alcohol or legal signatures for `24 h`.',
+          text: 'Hand over for [recovery and day surgery discharge](#/learn/pacu/pacu-job). Allow at least `30 min` unless eligible for [eye fast track](#/learn/regional/eye-cases). Day patients need a responsible adult escort. Advise against driving, alcohol and signing legal documents for `24 h`.',
         },
         {
           t: 'scenario',
@@ -627,7 +627,7 @@ export default {
           id: 'regional-mac-q',
           items: [
             {
-              q: 'A patient snores and the trace disappears. Saturation is normal. What first?',
+              q: 'Your patient is snoring and the capnogram goes flat. SpO2 is still normal. What do you do first?',
               options: ['Wait', 'Stop sedation, call and open the airway', 'Give fentanyl'],
               answer: 1,
               explain: 'Supplemental oxygen can delay desaturation.',
@@ -646,15 +646,15 @@ export default {
       id: 'eye-cases',
       title: 'Eye cases',
       level: 'core',
-      summary: 'Check cooperation, watch the patient under drapes and respond to sudden slowing of the pulse.',
+      summary: 'Assess cooperation before surgery, monitor under the drapes and recognise the oculocardiac reflex.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Most cataracts** use topical drops or sub-Tenon’s block with little or no sedation.',
-            '**Before arrival** confirm cooperation and ability to lie flat and still throughout.',
-            '**Keep patients awake** during surgery. Sudden movement risks eye injury.',
-            '**Sudden bradycardia** — ask surgeon to release eye pressure or muscle traction immediately.',
+            '**Most cataract cases** are done under topical LA or a sub-Tenon’s block with little or no sedation.',
+            '**Before sending for the patient**, check that they can cooperate and lie flat and still throughout.',
+            '**Keep the patient awake** during surgery as sudden movement can injure the eye.',
+            '**If the patient becomes bradycardic suddenly**, ask the surgeon to release pressure on the eye or traction on the muscle immediately.',
           ],
         },
         {
@@ -663,7 +663,7 @@ export default {
           blocks: [
             {
               t: 'p',
-              text: 'Cataract phacoemulsification usually takes `15–30 min`. Risk mainly reflects older patients’ hypertension, diabetes, cardiac or lung disease, dementia, deafness and ability to cooperate.',
+              text: 'Phacoemulsification usually takes `15–30 min`. Risk depends largely on cooperation and comorbidities in elderly patients, e.g. hypertension, DM, cardiac or lung disease, dementia and deafness.',
             },
             {
               t: 'table',
@@ -672,23 +672,23 @@ export default {
               rows: [
                 [
                   'Topical',
-                  'Drops or gel ± intraocular local anaesthetic',
-                  'Needle-free. Eye mobile, cooperation essential.',
+                  'Drops or gel ± intraocular LA',
+                  'No needle is needed, but the eye can move. The patient must cooperate.',
                 ],
                 [
                   'Sub-Tenon’s',
-                  'Blunt cannula through conjunctival incision, `3–5 mL` local anaesthetic behind eye',
-                  'Good analgesia, partial stillness. Harmless conjunctival bruising and swelling common.',
+                  'A blunt cannula delivers `3–5 mL` LA behind the eye via a conjunctival incision.',
+                  'Expect good analgesia and partial akinesia. Conjunctival bruising and oedema are common and usually harmless.',
                 ],
                 [
                   'Peribulbar or retrobulbar',
-                  'Sharp needle beside or behind eye',
-                  'Still eye. Rare perforation, retrobulbar bleeding or brainstem spread.',
+                  'A sharp needle passes beside or behind the eye.',
+                  'This gives akinesia. Rare risks include globe perforation, retrobulbar haemorrhage and brainstem spread.',
                 ],
                 [
-                  'General anaesthesia (GA)',
-                  'Children, poor cooperation/stillness, prolonged or complex surgery',
-                  'Consultant decides',
+                  'GA',
+                  'Children, patients unable to cooperate or keep still, prolonged or complex surgery',
+                  'Discuss with your consultant, who decides on GA.',
                 ],
               ],
             },
@@ -697,28 +697,28 @@ export default {
         {
           t: 'check',
           id: 'sedation-eye-check',
-          title: 'Before an eye case under local',
+          title: 'Before eye surgery under LA',
           items: [
-            'Flat `30–45 min` without breathlessness or severe back pain. If uncertain trial briefly on trolley.',
-            'No cough or tremor they cannot control.',
-            'Can hear and follow instructions: hearing aid in the ear away from the surgery, an interpreter if needed.',
-            'A signal agreed: "Raise your hand if you need to cough or move, and we\'ll tell the surgeon."',
-            'Not too claustrophobic for the drapes.',
-            'Check glucose, blood pressure and [usual medicines](#/learn/preop/medicines), including diabetes treatment.',
-            'Anticoagulation per surgeon, usually continued for topical/sub-Tenon’s. Warfarin requires therapeutic international normalised ratio (INR).',
+            'Can the patient lie flat for `30–45 min` without dyspnoea or severe back pain? If unsure, try this briefly on the trolley.',
+            'Check for an uncontrollable cough or tremor.',
+            'Make sure the patient can hear and follow instructions. Leave the hearing aid in the contralateral ear and arrange an interpreter if needed.',
+            'Agree on a signal. “Raise your hand if you need to cough or move, and we’ll let the surgeon know.”',
+            'Check that the patient can tolerate the drapes without undue claustrophobia.',
+            'Check glucose, BP and [usual medications](#/learn/preop/medicines), including DM medications.',
+            'Check with the surgeon. We usually continue anticoagulants for topical LA or a sub-Tenon’s block. Ensure INR is therapeutic if on warfarin.',
           ],
         },
         {
           t: 'p',
-          text: 'Alert your consultant before arrival if any check fails. Discuss treating the cough, changing technique or postponing.',
+          text: 'Highlight problems to your consultant before the patient arrives. Discuss treating the cough, changing technique or postponing surgery.',
         },
         {
           t: 'callout',
           kind: 'stop',
-          title: 'Call immediately after eye block for these signs',
+          title: 'When to call immediately after an eye block',
           items: [
-            'Within minutes, especially after needle blocks — drowsiness, confusion, apnoea or abrupt pulse or blood pressure change.',
-            'Suspect brainstem spread or [local anaesthetic toxicity](#/crisis/last). Support airway and breathing. Bag-mask ventilate if apnoeic.',
+            'Watch for drowsiness, confusion, apnoea or a sudden change in HR or BP within minutes of the block, especially after a needle block.',
+            'Suspect brainstem spread or [LAST](#/crisis/last). Support the airway and ventilation. If apnoeic, start bag-mask ventilation.',
           ],
         },
         {
@@ -728,9 +728,9 @@ export default {
         {
           t: 'list',
           items: [
-            '**Monitor** electrocardiogram (ECG), saturation and blood pressure. Add under-drape capnography if sedated.',
-            '**Flow air** under drapes for comfort and carbon dioxide clearance. Use oxygen if saturation requires.',
-            '**Stay alongside** while surgeon sits at head. Hold hand to sense tension before movement.',
+            '**Monitor ECG, SpO2 and BP.** Add capnography under the drapes if the patient is sedated.',
+            '**Run air under the drapes** for comfort and to clear CO2. Add O2 if required for SpO2.',
+            '**Stay beside the patient** as the surgeon is at the head end. Hold the patient’s hand so you can feel them tense up before they move.',
             'Explain what’s coming. “You’ll see bright lights and feel water on your face.”',
           ],
         },
@@ -739,7 +739,7 @@ export default {
           kind: 'tip',
           title: 'Claustrophobia',
           items: [
-            'Reassure throughout, hold hand, lift drape clear of nose and mouth, maintain airflow and give time remaining.',
+            'Reassure the patient throughout and hold their hand. Lift the drape off the nose and mouth, maintain airflow and let them know how much longer the case will take.',
             'If needed, the consultant may choose light [sedation](#/learn/regional/mac-sedation) for the block only.',
           ],
         },
@@ -749,21 +749,21 @@ export default {
         },
         {
           t: 'p',
-          text: 'Eye pressure or muscle traction triggers vagal slowing, sometimes heart block or asystole. Commonest during squint surgery, also during blocks or retinal surgery.',
+          text: 'Ocular pressure or muscle traction can cause vagal bradycardia, heart block or asystole. This is commonest in squint surgery but also occurs during blocks or retinal surgery.',
         },
         {
           t: 'steps',
           items: [
-            '“Heart rate `38 beats/min`, please release traction now.”',
-            'Check pulse, pressure and saturation. Tell consultant. Rate usually recovers within seconds. **Pulseless** — [cardiac arrest](#/crisis/cardiac-arrest).',
-            '**Persistent or recurrent [bradycardia](#/crisis/bradycardia)** — call consultant. Fetch atropine from emergency drug tray.',
-            'As directed, give intravenous (IV) atropine `0.6 mg` (`0.3 mg` for mild slowing). IV glycopyrrolate `0.2–0.4 mg` acts more slowly.',
-            '**Persistent severe slowing with hypotension** before consultant arrives — give the full IV atropine dose yourself.',
+            '“HR is `38 beats/min`. Please release traction now.”',
+            'Check the pulse, BP and SpO2 and inform your consultant. HR usually recovers within seconds. **If there’s no pulse**, follow the [cardiac arrest card](#/crisis/cardiac-arrest).',
+            '**If [bradycardia](#/crisis/bradycardia) persists or recurs**, call your consultant and get atropine from the emergency drug tray.',
+            'As directed, give atropine `0.6 mg` IV (`0.3 mg` for mild bradycardia). Glycopyrrolate `0.2–0.4 mg` IV has a slower onset.',
+            '**If severe bradycardia with hypotension persists** before your consultant arrives, give the full IV atropine dose yourself.',
           ],
         },
         {
           t: 'drugs',
-          title: 'For the slow heart',
+          title: 'Drugs for bradycardia',
           ids: ['atropine', 'glycopyrrolate'],
         },
         {
@@ -771,9 +771,9 @@ export default {
           kind: 'local',
           title: 'At NTFGH',
           items: [
-            '**Fast track** — primary anaesthetist may approve leaving post-anaesthesia care unit (PACU) before `30 min` after monitored anaesthesia care (MAC).',
-            'Only stable eye cases without medication during procedure.',
-            '**Nurse-led discharge** excludes [ASA](#/learn/preop/investigations-asa) III except cataract surgery under MAC.',
+            '**Fast track** allows discharge from PACU before `30 min` after MAC if the primary anaesthetist agrees.',
+            'This applies only to stable eye patients who received no medications during the procedure.',
+            '**Nurse-led discharge** excludes [ASA](#/learn/preop/investigations-asa) III patients except those having cataract surgery under MAC.',
           ],
         },
         {
@@ -781,10 +781,10 @@ export default {
           id: 'sedation-eye-q',
           items: [
             {
-              q: "During a sub-Tenon's block the heart rate falls suddenly from `72 beats/min` to `38 beats/min`. The pulse oximeter still shows a good trace. What do you do first?",
+              q: 'During a sub-Tenon’s block, HR drops from `72 beats/min` to `38 beats/min`. The SpO2 trace is still good. What do you do first?',
               options: [
                 'Give adrenaline',
-                'Say it out loud and ask the surgeon to stop pressing on the eye',
+                'Announce the bradycardia and ask the surgeon to release pressure on the eye',
                 'Start chest compressions',
                 'Give naloxone',
               ],
@@ -798,11 +798,11 @@ export default {
                 'Any patient after cataract surgery',
                 'A stable patient after MAC who received no medication during the procedure, when the primary anaesthetist says it applies',
                 'Any eye patient who had only midazolam',
-                'An eye patient after general anaesthesia who is fully awake',
+                'A fully awake patient after eye surgery under GA',
               ],
               answer: 1,
               explain:
-                'Only stable MAC eye patients without procedural medication qualify with primary anaesthetist approval. Otherwise stay at least `30 min`.',
+                'Fast track requires a stable MAC eye patient, no medications during the procedure and primary anaesthetist approval. Otherwise, monitor for at least `30 min`.',
             },
           ],
         },

@@ -1,48 +1,48 @@
 export default {
   id: 'patients',
   group: 'special',
-  title: 'Special patients',
-  summary: 'Adapt assessment, anaesthesia, recovery and transfers to the patient’s condition.',
+  title: 'Special patient groups',
+  summary: 'Plan the premed, anaesthetic, recovery and transfer according to the patient’s condition.',
   topics: [
     {
       id: 'sick-patient',
       title: 'The sick patient',
       level: 'core',
-      summary: 'Recognise shock on either list, prepare for induction and organise blood early.',
+      summary: 'Recognise shock in elective and EOT patients, prepare for induction and arrange blood early.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Elective or emergency list** — call immediately for deterioration. Never induce a sick, septic or bleeding patient without your consultant in the room.',
-            '**Check aspiration risk** — unwell or emergency patients often have a full stomach and may need [rapid sequence induction](#/learn/induction/rsi) (RSI).',
-            '**Resuscitate before induction** where possible. Your consultant and surgeons decide when surgery cannot wait.',
-            '**Major bleeding** — call early for help fetching and checking blood.',
+            '**Call immediately if the patient deteriorates**, whether in elective OT or EOT. Never induce a sick, septic or bleeding patient without your consultant in OT.',
+            '**Assess aspiration risk.** Sick and EOT patients often have a full stomach and may need [RSI](#/learn/induction/rsi).',
+            '**Resuscitate before induction** where possible. Your consultant and the surgeons decide how urgently surgery is needed.',
+            '**If there’s major bleeding**, call early for help to collect and check blood.',
           ],
         },
         {
           t: 'p',
-          text: 'Young patients may hide shock until collapse. Beta-blockers mask tachycardia and apparently normal blood pressure (BP) may represent shock in hypertension.',
+          text: 'Young patients can compensate until collapse. Beta-blockers may mask tachycardia. A hypertensive patient may be in shock despite an apparently normal BP.',
         },
         {
           t: 'table',
-          caption: 'Signs that a patient is sick',
-          head: ['Look at', 'Worry if'],
+          caption: 'When to suspect shock',
+          head: ['Parameter', 'Features of concern'],
           rowHead: true,
           rows: [
-            ['Heart rate', 'Above `100 beats/min` or numerically higher than systolic pressure'],
-            ['Blood pressure', 'Systolic below `90 mmHg`, mean below `65 mmHg`, or well below their usual'],
-            ['Breathing', 'Above `22 breaths/min` or falling oxygen saturation'],
-            ['Perfusion', 'Cold, mottled skin; capillary refill over `3 s`; urine below `0.5 mL/kg/h`'],
-            ['Brain', 'New confusion or drowsiness'],
+            ['HR', 'Above `100 beats/min` or numerically higher than SBP'],
+            ['BP', 'SBP below `90 mmHg`, MAP below `65 mmHg` or BP well below baseline'],
+            ['Respiration', 'RR above `22 breaths/min` or falling SpO2'],
+            ['Perfusion', 'Cold, mottled skin, capillary refill over `3 s` or urine output below `0.5 mL/kg/h`'],
+            ['Mental state', 'New confusion or drowsiness'],
             [
               'Blood gas',
-              'Lactate above `2 mmol/L` (`4 mmol/L` or more is severe), a large base deficit, high potassium',
+              'Lactate above `2 mmol/L` (severe at `4 mmol/L` or more), large base deficit or hyperkalaemia',
             ],
           ],
         },
         {
           t: 'p',
-          text: 'Flag ventilation, vasopressor or close monitoring needs at pre-clerking. Your senior decides and books high dependency (HD) or intensive care (ICU) beds early as availability takes time.',
+          text: 'At pre-clerking, highlight any need for ventilation, vasopressors or close monitoring. Your senior decides on HD or ICU and books early as beds take time to arrange.',
         },
         {
           t: 'h',
@@ -51,13 +51,13 @@ export default {
         {
           t: 'list',
           items: [
-            '**Agree RSI with your consultant.** Aspirate any nasogastric tube. In bowel obstruction ask about insertion first as stomach may hold litres.',
-            '**Access:** two large cannulas (`18 G` or larger, `14–16 G` for bleeding). Warm fluids.',
-            'Give intravenous (IV) Hartmann’s in `250–500 mL` boluses as directed. Reassess pulse, pressure and perfusion each time. Bleeding needs blood.',
-            '**Septic shock:** verify antibiotics within `1 h`. Alert surgeons and consultant if outstanding.',
-            '**Blood gas:** lactate, potassium, haemoglobin and glucose. Correct high or low potassium as directed.',
-            '**Shock:** your consultant often inserts an arterial line first for continuous BP and gases. [Set up transducer](#/learn/setup/airway-kit).',
-            '**Draw up and label** phenylephrine and ephedrine. Prepare noradrenaline infusion if consultant anticipates need.',
+            '**Discuss RSI with your consultant.** Aspirate any NGT in situ. In bowel obstruction, ask about inserting one first as the stomach may contain litres of fluid.',
+            '**Site `2` large IV cannulae** (`18 G` or larger, `14–16 G` if bleeding). Warm the fluids.',
+            'Give IV Hartmann’s in `250–500 mL` boluses as directed. Reassess HR, BP and perfusion each time. Replace blood loss with blood.',
+            '**In septic shock**, check that antibiotics have been given within `1 h`. Inform the surgeons and your consultant if outstanding.',
+            '**Check a blood gas** for lactate, K, Hb and glucose. Correct hyperkalaemia or hypokalaemia as directed.',
+            '**In shock**, your consultant often inserts an arterial line before induction for continuous BP and blood gases. [Set up the transducer](#/learn/setup/airway-kit).',
+            '**Draw up and label** phenylephrine and ephedrine. Prepare a noradrenaline infusion if your consultant anticipates needing it.',
           ],
         },
         {
@@ -67,32 +67,32 @@ export default {
         {
           t: 'steps',
           items: [
-            '**Any agent** — vasopressor in hand first. Cycle BP every `1–2 min` or use arterial line. Announce changes.',
-            '**Give smaller doses slowly** for both induction agent and opioid. Your consultant decides doses and repeats.',
-            '**Full relaxant dose:** slow circulation delays onset. Confirm sleep before paralysis or intubation.',
-            '**Once tube confirmed:** start maintenance immediately as BP permits under consultant guidance. Small doses wear off quickly, risking awareness during paralysis.',
+            '**Have a vasopressor in hand** whichever induction agent you use. Cycle BP every `1–2 min` or use an arterial line. Announce any changes.',
+            '**Give smaller doses** of the induction agent and opioid slowly. Your consultant decides how much to give and when to repeat.',
+            '**Confirm loss of consciousness before paralysis or intubation.** Give the full muscle relaxant dose as slow circulation delays onset.',
+            '**Once ETT placement is confirmed**, start maintenance immediately as BP permits, guided by your consultant. Small doses wear off quickly, risking awareness during paralysis.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          text: 'Ketamine and etomidate usually preserve BP better, but BP may still fall if the stress response is exhausted.',
+          text: 'Ketamine and etomidate usually preserve BP better, though BP may still fall if the stress response is exhausted.',
         },
         {
           t: 'details',
-          title: 'Why usual doses can mislead',
+          title: 'Why reduce the induction dose?',
           blocks: [
             {
               t: 'p',
-              text: 'Hypovolaemia triggers vasoconstriction. Sepsis dilates vessels and causes leakage, leaving BP dependent on tachycardia and stress responses.',
+              text: 'Hypovolaemia causes vasoconstriction. In sepsis, vasodilatation and capillary leak make BP dependent on tachycardia and the stress response.',
             },
             {
               t: 'p',
-              text: 'Induction suppresses compensation, dilates vessels and weakens contraction. Positive pressure ventilation compresses chest veins, reducing venous return.',
+              text: 'Induction blunts these responses, causes vasodilatation and depresses myocardial contractility. Positive pressure ventilation compresses the intrathoracic veins and reduces venous return.',
             },
             {
               t: 'p',
-              text: 'Slow circulation delays brain delivery but intensifies effect. Early repeats stack doses.',
+              text: 'Slow circulation delays drug delivery to the brain but intensifies the effect. Early repeat doses can accumulate.',
             },
           ],
         },
@@ -102,7 +102,7 @@ export default {
           blocks: [
             {
               t: 'drugs',
-              title: 'Induction drugs (usual doses: much less in shock)',
+              title: 'Usual induction doses (use much less in shock)',
               ids: ['ketamine', 'etomidate', 'propofol'],
             },
             {
@@ -114,7 +114,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Surgery itself may be essential for resuscitation, particularly with uncontrolled bleeding or ischaemic bowel.',
+          text: 'With uncontrolled haemorrhage or ischaemic bowel, surgery itself may be essential for resuscitation.',
         },
         {
           t: 'h',
@@ -123,9 +123,9 @@ export default {
         {
           t: 'list',
           items: [
-            '**Report losses:** check suction, swabs, drapes and floor. Assign someone solely to collect and check blood.',
-            '**Consultant or surgeon activates massive transfusion protocol (MTP).** Blood bank sends packs of red cells, plasma and platelets without individual orders.',
-            'Start red cells and plasma at about `1:1`, then adjust to results. For bleeding trauma give tranexamic acid (TXA) `1 g` IV as early as possible within `3 h` of injury under consultant direction.',
+            '**Report blood loss.** Check the suction canister, gauze, drapes and floor. Assign someone specifically to collect and check blood.',
+            '**Your consultant or the surgeon activates the MTP.** The blood bank sends packs of red cells, plasma and platelets without separate orders.',
+            'Start red cells and plasma at about `1:1` and adjust to results. For bleeding trauma, give TXA `1 g` IV as early as possible within `3 h` of injury under consultant direction.',
           ],
         },
         {
@@ -135,12 +135,12 @@ export default {
         {
           t: 'list',
           items: [
-            '**Blood gases** roughly every `30 min` for haemoglobin, lactate, glucose, potassium (stored blood raises it) and ionised calcium.',
-            '**Each gas:** replace calcium to normal (above about `1.1 mmol/L`). Stored blood citrate binds calcium.',
-            '**Send clotting and fibrinogen** to guide platelets and cryoprecipitate.',
-            '**Warm room, Hotline and forced-air warming:** cold, acidosis and poor clotting compound each other.',
-            '**Chart** each unit, time and cumulative blood loss.',
-            '**Bleeding trauma without head injury:** consultant may accept systolic `80–90 mmHg` until control. Raising BP with fluid worsens bleeding.',
+            '**Check a blood gas** about every `30 min` for Hb, lactate, glucose, K and ionised calcium. Stored blood can raise K.',
+            '**With each gas**, replace calcium to maintain a normal level (above about `1.1 mmol/L`). Citrate in stored blood binds calcium.',
+            '**Send a coagulation screen and fibrinogen** to guide platelet and cryoprecipitate transfusion.',
+            '**Warm the OT and use the Hotline and forced-air warming.** Hypothermia, acidosis and coagulopathy aggravate one another.',
+            '**Chart each unit**, the time given and cumulative blood loss.',
+            '**In bleeding trauma without head injury**, your consultant may accept SBP `80–90 mmHg` until haemostasis. Raising BP with fluids can worsen bleeding.',
           ],
         },
         {
@@ -157,13 +157,13 @@ export default {
           items: [
             {
               q: 'The patient is still talking after a reduced induction dose. What now?',
-              options: ['Paralyse', 'Tell the consultant and confirm sleep before paralysis', 'Repeat the full dose'],
+              options: ['Paralyse', 'Inform your consultant and confirm loss of consciousness before paralysis', 'Repeat the full dose'],
               answer: 1,
               explain: 'Slow circulation delays onset. Rapid repeats can cause collapse.',
             },
             {
-              q: 'Who initiates massive transfusion?',
-              options: ['Consultant or surgeon', 'Porter', 'Any observer independently'],
+              q: 'Who activates the MTP?',
+              options: ['Consultant or surgeon', 'HCA', 'Any observer independently'],
               answer: 0,
               explain: 'Call early and assign someone to collect and check blood.',
             },
@@ -173,52 +173,52 @@ export default {
     },
     {
       id: 'transfers',
-      title: 'Moving a sick patient',
+      title: 'Transferring a sick patient',
       level: 'beyond',
-      summary: 'Plan the escort, oxygen reserve and handover, including for scans.',
+      summary: 'Arrange the escort, check your O2 supply and plan the handover, including for transfers to radiology.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Stabilise first:** secure airway, settle breathing and check lines and infusions before leaving help and equipment behind.',
-            '**First months:** ask your consultant before every transfer. Experienced staff must accompany unstable or ventilated patients.',
-            '**Prepare for delays:** calculate oxygen needs before leaving for imaging, high dependency (HD) or intensive care (ICU).',
+            '**Stabilise the patient first.** Secure the airway, ensure adequate ventilation and check lines and infusions while help and equipment are at hand.',
+            '**In your first few months**, check with your consultant before every transfer. Unstable or ventilated patients need an experienced escort.',
+            '**Allow for delays.** Calculate O2 requirements before transferring to radiology, HD or ICU.',
           ],
         },
         {
           t: 'callout',
           kind: 'local',
-          text: 'At NTFGH the primary anaesthetic medical officer (MO) who gave the anaesthetic escorts patients from post-anaesthesia care unit (PACU) to HD after discharge documentation. The PACU MO always stays in PACU.',
+          text: 'At NTFGH, complete the PACU discharge note before transfer to HD. The primary anaesthetic MO escorts the patient. The PACU MO stays in PACU.',
         },
         {
           t: 'check',
           id: 'emergencies-transfer-check',
-          title: 'Ready to move',
+          title: 'Before leaving',
           items: [
-            'Receiving team informed, bed and ventilator ready',
-            'Consultant confirms stability and escort',
-            'Tube position and tape secure or awake and protecting airway',
-            'Charged battery monitor with electrocardiogram, oxygen saturation (SpO2) and non-invasive blood pressure (BP)',
-            'Capnography if intubated, arterial monitoring if line present',
-            'Full oxygen cylinder on, with at least twice the expected journey time in reserve',
-            'Airway kit, self-inflating bag and mask, portable suction, spare tube and laryngoscope if intubated',
-            'Emergency drugs including vasopressor, plus sedation and muscle relaxant if ventilated',
-            'Intravenous access patent, pumps charged, labelled infusions sufficient. Replace low vasopressor syringe before leaving',
-            'Notes, anaesthetic chart, PACU discharge note, imaging and enough hands for bed',
+            'Inform the receiving team and confirm that the bed and ventilator are ready.',
+            'Confirm stability and the escort with your consultant.',
+            'Check ETT position and fixation, or that the patient is awake and protecting the airway.',
+            'Check the monitor is charged and connect ECG, SpO2 and NIBP.',
+            'Use capnography if intubated and monitor arterial BP if there’s an arterial line.',
+            'Turn on a full O2 cylinder and allow for at least twice the expected transfer time.',
+            'Bring airway equipment, a self-inflating bag and mask and portable suction. If intubated, bring a spare ETT and laryngoscope.',
+            'Bring emergency drugs including a vasopressor, plus sedation and a muscle relaxant if ventilated.',
+            'Check IV patency, pump batteries, infusion labels and volumes. Change any nearly empty vasopressor syringe before leaving.',
+            'Bring notes, the anaesthetic chart, PACU discharge note and imaging. Arrange help to move the bed.',
           ],
         },
         {
           t: 'h',
-          text: 'How long will the oxygen last?',
+          text: 'How long will the O2 last?',
         },
         {
           t: 'steps',
           items: [
-            '**Read gauge and label:** check size, full contents and pressure. Some newer cylinders show contents directly and fill to `230 bar`.',
-            '**Litres left:** full contents × (gauge pressure ÷ full pressure).',
-            '**Oxygen-driven ventilator:** confirm consumption with consultant. Allow patient minute volume plus driving gas.',
-            '**Minutes available:** divide remaining litres by total flow in `L/min`.',
-            '**Take at least twice expected needs** for lift or scan delays. Take another cylinder if unsure.',
+            '**Read the gauge and cylinder label** for size, full contents and pressure. Some newer cylinders show contents directly and fill to `230 bar`.',
+            '**To work out the litres remaining**, multiply the full contents by the ratio of gauge pressure to full pressure.',
+            '**For an O2-driven ventilator**, confirm consumption with your consultant. Include the patient’s minute volume and driving gas.',
+            '**To get the time in minutes**, divide the remaining litres by total flow in `L/min`.',
+            '**Take at least twice the expected requirement** in case of lift or scan delays. Bring a spare cylinder if unsure.',
           ],
         },
         {
@@ -227,11 +227,11 @@ export default {
           blocks: [
             {
               t: 'p',
-              text: 'Full size E holds about `680 L` at `137 bar` (`2000 psi`). Half pressure means `680 L × 0.5 = 340 L`.',
+              text: 'A full size E cylinder holds about `680 L` at `137 bar` (`2000 psi`). At half pressure, you have `680 L × 0.5 = 340 L`.',
             },
             {
               t: 'p',
-              text: 'At `10 L/min`, `340 ÷ 10 = 34 min` before allowing for reserve.',
+              text: 'At `10 L/min` this gives you `340 ÷ 10 = 34 min` before allowing for a reserve.',
             },
           ],
         },
@@ -242,9 +242,9 @@ export default {
         {
           t: 'list',
           items: [
-            '**Continuously watch** patient and visible monitor. Recheck tube, lines and monitor after each move including bed, trolley and lift transitions.',
-            '**Computed tomography (CT)** allow tubing and cable slack for table movement. Observe through window and on monitor during scan.',
-            '**Magnetic resonance imaging** never enter without radiographer’s metal safety checks.',
+            '**Watch the patient and monitor throughout.** Recheck the ETT, lines and monitor after each move, including bed, trolley and lift transfers.',
+            '**For CT**, allow slack in tubing and cables for table movement. Watch through the window and on the monitor throughout.',
+            '**For MRI**, wait for the radiographer to complete the metal safety checks before entering.',
           ],
         },
         {
@@ -252,12 +252,12 @@ export default {
           kind: 'stop',
           title: 'Falling SpO2',
           items: [
-            '**Call for help.** Stop or reach nearest help and phone consultant.',
-            '**Disconnect ventilator.** Hand-ventilate with self-inflating bag on `100%` oxygen.',
-            '**Cylinder:** open and gas remaining?',
-            '**Tube:** confirm capnography trace, check kinks or blockage and suction.',
-            '**Chest:** bilateral movement? Consider pneumothorax.',
-            '**Circulation:** check pulse, BP and end-tidal carbon dioxide. Falling cardiac output lowers SpO2.',
+            '**Call for help and phone your consultant.** Stop where you are or move to the nearest available help.',
+            '**Disconnect the ventilator** and hand-ventilate using a self-inflating bag with `100%` O2.',
+            '**Check the O2 cylinder.** Is it open and is there gas left?',
+            '**Check the ETT** for kinking or obstruction, confirm the capnogram and suction the ETT.',
+            '**Check for bilateral chest rise** and consider pneumothorax.',
+            '**Check the pulse, BP and EtCO2.** A fall in cardiac output can lower SpO2.',
           ],
         },
         {
@@ -267,9 +267,9 @@ export default {
         {
           t: 'steps',
           items: [
-            'Switch to receiving oxygen then monitor, one at a time without interruption.',
-            'Ask team to listen before starting tasks. Use PACU structure ([handover builder](#/tools/handover)).',
-            'Stay until acceptance. Document times, vital signs and events.',
+            'Switch to the receiving O2 supply, then the monitor, without interrupting oxygenation or monitoring.',
+            'Ask the team to listen to handover before starting other tasks. Use the PACU format in the [handover builder](#/tools/handover).',
+            'Stay until the team accepts the patient. Document transfer times, vital signs and events.',
           ],
         },
         {
@@ -279,32 +279,32 @@ export default {
             {
               q: 'An intubated patient needs `40 min` for CT and return at `10 L/min`. The cylinder is half full (`340 L`). What next?',
               options: [
-                'Go: `34 min` is close enough',
+                'Proceed as `34 min` is close enough',
                 'Take enough cylinders for at least twice the expected oxygen use',
                 'Turn the oxygen down to `5 L/min` to make it last',
                 'Go, and ask CT to lend you a cylinder if you run low',
               ],
               answer: 1,
               explain:
-                '`340 L ÷ 10 L/min = 34 min` falls short. Allow twice expected use (`800 L` here) for lift or scan delays. Reducing flow risks hypoxia.',
+                '`340 L ÷ 10 L/min = 34 min` won’t cover the transfer. Take twice the expected requirement (`800 L` here) for lift or scan delays. Reducing flow risks hypoxia.',
             },
             {
               q: 'Who escorts a discharged PACU patient to HD?',
-              options: ['The PACU MO', 'The primary anaesthetic MO', 'A porter alone'],
+              options: ['The PACU MO', 'The primary anaesthetic MO', 'An attendant alone'],
               answer: 1,
               explain: 'Complete discharge documentation first. The PACU MO stays to cover recovery.',
             },
             {
-              q: 'In the lift a ventilated patient’s SpO2 drops to `88%`. First action?',
+              q: 'In the lift, your ventilated patient’s SpO2 drops to `88%`. What do you do first?',
               options: [
                 'Turn up the ventilator rate',
-                'Call for help, hand-ventilate on `100%` oxygen and check cylinder and tube',
-                'Wait until you reach ICU, two floors up',
+                'Call for help, bag on `100%` O2 and check the cylinder and ETT',
+                'Wait till you reach ICU, `2` floors up',
                 'Give a muscle relaxant',
               ],
               answer: 1,
               explain:
-                'Call early. Bagging with oxygen bypasses ventilator problems and reveals clues like resistance or absent capnography. Check oxygen supply, tube and chest.',
+                'Call early. Bagging with O2 bypasses the ventilator and helps you detect resistance or an absent capnogram. Check the O2 supply, ETT and chest.',
             },
           ],
         },
@@ -312,17 +312,17 @@ export default {
     },
     {
       id: 'obesity-osa',
-      title: 'Obesity and sleep apnoea (OSA)',
+      title: 'Obesity and OSA',
       level: 'core',
-      summary: 'Choose dosing weights and plan for obstruction from induction through the first night.',
+      summary: 'Choose the right dosing weight and anticipate airway obstruction from induction through the first night.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Screen everyone** with STOP-BANG. Obstructive sleep apnoea (OSA) often goes undiagnosed.',
-            '**Known OSA** — ask patients to bring their continuous positive airway pressure (CPAP) machine and mask.',
-            '**Expect difficult masking and intubation**, rapid desaturation and sensitivity to opioids and sedatives.',
-            '**Calculate doses** using the [weights tool](#/tools/weights). Record all four weights.',
+            '**Screen everyone with STOP-BANG** as OSA often goes undiagnosed.',
+            '**For known OSA**, ask the patient to bring their CPAP machine and mask.',
+            '**Anticipate difficult mask ventilation and intubation**, rapid desaturation and increased sensitivity to opioids and sedatives.',
+            '**Calculate doses** with the [weights tool](#/tools/weights) and document TBW, IBW, LBW and ABW.',
           ],
         },
         {
@@ -332,16 +332,16 @@ export default {
         {
           t: 'list',
           items: [
-            '**Risk** is low at `0–2`, intermediate at `3–4`, high at `5–8`. Report intermediate or high scores to your consultant.',
-            '**Known OSA** — check sleep study severity, CPAP pressure and actual nightly use.',
-            '**Flag** oxygen saturation (SpO2) `< 94%` on air or serum bicarbonate `> 27 mmol/L` (possible obesity hypoventilation).',
-            '**Look for** right heart strain, poorly controlled hypertension and atrial fibrillation.',
-            '**Suspected OSA** — manage as confirmed. Your consultant decides whether to delay for testing, usually only with complications.',
+            '**STOP-BANG scores** of `0–2` indicate low risk, `3–4` intermediate risk and `5–8` high risk. Highlight intermediate or high scores to your consultant.',
+            '**For known OSA**, check severity on the sleep study, CPAP pressure and actual nightly use.',
+            '**Highlight SpO2 `< 94%` on room air or serum bicarbonate `> 27 mmol/L`** as these may suggest obesity hypoventilation.',
+            '**Look for** right heart strain, poorly controlled hypertension and AF.',
+            '**Manage suspected OSA as confirmed OSA.** Your consultant decides whether to delay for testing, usually only if there are complications.',
           ],
         },
         {
           t: 'p',
-          text: 'Check neck size, reflux, diabetes and hypertension. Record body mass index (BMI) for [physical status grading](#/learn/preop/investigations-asa).',
+          text: 'Check neck circumference and ask about reflux, DM and hypertension. Record BMI for [ASA grading](#/learn/preop/investigations-asa).',
         },
         {
           t: 'tool',
@@ -350,15 +350,15 @@ export default {
         {
           t: 'check',
           id: 'patients-obesity-check',
-          title: 'Set-up for a patient with obesity',
+          title: 'Preparing OT',
           items: [
-            'Weights worked out (total, ideal, lean, adjusted) and doses written down',
-            'Blood pressure (BP) cuff that fits, or a forearm cuff',
-            'Table rated for the weight, with side extensions and arm boards',
-            'Ramp pillows or a ramping device on the table',
-            'Video laryngoscope, bougie and oral airways in the room',
-            'Second-generation supraglottic airway ready as rescue',
-            'Extra staff and a slide sheet for transfer',
+            'Calculate TBW, IBW, LBW and ABW and write down the doses.',
+            'Choose the correct BP cuff size or use a forearm cuff.',
+            'Check the OT table weight limit and fit side extensions and arm boards.',
+            'Have pillows or a ramping device on the table.',
+            'Have a video laryngoscope, bougie and oral airways in OT.',
+            'Prepare a second-generation SGA for rescue.',
+            'Arrange extra help and a slide sheet for transfer.',
           ],
         },
         {
@@ -368,10 +368,10 @@ export default {
             {
               t: 'list',
               items: [
-                'Lean weight for induction propofol, fentanyl and local anaesthetic limits. Agree maintenance propofol model and weight with your consultant.',
-                'Ideal or lean for rocuronium. For rapid sequence induction the handbook uses `1 mg/kg` intravenously on lean weight.',
-                'Total for suxamethonium and usually sugammadex. Ask about adjusted weight in severe obesity. See [reversal](#/learn/maintenance/nmb-reversal).',
-                'Intravenous cefazolin `2 g`, increasing to `3 g` at `120 kg` or more.',
+                'Use LBW for induction with propofol, fentanyl dosing and LA limits. Check the propofol maintenance model and weight with your consultant.',
+                'Use IBW or LBW for rocuronium. For RSI the handbook uses `1 mg/kg` IV based on LBW.',
+                'Use TBW for suxamethonium and usually for sugammadex. Ask about ABW in severe obesity. See [reversal](#/learn/maintenance/nmb-reversal).',
+                'Give cefazolin `2 g` IV or `3 g` if the patient weighs `120 kg` or more.',
               ],
             },
           ],
@@ -379,57 +379,57 @@ export default {
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Rapid sequence induction (RSI)?',
+          title: 'Does the patient need RSI?',
           items: [
-            'The handbook lists obesity. Ask your consultant case by case. Prepare suction and RSI doses regardless.',
-            'Reflux, poorly controlled diabetes, emergencies and glucagon-like peptide-1 drugs (semaglutide delays gastric emptying) favour RSI.',
+            'The handbook lists obesity as an indication. Discuss each case with your consultant and prepare suction and RSI doses regardless.',
+            'Reflux, poorly controlled DM, emergency surgery and GLP-1 drugs favour RSI. Semaglutide delays gastric emptying.',
           ],
         },
         {
           t: 'list',
           items: [
-            '**Avoid sedative premedication** unless requested by your consultant. Prefer regional or local anaesthesia when suitable.',
-            '**Keep [sedation](#/learn/regional/mac-sedation) light.** Expect early obstruction. Use capnography and keep a nasal airway ready.',
-            '**Combine** paracetamol, a suitable non-steroidal anti-inflammatory drug, dexamethasone, infiltration or block. Titrate small short-acting opioid doses.',
+            '**Avoid sedative premedication** unless your consultant requests it. Opt for RA or LA where suitable.',
+            '**Keep [sedation](#/learn/regional/mac-sedation) light** as the airway may obstruct early. Use capnography and have a nasal airway ready.',
+            '**Combine analgesics** such as paracetamol and a suitable NSAID with dexamethasone, infiltration or a block. Titrate small doses of a short-acting opioid.',
           ],
         },
         {
           t: 'steps',
           items: [
-            '**Difficult intravenous access** merits early help or ultrasound. Protect nerves and pressure areas during long cases.',
-            '**Ramp shoulders and head** until ear canal aligns with sternal notch. Tilt head up `25–30°`.',
-            '**Preoxygenate** with tight seal and `3 min` tidal breathing. End-tidal oxygen must exceed `80%`. Aim for `≥ 90%`.',
-            '**Ask your consultant** about continuous positive airway pressure (CPAP) or high-flow nasal oxygen.',
-            '**Expect difficult masking and intubation.** Use two people, two-handed grip and oral airway. Review [failed intubation](#/crisis/failed-intubation) before starting.',
-            '**Ventilate** at `6–8 mL/kg` ideal body weight with positive end-expiratory pressure, head up if feasible.',
+            '**If IV access is difficult**, get help early or use ultrasound. Protect nerves and pressure areas during long cases.',
+            '**Ramp the head and shoulders** until the ear canal is level with the sternal notch. Tilt head up `25–30°`.',
+            '**Preoxygenate** with a tight mask seal and `3 min` of tidal breathing. EtO2 must exceed `80%`. Aim for `≥ 90%`.',
+            '**Ask your consultant** about CPAP or high-flow nasal O2.',
+            '**Expect difficult mask ventilation and intubation.** Use a two-person technique, two-handed grip and oral airway. Review [failed intubation](#/crisis/failed-intubation) beforehand.',
+            '**Ventilate at `6–8 mL/kg` IBW** with PEEP, keeping the patient head up if possible.',
           ],
         },
         {
           t: 'h',
-          text: 'Waking up and the first night',
+          text: 'Emergence and the first night',
         },
         {
           t: 'steps',
           items: [
-            '**Confirm full reversal** before waking (quantitative train-of-four ratio `≥ 0.9`). Extubate fully awake, sitting up with your consultant. Avoid deep extubation.',
-            '**Recover semi-upright or lateral** with oxygen. Apply their CPAP when dozing in the post-anaesthesia care unit (PACU).',
-            '**Snoring, pauses, see-saw chest or falling SpO2** — jaw thrust, sit up, apply CPAP and call for help.',
-            '**Wait between opioid doses** for effect. No background infusion on patient-controlled analgesia.',
-            '**Moderate to severe OSA** after major surgery or with regular opioids may need high dependency or ward VitalScout monitoring.',
+            '**Confirm full reversal** before emergence (quantitative TOFR `≥ 0.9`). Extubate with your consultant when the patient is fully awake and sitting up. Avoid deep extubation.',
+            '**Recover the patient semi-upright or lateral** with O2. Apply their CPAP when they doze off in PACU.',
+            '**If the patient snores, has apnoeic pauses, paradoxical chest movement or falling SpO2**, apply jaw thrust, sit them up, start CPAP and call for help.',
+            '**Allow each opioid dose to take effect** before repeating. Do not use a background infusion with PCA.',
+            '**Moderate to severe OSA** may warrant HD or ward VitalScout monitoring after major surgery or with regular opioids.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Oxygen can mask rising carbon dioxide',
+          title: 'Supplemental O2 can mask hypercapnia',
           items: [
-            'Assess respiratory rate and rousability even with normal SpO2. Drowsy with slow breathing after opioids? See [opioid overdose](#/crisis/opioid-overdose).',
+            'Check RR and rousability even if SpO2 is normal. If the patient is drowsy and bradypnoeic after opioids, see [opioid overdose](#/crisis/opioid-overdose).',
           ],
         },
         {
           t: 'list',
           items: [
-            '**High venous thromboembolism risk** warrants stockings or calf pumps, early walking and surgeon-planned prophylaxis, sometimes weight-adjusted.',
+            '**VTE risk is high.** Use stockings or calf pumps and encourage early mobilisation. The surgeon plans prophylaxis, which may need weight adjustment.',
           ],
         },
         {
@@ -437,7 +437,7 @@ export default {
           kind: 'local',
           title: 'Discharge',
           items: [
-            'At NTFGH a high body mass index or sleep apnoea excludes nurse-led discharge. The PACU medical officer assesses readiness and discharges the patient.',
+            'At NTFGH, high BMI or OSA excludes nurse-led discharge. The PACU MO assesses and discharges the patient.',
           ],
         },
         {
@@ -449,13 +449,13 @@ export default {
           id: 'patients-airway-weight-q',
           items: [
             {
-              q: 'End-tidal oxygen stalls at `75%` lying flat. What helps?',
+              q: 'EtO2 remains at `75%` with the patient supine. What would help?',
               options: ['Ramp and reseal the mask', 'Induce now', 'Lower the head'],
               answer: 0,
               explain: 'Head-up positioning improves oxygen reserve.',
             },
             {
-              q: 'A patient snores and barely rouses on oxygen with saturation `96%`. What next?',
+              q: 'A patient on O2 is snoring and barely rousable despite an SpO2 of `96%`. What do you do?',
               options: ['Wait', 'Give more opioid', 'Open the airway and call for help'],
               answer: 2,
               explain: 'Oxygen can mask hypoventilation.',
@@ -466,44 +466,44 @@ export default {
     },
     {
       id: 'older-neuro',
-      title: 'Older, frail and neurological patients',
+      title: 'Frailty, ageing and neurological disease',
       level: 'beyond',
-      summary: 'Establish baseline function, preserve medicine timing and anticipate weakness during recovery.',
+      summary: 'Check baseline function, give medications on time and anticipate weakness in PACU.',
       blocks: [
         {
           t: 'key',
           items: [
-            'Score frailty and report baseline cognition, speech, swallowing, weakness and sensation.',
-            'Discuss uncertain capacity with consultant and surgeon before consent.',
-            'Reduce induction and opioid doses, sometimes by half. Give slowly and protect blood pressure (BP).',
-            'Continue Parkinson’s medicines on time and antiepileptics even on surgery morning.',
+            'Assess frailty and report baseline cognition, speech, swallowing, weakness and sensation.',
+            'If you’re unsure about capacity, discuss with your consultant and the surgeon before taking consent.',
+            'Reduce induction and opioid doses, sometimes by half. Give them slowly and maintain BP.',
+            'Continue antiepileptics and give Parkinson’s medications on time, including on the morning of surgery.',
           ],
         },
         {
           t: 'h',
-          text: 'Reserve and consent',
+          text: 'Frailty and consent',
         },
         {
           t: 'list',
           items: [
-            '**Clinical Frailty Scale** runs from `1` (very fit) to `9` (terminally ill).',
-            '**Frail at `≥ 5`** — needs help shopping, doing housework or going out alone.',
-            '**Record and report** the score to your consultant for planning, counselling and postoperative placement.',
+            'The **Clinical Frailty Scale** ranges from `1` (very fit) to `9` (terminally ill).',
+            '**A score of `≥ 5` indicates frailty.** Ask if the patient needs help with shopping, housework or going out alone.',
+            '**Document the score** and inform your consultant so you can plan the anaesthetic, counselling and postoperative care.',
           ],
         },
         {
           t: 'list',
           items: [
-            '**Face the patient**, check hearing aids and speak slowly. Deafness, mild confusion or dementia alone cannot establish incapacity.',
-            '**Assess this decision.** Can they understand, retain and weigh information and communicate a choice?',
-            '**Without capacity**, decide in their best interests with family and any lasting power of attorney donee (Singapore Mental Capacity Act).',
+            '**Face the patient**, check their hearing aids and speak slowly. Deafness, mild confusion or dementia alone does not imply lack of capacity.',
+            '**Assess capacity for this decision.** Can the patient understand, retain and weigh the information and communicate a choice?',
+            '**If the patient lacks capacity**, act in their best interests with the family and any Lasting Power of Attorney donee under Singapore’s Mental Capacity Act.',
           ],
         },
         {
           t: 'list',
           items: [
-            '**Use ward or clinic baseline**, excluding anxious spikes. Stay within about `20%`. Act before mean arterial pressure drops below `65 mmHg`.',
-            '**Locate phenylephrine and ephedrine** on the emergency tray. Draw up if requested. Alert your consultant early.',
+            '**Use the ward or clinic BP as baseline**, excluding anxious readings. Keep BP within about `20%` of baseline and intervene before MAP falls below `65 mmHg`.',
+            '**Locate phenylephrine and ephedrine** on the emergency drug tray and draw up if requested. Alert your consultant early.',
             '**Beta-blockers** can mask tachycardia during bleeding.',
           ],
         },
@@ -513,49 +513,49 @@ export default {
         },
         {
           t: 'details',
-          title: 'Prevent delirium and injury',
+          title: 'Preventing delirium and injury',
           blocks: [
             {
               t: 'p',
-              text: 'Warn about fluctuating confusion and possible longer-term memory problems. Restore glasses and hearing aids, involve family and encourage sleep, drinking and early movement. Check oxygen, infection, pain, hydration, sodium, constipation and bladder filling. Avoid pethidine and unnecessary benzodiazepines.',
+              text: 'Counsel about fluctuating confusion and possible longer-term memory problems. Return glasses and hearing aids, involve the family and encourage sleep, oral fluids and early mobilisation. Check oxygenation, infection, pain, hydration, Na, constipation and bladder distension. Avoid pethidine and unnecessary benzodiazepines.',
             },
             {
               t: 'list',
               items: [
-                '**Check neck movement**, loose teeth and dentures at premed. Tell your consultant about dental risks.',
-                '**Protect fragile skin and stiff joints.** Tape can tear skin. Pad, lift without dragging and position gently. Warm immediately.',
+                '**Check neck movement**, loose teeth and dentures at premed. Highlight dental risks to your consultant.',
+                '**Protect fragile skin and stiff joints.** Tape can tear skin. Pad pressure areas, lift the patient without dragging and position gently. Start warming straight away.',
               ],
             },
           ],
         },
         {
           t: 'h',
-          text: 'Stroke or impaired swallowing',
+          text: 'Previous CVA or dysphagia',
         },
         {
           t: 'p',
-          text: 'Report stroke within `3 months` as [physical status grade 4](#/learn/preop/investigations-asa). Risk remains raised up to `9 months`. Your consultant decides timing. Maintain usual pressure. Agree [blood thinners](#/learn/preop/medicines) with surgeon and neurologist.',
+          text: 'Highlight a CVA within `3 months` as [ASA `4`](#/learn/preop/investigations-asa). Risk remains raised for up to `9 months`. Your consultant decides timing. Maintain usual BP. Agree on [antiplatelets and anticoagulants](#/learn/preop/medicines) with the surgeon and neurologist.',
         },
         {
           t: 'list',
           items: [
-            '**Ask about** choking with food or drink, wet voice and chest infections.',
-            '**Consultant may choose rapid sequence induction.** Extubate carefully when fully awake. Recover upright with chest physiotherapy.',
+            '**Ask about choking** on food or fluids, a wet voice and chest infections.',
+            '**Your consultant may opt for RSI.** Extubate carefully once fully awake. Recover the patient upright and arrange chest physiotherapy.',
           ],
         },
         {
           t: 'h',
-          text: "Parkinson's disease",
+          text: 'Parkinson’s disease',
         },
         {
           t: 'list',
           items: [
-            'List early. Ask patients to bring Madopar to theatre. Give morning levodopa with water and the next dose on time in recovery.',
-            '**Unable to swallow for prolonged periods?** Tell your consultant. Consider rotigotine patch or nasogastric tube.',
-            '**Never give dopamine blockers** metoclopramide or haloperidol. Avoid prochlorperazine and droperidol. They worsen Parkinson’s.',
-            '**Use** dexamethasone, domperidone or ondansetron (avoid ondansetron with apomorphine).',
-            '**Selegiline or rasagiline** — avoid pethidine, use tramadol cautiously (serotonin syndrome).',
-            '**Expect** postural and anaesthetic hypotension, aspiration, postoperative confusion or hallucinations. Ask your consultant about diathermy with deep brain stimulators.',
+            'List the patient early and ask them to bring Madopar to OT. Give morning levodopa with water and the next dose on time in PACU.',
+            '**If swallowing will be impaired for some time**, inform your consultant and consider a rotigotine patch or NGT.',
+            '**Never give metoclopramide or haloperidol.** Avoid prochlorperazine and droperidol as well. Dopamine blockade worsens Parkinson’s disease.',
+            '**Use dexamethasone, domperidone or ondansetron.** Avoid ondansetron with apomorphine.',
+            '**If on selegiline or rasagiline**, avoid pethidine and use tramadol cautiously because of the risk of serotonin syndrome.',
+            '**Anticipate postural and anaesthetic hypotension**, aspiration, postoperative confusion or hallucinations. If the patient has a deep brain stimulator, discuss diathermy with your consultant.',
           ],
         },
         {
@@ -565,24 +565,24 @@ export default {
         {
           t: 'list',
           items: [
-            '**Ask** seizure type, frequency, last episode and medicines. Consultant plans intravenous alternatives (levetiracetam) if prolonged fasting.',
-            '**Triggers** include missed doses, sleep deprivation, low glucose or sodium, pethidine, high-dose tramadol and local anaesthetic toxicity.',
+            '**Ask about seizure type**, frequency, last episode and medications. If fasting will be prolonged, your consultant will plan IV alternatives such as levetiracetam.',
+            '**Seizure triggers** include missed doses, sleep deprivation, hypoglycaemia, hyponatraemia, pethidine, high-dose tramadol and LAST.',
           ],
         },
         {
           t: 'callout',
           kind: 'stop',
-          title: 'Seizure in recovery',
+          title: 'Seizure in PACU',
           items: [
-            'Secure airway, give oxygen, call for help, time seizure and check glucose.',
-            'Give benzodiazepine as directed by consultant. Any seizure lasting `5 min` needs one.',
+            'Secure the airway, give O2, call for help, time the seizure and check glucose.',
+            'Give a benzodiazepine as directed by your consultant. Any seizure lasting `5 min` requires one.',
           ],
         },
         {
           t: 'callout',
           kind: 'stop',
           title: 'Suxamethonium and denervation',
-          text: 'Paralysis after stroke or spinal injury can make suxamethonium fatal. Check [all contraindications and timing](#/learn/maintenance/nmb-reversal) with your consultant.',
+          text: 'Suxamethonium can be fatal in patients with paralysis after a CVA or spinal injury. Check [all contraindications and timing](#/learn/maintenance/nmb-reversal) with your consultant.',
         },
         {
           t: 'details',
@@ -594,19 +594,19 @@ export default {
               rows: [
                 [
                   'Duchenne or Becker dystrophy',
-                  'Cardiac involvement common. Suxamethonium and sometimes volatiles cause muscle breakdown, severe hyperkalaemia and arrest. Usually total intravenous anaesthesia.',
+                  'Cardiac involvement is common. Suxamethonium and occasionally volatiles can cause rhabdomyolysis, severe hyperkalaemia and cardiac arrest. We usually use TIVA.',
                 ],
                 [
                   'Myotonic dystrophy',
-                  'Suxamethonium, cold and shivering trigger spasm. Watch for conduction problems and marked opioid and sedative sensitivity.',
+                  'Suxamethonium, cold and shivering can trigger spasm. Watch for conduction abnormalities and marked sensitivity to opioids and sedatives.',
                 ],
                 [
                   'Myasthenia gravis',
-                  'Continue pyridostigmine. Resistant to suxamethonium but very sensitive to rocuronium and atracurium. Use small doses with train-of-four monitoring.',
+                  'Continue pyridostigmine. Expect resistance to suxamethonium but marked sensitivity to rocuronium and atracurium. Give rocuronium or atracurium in small doses with TOF monitoring.',
                 ],
                 [
-                  'Myasthenia recovery',
-                  'Sugammadex reverses rocuronium but has no effect on atracurium. Weakness may require high dependency care.',
+                  'Recovery in myasthenia gravis',
+                  'Sugammadex reverses rocuronium but has no effect on atracurium. Persistent weakness may warrant HD care.',
                 ],
               ],
             },
@@ -617,18 +617,18 @@ export default {
           id: 'patients-neuro-q',
           items: [
             {
-              q: 'Which antiemetic must you avoid in Parkinson’s disease in recovery?',
+              q: 'Which antiemetic must you avoid in PACU for a patient with Parkinson’s disease?',
               options: ['Ondansetron', 'Dexamethasone', 'Metoclopramide', 'Domperidone'],
               answer: 2,
               explain:
-                'Metoclopramide blocks brain dopamine, worsening Parkinson’s like haloperidol, prochlorperazine and droperidol. Dexamethasone is suitable. Avoid ondansetron with apomorphine.',
+                'Like haloperidol, prochlorperazine and droperidol, metoclopramide blocks central dopamine receptors and worsens Parkinson’s disease. Dexamethasone is suitable. Avoid ondansetron with apomorphine.',
             },
             {
               q: 'Which drug endangers a boy with Duchenne muscular dystrophy having hernia repair?',
               options: ['Propofol', 'Rocuronium', 'Suxamethonium', 'Fentanyl'],
               answer: 2,
               explain:
-                'Suxamethonium risks severe hyperkalaemia and arrest. Your consultant usually plans total intravenous anaesthesia to avoid triggers.',
+                'Suxamethonium can cause severe hyperkalaemia and cardiac arrest. Your consultant will usually opt for TIVA to avoid triggers.',
             },
           ],
         },
@@ -636,30 +636,30 @@ export default {
     },
     {
       id: 'cardiorespiratory',
-      title: 'Heart and lung disease',
+      title: 'Cardiac and respiratory disease',
       level: 'core',
-      summary: 'Identify unstable disease, prepare cardiac devices and adjust ventilation.',
+      summary: 'Identify unstable disease, plan for cardiac devices and adjust ventilation.',
       blocks: [
         {
           t: 'key',
           items: [
-            'Ask about climbing two flights without stopping. Report poor effort tolerance or [cardiac risk score](#/tools/rcri) of `1` or more.',
-            '**Alert your consultant** to infarction within `6 months`, unstable angina, severe aortic or mitral stenosis or uncompensated heart failure.',
-            'Report wheeze now, recent respiratory infection or exacerbation. Continue inhalers and bring the reliever.',
+            'Ask if the patient can climb `2` flights of stairs without stopping. Highlight poor effort tolerance or a [cardiac risk score](#/tools/rcri) of `1` or more.',
+            '**Alert your consultant** to AMI within `6 months`, unstable angina, severe AS, severe MS or uncompensated CHF.',
+            'Highlight current wheeze, recent respiratory infection or exacerbation. Continue all inhalers and ask the patient to bring their reliever.',
           ],
         },
         {
           t: 'h',
-          text: 'Review symptoms, electrocardiogram and latest echocardiogram',
+          text: 'Review symptoms, ECG and the latest echo',
         },
         {
           t: 'list',
           items: [
-            'Repeat high blood pressure and compare previous readings. At `≥ 180/110 mmHg` alert the pre-operative evaluation clinic consultant. Never refer or cancel independently.',
-            'Report stent date and indication. Avoid elective surgery within `30 days`. Aim for at least `3–6 months` after planned stenting for stable angina or `12 months` after acute coronary syndrome. Involve cardiology if sooner.',
-            'Rest breathlessness, crackles or new swelling suggest decompensation. Treat before elective surgery. Induce slowly, avoid fluid overload and prepare a vasopressor.',
-            'New murmur or unexplained breathlessness? Ask about echocardiography. With aortic stenosis preserve sinus rhythm, avoid tachycardia and treat hypotension early. A spinal may drop pressure abruptly.',
-            'Atrial fibrillation — continue rate control, report resting rate above `100 beats/min` and check same-day international normalised ratio for warfarin.',
+            'If BP is high, repeat it and compare with previous readings. Inform the PEC consultant if BP is `≥ 180/110 mmHg`. Do not refer or cancel cases on your own.',
+            'Report stent date and indication. Avoid elective surgery within `30 days`. Aim for at least `3–6 months` after elective stenting for stable angina or `12 months` after ACS. Involve cardiology if sooner.',
+            'Dyspnoea at rest, crepitations or new oedema suggest decompensated CHF. Optimise before elective surgery. Induce slowly, avoid fluid overload and prepare a vasopressor.',
+            'Ask about an echo for a new murmur or unexplained dyspnoea. In AS, maintain sinus rhythm, avoid tachycardia and treat hypotension early. BP can drop abruptly after a spinal.',
+            'In AF, continue rate control and highlight a resting HR above `100 beats/min`. If on warfarin, check INR on the day of surgery.',
           ],
         },
         {
@@ -669,10 +669,10 @@ export default {
         {
           t: 'callout',
           kind: 'local',
-          title: 'Blood thinners',
+          title: 'Antiplatelets and anticoagulants',
           items: [
-            'Surgeon decides [when to stop](#/learn/preop/medicines), involving cardiology for stents. [Spinals and deep blocks](../../spinal/#tq-anticoag) have different intervals.',
-            'Usually continue aspirin for stents, heart disease or previous stroke unless surgeon requests otherwise.',
+            'The surgeon decides [when to stop](#/learn/preop/medicines), with cardiology input for stents. Check the separate intervals for [spinals and deep blocks](../../spinal/#tq-anticoag).',
+            'We usually continue aspirin for stents, cardiac disease or previous CVA unless the surgeon requests otherwise.',
             'Never stop antiplatelets after recent stenting without cardiology agreement.',
           ],
         },
@@ -685,8 +685,8 @@ export default {
           kind: 'warn',
           title: 'Monopolar diathermy',
           items: [
-            'Interference may stop pacing in dependent patients or trigger implantable cardioverter-defibrillator (ICD) shocks.',
-            'Magnets usually fix pacemaker rate or disable ICD shocks without changing ICD pacing. Responses vary. Involve device company if needed.',
+            'Interference may inhibit pacing in a pacing-dependent patient or trigger ICD shocks.',
+            'A magnet usually fixes the pacing rate of a pacemaker or disables ICD shocks without affecting ICD pacing. Responses vary, so involve the device company if needed.',
           ],
         },
         {
@@ -694,12 +694,12 @@ export default {
           id: 'patients-device-check',
           title: 'Patient with a cardiac device',
           items: [
-            'Type (pacemaker, ICD or combined) and maker, from the card',
-            'Why it was put in, and whether the patient depends on it (no rhythm of their own)',
-            'Date and result of the last check (battery and leads)',
-            'Plan agreed with the consultant: reprogramming or magnet, bipolar diathermy or short bursts, return plate placed away from the device',
-            'ICD shocks off: defibrillator pads on the patient, and the device switched back on and checked afterwards',
-            'Where the nearest magnet is',
+            'Check the device card for the type (pacemaker, ICD or combined device) and manufacturer.',
+            'Check the indication and whether the patient is pacing-dependent (no intrinsic rhythm).',
+            'Note the date and findings of the last battery and lead check.',
+            'Discuss reprogramming or magnet use with your consultant. Agree on bipolar diathermy or short bursts and site the return plate away from the device.',
+            'If ICD shocks are disabled, apply defibrillator pads. Ensure the ICD is reactivated and checked afterwards.',
+            'Locate the nearest magnet.',
           ],
         },
         {
@@ -707,10 +707,10 @@ export default {
           kind: 'local',
           title: 'Where the magnets are',
           items: [
-            'Accident and emergency (A&E), P1: one, with the nurse in charge',
-            'Operating theatre (OT) control room: one, with the nurse in charge',
-            'Intensive care unit (ICU) pods 2 and 3: two, with the nurse in charge',
-            'Cardiac lab control room (CVL 2): one, with the technician or sister in charge',
+            'A&E P1 has `1` magnet with the nurse in charge.',
+            'The OT control room has `1` magnet with the nurse in charge.',
+            'ICU pods `2` and `3` have `2` magnets in total with the nurse in charge.',
+            'The CVL `2` control room has `1` magnet with the technician or sister in charge.',
             "The device companies' after-hours contacts are on the department intranet.",
           ],
         },
@@ -723,23 +723,23 @@ export default {
           kind: 'local',
           title: 'Premed',
           items: [
-            'Ask severity, triggers, control, treatment including continuous positive airway pressure, recent exacerbations, admissions, intensive care and previous intubations.',
+            'Ask about severity, triggers, control, treatment including CPAP, recent exacerbations, admissions, ICU stays and previous intubations.',
           ],
         },
         {
           t: 'list',
           items: [
-            'Fever, sputum, wheeze or chest signs often delay elective cases. Encourage smoking cessation even the night before.',
-            'Asthma — check night symptoms, reliever use and [steroid cover](#/learn/preop/medicines). Ensure adequate depth before instrumentation. Avoid non-steroidal anti-inflammatory drugs including parecoxib after previous respiratory reactions.',
-            'Chronic obstructive pulmonary disease — check baseline saturation, home oxygen and carbon dioxide retention. Allow long expiration (`1:3` or longer). Avoid nitrous oxide with bullae. Target `88–92%` in known retainers during recovery.',
-            'Rising airway pressure and wheeze or a silent chest? Call for help, hand-ventilate with `100%` oxygen and check tube and circuit. Consider anaphylaxis.',
+            'Fever, sputum, wheeze or abnormal chest findings often delay elective surgery. Encourage smoking cessation even the night before surgery.',
+            '**In asthma**, check nocturnal symptoms, reliever use and [steroid cover](#/learn/preop/medicines). Ensure adequate depth before airway instrumentation. Avoid NSAIDs including parecoxib if there’s been a previous respiratory reaction.',
+            '**In COPD**, check baseline SpO2, home O2 and CO2 retention. Allow a long expiratory time (I:E `1:3` or longer). Avoid nitrous oxide with bullae. Target SpO2 `88–92%` in PACU for known CO2 retainers.',
+            '**If airway pressures rise with wheeze or a silent chest**, call for help, bag with `100%` O2 and check the ETT and circuit. Consider anaphylaxis.',
           ],
         },
         {
           t: 'figure',
           id: 'capnography',
           caption:
-            'A sloping, shark-fin trace means narrowed airways. No trace at all: assume the tube is not in the trachea until proven otherwise; a disconnection, a blocked tube, very severe bronchospasm or no circulation also flatten it.',
+            'A shark-fin capnogram suggests airway narrowing. If the trace is flat, assume the ETT is outside the trachea until proven otherwise. Also check for disconnection, ETT obstruction, severe bronchospasm or circulatory arrest.',
         },
         {
           t: 'crisis',
@@ -761,9 +761,9 @@ export default {
             },
             {
               q: 'Why prolong expiration in obstructive lung disease?',
-              options: ['Reduce gas trapping', 'Increase chest pressure', 'Accelerate the pulse'],
+              options: ['Reduce gas trapping', 'Increase intrathoracic pressure', 'Increase HR'],
               answer: 0,
-              explain: 'Trapping can impair venous return and lower pressure.',
+              explain: 'Gas trapping can reduce venous return and BP.',
             },
           ],
         },
@@ -771,16 +771,16 @@ export default {
     },
     {
       id: 'metabolic-organ',
-      title: 'Diabetes, kidney and liver disease',
+      title: 'DM, renal and liver disease',
       level: 'core',
       summary: 'Recognise metabolic emergencies and protect dialysis access and organ function.',
       blocks: [
         {
           t: 'key',
           items: [
-            'Review diabetes control, last doses and delayed gastric emptying. Poor control favours [rapid sequence induction](#/learn/induction/rsi).',
-            'Dialyse the day before elective surgery. Check potassium on surgery day.',
-            'Escalate new or worsening acute kidney injury or decompensated cirrhosis. Seniors decide elective timing.',
+            'Check DM control, last doses and features of delayed gastric emptying. Poor control favours [RSI](#/learn/induction/rsi).',
+            'Ensure dialysis is done the day before elective surgery and check K on the day of surgery.',
+            'Highlight new or worsening AKI or decompensated cirrhosis. Your senior decides when elective surgery can proceed.',
           ],
         },
         {
@@ -790,47 +790,47 @@ export default {
         {
           t: 'list',
           items: [
-            '**Confirm type**, every diabetes medicine and last dose. Check home readings, hypo frequency and awareness.',
-            '**Flag glycated haemoglobin (HbA1c) above about `8.5%`** as poor control. Your consultant decides whether to proceed.',
-            '**Screen for** silent heart disease, kidney disease, foot ulcers and neuropathy.',
-            '**Autonomic clues** include postural dizziness, early fullness and vomiting old food. Expect induction hypotension and silent cardiac ischaemia.',
-            '**Prayer sign** — palms cannot meet flat with stiff joints. Anticipate harder laryngoscopy.',
+            '**Confirm the type of DM** and the last dose of each DM medication. Ask about home readings, frequency of hypoglycaemia and awareness of symptoms.',
+            '**Highlight HbA1c above about `8.5%`** as this suggests poor control. Your consultant decides whether to proceed.',
+            '**Screen for silent IHD**, renal disease, foot ulcers and neuropathy.',
+            '**Suspect autonomic neuropathy** if there’s postural giddiness, early satiety or vomiting of undigested food hours after a meal. Anticipate hypotension on induction and silent myocardial ischaemia.',
+            '**Check the prayer sign.** If joint stiffness prevents the palms from meeting flat, anticipate difficult laryngoscopy.',
           ],
         },
         {
           t: 'callout',
           kind: 'local',
-          title: 'Medicines',
+          title: 'DM medications',
           items: [
-            'At NTFGH we follow the hospital peri-operative diabetes guideline used at the pre-operative evaluation clinic. Never start insulin independently.',
-            'Never stop basal insulin in type 1 diabetes. Ask for first place on the list where possible.',
+            'Follow the NTFGH perioperative DM guideline used in PEC. Do not start insulin on your own.',
+            'Never stop basal insulin in type `1` DM. Ask for the patient to be listed first where possible.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Sodium–glucose co-transporter 2 (SGLT2) inhibitors',
+          title: 'SGLT2 inhibitors',
           items: [
             'Check [withholding and restart times](#/learn/preop/medicines).',
-            '**Missed deadline?** Tell your consultant immediately. Minor surgery may proceed with ketone monitoring. Major surgery often waits.',
-            '**Nausea, vomiting, abdominal pain, rapid breathing or unexpected illness** warrant blood ketones and blood gas even with normal glucose.',
+            '**If the drug wasn’t withheld in time**, inform your consultant immediately. Minor surgery may proceed with ketone monitoring. Major surgery often has to wait.',
+            '**Check blood ketones and a blood gas** for nausea, vomiting, abdominal pain, tachypnoea or unexpected illness even if glucose is normal.',
           ],
         },
         {
           t: 'callout',
           kind: 'warn',
-          title: 'Glucagon-like peptide-1 drugs and tirzepatide',
+          title: 'GLP-1 drugs and tirzepatide',
           items: [
-            '**Flag early** — weekly, daily or oral preparations (semaglutide, dulaglutide, liraglutide, tirzepatide). Food may remain despite withholding or absent symptoms.',
-            '**Consultant decides** whether to hold or continue, considering `24 h` clear fluids, gastric ultrasound, regional anaesthesia or full-stomach precautions.',
+            '**Highlight weekly, daily or oral preparations early**, e.g. semaglutide, dulaglutide, liraglutide and tirzepatide. The stomach may still contain food despite withholding treatment or absent symptoms.',
+            '**Your consultant decides whether to withhold or continue.** Discuss clear fluids for `24 h`, gastric ultrasound, RA or full-stomach precautions.',
           ],
         },
         {
           t: 'list',
           items: [
-            '**Measure capillary glucose** before induction, every `1–2 h` during long cases and in recovery. Anaesthesia hides sweating, shaking and confusion.',
-            '**Target `6–10 mmol/L`**, acceptable up to `12 mmol/L`. Above this, tell your consultant. Check ketones in type 1 or taking gliflozins.',
-            '**Protect numb feet and pressure areas.** Higher infection risk makes timely antibiotics vital.',
+            '**Check capillary glucose** before induction, every `1–2 h` in long cases and in PACU. Anaesthesia may mask sweating, tremor and confusion.',
+            '**Aim for `6–10 mmol/L`.** Up to `12 mmol/L` is acceptable. Inform your consultant if higher. Check ketones in type `1` DM or if on an SGLT2 inhibitor.',
+            '**Protect insensate feet and pressure areas.** Give antibiotics on time as infection risk is higher.',
           ],
         },
         {
@@ -838,7 +838,7 @@ export default {
           kind: 'stop',
           title: 'Treat hypoglycaemia immediately',
           items: [
-            'Below `4 mmol/L`, treat now and tell your consultant. Use intravenous dextrose if swallowing is unsafe, anaesthesia has started or theatre is imminent. Recheck in `15 min` and repeat if still low. Follow the [hypoglycaemia crisis card](#/crisis/hypoglycaemia).',
+            'Treat glucose below `4 mmol/L` immediately and inform your consultant. Use IV dextrose if swallowing is unsafe, the patient is already anaesthetised or OT is imminent. Recheck in `15 min` and repeat treatment if still low. Follow the [hypoglycaemia crisis card](#/crisis/hypoglycaemia).',
           ],
         },
         {
@@ -855,17 +855,17 @@ export default {
         },
         {
           t: 'h',
-          text: 'Kidney disease',
+          text: 'Renal disease',
         },
         {
           t: 'list',
           items: [
-            '**Check** cause (often diabetes or hypertension), creatinine, estimated glomerular filtration rate, urine output and fluid restriction.',
-            '**Dialysis** — haemodialysis or peritoneal, schedule, last session, dry weight and access problems. Immediately afterwards expect dehydration, instability and residual heparin.',
-            '**Fistula arm** — no cuff, cannula, blood sampling or tourniquet. Pad, keep visible and feel thrill before and after surgery.',
-            '**Before dialysis starts**, ask before cannulating non-dominant forearm veins needed for future access.',
-            '**Preserve function** with adequate blood pressure and hydration. Avoid nephrotoxins including non-steroidal anti-inflammatory drugs (NSAIDs).',
-            '**Low urine output** limits fluid clearance. Give only necessary, modest volumes of Hartmann’s or saline.',
+            '**Check the cause** (often DM or hypertension), creatinine, eGFR, urine output and fluid restriction.',
+            '**Ask about haemodialysis or peritoneal dialysis**, frequency, last session, dry weight and access problems. Expect dehydration, instability and residual heparin immediately afterwards.',
+            '**Protect the fistula arm.** No BP cuff, IV cannula, blood sampling or tourniquet on that side. Pad the arm, keep it visible and check the thrill before and after surgery.',
+            '**If dialysis hasn’t started**, ask before cannulating veins in the non-dominant forearm as these may be needed for future access.',
+            '**Maintain BP and hydration** to preserve renal function. Avoid nephrotoxins including NSAIDs.',
+            '**With oliguria**, fluid clearance is limited. Give small volumes of Hartmann’s or saline only as needed.',
           ],
         },
         {
@@ -873,8 +873,8 @@ export default {
           kind: 'stop',
           title: 'Potassium',
           items: [
-            '**Above `5.5 mmol/L`**, tell your consultant. No suxamethonium (raises potassium about `0.5 mmol/L`).',
-            '**At `≥ 6.0 mmol/L`**, your consultant usually postpones elective surgery.',
+            '**If K is above `5.5 mmol/L`**, inform your consultant. Do not give suxamethonium as it raises K by about `0.5 mmol/L`.',
+            '**If K is `≥ 6.0 mmol/L`**, your consultant will usually postpone elective surgery.',
           ],
         },
         {
@@ -888,11 +888,11 @@ export default {
         {
           t: 'list',
           items: [
-            '**Ask directly** about alcohol and recent admissions. Decompensation includes jaundice, ascites, encephalopathy or recent variceal bleeding (vomiting blood).',
-            '**Check** international normalised ratio (INR), platelets, albumin, bilirubin, sodium and creatinine. High INR and low platelets increase bleeding risk.',
-            '**Ask your consultant** before any neuraxial block. With varices, also ask before inserting a nasogastric tube.',
-            '**Ascites** restricts diaphragm movement and increases aspiration risk. Consultant often chooses rapid sequence induction.',
-            '**Encephalopathy (confusion)** worsens with constipation, infection, bleeding or sedatives. Avoid benzodiazepines and use opioids very cautiously.',
+            '**Ask directly about alcohol intake** and recent admissions. Look for jaundice, ascites, encephalopathy or recent haematemesis from varices suggesting decompensation.',
+            '**Check INR**, platelets, albumin, bilirubin, Na and creatinine. A raised INR and thrombocytopenia increase bleeding risk.',
+            '**Check with your consultant** before any neuraxial block. If there are varices, ask before inserting an NGT as well.',
+            '**Ascites restricts diaphragmatic movement** and increases aspiration risk. Your consultant will often opt for RSI.',
+            '**Hepatic encephalopathy** can present as confusion and worsen with constipation, infection, bleeding or sedatives. Avoid benzodiazepines and use opioids very cautiously.',
           ],
         },
         {
@@ -900,8 +900,8 @@ export default {
           kind: 'warn',
           title: 'Alcohol withdrawal',
           items: [
-            '**After last drink** — tremor, sweating and agitation `6–24 h`, seizures `12–48 h`, delirium tremens `2–3 days`.',
-            '**Heavy drinkers** need thiamine before or with glucose. Never delay hypoglycaemia treatment.',
+            '**Ask when the patient last drank.** Expect tremor, sweating and agitation at `6–24 h`, seizures at `12–48 h` and delirium tremens at `2–3 days`.',
+            '**Give heavy drinkers thiamine** before or with glucose. Never delay treatment of hypoglycaemia.',
           ],
         },
         {
@@ -910,7 +910,7 @@ export default {
           blocks: [
             {
               t: 'p',
-              text: 'Atracurium breaks down spontaneously. Rocuronium lasts longer. Sugammadex is not recommended with creatinine clearance below `30 mL/min`. Avoid pethidine and non-steroidal anti-inflammatory drugs. Morphine metabolites accumulate in kidney failure. Discuss small fentanyl doses and reduced daily paracetamol in liver failure.',
+              text: 'Atracurium breaks down spontaneously. Rocuronium lasts longer. Sugammadex is not recommended if CrCl is below `30 mL/min`. Avoid pethidine and NSAIDs. Morphine metabolites accumulate in renal failure. Discuss small doses of fentanyl and a lower daily paracetamol dose in liver failure.',
             },
             {
               t: 'drug',
@@ -923,13 +923,13 @@ export default {
           id: 'patients-metabolic-q',
           items: [
             {
-              q: 'A gliflozin user vomits and breathes rapidly with normal glucose. What test now?',
+              q: 'A patient on an SGLT2 inhibitor has vomiting and tachypnoea despite normal glucose. What should you check now?',
               options: ['Glucose tomorrow', 'Blood ketones and gas', 'Urine culture alone'],
               answer: 1,
               explain: 'Ketoacidosis can occur with normal glucose.',
             },
             {
-              q: 'Where should the cuff go after fistula creation?',
+              q: 'Which arm should you use for the BP cuff after fistula creation?',
               options: ['Fistula arm', 'Other arm'],
               answer: 1,
               explain: 'Protect dialysis access from compression.',
@@ -940,17 +940,17 @@ export default {
     },
     {
       id: 'children-pregnancy',
-      title: 'Children and pregnancy basics',
+      title: 'Paediatric patients and pregnancy',
       level: 'beyond',
       summary: 'Prepare for rapid desaturation in children and protect maternal circulation during pregnancy.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Always anaesthetise children with a consultant.** Prepare and assist.',
-            '**Weigh the child.** Check every per-kg dose with a second person.',
-            '**Assume hypoxia with bradycardia** until proven otherwise. Small lungs and high oxygen demand mean desaturation within seconds of apnoea.',
-            '**Never delay urgent surgery** such as appendicitis. Diagnostic delay threatens the baby more than anaesthesia.',
+            '**Always have your consultant with you for paediatric anaesthesia.** Your role is to prepare and assist.',
+            '**Weigh the child** and double-check every weight-based dose with a second person.',
+            '**Assume bradycardia is due to hypoxia** until proven otherwise. With small lungs and high O2 demand, children desaturate within seconds of apnoea.',
+            '**In pregnancy, never delay urgent surgery** such as appendicectomy. A delay in diagnosis poses more risk to the fetus than anaesthesia.',
           ],
         },
         {
@@ -960,11 +960,11 @@ export default {
         {
           t: 'list',
           items: [
-            'Replace temporary weight estimates with measured weight promptly. Confirm [fasting](#/learn/preop/fasting) with your consultant.',
-            '**Report runny nose, cough or fever within `2–4 weeks`** to your consultant (laryngospasm and desaturation risk).',
-            '**Ask about** prematurity, snoring, sleep apnoea, loose teeth, previous anaesthetics and family malignant hyperthermia or suxamethonium apnoea.',
-            '**Parent or legal guardian consents.** Explain simply, invite questions and involve the child at their level.',
-            '**One parent** often attends induction. Consultant decides sedative premedication.',
+            'Obtain a measured weight as soon as possible if you’ve used an estimate. Confirm [fasting](#/learn/preop/fasting) with your consultant.',
+            '**Highlight rhinorrhoea, cough or fever in the last `2–4 weeks`** to your consultant as these increase the risk of laryngospasm and desaturation.',
+            '**Ask about prematurity**, snoring, OSA, loose teeth, previous anaesthetics and a family history of MH or suxamethonium apnoea.',
+            '**Obtain consent from a parent or legal guardian.** Explain simply, invite questions and involve the child according to their age.',
+            '**One parent** often accompanies the child for induction. Your consultant decides on sedative premedication.',
           ],
         },
         {
@@ -977,15 +977,15 @@ export default {
           blocks: [
             {
               t: 'table',
-              head: ['Age', 'Heart rate (beats/min)', 'Systolic BP (mmHg)'],
+              head: ['Age', 'HR (beats/min)', 'SBP (mmHg)'],
               rowHead: true,
               rows: [
                 ['Newborn', '`110–160`', '`60–80`'],
-                ['1–12 months', '`110–160`', '`70–90`'],
-                ['1–2 years', '`100–150`', '`80–95`'],
-                ['2–5 years', '`95–140`', '`80–100`'],
-                ['5–12 years', '`80–120`', '`90–110`'],
-                ['Over 12 years', '`60–100`', '`100–120`'],
+                ['`1–12 months`', '`110–160`', '`70–90`'],
+                ['`1–2 years`', '`100–150`', '`80–95`'],
+                ['`2–5 years`', '`95–140`', '`80–100`'],
+                ['`5–12 years`', '`80–120`', '`90–110`'],
+                ['Over `12 years`', '`60–100`', '`100–120`'],
               ],
             },
           ],
@@ -997,12 +997,12 @@ export default {
             {
               t: 'list',
               items: [
-                '**Large infant occiput** — small shoulder roll, no pillow. Infants breathe nasally. Oral airway helps once deep.',
-                '**Large tongue** — hold mask against jawbone. Pressure on soft tissue obstructs.',
-                '**Short trachea** risks endobronchial placement. Listen bilaterally after every move.',
-                '**Over `2 years`** — cuffed internal diameter `age/4 + 3.5 mm`, oral depth at lips `age/2 + 12 cm`. Prepare adjacent sizes.',
-                '**Laryngeal mask sizes** — `1` below `5 kg`, `1.5` at `5–10 kg`, `2` at `10–20 kg`.',
-                '**Larger sizes** — `2.5` at `20–30 kg`, `3` at `30–50 kg`. Check i-gel packet for different ranges.',
+                '**Infants have a large occiput.** Use a small shoulder roll without a pillow. Infants breathe through the nose. An oral airway helps once anaesthesia is deep enough.',
+                '**Allow for the large tongue.** Hold the mask against the mandible as pressure on the soft tissues can obstruct the airway.',
+                '**The short trachea increases the risk of endobronchial intubation.** Auscultate for bilateral air entry after each move.',
+                '**Over `2 years`**, estimate cuffed ETT internal diameter as `age/4 + 3.5 mm` and oral depth at the lips as `age/2 + 12 cm`. Prepare adjacent sizes.',
+                '**Choose LMA size by weight.** Use `1` below `5 kg`, `1.5` at `5–10 kg` and `2` at `10–20 kg`.',
+                '**For larger children**, use `2.5` at `20–30 kg` and `3` at `30–50 kg`. Check the i-gel packaging as the weight ranges differ.',
               ],
             },
           ],
@@ -1010,14 +1010,14 @@ export default {
         {
           t: 'steps',
           items: [
-            '**Mask induction** often uses sevoflurane in oxygen, sometimes with nitrous oxide.',
-            '**Wriggling, breath-holding or roving eyes** signal excitation. Keep quiet. Avoid touch and stimulation.',
-            '**Once deep**, prioritise intravenous (IV) cannulation. Consultant then places airway and adjusts agent.',
+            '**For inhalational induction**, we often use sevoflurane in O2, sometimes with nitrous oxide.',
+            '**Wriggling, breath-holding or roving eyes** suggest the excitement phase. Keep the OT quiet and avoid touching or stimulating the child.',
+            '**Once the child is deep enough**, secure IV access first. Your consultant then inserts the airway device and adjusts the agent.',
           ],
         },
         {
           t: 'p',
-          text: 'Blood, secretions or stimulation can close cords during light induction or emergence. Look for crowing or absent airflow, throat and chest tug, flat capnograph and falling oxygen saturation. Call immediately, stop stimulation, thrust the jaw and apply mask positive pressure with `100%` oxygen. For persistent laryngospasm or falling saturation, prepare suxamethonium for your consultant and atropine `20 mcg/kg` IV for bradycardia.',
+          text: 'Blood, secretions or stimulation during light anaesthesia at induction or emergence can cause laryngospasm. Look for crowing or absent airflow, tracheal tug, chest recession, a flat capnogram and falling SpO2. Call for help immediately, stop stimulation, apply jaw thrust and give positive pressure via mask with `100%` O2. If laryngospasm persists or SpO2 falls, prepare suxamethonium for your consultant and atropine `20 mcg/kg` IV for bradycardia.',
         },
         {
           t: 'crisis',
@@ -1034,10 +1034,10 @@ export default {
         {
           t: 'list',
           items: [
-            '**Maintenance** — [4-2-1 rule](#/tools/fluids). Use isotonic balanced Hartmann’s intraoperatively. Never replace losses with hypotonic fluid (dangerous hyponatraemia).',
-            '**Hypotension or dehydration** — give an intravenous fluid bolus of `10 mL/kg`, reassess.',
-            '**Check glucose** in infants, small or sick children and after prolonged fasting. Neonates and small infants often need maintenance glucose.',
-            '**Prevent rapid cooling** with warm room, warming blanket and head cover. Monitor temperature.',
+            '**Use the [`4-2-1` rule](#/tools/fluids) for maintenance.** Give isotonic balanced Hartmann’s intraoperatively. Never replace losses with hypotonic fluid as this can cause severe hyponatraemia.',
+            '**For hypotension or dehydration**, give an IV fluid bolus of `10 mL/kg` and reassess.',
+            '**Check glucose** in infants, small or sick children and after prolonged fasting. Neonates and small infants often need glucose in their maintenance fluids.',
+            '**Children cool rapidly.** Warm the OT, use a warming blanket, cover the head and monitor temperature.',
           ],
         },
         {
@@ -1048,22 +1048,22 @@ export default {
           t: 'callout',
           kind: 'stop',
           title: 'Ruptured ectopic pregnancy',
-          text: 'Suspect hidden bleeding with abdominal pain, hypotension and a positive pregnancy test. Call your consultant now. Prepare two large cannulas, crossmatch and [blood](#/crisis/haemorrhage). The surgeon must be scrubbed and ready before consultant-led rapid sequence induction because circulation may collapse.',
+          text: 'Suspect concealed haemorrhage with abdominal pain, hypotension and a positive pregnancy test. Call your consultant immediately. Prepare `2` large IV cannulae, arrange GXM and get [blood](#/crisis/haemorrhage) ready. The surgeon must be scrubbed and ready before your consultant proceeds with RSI as the patient may collapse on induction.',
         },
         {
           t: 'p',
-          text: 'Ask everyone of child-bearing age (roughly `12–55 years`) about last period and possible pregnancy. Offer urine testing with consent. Report positive results immediately.',
+          text: 'Ask all patients of childbearing age (roughly `12–55 years`) about their LMP and possible pregnancy. Offer a urine pregnancy test with consent and report positive results immediately.',
         },
         {
           t: 'list',
           items: [
-            '**Elective** — wait until after birth. If unable to wait but non-urgent, prefer second trimester.',
-            '**From `18–20 weeks`:** treat as full stomach and use `15°` left lateral tilt (or right-hip wedge) to avoid aortocaval compression.',
-            '**Expect difficult intubation and rapid desaturation.** Preoxygenate well. Consultant leads with difficult airway trolley nearby.',
-            'For general anaesthesia from mid-pregnancy discuss antacid prophylaxis and [rapid sequence induction](#/learn/induction/rsi). Ramp and prepare a smaller tube.',
-            '**Protect placental flow** with normal maternal oxygen, blood pressure and carbon dioxide. Obstetrics checks fetal heart before and after and decides monitoring.',
-            '**Avoid non-steroidal anti-inflammatory drugs (NSAIDs)** including parecoxib. From `20 weeks`, fetal kidney function may fall.',
-            '**Final trimester** — NSAIDs can prematurely close the fetal ductus arteriosus.',
+            '**Defer elective surgery** until after delivery. If surgery cannot wait till then but is non-urgent, aim for the second trimester.',
+            '**From `18–20 weeks`**, assume a full stomach. Use `15°` left lateral tilt or a wedge under the right hip to prevent aortocaval compression.',
+            '**Expect difficult intubation and rapid desaturation.** Preoxygenate well. Your consultant leads induction with the difficult airway trolley nearby.',
+            'For GA from mid-pregnancy, discuss antacid prophylaxis and [RSI](#/learn/induction/rsi). Ramp the patient and prepare a smaller ETT.',
+            '**Maintain placental perfusion** by keeping maternal oxygenation, BP and CO2 normal. The obstetric team checks the fetal heart before and after surgery and decides on monitoring.',
+            '**Avoid NSAIDs**, including parecoxib. They may impair fetal renal function from `20 weeks`.',
+            '**In the last trimester**, NSAIDs can cause premature closure of the fetal ductus arteriosus.',
           ],
         },
         {
@@ -1071,19 +1071,19 @@ export default {
           kind: 'warn',
           title: 'Maternal collapse',
           items: [
-            'Call for help and obstetrics immediately. During [cardiac arrest](#/crisis/cardiac-arrest) resuscitation manually displace uterus left to restore venous return.',
+            'Call for help and alert the obstetric team immediately. During resuscitation for [cardiac arrest](#/crisis/cardiac-arrest), manually displace the uterus to the left to restore venous return.',
           ],
         },
         {
           t: 'details',
-          title: 'Caesarean spinal',
+          title: 'Spinal anaesthesia for Caesarean section',
           blocks: [
             {
               t: 'list',
               items: [
-                '**Usual spinal** — heavy bupivacaine plus opioid. Confirm loss of light touch to `T5` (usually cold to `T4`, nipple level).',
-                'Keep the uterus displaced left. Check blood pressure every `1–2 min` until delivery. Nausea may signal hypotension. Aim for baseline systolic pressure with consultant-directed phenylephrine.',
-                '**Weak hands, difficulty breathing or speaking** — emergency [high spinal](#/crisis/high-spinal).',
+                '**We usually use heavy bupivacaine with an opioid.** Confirm loss of light touch to `T5` (usually loss of cold sensation to `T4`, at the nipples).',
+                'Maintain left uterine displacement and cycle BP every `1–2 min` until delivery. Nausea may indicate hypotension. Aim for baseline SBP with phenylephrine as directed by your consultant.',
+                '**Weak hands or difficulty breathing or speaking** suggest a [high spinal](#/crisis/high-spinal). Call for help immediately.',
               ],
             },
             {
@@ -1094,11 +1094,11 @@ export default {
         },
         {
           t: 'h',
-          text: 'After the birth',
+          text: 'After delivery',
         },
         {
           t: 'p',
-          text: 'Aspiration risk persists `1–2 days`. After standard anaesthesia, breastfeed when awake and alert. Minimal drug enters milk, so no need to discard it.',
+          text: 'Aspiration risk persists for `1–2 days`. After standard anaesthesia, the patient can breastfeed once awake and alert. Very little drug enters breast milk, so there’s no need to discard it.',
         },
         {
           t: 'links',
@@ -1118,7 +1118,7 @@ export default {
               explain: 'Small oxygen reserves make apnoea dangerous within seconds.',
             },
             {
-              q: 'At `30 weeks` a supine patient becomes faint. What positioning helps?',
+              q: 'At `30 weeks`, a patient develops presyncope while supine. How should you position her?',
               options: ['Right tilt', 'Left tilt or wedge under right hip', 'Stay flat'],
               answer: 1,
               explain: 'Displacing the uterus left improves venous return.',
@@ -1129,41 +1129,41 @@ export default {
     },
     {
       id: 'allergy-history',
-      title: 'Allergies and anaesthetic family history',
+      title: 'Allergies and family history of anaesthetic problems',
       level: 'core',
       summary: 'Distinguish side effects from allergy and recognise inherited anaesthetic risks.',
       blocks: [
         {
           t: 'key',
           items: [
-            '**Chart the reaction** to each suspected allergy. Distinguish side effects from immediate and delayed allergy.',
-            '**Ask everyone** about previous surgery, anaesthetic problems and family reactions.',
-            '**Tell your consultant** about severe reactions, unexplained events or concerning family history.',
-            'Suspected personal or family malignant hyperthermia (MH) — avoid volatile agents and suxamethonium.',
+            '**Document the reaction** for each suspected allergy. Distinguish side effects from immediate and delayed allergic reactions.',
+            '**Ask all patients** about previous surgery, anaesthetic problems and any reactions to anaesthesia in the family.',
+            '**Highlight severe reactions**, unexplained events or a worrying family history to your consultant.',
+            'If you suspect a personal or family history of malignant hyperthermia (MH), avoid volatiles and suxamethonium.',
           ],
         },
         {
           t: 'script',
           title: 'Asking about allergies and family history',
           lines: [
-            'Are you allergic to any medicines, plasters, latex or foods?',
-            'What happened when you had it? How soon after? Did you need treatment, or go to hospital?',
-            'Have you had an anaesthetic before? Any problems waking up, with your breathing, or feeling very sick?',
-            'Has anyone in your family had a serious problem with an anaesthetic, such as a very high temperature, or needing a breathing machine for hours after a short operation?',
+            'Are you allergic to any medications, plasters, latex or foods?',
+            'What happened and how soon afterwards? Did you need treatment or a visit to hospital?',
+            'Have you had anaesthesia before? Were you slow to regain consciousness? Did you have breathing difficulties or severe nausea or vomiting afterwards?',
+            'Has anyone in your family had a serious problem with anaesthesia, e.g. a very high fever or needing help to breathe for hours after a short operation?',
           ],
         },
         {
           t: 'table',
           head: ['History', 'Interpretation and action'],
           rows: [
-            ['Vomiting or dizziness after morphine or codeine', 'Side effect. Usually reusable cautiously.'],
-            ['Red venous flare after morphine or atracurium', 'Local histamine release. Usually harmless, document.'],
-            ['Itchy rash days into antibiotics', 'Probable mild delayed allergy. Related drugs usually low risk.'],
+            ['Vomiting or giddiness after morphine or codeine', 'This is a side effect. You can usually reuse the drug cautiously.'],
+            ['Red flare along a vein after morphine or atracurium', 'Local histamine release is usually harmless. Document the reaction.'],
+            ['Pruritic rash several days into antibiotics', 'A mild delayed allergy is likely. Related drugs usually carry little risk.'],
             [
-              'Hives, swelling, wheeze or collapse within minutes',
-              'Likely immediate allergy. Avoid culprit and close relatives. Alert consultant.',
+              'Urticaria, swelling, wheeze or collapse within minutes',
+              'Suspect immediate allergy. Avoid the culprit and closely related drugs and inform your consultant.',
             ],
-            ['Blistering, peeling or organ damage', 'Severe delayed reaction. Avoid entire class.'],
+            ['Blistering, skin peeling or organ injury', 'Treat as a severe delayed reaction and avoid the entire class.'],
           ],
         },
         {
@@ -1173,13 +1173,13 @@ export default {
             {
               t: 'list',
               items: [
-                '**Antibiotics** lead in many countries. Give slowly under monitoring and watch for anaphylaxis.',
-                '**Muscle relaxants** commonly implicated include rocuronium and suxamethonium.',
-                '**Chlorhexidine** occurs in skin prep, catheter gel, coated central lines and mouthwash. Flag at sign-in. Use povidone-iodine and chlorhexidine-free kit.',
-                '**Patent blue dye** in breast surgery can cause reactions `15–30 min` later.',
-                '**Latex allergy** is now rare with latex-free kit. Risk rises with spina bifida, repeated operations and banana, kiwi or avocado allergy.',
-                '**Arrange latex-safe theatre**, ideally first case, for latex allergy.',
-                '**Egg or soy allergy** permits propofol. Seafood allergy is unrelated to iodine preparation or contrast.',
+                '**Antibiotics** are the commonest trigger in many countries. Give them slowly under monitoring and watch for anaphylaxis.',
+                '**Muscle relaxants** such as rocuronium and suxamethonium are common triggers.',
+                '**Check for chlorhexidine** in skin prep, catheter gel, coated central lines and mouthwash. Highlight the allergy at sign-in. Use povidone-iodine and chlorhexidine-free equipment.',
+                '**Patent blue dye** used in breast surgery can cause a reaction `15–30 min` later.',
+                '**Latex allergy** is now rare with latex-free equipment. Risk is higher with spina bifida, repeated surgery or allergy to bananas, kiwi or avocado.',
+                '**Arrange a latex-safe OT** for patients with latex allergy. List them first if possible.',
+                '**You can give propofol in egg or soya allergy.** Seafood allergy is unrelated to reactions to iodine skin prep or contrast.',
               ],
             },
           ],
@@ -1191,8 +1191,8 @@ export default {
         {
           t: 'list',
           items: [
-            '**Mild rash, vomiting or vague remote history** — usually give standard cefazolin prophylaxis.',
-            '**Anaphylaxis or blistering** — consultant chooses antibiotic. Usual alternatives include clindamycin or vancomycin (infuse over at least `1 h`).',
+            '**With a mild rash, vomiting or a vague remote history**, you can usually give standard cefazolin prophylaxis.',
+            '**If there was anaphylaxis or blistering**, your consultant selects the antibiotic. Common alternatives are clindamycin or vancomycin (infuse over at least `1 h`).',
           ],
         },
         {
@@ -1210,11 +1210,11 @@ export default {
         {
           t: 'list',
           items: [
-            '**MH usually comes from one parent.** Siblings and children may share susceptibility.',
-            '**Runaway muscle metabolism** raises end-tidal carbon dioxide (EtCO2) despite increased ventilation. Look for tachycardia, rigidity or jaw spasm.',
+            '**MH susceptibility is usually inherited from one parent.** Siblings and children may also be susceptible.',
+            '**Muscle hypermetabolism raises EtCO2** despite increased ventilation. Look for tachycardia, rigidity or masseter spasm.',
             '**Later signs** include fever, hyperkalaemia and acidosis.',
-            '**Safe options** include propofol for total intravenous anaesthesia, opioids, rocuronium, atracurium, local anaesthetics and nitrous oxide.',
-            '**Plan first case.** Remove vaporisers, replace circuit and absorbent, flush with high-flow oxygen per machine instructions or fit charcoal filters.',
+            '**Safe options** include propofol TIVA, opioids, rocuronium, atracurium, LA and nitrous oxide.',
+            '**List the patient first.** Remove vaporisers, change the circuit and CO2 absorbent and flush with high-flow O2 according to the machine instructions or fit charcoal filters.',
           ],
         },
         {
@@ -1222,7 +1222,7 @@ export default {
           kind: 'warn',
           title: 'MH preparation',
           items: [
-            'Locate dantrolene (initial dose `2.5 mg/kg` intravenously) and the [MH crisis card](#/crisis/mh) before the case.',
+            'Locate dantrolene (initial dose `2.5 mg/kg` IV) and the [MH crisis card](#/crisis/mh) before the case.',
           ],
         },
         {
@@ -1236,9 +1236,9 @@ export default {
         {
           t: 'callout',
           kind: 'stop',
-          title: 'Still paralysed: paralysis may hide awareness',
+          title: 'Persistent paralysis may mask awareness',
           items: [
-            '**Still paralysed when suxamethonium should have worn off?** Tell your consultant immediately. Maintain anaesthesia and ventilation until full train-of-four recovery, and arrange patient and family testing.',
+            '**If paralysis persists beyond the expected duration of suxamethonium**, inform your consultant immediately. Maintain anaesthesia and ventilation until full TOF recovery. Arrange testing for the patient and family.',
           ],
         },
         {
@@ -1247,11 +1247,11 @@ export default {
           blocks: [
             {
               t: 'p',
-              text: 'Deficient plasma cholinesterase (pseudocholinesterase) prolongs suxamethonium paralysis from `5–10 min` to hours. Mivacurium is similarly affected.',
+              text: 'Plasma cholinesterase (pseudocholinesterase) deficiency can prolong suxamethonium paralysis from `5–10 min` to hours. Mivacurium is similarly affected.',
             },
             {
               t: 'p',
-              text: 'Causes include inheritance, pregnancy, liver disease and malnutrition. Ask about relatives taking hours to wake after brief operations.',
+              text: 'The deficiency may be inherited or associated with pregnancy, liver disease or malnutrition. Ask if any relatives took hours to regain consciousness after a short operation.',
             },
           ],
         },
@@ -1262,26 +1262,26 @@ export default {
             {
               q: 'A patient labelled morphine-allergic describes vomiting after her last operation. How would you classify this?',
               options: [
-                'A true allergy: never give her opioids',
-                'A side effect: record it as such; morphine can be used with antiemetics, or another opioid chosen',
+                'A true allergy requiring avoidance of all opioids',
+                'A side effect to document. Consider morphine with antiemetics or another opioid.',
                 'Anaphylaxis',
                 'A reason to postpone',
               ],
               answer: 1,
               explain:
-                'Vomiting and nausea are common opioid side effects. Document accurately to preserve treatment options. Plan antiemetics. Your consultant may choose another opioid.',
+                'Nausea and vomiting are common opioid side effects. Document the reaction accurately so future options remain open. Plan antiemetics. Your consultant may choose another opioid.',
             },
             {
-              q: 'Thirty minutes after brief surgery with suxamethonium alone for relaxation, train-of-four remains absent. What next?',
+              q: '`30 min` after a short case, there’s still no TOF response. Suxamethonium was the only muscle relaxant given. What do you do?',
               options: [
-                'Turn off the anaesthetic and wake them',
+                'Stop the anaesthetic and allow emergence',
                 'Give neostigmine',
                 'Keep them anaesthetised and ventilated, call your consultant, and wait for full recovery',
                 'Extubate and give oxygen by mask',
               ],
               answer: 2,
               explain:
-                'Assume suxamethonium apnoea lasting hours. Waking risks awareness and respiratory failure. Neostigmine is unreliable and may worsen paralysis. Maintain anaesthesia and ventilation, monitor train-of-four and arrange testing.',
+                'Assume suxamethonium apnoea, which can last hours. Premature emergence risks awareness and respiratory failure. Neostigmine is unreliable and may prolong paralysis. Maintain anaesthesia and ventilation, monitor TOF and arrange testing.',
             },
           ],
         },
