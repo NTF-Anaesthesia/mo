@@ -489,7 +489,7 @@ export default {
           kind: 'warn',
           title: 'Air in the line',
           items: [
-            'Small bubbles rarely harm adults but can reach the brain via a cardiac defect. Children tolerate little air.',
+            'Small bubbles rarely harm adults but can reach the brain via a cardiac defect.',
             'Pressure can force air into the patient. Expel all air before pressurising the bag and never let it run dry.',
           ],
         },

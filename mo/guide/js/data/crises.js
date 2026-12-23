@@ -63,7 +63,6 @@ export const CRISES = [
       'Rhythm/shock pauses <`5 s`. Low EtCO2 suggests weak compressions (swap) or misplaced tube.',
       'Prone? Compress between scapulae until turning possible.',
       'Treat severe [bradycardia](#/crisis/bradycardia) or [hypotension](#/crisis/hypotension) early. With pulse, adrenaline `10–50 mcg` IV boluses.',
-      'Pregnancy beyond about `20 weeks`, displace uterus left during CPR. Without recovery, obstetrician delivers within `5 min`.',
       'Consultant leads. Never stop CPR independently.',
     ],
     after: [
@@ -550,7 +549,7 @@ export const CRISES = [
       ] },
       { title: 'If not improving', items: [
         '**Replace platelets and fibrinogen** per results.',
-        '**Target** haemoglobin `7–9 g/dL` (`70–90 g/L`), platelets >`75 × 10⁹/L`, fibrinogen >`1.5 g/L` (obstetrics >`2 g/L`).',
+        '**Target** haemoglobin `7–9 g/dL` (`70–90 g/L`), platelets >`75 × 10⁹/L`, fibrinogen >`1.5 g/L`.',
         '**Keep** PT/APTT <`1.5` times normal, pH >`7.2`.',
         '**Use vasopressors briefly** during volume replacement only.',
         '**Discuss damage control** with consultant and surgeon. Pack, close, return later.',
@@ -751,17 +750,14 @@ export const CRISES = [
         '**Reassure.** Give `100%` mask oxygen.',
         '**Bag-mask ventilate** for weak breathing.',
         '**Treat hypotension and bradycardia immediately** with fluid, ephedrine, phenylephrine, atropine.',
-        '**Tilt left** or displace uterus left in pregnancy.',
       ] },
       { title: 'Then', items: [
         '**Intubate with consultant** using rapid sequence induction (RSI) for impaired speech, cough, breathing or declining consciousness.',
         '**Elevate legs.** Avoid steep head-down tilt (further hyperbaric spread).',
         '**Give adrenaline early** `10–50 mcg` IV for persistent hypotension.',
-        '**Alert obstetrics** and monitor fetus in pregnancy.',
       ] },
       { title: 'If not improving', items: [
         '**Start [CPR](#/crisis/cardiac-arrest)** if pulseless.',
-        '**Arrange obstetric delivery** within `5 min` of arrest beyond about `20 weeks`.',
         '**Maintain ventilation and anaesthesia** until block resolves.',
       ] },
     ],

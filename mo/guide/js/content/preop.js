@@ -691,12 +691,8 @@ export default {
               "`8 h`"
             ],
             [
-              "Light meal, milk (including milk in tea) or infant formula",
+              "Light meal or milk (including milk in tea)",
               "`6 h`"
-            ],
-            [
-              "Breast milk",
-              "`4 h`"
             ],
             [
               "Clear fluids including water, pulp-free juice, black tea or coffee and clear carbohydrate drinks",
@@ -711,7 +707,6 @@ export default {
         {
           "t": "list",
           "items": [
-            "Many **paediatric** protocols allow clear fluids until `1 h` before anaesthesia. Some allow breast milk until `3 h` beforehand. Follow your consultant’s instructions.",
             "Remove **chewing gum** before OT and inform your consultant. Delay is usually unnecessary.",
             "Count swallowed **sweets or chocolate** as food."
           ]
@@ -754,7 +749,7 @@ export default {
           "kind": "warn",
           "title": "Delayed gastric emptying",
           "items": [
-            "Trauma, poorly controlled DM, labour, opioids and severe pain may delay gastric emptying.",
+            "Trauma, poorly controlled DM, opioids and severe pain may delay gastric emptying.",
             "Patients on GLP-1 or dual agonists may retain gastric contents despite fasting, absent symptoms or withholding a dose."
           ]
         },
@@ -885,7 +880,7 @@ export default {
               "All patients with DM, within `3 months`"
             ],
             [
-              "Pregnancy test",
+              "Urine pregnancy test",
               "Offer with consent to women of childbearing potential if pregnancy is possible and the result would change management"
             ],
             [

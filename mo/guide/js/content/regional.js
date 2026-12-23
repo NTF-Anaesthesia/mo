@@ -687,7 +687,7 @@ export default {
                 ],
                 [
                   'GA',
-                  'Children, patients unable to cooperate or keep still, prolonged or complex surgery',
+                  'Patients unable to cooperate or keep still, prolonged or complex surgery',
                   'Discuss with your consultant, who decides on GA.',
                 ],
               ],

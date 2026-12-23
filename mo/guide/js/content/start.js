@@ -60,7 +60,7 @@ export default {
               "rows": [
                 [
                   "Sign in before induction",
-                  "Confirm identity, procedure, site marking, consent and allergies. Assess airway and aspiration risks. Expected blood loss `>500 mL` (child `>7 mL/kg`)? Check IV access, blood, machine, drugs and oximeter."
+                  "Confirm identity, procedure, site marking, consent and allergies. Assess airway and aspiration risks. Expected blood loss `>500 mL`? Check IV access, blood, machine, drugs and oximeter."
                 ],
                 [
                   "Time out before the incision",

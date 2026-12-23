@@ -1274,7 +1274,7 @@ export default {
           "title": "Call your senior immediately for any red flag",
           "items": [
             "Fever with stiff neck, or back pain with leg weakness or numbness (see above).",
-            "Confusion, drowsiness, seizures, focal weakness or numbness, sudden worst-ever or non-postural headache, or postpartum hypertension (pre-eclampsia)."
+            "Confusion, drowsiness, seizures, focal weakness or numbness or sudden worst-ever or non-postural headache."
           ]
         },
         {

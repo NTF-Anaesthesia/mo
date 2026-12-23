@@ -26,7 +26,7 @@ export const isObeseBmi = bmi => typeof bmi === 'number' && Number.isFinite(bmi)
 /**
  * BMI, ideal body weight (Devine), lean body weight (Janmahasatian 2005) and adjusted body weight (IBW + 0.4 × excess).
  * weight in kg, height in cm, sex 'm' | 'f'. Missing height gives only total weight. Devine is extended below 152 cm
- * (it loses about 0.9 kg per cm) down to 120 cm, with a warning under 150 cm; below 120 cm (children) there is no
+ * (it loses about 0.9 kg per cm) down to 120 cm, with a warning under 150 cm; below 120 cm there is no
  * ideal or adjusted weight.
  */
 export function bodyWeights({ weight, height, sex } = {}) {
@@ -34,7 +34,7 @@ export function bodyWeights({ weight, height, sex } = {}) {
   if (!okNum(weight, 0.3, 400)) return out;
   out.tbw = weight;
   if (!okNum(height, 40, 250) || !(sex === 'm' || sex === 'f')) {
-    if (weight < 40) out.warnings.push("Weight under 40 kg: if this is a child, use the children's quick sheet.");
+    if (weight < 40) out.warnings.push("Weight under 40 kg: adult formulae and doses only. Confirm dosing with your consultant.");
     return out;
   }
   out.why = null;
@@ -45,8 +45,8 @@ export function bodyWeights({ weight, height, sex } = {}) {
     out.ibw = Math.min(out.pbw, weight); // never dose above the real weight; PBW stays uncapped for tidal volume
     out.lbw = sex === 'f' ? (9270 * weight) / (8780 + 244 * out.bmi) : (9270 * weight) / (6680 + 216 * out.bmi);
     if (height < 150) out.warnings.push('Ideal weight is less certain under 150 cm: check doses with your consultant.');
-    if (weight < 40) out.warnings.push("Weight under 40 kg: if this is a child, use the children's quick sheet.");
-  } else { out.why = 'child'; out.warnings.push("Ideal, lean and adjusted weight formulas are for adults: use the children's quick sheet."); }
+    if (weight < 40) out.warnings.push("Weight under 40 kg: adult formulae and doses only. Confirm dosing with your consultant.");
+  } else { out.why = 'child'; out.warnings.push("Height under 120 cm. Adult weight formulae do not apply. Confirm dosing with your consultant."); }
   out.abw = out.ibw == null ? null : out.ibw + 0.4 * Math.max(0, weight - out.ibw);
   return out;
 }
@@ -166,10 +166,6 @@ export function fastingDeficit(weight, hours) {
 
 /** Estimated blood volume, mL/kg. */
 export const BLOOD_VOLUME = {
-  preterm: { label: 'Premature baby', mlkg: 95 },
-  neonate: { label: 'Term newborn', mlkg: 90 },
-  infant: { label: 'Infant (under 1 year)', mlkg: 80 },
-  child: { label: 'Child (1–12 years)', mlkg: 75 },
   man: { label: 'Adult man', mlkg: 70 },
   woman: { label: 'Adult woman', mlkg: 65 },
 };
@@ -180,7 +176,7 @@ export function abl({ weight, group, hctStart, hctTarget, bmi } = {}) {
   if (!g || !okNum(weight, 0.3, 400) || !okNum(hctStart, 0.01, 70) || !okNum(hctTarget, 0, 70)) return null;
   // reject mixed % and decimal fraction (e.g. 40 and 0.30, or 40 and 1)
   if ((hctStart > 1 && hctTarget > 0 && hctTarget <= 1) || (hctStart <= 1 && hctTarget > 1)) return null;
-  const obeseAdjusted = (group === 'man' || group === 'woman') && isObeseBmi(bmi);
+  const obeseAdjusted = isObeseBmi(bmi);
   // Lemmens 2006 obesity adjustment: IBV (mL/kg) = 70 / sqrt(BMI / 22), capped at the non-obese baseline
   const mlkg = obeseAdjusted ? Math.min(g.mlkg, 70 / Math.sqrt(bmi / 22)) : g.mlkg;
   const ebv = mlkg * weight;
@@ -282,51 +278,4 @@ export function aldrete(items = {}) {
   if (vals.some(v => ![0, 1, 2].includes(v))) return { score: null, ready: false, complete: false };
   const score = vals.reduce((s, v) => s + v, 0);
   return { score, ready: score >= 9 && !vals.includes(0), complete: true };
-}
-
-// ---------------------------------------------------------------- children
-/** APLS weight estimate. Age in months (under 1 year) or years (1 to 12). */
-export function paedsWeight({ months, years }) {
-  if (typeof months === 'number' && Number.isFinite(months) && months >= 0 && months < 12 && !(years >= 1)) return 0.5 * months + 4;
-  if (typeof years === 'number' && Number.isFinite(years) && years >= 1 && years < 6) return 2 * years + 8;
-  if (typeof years === 'number' && Number.isFinite(years) && years >= 6 && years <= 12) return 3 * years + 7;
-  return null;
-}
-
-/** Tracheal tube sizes for a child of `years` (2 years and over): internal diameter (mm) and oral/nasal length at the lips/nose (cm). */
-export function paedsTube(years) {
-  if (!okNum(years, 2, 14)) return null;
-  return { cuffed: years / 4 + 3.5, uncuffed: years / 4 + 4, oral: years / 2 + 12, nasal: years / 2 + 15 };
-}
-
-const tubeHalfMm = x => {
-  const half = Math.round(x * 2) / 2;
-  if (Math.abs(x - half) <= 0.05) return half.toFixed(1);
-  return `${(Math.floor(x * 2) / 2).toFixed(1)}–${(Math.ceil(x * 2) / 2).toFixed(1)}`;
-};
-
-/** Age-based tracheal tube guide across all paediatric ages (term newborn, infant, 1 year, and 2–14 years), in 0.5 mm increments. */
-export function paedsTubeGuide({ years, months } = {}) {
-  if (okNum(years, 2, 14)) {
-    const t = paedsTube(years);
-    return { cuffed: tubeHalfMm(t.cuffed), uncuffed: tubeHalfMm(t.uncuffed), oral: fmt(t.oral), nasal: fmt(t.nasal) };
-  }
-  if (typeof years === 'number' && Number.isFinite(years) && years >= 1 && years < 2) return { cuffed: '3.5–4.0', uncuffed: '4.0–4.5', oral: '12–13', nasal: '14–15' };
-  if (typeof months === 'number' && Number.isFinite(months) && months >= 0 && months < 12 && !(years >= 1)) {
-    if (months < 1) return { cuffed: '3.0', uncuffed: '3.0–3.5', oral: '9–10', nasal: '11–12', note: 'term newborn (smaller in preterm neonates)' };
-    return { cuffed: '3.0–3.5', uncuffed: '3.5–4.0', oral: '10–12', nasal: '12–14' };
-  }
-  return null;
-}
-
-/** Supraglottic airway (LMA) size by weight in kg. */
-export function lmaSize(weight) {
-  if (!okNum(weight, 0.5, 400)) return null;
-  if (weight < 5) return '1';
-  if (weight < 10) return '1.5';
-  if (weight < 20) return '2';
-  if (weight < 30) return '2.5';
-  if (weight < 50) return '3';
-  if (weight < 70) return '4';
-  return '5';
 }

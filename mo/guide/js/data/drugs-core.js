@@ -61,7 +61,7 @@ export const DRUGS_CORE = [
     ],
     cautions: [
       'Three strengths: mix-ups between `10`, `50` and `100 mg/mL` are a known error. Write the strength on the syringe.',
-      'Avoid or reduce in uncontrolled hypertension, ischaemic heart disease, aortic dissection, pre-eclampsia and psychosis.',
+      'Avoid or reduce in uncontrolled hypertension, ischaemic heart disease, aortic dissection and psychosis.',
       'Controlled drug: record what you give and what you discard.',
     ],
     local: 'One of the drugs used for sedation in monitored anaesthesia care (MAC) here. Techniques vary: ask your senior the sedation plan before drawing up.',
@@ -99,7 +99,7 @@ export const DRUGS_CORE = [
     prep: 'Dissolve `500 mg` in `20 mL` water for injection (not saline).',
     conc: { value: 25, unit: 'mg/mL' },
     doses: [
-      { label: 'Induction', per: [3, 7], unit: 'mg/kg', weight: 'TBW', note: 'The department range. Most adults need `3–5 mg/kg`, the elderly and shocked much less; the top of the range is for children.' },
+      { label: 'Induction', per: [3, 7], unit: 'mg/kg', weight: 'TBW', note: 'The department range. Most adults need `3–5 mg/kg`, the elderly and shocked much less.' },
       { label: 'RSI', per: [3, 5], unit: 'mg/kg', weight: 'TBW', note: 'The classic RSI drug: a clear end point (loss of the eyelash reflex) within one arm-to-brain time.' },
     ],
     onset: '30 s', duration: '5–10 min (longer after big or repeated doses)',
@@ -587,7 +587,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat through a filter needle with a no-touch technique. Never dilute it.',
     conc: { value: 5, unit: 'mg/mL' },
     doses: [
-      { label: 'Spinal', text: '`10–15 mg` (`2–3 mL`) for most lower-body surgery; less for a saddle block or in the elderly; caesarean section usually `10–12.5 mg` (`2–2.5 mL`) with an opioid.', note: 'Your consultant decides the dose.' },
+      { label: 'Spinal', text: '`10–15 mg` (`2–3 mL`) for most lower-body surgery; less for a saddle block or in the elderly.', note: 'Your consultant decides the dose.' },
     ],
     onset: '5–10 min; the level settles over `20–30 min`', duration: '2–3 h of surgical block',
     notes: [
@@ -744,12 +744,11 @@ export const DRUGS_CORE = [
     doses: [
       { label: 'Severe bronchospasm', text: '`2 g` IV over `20 min`.', note: 'Your consultant decides.' },
       { label: 'Torsades de pointes', text: '`2 g` IV over `10 min` (faster if there is no pulse).', note: 'Call for help.' },
-      { label: 'Pre-eclampsia', text: '`4 g` IV over `15–20 min`, then `1 g/h`.', note: 'The obstetric and anaesthetic team decide.' },
       { label: 'Analgesia adjunct', per: [30, 50], unit: 'mg/kg', weight: 'IBW', note: 'When your consultant asks. Over `15 min`; reduces opioid use. On ideal body weight (magnesium stays in body water, not fat). It strengthens muscle relaxants, so watch the train-of-four.' },
     ],
     onset: 'Immediate IV',
     notes: [
-      'Blocks calcium at many sites: relaxes smooth muscle, steadies the heart, prevents eclamptic seizures, and blocks NMDA receptors (analgesia).',
+      'Blocks calcium at many sites: relaxes smooth muscle, steadies the heart and blocks NMDA receptors (analgesia).',
       'Toxicity: loss of the knee reflexes, then weak breathing, then cardiac arrest. The antidote is calcium: [calcium gluconate](#/drugs/calcium-gluconate) 10%, `10 mL` over `10 min`.',
     ],
     cautions: [

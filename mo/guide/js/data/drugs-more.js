@@ -74,7 +74,6 @@ export const DRUGS_MORE = [
     onset: 'Within 1 min', duration: '5–20 min',
     notes: [
       'Pure alpha-1: constricts arterioles and raises the blood pressure. The heart rate often falls (reflex), so it suits low blood pressure with a normal or fast heart rate.',
-      'The usual first choice for low blood pressure after a spinal for caesarean section.',
       'From a `10 mg/mL` ampoule, `100 mcg/mL` takes two steps: `1 mL` (`10 mg`) made up to `10 mL` gives `1 mg/mL`; then `1 mL` of that made up to `10 mL` gives `100 mcg/mL`. Or add `10 mg` to a `100 mL` bag of saline (about `100 mcg/mL`) and draw from the bag.',
       'Check the arithmetic: `1 mg` in `100 mL` is only `10 mcg/mL`, a tenth of the bolus strength.',
     ],
@@ -167,13 +166,12 @@ export const DRUGS_MORE = [
     conc: { value: 5, unit: 'mg/mL' },
     doses: [
       { label: 'Bolus', text: '`2.5–5 mg` IV (`0.5–1 mL`), repeated every 5–10 min as needed', note: 'When your consultant asks (in PACU, the primary anaesthetist), after you have treated the cause: light anaesthesia, pain, a full bladder, missed blood pressure tablets.' },
-      { label: 'Severe hypertension', text: '`10–20 mg` IV boluses, with your consultant (for example in pre-eclampsia)' },
+      { label: 'Severe hypertension', text: '`10–20 mg` IV boluses, with your consultant' },
     ],
     onset: '2–5 min (peak at 5–15 min)', duration: '2–4 h',
     notes: [
       'Lowers the blood pressure with little rise in heart rate (more beta than alpha effect, about 7 to 1 when given IV).',
       'Lasts hours, unlike esmolol: give small doses and wait for the full effect before you repeat.',
-      'Safe in pregnancy: a first-line drug for severe hypertension in pre-eclampsia.',
     ],
     cautions: [
       'Bradycardia and heart block. Avoid in asthma and in heart failure with poor function.',
@@ -196,7 +194,7 @@ export const DRUGS_MORE = [
     notes: [
       'Slow to work: give it, wait, then reassess. Stacked doses cause low blood pressure late, often in PACU.',
       'Reflex tachycardia is common; a beta blocker such as labetalol can blunt it.',
-      'Used for high blood pressure in PACU and in pre-eclampsia.',
+      'Used for high blood pressure in PACU.',
     ],
     cautions: [
       'Reflex tachycardia: care in ischaemic heart disease.',
@@ -546,12 +544,11 @@ export const DRUGS_MORE = [
     doses: [
       { label: 'Major bleeding or trauma', text: '`1 g` IV over 10 min within 3 h of injury, then `1 g` over 8 h' },
       { label: 'To reduce surgical bleeding', per: [10, 15], unit: 'mg/kg', weight: 'TBW', note: 'Or a fixed `1 g`, slowly at the start of surgery, as the surgeon or your consultant asks.' },
-      { label: 'Postpartum haemorrhage', text: '`1 g` IV over 10 min; a second `1 g` after 30 min if bleeding continues' },
     ],
     onset: 'Minutes', duration: 'Half-life about 2 h (longer in kidney impairment)',
     notes: [
       'Stops clots breaking down (blocks the conversion of plasminogen to plasmin).',
-      'Give it early: in trauma within 3 h of injury, and in postpartum haemorrhage within 3 h of birth. Started more than 3 h after injury it may do harm.',
+      'Give it early: in trauma within 3 h of injury. Started more than 3 h after injury it may do harm.',
       'Often used in orthopaedic, spinal and other operations with large blood loss.',
     ],
     cautions: [
@@ -571,7 +568,7 @@ export const DRUGS_MORE = [
     doses: [
       { label: '1 MAC', text: '`2–2.2%` end-tidal in a young adult', note: 'About 6% less for each decade over 40, and less again with opioids, benzodiazepines and nitrous oxide. The machine shows the age-adjusted MAC when the age is entered.' },
       { label: 'Maintenance', text: 'About `1 MAC` end-tidal (age-adjusted), less with opioids, nitrous oxide or a working block', note: 'With a muscle relaxant on board the patient cannot move to warn you: going below about `0.7 MAC` risks awareness, so ask your consultant (or use BIS or SedLine).' },
-      { label: 'Gas induction', text: 'Up to `8%` on the dial in oxygen, with or without nitrous oxide; mostly for children, with your consultant' },
+      { label: 'Gas induction', text: 'Up to `8%` on the dial in oxygen, with or without nitrous oxide, with your consultant' },
     ],
     onset: 'Fast (low blood solubility): asleep in 1–2 min on a gas induction', duration: 'Awake within minutes of turning it off; longer after long cases and in the elderly',
     notes: [
@@ -582,7 +579,6 @@ export const DRUGS_MORE = [
     ],
     cautions: [
       'Triggers malignant hyperthermia (MH), like every volatile: never use it in a patient with a personal or family history of MH.',
-      'Children often wake agitated (emergence delirium): keep them safe and look for pain first.',
       'A greenhouse gas: use the lowest fresh gas flow your consultant is happy with and turn it off when it is not needed.',
     ],
     local: 'Our usual volatile. Spare liquid is in the last drawer of the drug trolley. The handbook gives 1 MAC as `2–2.2%`.',

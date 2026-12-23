@@ -336,7 +336,7 @@ export default {
           "title": "Which blood volume should I use?",
           "items": [
             "The handbook’s **adult** values (`60 mL/kg` for men, `50 mL/kg` for women) give a lower ABL than the calculator and texts (`70 mL/kg` and `65 mL/kg` respectively).",
-            "The handbook gives `90 mL/kg` for **neonates** and `80 mL/kg` for **infants**. Follow the patient and blood loss. ABL is a guide."
+            "Follow the patient and blood loss. ABL is a guide."
           ]
         },
         {

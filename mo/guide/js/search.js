@@ -18,7 +18,7 @@ const SYN = [
   ['enoxaparin', 'clexane', 'lmwh'], ['semaglutide', 'ozempic', 'wegovy', 'tirzepatide', 'mounjaro', 'glp-1', 'glp1'],
   ['tranexamic', 'txa'], ['rcri', 'cardiac risk', 'lee'], ['stopbang', 'stop-bang', 'osa', 'sleep apnoea'],
   ['bcis', 'cement', 'bone cement'], ['pdph', 'dural puncture', 'blood patch', 'wet tap'], ['kcl', 'potassium', 'hyperkalaemia'],
-  ['lscs', 'caesarean', 'pregnancy'], ['etco2', 'capnography', 'capnograph'], ['rocuronium', 'esmeron'], ['atracurium', 'tracrium'],
+  ['etco2', 'capnography', 'capnograph'], ['rocuronium', 'esmeron'], ['atracurium', 'tracrium'],
   ['sugammadex', 'bridion'], ['midazolam', 'dormicum'], ['phenylephrine', 'neosynephrine'],
   ['sglt2', 'empagliflozin', 'dapagliflozin', 'jardiance', 'forxiga'], ['doac', 'noac', 'apixaban', 'rivaroxaban', 'dabigatran', 'eliquis', 'xarelto', 'pradaxa'],
   ['bis', 'sedline', 'eeg', 'awareness'], ['tof', 'train of four', 'nerve stimulator', 'reversal'], ['pca', 'patient controlled'],
@@ -36,7 +36,6 @@ const TOOL_KW = {
   apfel: 'ponv nausea vomiting risk score',
   rcri: 'revised cardiac risk index lee heart',
   aldrete: 'pacu discharge score recovery',
-  paeds: 'children paediatric child weight apls tube ett lma paracetamol adrenaline',
   premed: 'pre-op summary builder consultant update',
   handover: 'pacu handover builder recovery',
 };

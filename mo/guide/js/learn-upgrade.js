@@ -32,7 +32,6 @@ const sources = {
   'patients/older-neuro': ['patients/older', 'patients/neuro'],
   'patients/cardiorespiratory': ['patients/heart', 'patients/lungs'],
   'patients/metabolic-organ': ['patients/diabetes', 'patients/kidney-liver'],
-  'patients/children-pregnancy': ['patients/children', 'patients/pregnancy', 'cases/gynae-breast'],
 };
 
 const destinations = new Map([
@@ -45,8 +44,11 @@ for (const [key, old] of Object.entries(sources)) {
 
 export const learnKey = key => destinations.get(key) ?? key;
 
-export function migrateRead(read) {
+export function migrateRead(read, version = 0) {
   const result = { ...read };
+  for (const key of ['patients/children-pregnancy', 'patients/children', 'patients/pregnancy', 'cases/gynae-breast']) delete result[key];
+  // Replaying the original merges would erase completed topics that kept their key.
+  if (version >= 2) return result;
   for (const [key, old] of Object.entries(sources)) {
     for (const from of old) delete result[from];
     if (old.every(from => read[from])) result[key] = old.map(from => read[from]).sort().at(-1);

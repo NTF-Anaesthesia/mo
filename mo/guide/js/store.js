@@ -8,13 +8,17 @@ const KEY = 'mo-guide:v1';
 const PKEY = 'mo-guide:patient';
 const PATIENT_TTL = 6 * 60 * 60 * 1000;
 
-const blank = () => ({ learnVersion: 2, read: {}, checks: {}, quiz: {}, cards: {}, scen: {} });
+const blank = () => ({ learnVersion: 3, read: {}, checks: {}, quiz: {}, cards: {}, scen: {} });
 let S = load();
 
 function load() {
   try {
     const stored = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if (!stored.learnVersion && stored.read) stored.read = migrateRead(stored.read);
+    if ((stored.learnVersion ?? 0) < 3 && stored.read) {
+      stored.read = migrateRead(stored.read, stored.learnVersion);
+      stored.learnVersion = 3;
+      try { localStorage.setItem(KEY, JSON.stringify(stored)); } catch { /* keep migrated progress in memory */ }
+    }
     return Object.assign(blank(), stored);
   } catch { return blank(); }
 }

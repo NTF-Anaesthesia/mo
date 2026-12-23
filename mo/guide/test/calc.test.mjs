@@ -128,10 +128,9 @@ t('allowable blood loss (with Lemmens obesity adjustment and mixed-unit guard)',
   assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 40, hctTarget: 1 }), null);
   assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 0.4, hctTarget: 30 }), null);
   near(C.abl({ weight: 70, group: 'man', hctStart: 0.4, hctTarget: 0.3 }).abl, 1225, 1e-9);
-  assert.equal(C.abl({ weight: 25, group: 'child', hctStart: 36, hctTarget: 27, bmi: 35 }).obeseAdjusted, false);
   assert.equal(C.abl({ weight: 70, group: 'man', hctStart: 30, hctTarget: 35 }).abl, 0);
   assert.equal(C.abl({ weight: 70, group: 'dragon', hctStart: 40, hctTarget: 30 }), null);
-  assert.equal(C.BLOOD_VOLUME.neonate.mlkg, 90); assert.equal(C.BLOOD_VOLUME.infant.mlkg, 80);
+  assert.deepEqual(Object.keys(C.BLOOD_VOLUME).sort(), ["man", "woman"]);
 });
 t('local anaesthetic maximum and cumulative mixture check', () => {
   const lean = C.bodyWeights({ weight: 60 });
@@ -180,17 +179,5 @@ t('Aldrete', () => {
   assert.equal(C.aldrete({ activity: 2, breathing: 2, circulation: 2, consciousness: 1, spo2: 2 }).ready, true);
   assert.equal(C.aldrete({ activity: 2, breathing: 2, circulation: 2, consciousness: 2, spo2: 0 }).ready, false);
   assert.equal(C.aldrete({ activity: 2 }).complete, false);
-});
-t('children', () => {
-  assert.equal(C.paedsWeight({ months: 6 }), 7); assert.equal(C.paedsWeight({ years: 3 }), 14); assert.equal(C.paedsWeight({ years: 5.5 }), 19); assert.equal(C.paedsWeight({ years: 8 }), 31); assert.equal(C.paedsWeight({ years: 12 }), 43);
-  assert.equal(C.paedsWeight({ years: 12.5 }), null); assert.equal(C.paedsWeight({ years: 13 }), null); assert.equal(C.paedsWeight({ years: 20 }), null);
-  assert.deepEqual(C.paedsTube(4), { cuffed: 4.5, uncuffed: 5, oral: 14, nasal: 17 });
-  assert.equal(C.paedsTube(1), null);
-  assert.equal(C.paedsTubeGuide({ months: 0 }).cuffed, '3.0');
-  assert.equal(C.paedsTubeGuide({ months: 6 }).cuffed, '3.0–3.5');
-  assert.equal(C.paedsTubeGuide({ years: 1 }).cuffed, '3.5–4.0');
-  assert.equal(C.paedsTubeGuide({ years: 3 }).cuffed, '4.0–4.5');
-  assert.equal(C.paedsTubeGuide({ years: 4 }).cuffed, '4.5');
-  assert.equal(C.lmaSize(3), '1'); assert.equal(C.lmaSize(7), '1.5'); assert.equal(C.lmaSize(15), '2'); assert.equal(C.lmaSize(25), '2.5'); assert.equal(C.lmaSize(40), '3'); assert.equal(C.lmaSize(60), '4'); assert.equal(C.lmaSize(80), '5');
 });
 console.log(process.exitCode ? '' : `ok   calc (${n} tests)`);

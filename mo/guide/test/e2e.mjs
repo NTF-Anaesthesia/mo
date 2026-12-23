@@ -106,7 +106,7 @@ try {
     assert.equal(await S('.app-card').count(), 1);
     assert.equal(await S('.app-large-sub').count(), 0);
     assert.equal(await S('.app-card .app-kicker').textContent(), 'Your progress');
-    assert.equal(await text('.app-card-title'), '0 of 49 topics read');
+    assert.equal(await text('.app-card-title'), '0 of 48 topics read');
     assert.deepEqual(await S('.app-section-header').allTextContents(), [...Object.values(GROUPS), 'More']);
     assert.equal(await S('a[href="https://guides.anantf.com/new-mo"]').count(), 1);
     assert.equal(await page.locator('.ui-tab').count(), 5);
@@ -135,7 +135,7 @@ try {
       assert.equal(await mark.textContent(), read ? 'Read ✓' : 'Mark as read');
       assert.equal(await y(), before);
       if (whole) {
-        assert.equal(await text('.app-card-title'), `${+read} of 49 topics read`);
+        assert.equal(await text('.app-card-title'), `${+read} of 48 topics read`);
         assert.equal(await S('progress').getAttribute('value'), String(+read));
       }
     }
@@ -187,7 +187,7 @@ try {
     await switchView('1 page', '#/learn?view=all');
     assert.equal(await S('.onepage-mod').count(), 9);
     assert.equal(await S('.onepage-topic .topic :is(h2,h3)').count(), 0);
-    assert.equal(await S('.onepage-topic').count(), 49);
+    assert.equal(await S('.onepage-topic').count(), 48);
     assert.deepEqual(await S('.onepage-topic-head h3').allTextContents(), MODULES.flatMap(m => m.topics.map(t => t.title)));
     assert.equal(await S('.patient-form').count(), 1);
     assert.equal(await S('.toc-pill').count(), 9);
@@ -283,6 +283,8 @@ try {
     await go('');
     await page.evaluate(() => localStorage.setItem('mo-guide:v1', JSON.stringify({
       read: { 'emergence/handover': '2026-12-21', 'setup/machine': '2026-12-22',
+        'patients/children-pregnancy': '2026-12-21', 'patients/children': '2026-12-21',
+        'patients/pregnancy': '2026-12-21', 'cases/gynae-breast': '2026-12-21',
         'emergencies/sick-patient': '2026-12-21', 'cases/laparotomy': '2026-12-22',
         'emergencies/transfers': '2026-12-21',
         'preop/history': '2026-12-21', 'preop/airway': '2026-12-22' },
@@ -305,6 +307,15 @@ try {
       assert.equal(await S('#markread').getAttribute('aria-pressed'), 'true');
     }
     assert.deepEqual(saved.checks, { example: [0] });
+    // Version 2 already consolidated setup/machine. Preserve that progress on upgrade.
+    await page.evaluate(() => localStorage.setItem('mo-guide:v1', JSON.stringify({
+      learnVersion: 2, read: { 'setup/machine': '2026-12-22', 'patients/children-pregnancy': '2026-12-22' },
+    })));
+    await freshPage();
+    await go('#/learn/setup/machine');
+    assert.equal(await S('#markread').getAttribute('aria-pressed'), 'true');
+    const upgraded = await page.evaluate(() => JSON.parse(localStorage.getItem('mo-guide:v1')));
+    assert.deepEqual(upgraded.read, { 'setup/machine': '2026-12-22' });
     await go('#/learn/pain-aps');
     assert.equal(new URL(page.url()).hash, '#/learn/pacu');
     await go('#/learn/cases/hip-fracture');
@@ -631,7 +642,17 @@ try {
     await S('.app-seg', { hasText: /^Suxamethonium$/ }).click();
     await shot('rsi-obese');
     // ABL: blank target guard, mixed-unit warning and Lemmens obesity adjustment
+    for (const id of ['la-max', 'rsi']) {
+      await go('#/tools/' + id);
+      const fields = S('form.tool input[type=number]');
+      await fields.nth(0).fill('39');
+      await fields.nth(1).fill('160');
+      assert.match(await text('.tool-out'), /under 40 kg.*Confirm dosing with your consultant/);
+      await fields.nth(1).fill('110');
+      assert.match(await text('.tool-out'), /under 120 cm.*Confirm dosing with your consultant/);
+    }
     await go('#/tools/abl');
+    assert.deepEqual(await S('form.tool select option').evaluateAll(opts => opts.map(o => o.value)), ['man', 'woman']);
     await S('form.tool input[type=number] >> nth=0').first().fill('130');
     await S('form.tool input[type=number] >> nth=1').first().fill('40');
     await S('form.tool input[type=number] >> nth=2').first().fill('');
@@ -642,20 +663,6 @@ try {
     await S('form.tool input[type=number] >> nth=3').first().fill('170');
     assert.match(await text('.tool-out'), /BMI 45/);
     assert.match(await text('.tool-out'), /adjusted to/i);
-    // children's quick sheet: route-specific IV paracetamol (all bands) and 0.5 mm ETT guide
-    await go('#/tools/paeds');
-    await S('form.tool input[type=number] >> nth=1').first().fill('6');
-    assert.match(await S('tr', { hasText: 'Paracetamol IV' }).innerText(), /7\.5 mg\/kg/);
-    assert.match(await text('.tool-out'), /3\.0–3\.5/);
-    await S('form.tool input[type=number] >> nth=1').first().fill('');
-    await S('form.tool input[type=number] >> nth=0').first().fill('3');
-    assert.match(await text('.tool-out'), /4\.0–4\.5/);
-    await S('form.tool input[type=number] >> nth=0').first().fill('4');
-    assert.match(await S('tr', { hasText: 'Paracetamol IV' }).innerText(), /15 mg\/kg.*2 g\/day/);
-    assert.match(await text('.tool-out'), /4\.5/);
-    await shot('paeds');
-    await S('form.tool input[type=number] >> nth=2').first().fill('60');
-    assert.match(await S('tr', { hasText: 'Paracetamol IV' }).innerText(), /1000 mg/);
     // capture updated syringe labels & trolley drawers figures
     await go('#/learn/setup/trolley');
     await shot('syringe-labels');

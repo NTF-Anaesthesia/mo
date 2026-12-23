@@ -84,11 +84,6 @@ export default {
                   def: 'O2 reserve falls when supine. Ramp till the ear is level with the sternal notch. Add gentle positive mask pressure and nasal O2.',
                 },
                 {
-                  term: 'Late pregnancy',
-                  def: 'The uterus elevates the diaphragm and O2 demand rises. Preoxygenate head up with left tilt for the full `3 min`.',
-                },
-                { term: 'Children', def: 'O2 requirements are high for their size. Work quickly with an experienced consultant.' },
-                {
                   term: 'Sepsis, haemorrhage or lung disease',
                   def: 'These patients have little reserve and may ventilate poorly. Prepare everything before maximising preoxygenation.',
                 },

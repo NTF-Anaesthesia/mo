@@ -126,12 +126,10 @@ export function patientPanel() {
 }
 
 export function weightsLine(w) {
-  const paedsBanner = (w.tbw != null && w.tbw < 40) || w.why === 'child'
-    ? '<p class="app-small warn-text weights-line">Adult doses shown. For children, use the <a href="#/tools/paeds">children\'s quick sheet</a>.</p>' : '';
-  const warnHtml = w.warnings.filter(x => !/children's quick sheet/.test(x)).map(x => `<p class="app-small warn-text weights-line">${esc(x)}</p>`).join('');
-  if (w.lbw == null) return `<p class="app-muted app-small weights-line">Add height and sex for ideal and lean weight.</p>${paedsBanner}${warnHtml}`;
+  const warnHtml = w.warnings.map(x => `<p class="app-small warn-text weights-line">${esc(x)}</p>`).join('');
+  if (w.lbw == null) return `<p class="app-muted app-small weights-line">Add height and sex for ideal and lean weight.</p>${warnHtml}`;
   const bits = [w.ibw != null ? `Ideal <span class="v">${fmt(w.ibw)} kg</span>` : '', `lean <span class="v">${fmt(w.lbw)} kg</span>`, w.abw != null ? `adjusted <span class="v">${fmt(w.abw)} kg</span>` : ''].filter(Boolean);
-  return `<p class="app-muted app-small weights-line">${bits.join(' · ')}</p>${paedsBanner}${warnHtml}`;
+  return `<p class="app-muted app-small weights-line">${bits.join(' · ')}</p>${warnHtml}`;
 }
 
 /** Wire a patient panel inside root; onChange redraws whatever shows doses. */

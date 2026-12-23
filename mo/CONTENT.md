@@ -1,5 +1,7 @@
 # MO guide: how the content is written
 
+NTFGH is an adult-only hospital with no paediatrics or obstetrics subspecialties. Keep general OT safety advice relevant to adults.
+
 Everything the app teaches is data in `js/content/*.js` (learn modules) and `js/data/*.js` (drugs, crisis cards,
 scenarios, flashcards). The engine in `js/` draws it. To change a page, edit the data; you never touch HTML.
 `node mo/guide/test/content.test.mjs` checks every file against the rules below (ids, links, drug and tool names, banned
@@ -15,7 +17,7 @@ words), so run it after any edit.
 - Use familiar MBBS and anaesthesia abbreviations directly, including IV, BP, ECG, SpO2, GA, RA, PACU and MO.
   Briefly explain local terms such as OTC (OT coordinator), e-board or blue letters on first use where helpful.
 - Keep British medical spelling and drug names, including anaesthesia, haemorrhage, haemoglobin, oesophagus,
-  oedema, ischaemia, paediatric, colour, centre, litre, programme, recognise, organise, adrenaline, noradrenaline,
+  oedema, ischaemia, colour, centre, litre, programme, recognise, organise, adrenaline, noradrenaline,
   paracetamol and suxamethonium. Use `-ise` and `-isation`.
 - State what we do at NTFGH. Say when to ask your consultant or call for help. Avoid generic policy referrals,
   citations and reference lists.
@@ -159,7 +161,7 @@ The app always shows "Call for help. Say the problem out loud." first: don't rep
 `weights` (BMI, ideal, lean and adjusted weight), `rsi` (RSI drug sheet), `la-max` (local anaesthetic maximum dose),
 `infusions` (vasopressor and sedation infusion rates), `fluids` (4-2-1 maintenance and fasting deficit), `abl`
 (allowable blood loss), `convert` (percent, ratio and mg/mL), `stopbang`, `apfel` (PONV risk), `rcri` (cardiac risk),
-`aldrete` (PACU discharge score), `paeds` (children's quick sheet), `premed` (premed summary builder), `handover`
+`aldrete` (PACU discharge score), `premed` (premed summary builder), `handover`
 (PACU handover builder).
 
 ## FIGURES (ids for `figure` blocks)

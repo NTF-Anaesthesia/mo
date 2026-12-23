@@ -2,6 +2,19 @@
 
 Lasting decisions for `mo/` (anantf.com/mo/guide/). How the content is written: `CONTENT.md`.
 
+## Fast-ship for text-only edits (23 Dec 2026)
+
+For prose-only changes in `mo/guide/js/content/` or `mo/guide/js/data/`, run these from the repo root.
+
+```sh
+node mo/guide/test/content.test.mjs
+node mo/guide/tools/stamp.mjs
+node mo/guide/test/version.test.mjs
+```
+
+Once green, commit the edits and stamp and push directly to `main`. `deploy.yml` updates mo.anantf.com in about 30 s.
+Use the full Playwright E2E suite and a PR for code, calculator or layout changes.
+
 ## Purpose
 
 A practical learning web app for new anaesthesia medical officers ("baby MOs") at NTFGH. It covers the department's MO
