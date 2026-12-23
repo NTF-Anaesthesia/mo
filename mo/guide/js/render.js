@@ -69,12 +69,18 @@ function block(b, ctx) {
     case 'figure': {
       const f = FIGURES[b.id];
       if (!f) return '';
+      const credit = f.credit ? `<span class="fig-credit">${esc(f.credit)}</span>` : '';
+      const cap = `<figcaption>${md(b.caption || f.caption || '')}${credit}</figcaption>`;
+      if (f.src) {
+        const dims = f.width && f.height ? ` width="${f.width}" height="${f.height}"` : '';
+        return `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}"${dims} loading="lazy" decoding="async">${cap}</figure>`;
+      }
       const p = nid('f') + '-';
       const svg = f.svg.replace(/(?<![\w-])id="([^"]+)"/g, (_, id) => `id="${p}${id}"`)
         .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${p}${id})`)
         .replace(/(?<![\w-])((?:xlink:)?href=")#([^"]+)"/g, (_, a, id) => `${a}#${p}${id}"`)
         .replace(/(?<![\w-])(aria-(?:labelledby|describedby)=")([^"]+)"/g, (_, a, ids) => `${a}${ids.trim().split(/\s+/).map(id => p + id).join(' ')}"`);
-      return `<figure class="fig">${svg}<figcaption>${md(b.caption || f.caption || '')}</figcaption></figure>`;
+      return `<figure class="fig">${svg}${cap}</figure>`;
     }
     case 'details':
       return `<details class="more"><summary><span class="more-label">${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true })}</div></details>`;
