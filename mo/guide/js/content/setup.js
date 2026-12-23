@@ -13,7 +13,7 @@ export default {
         {
           t: 'key',
           items: [
-            'Be in OT `20–30 min` before the `8.30 am` start to set up, see the patient and insert an IV cannula.',
+            'Be in OT `20–30 min` before the 8.30 am start to set up, see the patient and insert an IV cannula.',
             'Never use an unchecked machine. Complete the manual checks after the self-test.',
             'Keep a self-inflating bag and an independent O2 supply in every OT.',
           ],
@@ -23,7 +23,7 @@ export default {
           kind: 'local',
           title: 'Before EOT handover',
           items: [
-            'In EOT, check the machine and prepare the [E-drugs](#/learn/setup/trolley) before the `8.30 am` handover.',
+            'In EOT, check the machine and prepare the [E-drugs](#/learn/setup/trolley) before the 8.30 am handover.',
           ],
         },
         {
@@ -454,7 +454,7 @@ export default {
           t: 'callout',
           kind: 'tip',
           title: 'The difficult airway trolley',
-          text: 'In your first week, locate the trolleys in your OTs, EOT and PACU and check the drawers with your senior. You may need one urgently.',
+          text: 'In your first week, find out where the difficult airway trolley is kept for your OTs, EOT and PACU. Check the contents of each drawer with your senior.',
         },
         { t: 'h', text: 'IV cannula size and flow' },
         {
@@ -498,7 +498,7 @@ export default {
           t: 'list',
           items: [
             'Use the **Hotline** to warm blood, large volumes of fluid and IV fluids for prolonged cases.',
-            'Clip the **Bair Hugger** hose into the blanket from the bottom drawer. Never put the bare hose under the drapes as direct heat can burn.',
+            'Take the **Bair Hugger** blanket from the bottom drawer of the trolley. Clip the hose into the blanket. Never put the bare hose under the drapes as direct heat can burn.',
             'For rapid infusion, expel all air before inflating the **pressure bag** to `300 mmHg`.',
           ],
         },

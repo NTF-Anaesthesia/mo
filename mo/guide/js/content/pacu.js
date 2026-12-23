@@ -13,7 +13,7 @@ export default {
         {
           "t": "key",
           "items": [
-            "**Be physically present in PACU** from `8.30 am` to `5.30 pm`.",
+            "**Be physically present in PACU** from 8.30 am to 5.30 pm.",
             "**See the patient immediately** whenever a nurse calls. Never prescribe over the phone without seeing the patient.",
             "**Before giving any drug**, check allergies, notes and the anaesthetic chart to avoid duplicate doses.",
             "**Escalate persistent or severe problems.** A senior decides on HD or ICU admission."
@@ -65,7 +65,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "At `5.30 pm`, hand over all remaining patients to the on-call team. Highlight any events, concerns and outstanding tasks."
+          "text": "At 5.30 pm, hand over all remaining patients to the on-call team. Highlight any events, concerns and outstanding tasks."
         },
         {
           "t": "h",
@@ -126,16 +126,16 @@ export default {
           "title": "Before a patient leaves PACU",
           "items": [
             "Observe for at least `30 min` unless fast-tracked. Allow for peak IV opioid effect (`15–20 min` for morphine).",
-            "Is the patient awake or easily roused, breathing comfortably with a patent airway?",
-            "Is SpO2 at baseline on air or the planned ward O2?",
-            "Are BP and HR stable and near pre-op values?",
-            "Are pain and PONV controlled?",
-            "Is the temperature at least `36 °C`?",
-            "Are the wound and drains free of bleeding?",
-            "Is the spinal or block regressing as expected? Have you written post-spinal or post-block instructions?",
-            "Is the Aldrete score at least `9`?",
-            "Have you prescribed ward analgesia, antiemetics, fluids and O2?",
-            "Have you completed the PACU discharge note?"
+            "Check that the patient is awake or easily roused and breathing comfortably with a patent airway.",
+            "Confirm that SpO2 is at baseline on air or the planned ward O2.",
+            "Check that BP and HR are stable and close to pre-op values.",
+            "Ensure pain and PONV are controlled.",
+            "Check that the temperature is at least `36 °C`.",
+            "Confirm there is no bleeding from the wound or drains.",
+            "Check that the spinal or block is regressing as expected. Write the post-spinal or post-block instructions.",
+            "Confirm that the Aldrete score is at least `9`.",
+            "Prescribe ward analgesia, antiemetics, fluids and O2.",
+            "Complete the PACU discharge note."
           ]
         },
         {
@@ -269,7 +269,7 @@ export default {
             ],
             [
               "Ondansetron",
-              "`5-HT3` antagonist",
+              "5-HT3 antagonist",
               "`4 mg` IV (handbook `4 mg` or `8 mg`)",
               "Near the end of surgery"
             ]
@@ -525,7 +525,7 @@ export default {
             [
               "Tachycardia",
               "Pain, bleeding, fever, sepsis, hypoxia, AF or atropine",
-              "Treat the cause. Obtain a `12`-lead ECG if new or irregular. Inform the primary anaesthetist"
+              "Treat the cause. Obtain a 12-lead ECG if new or irregular. Inform the primary anaesthetist"
             ],
             [
               "Bradycardia",
@@ -651,7 +651,7 @@ export default {
             "Asthma exacerbated by aspirin or other NSAIDs. Most patients with asthma tolerate NSAIDs, so ask about previous use.",
             "Third trimester of pregnancy.",
             "Previous NSAID reaction, or sulphonamide allergy if considering parecoxib.",
-            "Also avoid `COX-2` inhibitors such as parecoxib after CABG or in IHD, stroke or heart failure."
+            "Also avoid COX-2 inhibitors such as parecoxib after CABG or in IHD, stroke or heart failure."
           ]
         },
         {
@@ -691,7 +691,7 @@ export default {
                 ],
                 [
                   "Morphine",
-                  "Avoid or markedly reduce the dose. `Morphine-6-glucuronide` accumulates, causing delayed, prolonged sedation and respiratory depression."
+                  "Avoid or markedly reduce the dose. Morphine-6-glucuronide accumulates, causing delayed, prolonged sedation and respiratory depression."
                 ],
                 [
                   "Oxycodone",

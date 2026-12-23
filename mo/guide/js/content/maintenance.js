@@ -1218,7 +1218,7 @@ export default {
           "id": "emergence-end-check",
           "title": "Before extubation or LMA removal",
           "items": [
-            "Confirm the plan with your consultant, who must be present in month `1`.",
+            "Confirm the plan with your consultant, who must be present during your first month.",
             "Check that the agent is off, O2 is at `100%` and flow is set for washout.",
             "Confirm quantitative TOFR `> 0.9` after reversal or spontaneous recovery.",
             "Check for regular spontaneous breathing with RR above `10` and below `30` per minute and tidal volumes of `5–8 mL/kg` IBW.",

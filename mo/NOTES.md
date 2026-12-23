@@ -52,6 +52,7 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
   phone only. Nothing is sent anywhere; there is no sign-in.
   `guide/js/learn-upgrade.js` maps legacy bookmarks and read dates to the consolidated topics. Merged topics
   inherit the latest date only when all their predecessors were read. The next progress save records the upgrade.
+- In Learn, use the clinical terms in `CONTENT.md`. Spell out adjusted body weight (ABW) on first use to avoid confusion with actual body weight.
 - Content is data (`js/content/*.js`, `js/data/*.js`); the engine never needs editing to change a page. Inline markup is
   only `**bold**`, `` `value` `` and `[link](#/route)`; text is escaped, so content can't inject HTML.
 - Unlisted: not linked from the homepage or main navigation; `noindex`. The owner shares the link.

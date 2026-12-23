@@ -15,7 +15,7 @@ export default {
           "items": [
             "Tell the team you’re a new MO. Check each case with your senior.",
             "Reach OT before your senior. Let them know if delayed.",
-            "Complete `4` tag calls with the on-call team. No solo calls in your first month."
+            "Complete 4 tag calls with the on-call team. No solo calls in your first month."
           ]
         },
         {
@@ -33,7 +33,7 @@ export default {
           "title": "Before the first case",
           "items": [
             "Read up on tomorrow’s cases, anticipated blood loss, positioning, drugs and relevant crisis cards. Pick one skill to practise.",
-            "Reach OT `20–30 min` before the `8.30 am` start. [Check the machine](#/learn/setup/machine), suction and equipment. Open Epic and prepare a drug tray."
+            "Reach OT `20–30 min` before the 8.30 am start. [Check the machine](#/learn/setup/machine), suction and equipment. Open Epic and prepare a drug tray."
           ]
         },
         {
@@ -112,7 +112,7 @@ export default {
             "Check the machine with an experienced colleague",
             "Learn how to call for emergency help and activate the MTP",
             "Log in to Epic and find the pre-clerking and anaesthesia plan smartphrases",
-            "Present `5` premeds to your consultant",
+            "Present 5 premeds to your consultant",
             "Observe a PACU handover",
             "Attend TCI pump training",
             "Read the crisis cards for [anaphylaxis](#/crisis/anaphylaxis), [failed intubation](#/crisis/failed-intubation) and [LAST](#/crisis/last)."
@@ -166,7 +166,7 @@ export default {
           "id": "start-learning-month1",
           "title": "By the end of your first month",
           "items": [
-            "Read all `5` orientation topics.",
+            "Read all 5 orientation topics.",
             "Read every crisis card once.",
             "Learn drug doses and preparation from the flashcards.",
             "Review the “Numbers to know” flashcards.",
@@ -225,7 +225,7 @@ export default {
           "title": "Elective OT",
           "items": [
             "Follow the [daily workflow](#/learn/start/first-week). Set out phenylephrine, ephedrine, atropine and, if needed, adrenaline vials. **Draw up emergency drugs only if your consultant asks.**",
-            "See [tomorrow’s premeds](#/learn/preop/premeds). Discuss drugs, equipment and HD or ICU beds with the consultant. If your list ends before `4 pm`, check with the OTC who needs help before you go."
+            "See [tomorrow’s premeds](#/learn/preop/premeds). Discuss drugs, equipment and HD or ICU beds with the consultant. If your list ends before 4 pm, check with the OTC who needs help before you go."
           ]
         },
         {
@@ -235,7 +235,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "Check the machine and prepare emergency drugs before the `8.30 am` handover at reception.",
+            "Check the machine and prepare emergency drugs before the 8.30 am handover at reception.",
             "Pre-clerk new e-board cases promptly. Alert your OT consultant and the OTC to problems. Send for the next patient in good time."
           ]
         },
@@ -247,7 +247,7 @@ export default {
           "t": "list",
           "items": [
             "Take every handover from the primary anaesthetic team. Know [when to escalate](#/learn/start/calling-for-help).",
-            "Stay in PACU from `8.30 am` until handover to the on-call team at `5.30 pm`. Inform the OTC and APN before urgent breaks.",
+            "Stay in PACU from 8.30 am until handover to the on-call team at 5.30 pm. Inform the OTC and APN before urgent breaks.",
             "Treat simple pain and PONV. Escalate persistent or severe problems to the primary anaesthetist.",
             "Discharge stable patients who don’t qualify for nurse-led discharge."
           ]
@@ -274,13 +274,13 @@ export default {
         },
         {
           "t": "h",
-          "text": "`1–9` duty"
+          "text": "1–9 duty"
         },
         {
           "t": "list",
           "items": [
-            "At `1 pm`, check with the OTC about OT relief and blue letters (inpatient referrals).",
-            "From `4 pm` to `9 pm` or until relieved earlier, help the on-call team cover PACU and EOT as needed."
+            "At 1 pm, check with the OTC about OT relief and blue letters (inpatient referrals).",
+            "From 4 pm to 9 pm or until relieved earlier, help the on-call team cover PACU and EOT as needed."
           ]
         },
         {
@@ -290,8 +290,8 @@ export default {
         {
           "t": "list",
           "items": [
-            "From `5 pm`, work with the on-call specialist in EOT. Pre-clerk e-board cases and flag problems early.",
-            "Complete outstanding assessments before the `8.30 am` handover."
+            "From 5 pm, work with the on-call specialist in EOT. Pre-clerk e-board cases and flag problems early.",
+            "Complete outstanding assessments before the 8.30 am handover."
           ]
         },
         {
@@ -301,7 +301,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "Tell your consultant before taking over your assigned OT. Check regularly if consultants working alone need help or a break."
+            "Tell the consultant you’re working with before you leave to relieve another OT. Check regularly if consultants working alone need help or a break."
           ]
         },
         {
@@ -338,7 +338,7 @@ export default {
                 "PEC"
               ],
               "answer": 1,
-              "explain": "Prepare emergency drugs before `8.30 am` in EOT."
+              "explain": "Prepare emergency drugs before 8.30 am in EOT."
             },
             {
               "q": "An epidural catheter is due out. You’re unsure when the next anticoagulant is due. What now?",
@@ -408,7 +408,7 @@ export default {
           "t": "script",
           "title": "ISBAR on the phone",
           "lines": [
-            "**Identify** — Hi, I’m the MO in OT `6`.",
+            "**Identify** — Hi, I’m the MO in OT 6.",
             "**Situation** — I’m worried about her BP. It’s still `70/40 mmHg`.",
             "**Background** — She’s `78`, on ramipril and here for a hip hemiarthroplasty. We induced her `5 min` ago with propofol and fentanyl.",
             "**Assessment** — Her HR is `55 beats/min` in sinus rhythm and SpO2 is `99%`. I’ve reduced the sevoflurane and started a fluid bolus.",
@@ -527,7 +527,7 @@ export default {
         },
         {
           "t": "h",
-          "text": "Before you give a drug"
+          "text": "The RIGHTs before you give a drug"
         },
         {
           "t": "table",
@@ -624,7 +624,7 @@ export default {
         {
           "t": "figure",
           "id": "syringe-labels",
-          "caption": "ISO `26825` colours identify drug classes only. Read the name."
+          "caption": "ISO 26825 colours identify drug classes only. Read the name."
         },
         {
           "t": "details",

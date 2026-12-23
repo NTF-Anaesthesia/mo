@@ -23,7 +23,7 @@ export default {
           "kind": "local",
           "title": "Before clinic and over the weekend",
           "items": [
-            "Read the PEC guidelines on Teams before your first clinic. Usually `2` MOs work with `1` consultant. Stay and help if patients are waiting.",
+            "Read the PEC guidelines on Teams before your first clinic. Usually 2 MOs work with 1 consultant. Stay and help if patients are waiting.",
             "On Friday, update Monday’s consultant and flag concerns to the Sunday half-call MO for follow-up."
           ]
         },
@@ -101,7 +101,7 @@ export default {
               "title": "Presenting to the PEC consultant",
               "lines": [
                 "Could I discuss a patient I’m unsure about?",
-                "She’s `72` with hypertension and type `2` DM, for elective total knee replacement in `4 weeks`.",
+                "She’s `72` with hypertension and type 2 DM, for elective total knee replacement in `4 weeks`.",
                 "Her BP after rest is `186/104 mmHg` and HbA1c is `9.4%`. Knee pain limits her to one flight of stairs. Her airway looks straightforward.",
                 "Would you pass her for surgery? What would you suggest?"
               ]
@@ -156,7 +156,7 @@ export default {
           "title": "Updating your consultant",
           "lines": [
             "Hi, I’m your MO for tomorrow’s list. Is this a good time?",
-            "We have `4` general surgery cases. One concern first. Our third patient took apixaban this morning.",
+            "We have 4 general surgery cases. One concern first. Our third patient took apixaban this morning.",
             "First is a man aged `68` for bowel resection, ASA `3` for poorly controlled DM. He’s Mallampati III with full neck movement. K is `4.1 mmol/L`. We’ve booked an HD bed. Anything else to arrange?"
           ]
         },
@@ -594,7 +594,7 @@ export default {
             "**Restart SGLT2 inhibitors** only once stable, eating and drinking normally with normal blood ketones. Confirm with your consultant.",
             "**For one missed meal**, follow the PEC DM plan. Usually continue DPP-4 inhibitors (e.g. sitagliptin) and metformin. Review metformin for renal impairment, planned contrast or prolonged fasting.",
             "**While fasting**, usually omit sulphonylureas (e.g. gliclazide) and mealtime insulin to prevent hypoglycaemia. Usually give `80%` of long-acting basal insulin or half the usual morning dose of premixed insulin. Confirm the regimen and monitor glucose.",
-            "**Never omit basal insulin in type `1` DM.**"
+            "**Never omit basal insulin in type 1 DM.**"
           ]
         },
         {

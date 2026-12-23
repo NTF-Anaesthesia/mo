@@ -117,9 +117,9 @@ export default {
           t: 'script',
           title: 'At induction',
           lines: [
-            '**Patient** “This mask is for oxygen. It’ll feel snug. Just breathe normally.”',
-            '**Patient** “Your arm may feel cold or sting a little as the drug goes in. You’ll start to feel drowsy.”',
-            '**Team** “I’ve given the fentanyl. I’m giving propofol now.”',
+            '**To the patient** “This mask is for oxygen. It’ll feel snug. Just breathe normally.”',
+            '**To the patient** “Your arm may feel cold or sting a little as the drug goes in. You’ll start to feel drowsy.”',
+            '**To the team** “I’ve given the fentanyl. I’m giving propofol now.”',
           ],
         },
         {
@@ -368,8 +368,8 @@ export default {
               text: 'Lubricate the back, sides and front of the non-inflatable cuff as directed. Avoid the airway opening.',
             },
             {
-              title: 'Look for regular breathing, loss of the eyelash reflex and no response to firm jaw thrust. Propofol suppresses airway reflexes well.',
-              text: 'Regular breathing, absent eyelash reflex, no response to firm jaw thrust. Propofol suppresses reflexes well.',
+              title: 'Check depth of anaesthesia.',
+              text: 'Look for regular breathing, loss of the eyelash reflex and no response to firm jaw thrust. Propofol suppresses airway reflexes well.',
             },
             'Open the mouth in the sniffing position or ask for jaw thrust.',
             'Hold the LMA like a pen at the cuff junction or the i-gel along the bite block.',
@@ -703,7 +703,7 @@ export default {
             'The handbook advises no bagging until ETT placement is confirmed. If desaturation is likely or SpO2 falls, your consultant may allow gentle ventilation at `≤15 cmH2O`, always below `20 cmH2O`.',
             'Intubate at full muscle relaxation (see onset times above).',
             'Inflate the cuff. Confirm sustained capnography and bilateral air entry. Await instructions to release cricoid pressure unless earlier release is indicated below.',
-            'Declare [failed intubation](#/crisis/failed-intubation) if necessary. Follow the plan and oxygenate by mask or SGA. Your consultant decides whether to allow emergence.',
+            'Declare [failed intubation](#/crisis/failed-intubation) if necessary. Follow the plan and oxygenate by mask or SGA. Your consultant decides whether to wake the patient.',
           ],
         },
         { t: 'h', text: 'Cricoid pressure' },
@@ -749,7 +749,7 @@ export default {
               options: [
                 'To reverse suxamethonium',
                 'To guarantee breathing',
-                'To reverse rocuronium urgently if the patient needs to regain consciousness',
+                'To reverse rocuronium urgently if you need to wake the patient',
               ],
               answer: 2,
               explain: 'Maintain oxygenation. Reversal cannot relieve obstruction or overcome residual anaesthetic effects.',
@@ -792,13 +792,13 @@ export default {
             '**After a difficult airway**, your consultant informs the patient and [records an alert](#/learn/induction/intubation) in the notes and a letter for the patient.',
           ],
         },
-        { t: 'h', text: 'Difficult Airway Society (DAS) `2025` plans' },
+        { t: 'h', text: 'Difficult Airway Society (DAS) 2025 plans' },
         {
           t: 'steps',
           items: [
             '**A · Intubation.** Prepare for video laryngoscopy. Limit attempts to `3` plus `1` by the most experienced operator. On failure, declare [failed intubation](#/crisis/failed-intubation) and bring the emergency front of neck access kit.',
-            '**B · SGA.** Use a second-generation SGA for up to `3` attempts. If oxygenation returns, pause and usually allow emergence for elective cases. If unsuccessful, announce failure and open the kit.',
-            '**C · Mask ventilation.** Assist with one final optimised two-person attempt using adjuncts, adequate depth and full muscle relaxation. If successful, allow emergence. Otherwise declare [CICO](#/crisis/cico).',
+            '**B · SGA.** Use a second-generation SGA for up to `3` attempts. If oxygenation returns, pause. For elective cases, the usual plan is to wake the patient. If the SGA fails to restore oxygenation, announce failure and open the kit.',
+            '**C · Mask ventilation.** Assist with one final optimised two-person attempt using adjuncts, adequate depth and full muscle relaxation. If successful, wake the patient. Otherwise declare [CICO](#/crisis/cico).',
             '**D · Emergency front of neck access.** The most skilled operator acts immediately. Pass equipment and continue O2 from above.',
           ],
         },
@@ -824,7 +824,7 @@ export default {
           t: 'script',
           title: 'What to tell the team',
           lines: [
-            '“We can’t intubate. I need help in OT `5` now.”',
+            '“We can’t intubate. I need help in OT 5 now.”',
             '“SpO2 is `82%` and falling. We can’t ventilate by mask or SGA. This is CICO.”',
             '“The front of neck access kit is open. The scalpel, bougie and size `6` ETT are ready.”',
           ],
@@ -858,7 +858,7 @@ export default {
               ],
               answer: 1,
               explain:
-                'If intubation and oxygenation by SGA and mask all fail, declare CICO aloud and proceed to front of neck access. If either method restores oxygenation, pause and usually allow emergence.',
+                'If intubation and oxygenation by SGA and mask all fail, declare CICO aloud and proceed to front of neck access. If either method restores oxygenation, pause and usually wake the patient.',
             },
           ],
         },

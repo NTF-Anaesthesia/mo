@@ -28,7 +28,7 @@ export default {
         {
           t: 'check',
           id: 'emergencies-eot-check',
-          title: 'Before the `8.30 am` EOT handover',
+          title: 'Before the 8.30 am EOT handover',
           items: [
             'Check the machine, backup O2 cylinder and self-inflating bag.',
             'Check that suction works and have a rigid sucker ready.',
@@ -198,18 +198,18 @@ export default {
           rows: [
             ['Before taking over', 'Check which patients still need review.'],
             [
-              '`5 pm` on weekdays or `8.30 am` on weekends',
+              '5 pm on weekdays or 8.30 am on weekends',
               'Go through the e-board, ongoing OT cases and priorities with the specialist.',
             ],
             [
-              '`5.30 pm`',
+              '5.30 pm',
               'The PACU MO hands over the remaining patients. If you take over, you’re responsible until discharge.',
             ],
             [
               'Evening and night',
               'Assist the specialist in EOT, pre-clerk cases as soon as they appear on the e-board and see the referrals assigned to you.',
             ],
-            ['`8.30 am` the next morning', 'Hand over each case to the incoming team.'],
+            ['8.30 am the next morning', 'Hand over each case to the incoming team.'],
           ],
         },
         {
@@ -239,10 +239,10 @@ export default {
         {
           t: 'list',
           items: [
-            '**Check with the OTC** which OTs need relief and which blue letters you need to see.',
-            '**Liaise with the on-call specialist** when taking over patients in PACU or EOT.',
-            '**For Monday’s inpatients**, update the specialist on the number of premeds. See the patients and help with EOT and OT relief.',
-            '**Follow up concerns** from the elective MOs and update Monday’s consultants.',
+            '**On 1–9 duty**, ask the OTC at 1 pm which OTs need relief and which blue letters you need to see.',
+            '**From 4 pm on 1–9 duty**, liaise with the on-call specialist when taking over patients in PACU or EOT. Cover until 9 pm unless relieved earlier.',
+            '**On Sunday half call (10 am–7 pm)**, tell the specialist how many of Monday’s inpatients need premeds. See the patients and help with EOT and OT relief.',
+            '**As the Sunday half-call MO**, follow up concerns from the elective MOs and update Monday’s consultants.',
           ],
         },
         {
@@ -286,7 +286,7 @@ export default {
           id: 'emergencies-oncall-q',
           items: [
             {
-              q: 'There are `2` patients left in PACU at `5.30 pm`. Who takes over?',
+              q: 'There are 2 patients left in PACU at 5.30 pm. Who takes over?',
               options: [
                 'Leave both patients to the PACU nurses',
                 'The on-call team member who receives the handover, until both patients leave',
@@ -295,7 +295,7 @@ export default {
               ],
               answer: 1,
               explain:
-                'At `5.30 pm` the PACU MO hands over to the on-call team. If you take over, look after these patients until they leave PACU, including their discharge.',
+                'At 5.30 pm the PACU MO hands over to the on-call team. If you take over, look after these patients until they leave PACU, including their discharge.',
             },
             {
               q: 'At `1 am` a patient you pre-clerked becomes more breathless on the ward. You’re unsure how significant this is. What next?',

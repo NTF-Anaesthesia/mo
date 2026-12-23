@@ -116,7 +116,7 @@ export default {
           t: 'steps',
           items: [
             'The patient usually lies flat. Heavy bupivacaine sinks in CSF, so a head-down tilt can raise the block. Tilt head down only on your consultant’s instructions.',
-            '**Cycle NIBP** every `2–3 min` for `20 min`, then every `3–5 min`. Watch the pulse, colour and speech. Treat any fall in BP or HR promptly.',
+            '**Cycle NIBP** every `2–3 min` for `20 min`, then every `3–5 min`. Watch the pulse, colour and speech. Treat any fall in BP or HR immediately.',
             '**Test sensation to cold** with ice or spray up both legs at `5 min`, `10 min` and `20 min`. Repeat before incision.',
             'Compare with the arm and document the level on each side. Your consultant will confirm that the block is adequate for surgery.',
             '**Dermatome landmarks** are the perineum (`S2–S4`), umbilicus (`T10`) and nipples (`T4`). Spread to the hands or arms (`C6–T1`) suggests a high spinal. Call immediately.',

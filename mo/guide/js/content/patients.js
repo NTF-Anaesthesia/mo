@@ -163,7 +163,7 @@ export default {
             },
             {
               q: 'Who activates the MTP?',
-              options: ['Consultant or surgeon', 'HCA', 'Any observer independently'],
+              options: ['Consultant or surgeon', 'Porter', 'Any observer independently'],
               answer: 0,
               explain: 'Call early and assign someone to collect and check blood.',
             },
@@ -290,7 +290,7 @@ export default {
             },
             {
               q: 'Who escorts a discharged PACU patient to HD?',
-              options: ['The PACU MO', 'The primary anaesthetic MO', 'An attendant alone'],
+              options: ['The PACU MO', 'The primary anaesthetic MO', 'A porter alone'],
               answer: 1,
               explain: 'Complete discharge documentation first. The PACU MO stays to cover recovery.',
             },
@@ -299,7 +299,7 @@ export default {
               options: [
                 'Turn up the ventilator rate',
                 'Call for help, bag on `100%` O2 and check the cylinder and ETT',
-                'Wait till you reach ICU, `2` floors up',
+                'Wait till you reach ICU, 2 floors up',
                 'Give a muscle relaxant',
               ],
               answer: 1,
@@ -322,7 +322,7 @@ export default {
             '**Screen everyone with STOP-BANG** as OSA often goes undiagnosed.',
             '**For known OSA**, ask the patient to bring their CPAP machine and mask.',
             '**Anticipate difficult mask ventilation and intubation**, rapid desaturation and increased sensitivity to opioids and sedatives.',
-            '**Calculate doses** with the [weights tool](#/tools/weights) and document TBW, IBW, LBW and ABW.',
+            '**Calculate doses** with the [weights tool](#/tools/weights) and document TBW, IBW, LBW and adjusted body weight (ABW).',
           ],
         },
         {
@@ -370,7 +370,7 @@ export default {
               items: [
                 'Use LBW for induction with propofol, fentanyl dosing and LA limits. Check the propofol maintenance model and weight with your consultant.',
                 'Use IBW or LBW for rocuronium. For RSI the handbook uses `1 mg/kg` IV based on LBW.',
-                'Use TBW for suxamethonium and usually for sugammadex. Ask about ABW in severe obesity. See [reversal](#/learn/maintenance/nmb-reversal).',
+                'Use TBW for suxamethonium and usually for sugammadex. In severe obesity, ask your consultant whether to use ABW for sugammadex. See [reversal](#/learn/maintenance/nmb-reversal).',
                 'Give cefazolin `2 g` IV or `3 g` if the patient weighs `120 kg` or more.',
               ],
             },
@@ -707,10 +707,10 @@ export default {
           kind: 'local',
           title: 'Where the magnets are',
           items: [
-            'A&E P1 has `1` magnet with the nurse in charge.',
-            'The OT control room has `1` magnet with the nurse in charge.',
-            'ICU pods `2` and `3` have `2` magnets in total with the nurse in charge.',
-            'The CVL `2` control room has `1` magnet with the technician or sister in charge.',
+            'A&E P1 has 1 magnet with the nurse in charge.',
+            'The OT control room has 1 magnet with the nurse in charge.',
+            'ICU pods 2 and 3 have 2 magnets in total with the nurse in charge.',
+            'The CVL 2 control room has 1 magnet with the technician or sister in charge.',
             "The device companies' after-hours contacts are on the department intranet.",
           ],
         },
@@ -803,7 +803,7 @@ export default {
           title: 'DM medications',
           items: [
             'Follow the NTFGH perioperative DM guideline used in PEC. Do not start insulin on your own.',
-            'Never stop basal insulin in type `1` DM. Ask for the patient to be listed first where possible.',
+            'Never stop basal insulin in type 1 DM. Ask for the patient to be listed first where possible.',
           ],
         },
         {
@@ -829,7 +829,7 @@ export default {
           t: 'list',
           items: [
             '**Check capillary glucose** before induction, every `1–2 h` in long cases and in PACU. Anaesthesia may mask sweating, tremor and confusion.',
-            '**Aim for `6–10 mmol/L`.** Up to `12 mmol/L` is acceptable. Inform your consultant if higher. Check ketones in type `1` DM or if on an SGLT2 inhibitor.',
+            '**Aim for `6–10 mmol/L`.** Up to `12 mmol/L` is acceptable. Inform your consultant if higher. Check ketones in type 1 DM or if on an SGLT2 inhibitor.',
             '**Protect insensate feet and pressure areas.** Give antibiotics on time as infection risk is higher.',
           ],
         },
@@ -1148,7 +1148,7 @@ export default {
           lines: [
             'Are you allergic to any medications, plasters, latex or foods?',
             'What happened and how soon afterwards? Did you need treatment or a visit to hospital?',
-            'Have you had anaesthesia before? Were you slow to regain consciousness? Did you have breathing difficulties or severe nausea or vomiting afterwards?',
+            'Have you had anaesthesia before? Were you slow to wake up? Did you have breathing difficulties or severe nausea or vomiting afterwards?',
             'Has anyone in your family had a serious problem with anaesthesia, e.g. a very high fever or needing help to breathe for hours after a short operation?',
           ],
         },
@@ -1251,7 +1251,7 @@ export default {
             },
             {
               t: 'p',
-              text: 'The deficiency may be inherited or associated with pregnancy, liver disease or malnutrition. Ask if any relatives took hours to regain consciousness after a short operation.',
+              text: 'The deficiency may be inherited or associated with pregnancy, liver disease or malnutrition. Ask if any relatives took hours to wake up after a short operation.',
             },
           ],
         },
@@ -1274,7 +1274,7 @@ export default {
             {
               q: '`30 min` after a short case, there’s still no TOF response. Suxamethonium was the only muscle relaxant given. What do you do?',
               options: [
-                'Stop the anaesthetic and allow emergence',
+                'Stop the anaesthetic and wake the patient',
                 'Give neostigmine',
                 'Keep them anaesthetised and ventilated, call your consultant, and wait for full recovery',
                 'Extubate and give oxygen by mask',
