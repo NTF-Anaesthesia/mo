@@ -116,6 +116,99 @@ try {
     await shot('home'); await axe('home');
   });
 
+  const uniqueIds = async () => {
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('[id]')]
+      .filter(el => document.getElementById(el.id) !== el).map(el => el.id)), []);
+  };
+  const switchView = async (label, hash) => {
+    await S('.learn-view .app-seg', { hasText: label }).click();
+    assert.equal(new URL(page.url()).hash, hash);
+    assert.equal(await text('.learn-view input:checked + span'), label);
+  };
+  const checkReadToggle = async (mark, whole) => {
+    await mark.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const before = await y();
+    assert.ok(before > 0);
+    for (const read of [true, false]) {
+      await mark.click();
+      assert.equal(await mark.getAttribute('aria-pressed'), String(read));
+      assert.equal(await mark.textContent(), read ? 'Read ✓' : 'Mark as read');
+      assert.equal(await y(), before);
+      if (whole) {
+        assert.equal(await text('.app-card-title'), `${+read} of 49 topics read`);
+        assert.equal(await S('progress').getAttribute('value'), String(+read));
+      }
+    }
+  };
+  const checkJump = async (link, id) => {
+    await link.click();
+    const top = await S('#' + id).evaluate(el => el.getBoundingClientRect().top);
+    assert.ok(top >= 0 && top < 120, `${id} landed at ${top}`);
+  };
+
+  await step('learn 1-page view', async () => {
+    await go('#/learn');
+    await switchView('1 page', '#/learn?view=all');
+    assert.equal(await S('.onepage-mod').count(), 9);
+    assert.equal(await S('.onepage-topic').count(), 49);
+    assert.deepEqual(await S('.onepage-topic-head h3').allTextContents(), MODULES.flatMap(m => m.topics.map(t => t.title)));
+    assert.equal(await S('.patient-form').count(), 1);
+    assert.equal(await S('.toc-pill').count(), 9);
+    await uniqueIds();
+    await noSideScroll('learn 1-page view');
+    await axe('learn 1-page view');
+    const baseline = await S('.dl-calc').allTextContents();
+    await S('.patient-edit').click();
+    await S('.p-weight').fill('70');
+    await S('.patient-form button[type=submit]').click();
+    assert.ok(await S('.onepage-mod:has(.dl-calc:text("70 kg"))').count() > 1);
+    await S('.patient-edit').click();
+    await S('.p-clear').click();
+    assert.deepEqual(await S('.dl-calc').allTextContents(), baseline);
+    await checkJump(S('[data-jump="op-preop"]'), 'op-preop');
+    await checkReadToggle(S('#op-preop-premeds .onepage-mark'), true);
+    await checkJump(S('#op-preop-fasting a[href="#/learn/induction/rsi"]').first(), 'op-induction-rsi');
+    assert.equal(new URL(page.url()).hash, '#/learn?view=all');
+    const scripts = S('details.script-more');
+    assert.ok(await scripts.count());
+    await scripts.first().evaluate(el => { el.open = true; });
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await S('details.more:not(.quiz-more):not([open])').count(), 0);
+    assert.equal(await S('.quiz-more[open]').count(), 0);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    assert.equal(await S('details.more[open]').count(), 1);
+    assert.ok(await scripts.first().evaluate(el => el.open));
+    await switchView('By module', '#/learn');
+    assert.equal(await S('a.app-row[href^="#/learn/"]').count(), 9);
+  });
+
+  await step('module 1-page view', async () => {
+    await go('#/learn/preop');
+    await switchView('Read as 1 page', '#/learn/preop?view=one');
+    assert.equal(await S('.onepage-topic').count(), 6);
+    assert.equal(await S('.toc-pill').count(), 6);
+    assert.equal(await S('.patient').count(), 0);
+    await axe('module 1-page view');
+    await checkJump(S('[data-jump="op-preop-fasting"]'), 'op-preop-fasting');
+    await checkReadToggle(S('#op-preop-fasting .onepage-mark'), false);
+    await S('#op-preop-fasting a[href="#/learn/induction/rsi"]').first().click();
+    assert.equal(new URL(page.url()).hash, '#/learn/induction/rsi');
+    await page.goBack(); await settle();
+    await switchView('Topics', '#/learn/preop');
+    assert.equal(await S('a.app-row[href^="#/learn/preop/"]').count(), 6);
+  });
+
+  await step('1-page views kept for Back have distinct IDs', async () => {
+    await freshPage();
+    await go('#/learn/setup?view=one');
+    assert.equal(await S('.patient-form').count(), 1);
+    await page.click('.ui-tab[href="#/learn"]');
+    await switchView('1 page', '#/learn?view=all');
+    await uniqueIds();
+    await page.goBack(); await settle();
+    await checkJump(S('[data-jump="op-setup-trolley"]'), 'op-setup-trolley');
+  });
+
   await step('learn: old bookmarks, merged read marks and Back', async () => {
     await go('');
     await page.evaluate(() => localStorage.setItem('mo-guide:v1', JSON.stringify({

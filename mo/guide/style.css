@@ -24,6 +24,26 @@ body.mo{--mo-callout-line:var(--app-line-strong)}
 .app-row-title strong{font-weight:600}
 .crisis-row .app-row-title{color:var(--app-bad)}
 
+/* Continuous reading */
+.onepage-tools{display:flex;align-items:center;gap:var(--app-s3);margin-bottom:var(--app-s4)}
+.onepage-tools [data-print]{flex:none}
+.onepage-tools .toc-pills{min-width:0;margin:0}
+.onepage-tools .toc-pill{min-height:44px}
+@media(max-width:34rem){
+  .onepage-tools{display:block}
+  .onepage-tools [data-print]{width:100%;margin-bottom:var(--app-s2)}
+}
+.onepage-mod{margin-top:var(--app-s8)}
+.onepage-mod>h2,.onepage-topic{scroll-margin-top:calc(var(--app-safe-t) + 64px)}
+.onepage-mod>h2{margin:0 0 var(--app-s4);font-size:var(--app-t-title1);color:var(--app-wine)}
+.onepage-topic{margin:var(--app-s5) 0;padding-top:var(--app-s5);border-top:1px solid var(--app-line-strong)}
+.onepage-topic-head{margin-bottom:var(--app-s4)}
+.onepage-topic-head .app-h2{margin:0 0 var(--app-s2)}
+.onepage-topic-head .rowmeta{margin:0}
+.mo .onepage-topic .sub{font-size:calc(19rem/17)}
+.onepage-mark{min-width:9rem}
+.onepage-mark[aria-pressed=true]{background:var(--app-ok-bg);color:var(--app-ok);box-shadow:none}
+
 /* topic content */
 .topic>*:first-child{margin-top:var(--app-s2)}
 .topic p{line-height:1.54;margin:0 0 var(--app-s3)}
@@ -94,8 +114,8 @@ table.mini{margin:var(--app-s3) 0}
 .fig{margin:var(--app-s3) 0;padding:var(--app-s3);background:var(--app-surface);border:1px solid var(--app-line);border-radius:var(--app-r-lg)}
 .fig svg{display:block;width:100%;height:auto;max-height:70vh}
 .fig figcaption{font-size:var(--app-t-footnote);color:var(--app-muted);margin-top:var(--app-s2)}
-.mo h2.sub{margin:var(--app-s5) 0 var(--app-s2);padding-top:var(--app-s4);border-top:1px solid var(--app-line);font-family:var(--app-serif);font-weight:400;font-size:var(--app-t-title2);line-height:1.25;letter-spacing:-.015em;text-wrap:balance;scroll-margin-top:calc(var(--app-safe-t,0px) + 64px)}
-.topic .keypts+h2.sub,.topic .toc-pills+h2.sub{border-top:0;padding-top:0;margin-top:var(--app-s3)}
+.mo .sub{margin:var(--app-s5) 0 var(--app-s2);padding-top:var(--app-s4);border-top:1px solid var(--app-line);font-family:var(--app-serif);font-weight:400;font-size:var(--app-t-title2);line-height:1.25;letter-spacing:-.015em;text-wrap:balance;scroll-margin-top:calc(var(--app-safe-t,0px) + 64px)}
+.topic .keypts+.sub,.topic .toc-pills+.sub{border-top:0;padding-top:0;margin-top:var(--app-s3)}
 .mo h2.sub4,.mo h4.sub4{margin:var(--app-s4) 0 var(--app-s1);font-family:var(--app-sans);font-size:var(--app-t-subhead);font-weight:600;color:var(--app-ink-soft);letter-spacing:0}
 
 /* checklists and tick groups: rows with a tick box */
@@ -208,7 +228,24 @@ pre.built{white-space:pre-wrap;font-family:var(--app-mono);font-size:var(--app-t
 .app-large-title:focus{outline:none}
 
 .app-confirm-text{margin:0 0 var(--app-s3)}
-@media print{.ui-bar,.ui-tabbar,#markread,.toc-pills,.quiz-more{display:none!important}body.mo{background:#fff}}
+@media print{
+  .ui-bar,.ui-tabbar,.app-segmented,.learn-progress,.onepage-tools,.onepage-mark,.toc-pills,.quiz-more,
+  .patient,#markread,.pager,.check-clear,.more summary::after,.ui-screen:not(.is-top){display:none!important}
+  html.app{font-size:11pt;background:white}
+  body.mo,.mo .ui-screen{background:white;padding:0}
+  .mo p,.mo li{max-width:none}
+  .topic p,.topic li{line-height:1.38}
+  .mo .app-row{min-height:0;padding-block:4pt}
+  .more summary{min-height:0;padding-block:6pt}
+  .mo .onepage{--app-s3:6pt;--app-s4:8pt;--app-s5:10pt;--app-s6:12pt}
+  .mo .app-main.ui-screens{padding:0;max-width:none;overflow:visible}
+  .onepage-mod{margin:0}
+  .onepage-mod+.onepage-mod{break-before:page}
+  .onepage-topic{margin:12pt 0;padding-top:8pt}
+  .onepage-topic-head,h1,h2,h3,h4,summary{break-after:avoid}
+  .callout,.keypts,.check,.tablewrap,.fig,.onepage-topic-head{break-inside:avoid}
+  .tablewrap{overflow:visible}
+}
 
 /* app core's shell (theme/app-tokens.css gives it the kit's type, corners and spacing; colours come from the palette
    kit.js makes from the kit's accent): the top bar on the kit's ground, the edge tab bar, the large title in the kit's
