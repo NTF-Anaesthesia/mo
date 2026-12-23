@@ -16,10 +16,10 @@ import good from './good.js';
 
 export const GROUPS = {
   start: 'Start here',
-  before: 'Before theatre',
-  theatre: 'In theatre',
-  oncall: 'Emergencies and on call',
-  after: 'After theatre',
+  before: 'Before OT',
+  theatre: 'In OT',
+  after: 'After OT',
+  oncall: 'On call and EOT',
   techniques: 'Regional and sedation',
   patients: 'Special patients',
   cases: 'Common operations',

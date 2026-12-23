@@ -230,8 +230,8 @@ export default {
         ] },
         { t: 'links', items: [
           { text: 'Rapid sequence induction', href: '#/learn/induction/rsi' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
-          { text: 'Moving a sick patient', href: '#/learn/emergencies/transfers' },
+          { text: 'The sick patient', href: '#/learn/patients/sick-patient' },
+          { text: 'Moving a sick patient', href: '#/learn/patients/transfers' },
           { text: 'Blood products and transfusion reactions', href: '#/learn/maintenance/blood' },
           { text: 'RSI drug sheet', href: '#/tools/rsi' },
           { text: 'Abdominal wall blocks', href: '../../truncal/abdominal-wall/', note: 'rectus sheath catheters' },

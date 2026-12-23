@@ -431,7 +431,7 @@ export default {
         { term: 'HD', def: 'Closer nursing and monitoring after major surgery or single-system failure.' },
         { term: 'ICU', def: 'Organ support such as ventilation or high-dose vasopressors.' },
         ] },
-        { t: 'p', text: 'Stay in PACU. HD transfers still require your discharge note. See [Moving a sick patient](#/learn/emergencies/transfers).' },
+        { t: 'p', text: 'Stay in PACU. HD transfers still require your discharge note. See [Moving a sick patient](#/learn/patients/transfers).' },
         { t: 'scenario', id: 'pacu-discharge' },
         { t: 'quiz', id: 'pacu-discharge-q', items: [
           {

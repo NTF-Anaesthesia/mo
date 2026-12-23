@@ -1,10 +1,10 @@
-// Emergencies and on call: the emergency list, on call, the sick emergency patient and transfers. Format: ../../../CONTENT.md.
+// On call and EOT: the emergency list and on-call duties. Format: ../../../CONTENT.md.
 // Local rules from the MO handbook (4th edition, 2026), pages 9–11 and 30.
 export default {
   id: 'emergencies',
-  title: 'Emergencies and on call',
+  title: 'On call and EOT',
   group: 'oncall',
-  summary: 'The emergency list, on call, the sick emergency patient and moving sick patients safely.',
+  summary: 'The emergency list, e-board pre-clerking, on-call duties, blue letters and safe handovers.',
   topics: [
     // ------------------------------------------------------------------ eot
     {
@@ -38,7 +38,7 @@ export default {
         { t: 'list', items: [
           '**Confirm** operation, urgency and full airway assessment.',
           '**Assume full stomach in most:** last food and drink, vomiting, nasogastric tube.',
-          '**[Assess severity](#/learn/emergencies/sick-patient):** pulse, blood pressure (BP), respiratory rate, temperature, urine output and lactate.',
+          '**[Assess severity](#/learn/patients/sick-patient):** pulse, blood pressure (BP), respiratory rate, temperature, urine output and lactate.',
           '**Results:** full blood count, renal panel including potassium and creatinine, glucose and pregnancy test if pregnancy possible.',
           '**Blood thinners:** drug and last dose. Check clotting if taking these or bleeding.',
           '**Blood:** valid group and screen. Crossmatch for likely major bleeding.',
@@ -102,7 +102,7 @@ export default {
         ] },
         { t: 'links', items: [
           { text: 'On call', href: '#/learn/emergencies/on-call' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
+          { text: 'The sick patient', href: '#/learn/patients/sick-patient' },
           { text: 'The anaesthetic machine and its check', href: '#/learn/setup/machine' },
           { text: 'Fasting', href: '#/learn/preop/fasting' },
           { text: 'Rapid sequence induction', href: '#/learn/induction/rsi' },
@@ -218,261 +218,6 @@ export default {
           { text: 'Your job in PACU', href: '#/learn/pacu/pacu-job' },
           { text: 'Looking after yourself', href: '#/learn/good/wellbeing' },
           { text: 'Baby MO test', href: '../../babymo/' },
-        ] },
-      ],
-    },
-
-    // ------------------------------------------------------------------ sick-patient
-    {
-      id: 'sick-patient',
-      title: 'The sick emergency patient',
-      level: 'core',
-      summary: 'Full stomach, sepsis, bleeding and shock: what to look for, what to prepare, and why induction is the dangerous moment.',
-      blocks: [
-        { t: 'key', items: [
-          '**Deterioration:** call now. Never induce a sick, septic or bleeding patient without your consultant in the room.',
-          '**Assume a full stomach:** most need [rapid sequence induction](#/learn/induction/rsi) (RSI).',
-          '**Resuscitate before induction** where possible. Your consultant and surgeons decide when surgery cannot wait.',
-          '**Major bleeding:** call early for help fetching and checking blood.',
-        ] },
-        { t: 'h', text: 'Spot the sick patient' },
-        { t: 'p', text: 'Young patients may hide shock until collapse. Beta-blockers mask tachycardia and apparently normal blood pressure (BP) may represent shock in hypertension.' },
-        { t: 'table', caption: 'Signs that a patient is sick', head: ['Look at', 'Worry if'], rowHead: true, rows: [
-          ['Heart rate', 'Above `100`, or higher than the systolic BP'],
-          ['Blood pressure', 'Systolic below `90 mmHg`, mean below `65 mmHg`, or well below their usual'],
-          ['Breathing', 'Rate above `22`, or oxygen saturation (SpO2) falling'],
-          ['Perfusion', 'Cold, mottled skin; capillary refill over `3 s`; urine below `0.5 mL/kg/h`'],
-          ['Brain', 'New confusion or drowsiness'],
-          [
-            'Blood gas',
-            'Lactate above `2 mmol/L` (`4 mmol/L` or more is severe), a large base deficit, high potassium',
-          ],
-        ] },
-        { t: 'h', text: 'Before induction' },
-        { t: 'list', items: [
-          '**Agree RSI with your consultant.** Aspirate any nasogastric tube. In bowel obstruction ask about insertion first as stomach may hold litres.',
-          '**Access:** two large cannulas (`18 G` or larger, `14–16 G` for bleeding). Warm fluids.',
-          '**Hartmann’s:** balanced crystalloid boluses `250–500 mL`. Reassess pulse, BP and perfusion each time. Bleeding needs blood.',
-          '**Septic shock:** verify antibiotics within `1 h`. Alert surgeons and consultant if outstanding.',
-          '**Blood gas:** lactate, potassium, haemoglobin and glucose. Correct high or low potassium as directed.',
-          '**Shock:** your consultant often inserts an arterial line first for continuous BP and gases. [Set up transducer](#/learn/setup/iv-lines).',
-          '**Draw up and label** phenylephrine and ephedrine. Prepare noradrenaline infusion if consultant anticipates need.',
-        ] },
-        { t: 'callout', kind: 'note', title: 'Surgery may be essential to resuscitation', text: 'Ward care alone cannot correct a ruptured aortic aneurysm, ruptured ectopic pregnancy, ongoing bleeding or ischaemic bowel.' },
-        { t: 'h', text: 'Induction in shock' },
-        { t: 'steps', items: [
-          '**Any agent:** vasopressor in hand first. Cycle BP every `1–2 min` or use arterial line. Announce changes.',
-          '**Give smaller doses slowly** for both induction agent and opioid. Your consultant decides doses and repeats.',
-          '**Full relaxant dose:** slow circulation delays onset. Confirm sleep before paralysis or intubation.',
-          '**Once tube confirmed:** start maintenance immediately as BP permits under consultant guidance. Small doses wear off quickly, risking awareness during paralysis.',
-        ] },
-        { t: 'table', head: ['Agent', 'Typical IV induction in shock'], rows: [
-          ['Propofol', '`0.5–1 mg/kg` or less'],
-          ['Ketamine', 'Often `0.5–1 mg/kg`'],
-          ['Etomidate', 'Low end of range. Transient adrenal suppression is a concern in sepsis'],
-        ] },
-        { t: 'callout', kind: 'warn', text: 'Ketamine and etomidate usually preserve BP better, but BP may still fall if the stress response is exhausted.' },
-        { t: 'details', title: 'Why fasting and usual doses can mislead', blocks: [
-          { t: 'p', text: 'Pain, opioids, trauma, pregnancy and bowel problems delay gastric emptying despite fasting.' },
-          { t: 'p', text: 'Hypovolaemia triggers vasoconstriction. Sepsis dilates vessels and causes leakage, leaving BP dependent on tachycardia and stress responses.' },
-          { t: 'p', text: 'Induction suppresses compensation, dilates vessels and weakens contraction. Positive pressure ventilation compresses chest veins, reducing venous return.' },
-          { t: 'p', text: 'Slow circulation delays brain delivery but intensifies effect. Early repeats stack doses.' },
-        ] },
-        { t: 'details', title: 'Doses for your patient: induction drugs and vasopressors', blocks: [
-          { t: 'drugs', title: 'Induction drugs (usual doses: much less in shock)', ids: ['ketamine', 'etomidate', 'propofol'] },
-          { t: 'drugs', title: 'Vasopressors to have ready', ids: ['phenylephrine', 'ephedrine', 'noradrenaline'] },
-        ] },
-        { t: 'h', text: 'Major bleeding and massive transfusion' },
-        { t: 'list', items: [
-          '**Report losses:** check suction, swabs, drapes and floor. Assign someone solely to collect and check blood.',
-          '**Consultant or surgeon activates massive transfusion protocol (MTP).** Blood bank sends packs of red cells, plasma and platelets without individual orders.',
-        ] },
-        { t: 'crisis', id: 'haemorrhage' },
-        { t: 'list', items: [
-          '**Early:** roughly equal red cell and plasma units. Excess crystalloid dilutes clotting factors.',
-          '**Tranexamic acid:** `1 g` IV over `10 min`, then `1 g` over `8 h`. In trauma start within `3 h` of injury.',
-          '**Blood gases** roughly every `30 min` for haemoglobin, lactate, glucose, potassium (stored blood raises it) and ionised calcium.',
-          '**Each gas:** replace calcium to normal (above about `1.1 mmol/L`). Stored blood citrate binds calcium.',
-          '**Send clotting and fibrinogen** to guide platelets and cryoprecipitate.',
-          '**Warm room, Hotline and forced-air warming:** cold, acidosis and poor clotting compound each other.',
-          '**Chart** each unit, time and cumulative blood loss.',
-          '**Bleeding trauma without head injury:** consultant may accept systolic `80–90 mmHg` until control. Raising BP with fluid worsens bleeding.',
-        ] },
-        { t: 'script', title: 'If you are asked to call the blood bank', lines: [
-          '"This is the anaesthetic MO in operating theatre 5. My consultant has asked me to activate the massive transfusion protocol."',
-          '"The patient is (full name and identity number), in theatre 5, bleeding from a ruptured spleen."',
-          '"Please send the first pack now. A porter is on the way. My name is (your name)."',
-        ] },
-        { t: 'h', text: 'After surgery: HD or ICU?' },
-        { t: 'p', text: 'Flag ventilation, vasopressor or close monitoring needs at pre-clerking. Your senior decides and books high dependency (HD) or intensive care (ICU) beds early as availability takes time.' },
-        { t: 'scenario', id: 'rsi-appendix' },
-        { t: 'quiz', id: 'emergencies-sick-q', items: [
-          {
-            q: "A man aged 70 with bowel perforation has pulse `120`, BP `85/50`, lactate `5 mmol/L`. Your consultant is coming. What should you prepare?",
-            options: [
-              'Arterial line kit and a transducer',
-              'Phenylephrine and ephedrine drawn up and labelled; noradrenaline if your consultant wants it',
-              'Two large-bore cannulas and fluid through a warmer',
-              'Propofol `2 mg/kg` as the only induction drug, to be sure he is asleep',
-            ],
-            answer: [0, 1, 2],
-            explain: "He is in shock. An arterial line, vasopressors in hand and good access with warm fluid are the basics. A full dose of propofol in shock can cause cardiovascular collapse: your consultant will use a much smaller dose, or ketamine or etomidate.",
-          },
-          {
-            q: "Why does the BP often fall sharply at induction in a septic patient?",
-            options: [
-              'The muscle relaxant depresses the heart',
-              'The drugs relax the vessels and switch off the stress response, and positive pressure ventilation cuts the blood returning to the heart',
-              'The patient is cold',
-              'Septic patients break the drugs down too quickly',
-            ],
-            answer: 1,
-            explain: "The septic patient's BP depends on a maximal stress response holding up vessels that sepsis has already dilated. Induction drugs dilate them further and switch off the stress response, and ventilation lowers venous return. That is why doses are smaller and a vasopressor is ready before the drug goes in.",
-          },
-          {
-            q: "Your consultant asks you to confirm sleep before relaxation after reduced induction dosing in shock. At `30 s` the patient is still talking. What should you do?",
-            options: [
-              'Give the same dose again at once',
-              'Wait: a slow circulation delays the effect. Tell your consultant what you see',
-              'Switch to a gas induction',
-              'Intubate now, before the BP falls',
-            ],
-            answer: 1,
-            explain: 'Slow circulation delays drug arrival at the brain. Early repeats stack doses and can crash BP. Observe, report and let your consultant decide on more. Never paralyse or intubate while still awake here.',
-          },
-          {
-            q: "What helps during massive transfusion?",
-            options: [
-              'Warming all fluids and blood',
-              'Tranexamic acid `1 g` over `10 min`',
-              'Calcium guided by the ionised calcium on the blood gas',
-              'Several litres of crystalloid to keep the BP normal',
-            ],
-            answer: [0, 1, 2],
-            explain: 'Warmth, tranexamic acid and calcium support clotting. Excess crystalloid cools patients and dilutes factors. Replace losses with blood and plasma.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Rapid sequence induction', href: '#/learn/induction/rsi' },
-          { text: 'Induction drugs', href: '#/learn/induction/induction-drugs' },
-          { text: 'Blood products and transfusion reactions', href: '#/learn/maintenance/blood' },
-          { text: 'When the circulation goes wrong', href: '#/learn/maintenance/problems-circulation' },
-          { text: 'Emergency laparotomy', href: '#/learn/cases/laparotomy' },
-          { text: 'RSI drug sheet', href: '#/tools/rsi' },
-          { text: 'Infusion rates calculator', href: '#/tools/infusions' },
-          { text: 'Crisis card: hypotension', href: '#/crisis/hypotension' },
-          { text: 'Crisis card: aspiration', href: '#/crisis/aspiration' },
-          { text: 'Tranexamic acid', href: '#/drugs/tranexamic-acid' },
-        ] },
-      ],
-    },
-
-    // ------------------------------------------------------------------ transfers
-    {
-      id: 'transfers',
-      title: 'Moving a sick patient',
-      level: 'beyond',
-      summary: 'Taking a patient to HD, ICU or CT safely: what to take, how long the oxygen lasts, and what to do when things go wrong on the way.',
-      blocks: [
-        { t: 'key', items: [
-          '**Stabilise first:** secure airway, settle breathing and check lines and infusions before leaving help and equipment behind.',
-          '**First months:** ask your consultant before every transfer. Experienced staff must accompany unstable or ventilated patients.',
-          '**Prepare for delays:** calculate oxygen needs before leaving for imaging, high dependency (HD) or intensive care (ICU).',
-        ] },
-        { t: 'callout', kind: 'local', text: 'At NTFGH the primary anaesthetic MO who gave the anaesthetic escorts patients from post-anaesthesia care unit (PACU) to HD after discharge documentation. The PACU MO always stays in PACU.' },
-        { t: 'check', id: 'emergencies-transfer-check', title: 'Ready to move', items: [
-          'Receiving team informed, bed and ventilator ready',
-          'Consultant confirms stability and escort',
-          'Tube position and tape secure or awake and protecting airway',
-          'Charged monitor on battery with ECG, pulse oximetry (SpO2) and non-invasive blood pressure (BP)',
-          'Capnography if intubated, arterial monitoring if line present',
-          'Full oxygen cylinder on, with at least twice the expected journey time in reserve',
-          'Airway kit, self-inflating bag and mask, portable suction, spare tube and laryngoscope if intubated',
-          'Emergency drugs including vasopressor, plus sedation and muscle relaxant if ventilated',
-          'IV access patent, pumps charged, labelled infusions sufficient. Replace low vasopressor syringe before leaving',
-          'Notes, anaesthetic chart, PACU discharge note, imaging and enough hands for bed',
-        ] },
-        { t: 'h', text: 'How long will the oxygen last?' },
-        { t: 'steps', items: [
-          '**Read gauge and label:** check size, full contents and pressure. Some newer cylinders show contents directly and fill to `230 bar`.',
-          '**Litres left:** full contents × (gauge pressure ÷ full pressure).',
-          '**Oxygen-driven ventilator:** confirm consumption with consultant. Allow patient minute volume plus driving gas.',
-          '**Minutes available:** divide remaining litres by total flow in `L/min`.',
-          '**Take at least twice expected needs** for lift or scan delays. Take another cylinder if unsure.',
-        ] },
-        { t: 'details', title: 'Worked example – size E', blocks: [
-          { t: 'p', text: 'Full size E holds about `680 L` at `137 bar` (`2000 psi`). Half pressure means `680 L × 0.5 = 340 L`.' },
-          { t: 'p', text: 'At `10 L/min`, `340 ÷ 10 = 34 min` before allowing for reserve.' },
-        ] },
-        { t: 'h', text: 'On the way' },
-        { t: 'list', items: [
-          '**Continuously watch** patient and visible monitor. Recheck tube, lines and monitor after each move including bed, trolley and lift transitions.',
-          '**CT:** allow tubing and cable slack for table movement. Observe through window and on monitor during scan.',
-          '**MRI:** never enter without radiographer’s metal safety checks.',
-        ] },
-        { t: 'callout', kind: 'stop', title: 'Falling SpO2', items: [
-          '**Call for help.** Stop or reach nearest help and phone consultant.',
-          '**Disconnect ventilator.** Hand-ventilate with self-inflating bag on `100%` oxygen.',
-          '**Cylinder:** open and gas remaining?',
-          '**Tube:** confirm capnography trace, check kinks or blockage and suction.',
-          '**Chest:** bilateral movement? Consider pneumothorax.',
-          '**Circulation:** check pulse, BP and end-tidal CO2. Falling cardiac output lowers SpO2.',
-        ] },
-        { t: 'h', text: 'Arrival and handover' },
-        { t: 'steps', items: [
-          'Switch to receiving oxygen then monitor, one at a time without interruption.',
-          'Ask team to listen before starting tasks. Use PACU structure ([handover builder](#/tools/handover)).',
-          'Stay until acceptance. Document times, vital signs and events.',
-        ] },
-        { t: 'script', title: 'Handing over in HD', lines: [
-          '“He’s 67, after emergency laparotomy for a perforated ulcer. No known drug allergies. Uneventful general anaesthesia with rapid sequence induction.”',
-          '“Blood loss `400 mL`, Hartmann’s `2 L`. Low-dose noradrenaline stopped an hour ago. BP stable around `110/65`.”',
-          '“Morphine patient-controlled analgesia, paracetamol at `10 am`, ondansetron and dexamethasone given.”',
-          '“Stable throughout transfer. Please watch BP and urine output. Surgical review at `6 pm`.”',
-        ] },
-        { t: 'quiz', id: 'emergencies-transfers-q', items: [
-          {
-            q: "An intubated patient needs `40 min` for CT and return at `10 L/min`. The cylinder is half full (`340 L`). What next?",
-            options: [
-              'Go: `34 min` is close enough',
-              'Take enough cylinders for at least twice the expected oxygen use',
-              'Turn the oxygen down to `5 L/min` to make it last',
-              'Go, and ask CT to lend you a cylinder if you run low',
-            ],
-            answer: 1,
-            explain: '`340 L ÷ 10 L/min = 34 min` falls short. Allow twice expected use (`800 L` here) for lift or scan delays. Reducing flow risks hypoxia.',
-          },
-          {
-            q: "Your patient from an emergency laparotomy is in PACU and ready to go to HD. You are the primary anaesthetic MO and your next case is not ready yet. What happens?",
-            options: [
-              'The PACU MO takes him, as he is a PACU patient',
-              'You take him, once the PACU discharge note is written, with a monitor, oxygen and a bag',
-              'A porter and a nurse take him on their own',
-              'He waits in PACU until the HD team can collect him',
-            ],
-            answer: 1,
-            explain: 'At NTFGH the primary anaesthetic MO escorts after PACU discharge documentation. The PACU MO stays with other patients at all times. Confirm stability and escort arrangements with your consultant first.',
-          },
-          {
-            q: "In the lift a ventilated patient’s SpO2 drops to `88%`. First action?",
-            options: [
-              'Turn up the ventilator rate',
-              'Hand-ventilate with the self-inflating bag on `100%` oxygen, then check the cylinder and the tube, and call for help',
-              'Wait until you reach ICU, two floors up',
-              'Give a muscle relaxant',
-            ],
-            answer: 1,
-            explain: 'Call early. Bagging with oxygen bypasses ventilator problems and reveals clues like resistance or absent capnography. Check oxygen supply, tube and chest.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Handing over to PACU', href: '#/learn/emergence/handover' },
-          { text: 'Discharge from PACU', href: '#/learn/pacu/discharge' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
-          { text: 'Handover builder', href: '#/tools/handover' },
-          { text: 'Infusion rates calculator', href: '#/tools/infusions' },
-          { text: 'Crisis card: hypoxia', href: '#/crisis/hypoxia' },
-          { text: 'Crisis card: equipment failure', href: '#/crisis/equipment-failure' },
         ] },
       ],
     },

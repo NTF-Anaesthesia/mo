@@ -97,13 +97,14 @@ function learnHome() {
   const tops = allTopics(), read = tops.filter(({ m, t }) => isRead(topicKey(m.id, t.id))).length;
   const last = progress().last;
   const next = tops.find(({ m, t }) => !isRead(topicKey(m.id, t.id)));
+  const fresh = !last && !read;
   const lead = last && last.route !== '#/' && last.route !== '#/learn'
     ? { kicker: 'Carry on', head: last.title, sub: '', href: last.route, cta: 'Continue' }
-    : next ? { kicker: read ? 'Next up' : 'Start here', head: next.t.title, sub: next.m.title, href: `#/learn/${next.m.id}/${next.t.id}`, cta: read ? 'Open' : 'Begin' }
+    : next ? { kicker: fresh ? '' : 'Next up', head: fresh ? 'Start here' : next.t.title, sub: fresh ? '' : next.m.title, href: `#/learn/${next.m.id}/${next.t.id}`, cta: read ? 'Open' : 'Begin' }
       : { kicker: 'All read', head: 'You have read every topic', sub: 'Keep practising.', href: '#/practice', cta: 'Practise' };
-  return `${title('Anaesthesia Clinical Handbook', 'Practical anaesthesia for new NTFGH MOs.')}
-  <div class="app-card app-card--accent"><p class="app-kicker">${esc(lead.kicker)}</p><p class="app-card-title">${esc(lead.head)}</p>${lead.sub ? `<p class="app-small app-muted" style="margin:0">${esc(lead.sub)}</p>` : ''}<div class="app-card-actions"><a class="app-btn app-btn--primary" href="${esc(lead.href)}">${esc(lead.cta)}</a></div></div>
-  <div class="app-card"><p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}<p class="app-small app-muted" style="margin:var(--app-s3) 0 0">Kept on this phone only. <span class="app-badge">Core</span> is what you need in your first month; <span class="app-badge beyond">Beyond</span> takes you further.</p></div>
+  return `${title('Anaesthesia Clinical Handbook')}
+  <div class="app-card app-card--accent">${lead.kicker ? `<p class="app-kicker">${esc(lead.kicker)}</p>` : ''}<p class="app-card-title">${esc(lead.head)}</p>${lead.sub ? `<p class="app-small app-muted" style="margin:0">${esc(lead.sub)}</p>` : ''}<div class="app-card-actions"><a class="app-btn app-btn--primary" href="${esc(lead.href)}">${esc(lead.cta)}</a></div></div>
+  <div class="app-card"><p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}</div>
   ${Object.entries(GROUPS).map(([g, name]) => {
     const ms = MODULES.filter(m => m.group === g); if (!ms.length) return '';
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
@@ -244,7 +245,7 @@ function mountEmbeds(root) {
 //   last: remembered for "Carry on".
 const LEARN_UP = () => '/learn';
 const SCREENS = {
-  '/learn': { tab: 'learn', title: () => 'Learn', html: () => learnHome() },
+  '/learn': { tab: 'learn', title: () => 'Anaesthesia Handbook', short: () => 'Learn', html: () => learnHome() },
   '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[p.m], m => ({ title: m.title, html: () => moduleScreen(m) })) },
   '/learn/:m/:t': {
     tab: 'learn', parent: p => `/learn/${p.m}`, last: true,

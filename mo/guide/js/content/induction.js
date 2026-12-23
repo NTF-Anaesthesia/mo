@@ -206,7 +206,7 @@ export default {
           { text: 'All drugs and doses', href: '#/drugs' },
           { text: 'Drug safety', href: '#/learn/start/drug-safety', note: 'the rights, labels and checks' },
           { text: 'Rapid sequence induction', href: '#/learn/induction/rsi' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
+          { text: 'The sick patient', href: '#/learn/patients/sick-patient' },
           { text: 'TIVA, TCI pumps and EEG monitoring', href: '#/learn/setup/tiva-eeg' },
           { text: 'Crisis card: hypotension', href: '#/crisis/hypotension' },
         ] },
@@ -514,7 +514,7 @@ export default {
         { t: 'links', items: [
           { text: 'Preoxygenation and apnoea time', href: '#/learn/induction/preoxygenation' },
           { text: 'When it\'s difficult', href: '#/learn/induction/difficult-airway' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
+          { text: 'The sick patient', href: '#/learn/patients/sick-patient' },
           { text: 'Fasting', href: '#/learn/preop/fasting' },
           { text: 'RSI drug sheet', href: '#/tools/rsi' },
         ] },
