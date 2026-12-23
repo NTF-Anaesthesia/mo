@@ -6,6 +6,7 @@
 // The look is the shared phone-app kit (https://design.anantf.com/v1/app.css, DESIGN-APP.md): large titles that collapse into the top
 // bar, a bottom tab bar, grouped lists, cards, buttons, choices, sheets and toasts.
 import { md, esc } from './md.js';
+import { learnKey } from './learn-upgrade.js';
 import { MODULES, GROUPS } from './content/index.js';
 import { DRUGS, DRUG_GROUPS } from './data/drugs.js';
 import { CRISES } from './data/crises.js';
@@ -15,7 +16,7 @@ import { TOOLS, TOOL_GROUPS, mountTool } from './tools.js';
 import * as PR from './practice.js';
 import { search } from './search.js';
 import { title, row, section, levelBadge } from './ui.js';
-import { progress, isRead, markRead, setLast, resetAll, getChecks, patientExpired, dataVersion } from './store.js';
+import { progress, isRead, markRead, resetAll, getChecks, patientExpired, dataVersion } from './store.js';
 // app-ui's router, from the version the page's import map names (core.anawj.com/ui/<version>/ui/router.js)
 import { createRouter, matchRoute } from '@core/ui/router';
 import { largeTitle } from '@core/ui/large-title';
@@ -92,18 +93,11 @@ const bar = (r, n) => `<progress class="app-progress" max="${n}" value="${r}" ar
 const rowmeta = (r, n) => `<span>${r} of ${n} read</span>`;
 
 // ---------------------------------------------------------------- screens
-/** Learn: the home screen. Carry on, progress, every module by group, and the guide's own pages. */
+/** Learn: the home screen. Progress, every module by group, and the guide's own pages. */
 function learnHome() {
   const tops = allTopics(), read = tops.filter(({ m, t }) => isRead(topicKey(m.id, t.id))).length;
-  const last = progress().last;
-  const next = tops.find(({ m, t }) => !isRead(topicKey(m.id, t.id)));
-  const lead = last && last.route !== '#/' && last.route !== '#/learn'
-    ? { kicker: 'Carry on', head: last.title, sub: '', href: last.route, cta: 'Continue' }
-    : next ? { kicker: read ? 'Next up' : 'Start here', head: next.t.title, sub: next.m.title, href: `#/learn/${next.m.id}/${next.t.id}`, cta: read ? 'Open' : 'Begin' }
-      : { kicker: 'All read', head: 'You have read every topic', sub: 'Keep practising.', href: '#/practice', cta: 'Practise' };
-  return `${title('Anaesthesia Clinical Handbook', 'Practical anaesthesia for new NTFGH MOs.')}
-  <div class="app-card app-card--accent"><p class="app-kicker">${esc(lead.kicker)}</p><p class="app-card-title">${esc(lead.head)}</p>${lead.sub ? `<p class="app-small app-muted" style="margin:0">${esc(lead.sub)}</p>` : ''}<div class="app-card-actions"><a class="app-btn app-btn--primary" href="${esc(lead.href)}">${esc(lead.cta)}</a></div></div>
-  <div class="app-card"><p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}<p class="app-small app-muted" style="margin:var(--app-s3) 0 0">Kept on this phone only. <span class="app-badge">Core</span> is what you need in your first month; <span class="app-badge beyond">Beyond</span> takes you further.</p></div>
+  return `${title('Anaesthesia Clinical Handbook')}
+  <div class="app-card"><p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}</div>
   ${Object.entries(GROUPS).map(([g, name]) => {
     const ms = MODULES.filter(m => m.group === g); if (!ms.length) return '';
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
@@ -240,15 +234,19 @@ function mountEmbeds(root) {
 // the tab bar's places, a shared link's parent trail and the edge swipe; the screens under the top one stay drawn, so
 // Back shows them at once where they were.
 //   title: the screen's name (bar, document title); short: its name on a back button; html: its markup;
-//   after: wires it (root = the screen); session: a practice session (no tab bar; drawn anew whenever it shows again);
-//   last: remembered for "Carry on".
+//   after: wires it (root = the screen); session: a practice session (no tab bar; drawn anew whenever it shows again).
+function learnTopic(p) {
+  const [module, topic] = learnKey(topicKey(p.m, p.t)).split('/');
+  const m = modById[module], t = m?.topics.find(x => x.id === topic);
+  return t && { m, t };
+}
 const LEARN_UP = () => '/learn';
 const SCREENS = {
-  '/learn': { tab: 'learn', title: () => 'Learn', html: () => learnHome() },
-  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[p.m], m => ({ title: m.title, html: () => moduleScreen(m) })) },
+  '/learn': { tab: 'learn', title: () => 'Anaesthesia Handbook', short: () => 'Learn', html: () => learnHome() },
+  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[learnKey(p.m)], m => ({ title: m.title, html: () => moduleScreen(m) })) },
   '/learn/:m/:t': {
-    tab: 'learn', parent: p => `/learn/${p.m}`, last: true,
-    ...each(p => modById[p.m]?.topics.find(x => x.id === p.t) && { m: modById[p.m], t: modById[p.m].topics.find(x => x.id === p.t) }, ({ m, t }) => ({
+    tab: 'learn', parent: p => `/learn/${learnTopic(p)?.m.id ?? p.m}`,
+    ...each(learnTopic, ({ m, t }) => ({
       title: t.title, html: () => topicScreen(m, t),
       after: root => {
         wire(root, { quizzes: collectQuizzes(t.blocks), mount: mountEmbeds });
@@ -272,11 +270,11 @@ const SCREENS = {
       });
     },
   },
-  '/drugs/:id': { tab: 'drugs', parent: () => '/drugs', last: true, ...each(p => drugById[p.id], d => ({ title: d.name, html: () => drugScreen(d), after: root => wirePatient(root, patientChanged) })) },
+  '/drugs/:id': { tab: 'drugs', parent: () => '/drugs', ...each(p => drugById[p.id], d => ({ title: d.name, html: () => drugScreen(d), after: root => wirePatient(root, patientChanged) })) },
   '/tools': { tab: 'tools', title: () => 'Calculators', short: () => 'Tools', html: () => toolsScreen() },
-  '/tools/:id': { tab: 'tools', parent: () => '/tools', last: true, ...each(p => hasTool(p.id) && p.id, id => ({ title: TOOLS[id].title, html: () => toolScreen(id), after: mountEmbeds })) },
+  '/tools/:id': { tab: 'tools', parent: () => '/tools', ...each(p => hasTool(p.id) && p.id, id => ({ title: TOOLS[id].title, html: () => toolScreen(id), after: mountEmbeds })) },
   '/crisis': { tab: 'crisis', title: () => 'Crisis cards', short: () => 'Crisis', html: () => crisisList() },
-  '/crisis/:id': { tab: 'crisis', parent: () => '/crisis', last: true, ...each(p => crisisById[p.id], c => ({ title: c.title, html: () => crisisScreen(c) })) },
+  '/crisis/:id': { tab: 'crisis', parent: () => '/crisis', ...each(p => crisisById[p.id], c => ({ title: c.title, html: () => crisisScreen(c) })) },
   '/practice': { tab: 'practice', title: () => 'Practice', html: () => PR.practiceHub() },
   '/practice/scenario/:id': { parent: () => '/practice', session: true, ...each(p => PR.scenarioById[p.id], s => ({ title: s.title, html: () => PR.scenarioScreen(s.id), after: root => PR.wireScenario(root, s.id, (k, sel) => redraw(sel || 'h1')) })) },
   '/practice/cards/:id': { parent: () => '/practice', session: true, ...each(p => PR.deckById[p.id], d => ({ title: d.title, html: () => PR.cardsScreen(d.id), after: root => PR.wireCards(root, (k, sel) => redraw(sel || 'h1')) })) },
@@ -308,9 +306,9 @@ const SCREENS = {
 /** A route whose id must name something (a module, a drug): `find` gives it, `make` the screen; an unknown id is Not found. */
 function each(find, make) {
   const of = p => { const x = find(p); return x ? make(x) : null; };
-  return { title: p => of(p)?.title ?? 'Not found', html: p => of(p)?.html() ?? notFound(), after: (root, p) => of(p)?.after?.(root, p), found: p => !!find(p) };
+  return { title: p => of(p)?.title ?? 'Not found', html: p => of(p)?.html() ?? notFound(), after: (root, p) => of(p)?.after?.(root, p) };
 }
-function notFoundScreen() { return { title: () => 'Not found', html: () => notFound(), found: () => false }; }
+function notFoundScreen() { return { title: () => 'Not found', html: () => notFound() }; }
 
 // the screen's own render: its markup, then its wiring, stamped with the data it was drawn from. A screen drawn to go
 // back to a kept place (a reload, Back or Forward to a screen no longer drawn) returns a promise that ends once it has
@@ -322,15 +320,12 @@ function render(screen, m, { how, signal }) {
   // a screen that fails to draw (a content slip) shows Not found, never a blank screen under its title
   try { screen.innerHTML = r.html(m.params, m.query); r.after?.(screen, m.params, signal); }
   catch (e) { console.error(e); screen.innerHTML = notFound(); }
-  screen.dataset.v = stampOf(r);
+  screen.dataset.v = String(dataVersion());
   screen.querySelector('h1')?.setAttribute('tabindex', '-1');
   if (how === 'start' || how === 'back' || how === 'forward') return laidOut();
 }
 const laidOut = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
   .then(() => Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1500))]));
-// what a screen shows that can change while it sits under another: progress and the patient (every screen), and the
-// "Carry on" place on Learn
-const stampOf = r => `${dataVersion()}${r.path === '/learn' ? `|${progress().last?.route ?? ''}` : ''}`;
 // a practice session keeps its place only while it shows: leaving it ends it, as before
 function leaveSessions(keep = '') {
   if (keep !== '/practice/scenario/:id') PR.leaveScenario();
@@ -346,11 +341,17 @@ tabBarRoom(tabbar);
 if (!location.hash || location.hash === '#/') history.replaceState(history.state, '', '#/learn');
 const router = createRouter({ host: app, routes, render, fallback: '/learn', tabs: tabbar, onShow });   // started at the end
 
-/** After every change of screen: bar, tab bar, title, focus, "Carry on"; a screen drawn before progress changed is drawn again. */
+/** After every change of screen: bar, tab bar, title, focus. Refresh stale screens when returning to them. */
 function onShow(screen, m, how) {
   const r = m.route;
-  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== stampOf(r))) { router.refresh(); }
+  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== String(dataVersion()))) { router.refresh(); }
   if (!r.parent) leaveSessions();
+  // Canonicalise old bookmarks and restored history entries without adding a Back step.
+  if (r.tab === 'learn' && m.params.m) {
+    const { m: module, t } = m.params;
+    const key = t ? topicKey(module, t) : module;
+    if (learnKey(key) !== key) router.setUrl(m.url.replace('/learn/' + key, '/learn/' + learnKey(key)));
+  }
   const title = r.title(m.params);
   const up = router.backTarget();
   // a tab's first screen has no back button; any other names the screen Back goes to
@@ -360,7 +361,6 @@ function onShow(screen, m, how) {
   document.title = `${r.path === '/' || r.path === '/learn' ? '' : `${title} · `}Anaesthesia Clinical Handbook · NTF Anaesthesia`;
   if (r.path === '/search' && how === 'push') screen.querySelector('#sq')?.focus();
   watchTitle(screen);
-  if (r.last && r.found?.(m.params)) setLast('#' + m.url, title);
   applyUpdate();
 }
 /** The name a back button gives the screen at `url`. */

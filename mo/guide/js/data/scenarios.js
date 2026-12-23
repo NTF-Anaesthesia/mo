@@ -93,7 +93,7 @@ export const SCENARIOS = [
       'Predict a hard mask before you start: beard, obesity, no teeth, age over 55, snoring or sleep apnoea. Tell your consultant.',
       'When bagging is hard, say so out loud early. Then: head tilt and jaw thrust, an oral airway, two hands on the mask with someone else squeezing. Keep the APL valve around `20 cmH2O`.',
       'The department sequence checks mask ventilation before giving the relaxant, then keeps bagging for about 3 minutes while it works (handbook steps 8–9). Modern airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation: follow your consultant’s plan.',
-      'Every tube: sustained capnography. No trace, wrong place. Read [Bag-mask ventilation](#/learn/induction/mask-ventilation).',
+      'Every tube: sustained capnography. No trace, wrong place. Read [Bag-mask and supraglottic airways](#/learn/induction/mask-sga).',
     ],
   },
 
@@ -295,7 +295,7 @@ export const SCENARIOS = [
       'When anything changes, the first step is to call for help. Then act: reduce the agent, recheck the BP every minute, give a vasopressor.',
       'Ephedrine `5 mg` when the heart rate is slow; phenylephrine `50–100 mcg` when it is normal or fast. In elective theatres they sit on the E-drug tray as vials, drawn up when your consultant asks. On ACE inhibitors or angiotensin receptor blockers the response can be poor: if repeated boluses aren’t working, tell your consultant, who may choose another vasopressor.',
       'Hand over in numbers: the lowest BP, what you gave and what it is now.',
-      'See the [hypotension card](#/crisis/hypotension) and [When the circulation goes wrong](#/learn/maintenance/problems-circulation).',
+      'See the [hypotension card](#/crisis/hypotension) and [Intra-op breathing and circulation problems](#/learn/maintenance/intraop-problems).',
     ],
   },
 
@@ -553,7 +553,7 @@ export const SCENARIOS = [
       'Titrate IV opioid: morphine `1–2 mg` every 5–10 minutes (it peaks at 15–20 minutes), or fentanyl `10–25 mcg` every 5 minutes, checking sedation and breathing between doses. Stop if she is drowsy or breathing below `10` a minute. After about `0.1 mg/kg` of morphine in PACU, call the primary anaesthetist rather than giving more.',
       'Rescue antiemetic from a different class: metoclopramide `10 mg` after dexamethasone and ondansetron. Rule out low BP, low oxygen and pain first. Metoclopramide and haloperidol are never for patients with Parkinson’s disease.',
       'Shoulder-tip pain after laparoscopy is from gas under the diaphragm: it settles with time and simple analgesia.',
-      'Persistent or severe problems go to the primary anaesthetist. Read [Pain in PACU](#/learn/pacu/pain) and [Nausea and vomiting](#/learn/pacu/ponv).',
+      'Persistent or severe problems go to the primary anaesthetist. Read [Post-op pain and multimodal analgesia](#/learn/pacu/analgesics) and [Nausea and vomiting](#/learn/pacu/ponv).',
     ],
   },
 
@@ -935,7 +935,7 @@ export const SCENARIOS = [
       'Ephedrine `5 mg` if the heart rate is slow; phenylephrine `50–100 mcg` if it is normal or fast. Repeat as needed, and call your consultant.',
       'Check the block height with cold on both sides. Don’t tip head-down early after heavy bupivacaine. Tingling hands, a weak voice or trouble breathing mean a high block: call for help.',
       'Use small fluid boluses, not litres, in the elderly.',
-      'TURP syndrome: confusion, nausea, blurred vision, a slow heart rate and a high BP during resection. Tell the surgeon, call for help, check the sodium. Read [Helping with a spinal](#/learn/regional/spinal-help) and see the [high spinal card](#/crisis/high-spinal).',
+      'TURP syndrome: confusion, nausea, blurred vision, a slow heart rate and a high BP during resection. Tell the surgeon, call for help, check the sodium. Read [Helping with a spinal](#/learn/regional/spinal-regional) and see the [high spinal card](#/crisis/high-spinal).',
     ],
   },
 
@@ -1008,7 +1008,7 @@ export const SCENARIOS = [
       'Nurse-led discharge: ASA 1–2 after GA, regional or MAC. ASA 3 patients are excluded, except ASA 3 cataract patients; ASA 4 never. Also excluded: OSA, high BMI, ENT, major abdominal, chest or vascular surgery, a difficult airway, or any complication during or expected after surgery. The full list is in PACU.',
       'Aldrete score: activity, breathing, circulation, consciousness and oxygen saturation, 0–2 each; `9` or more, with no `0`, to go. Try the [Aldrete tool](#/tools/aldrete).',
       'Patients going to HD are taken by the primary anaesthetic MO, with a PACU discharge note. The PACU MO stays in PACU, and HD or ICU decisions belong to a senior.',
-      'A patient who was ready to go can change: reassess whenever something new happens. Read [Discharge from PACU](#/learn/pacu/discharge).',
+      'A patient who was ready to go can change: reassess whenever something new happens. Read [Discharge from PACU](#/learn/pacu/pacu-job).',
     ],
   },
 
@@ -1280,7 +1280,7 @@ export const SCENARIOS = [
       'First tell the surgeon to stop and let the gas out. Then atropine `0.6 mg` IV (glycopyrrolate `0.2–0.4 mg` is slower), and call for help.',
       'Restart with slow insufflation at a low pressure, and watch the ECG.',
       'The pneumoperitoneum raises the EtCO2 and airway pressure; with head-down tilt the lungs move up and the tube can end up in a bronchus. A sudden collapse with a falling EtCO2 could be gas embolism: call for help at once.',
-      'See the [bradycardia card](#/crisis/bradycardia) and [Laparoscopic abdominal surgery](#/learn/cases/laparoscopic).',
+      'See the [bradycardia card](#/crisis/bradycardia) and [Intra-op breathing and circulation problems](#/learn/maintenance/intraop-problems).',
     ],
   },
 ];

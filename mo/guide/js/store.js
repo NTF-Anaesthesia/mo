@@ -2,25 +2,31 @@
 // scenario results. The patient's weight is kept for this browser tab only (sessionStorage) and forgotten after 6 hours,
 // so yesterday's patient is never used for today's doses.
 
+import { migrateRead } from './learn-upgrade.js';
+
 const KEY = 'mo-guide:v1';
 const PKEY = 'mo-guide:patient';
 const PATIENT_TTL = 6 * 60 * 60 * 1000;
 
-const blank = () => ({ read: {}, checks: {}, quiz: {}, cards: {}, scen: {}, last: null });
+const blank = () => ({ learnVersion: 2, read: {}, checks: {}, quiz: {}, cards: {}, scen: {} });
 let S = load();
 
 function load() {
-  try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return blank(); }
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!stored.learnVersion && stored.read) stored.read = migrateRead(stored.read);
+    return Object.assign(blank(), stored);
+  } catch { return blank(); }
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode or full: progress just isn't kept */ }
 }
-// A count that goes up whenever progress or the patient changes (not the "carry on" place), so a screen drawn before it
+// A count that goes up whenever progress or the patient changes, so a screen drawn before it
 // can tell it is out of date when Back shows it again (app.js draws it again then).
 let V = 0;
 export const dataVersion = () => V;
 // Change progress: read the latest copy first, so two tabs (or the installed app and a browser tab) don't overwrite each other.
-function change(fn, quiet = false) { S = load(); fn(S); save(); if (!quiet) V++; }
+function change(fn) { S = load(); fn(S); save(); V++; }
 // the phone's own calendar date (not UTC), so "due today" turns over at local midnight
 const localDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const today = () => localDate(new Date());
@@ -32,8 +38,6 @@ export function markRead(key, on = true) {
   change(S => { if (on) S.read[key] = today(); else delete S.read[key]; });
 }
 export const isRead = key => !!S.read[key];
-
-export function setLast(route, title) { change(S => { S.last = { route, title, at: Date.now() }; }, true); }
 
 export function getChecks(id) { return S.checks[id] || []; }
 export function setCheck(id, i, on) {

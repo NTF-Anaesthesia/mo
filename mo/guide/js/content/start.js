@@ -1,655 +1,905 @@
-// See ../../../CONTENT.md for the guide schema.
 export default {
-  id: 'start',
-  title: 'Start here',
-  group: 'start',
-  summary: 'Supervision, theatre routines, safe medicines and calling for help.',
-  topics: [
+  "id": "start",
+  "title": "Orientation and duties",
+  "group": "start",
+  "summary": "Supervision, theatre routines, safe medicines and calling for help.",
+  "topics": [
     {
-      id: 'welcome',
-      title: 'How this guide works and the rules',
-      level: 'core',
-      summary: 'Your first days at NTFGH and how to use this guide.',
-      blocks: [
-        { t: 'key', items: [
-          '**Every case** — work with a senior or consultant. Confirm their plan.',
-          '**Unsure?** Always ask. We welcome questions.',
-          '**Unexpected change?** Call for help first.',
-          '**First month** — never extubate or end a case alone.',
-        ] },
-        { t: 'p', text: 'Welcome to NTFGH. New medical officers (MOs), our “baby MOs”, should start here and read each module the evening before using it in theatre.' },
-        { t: 'callout', kind: 'stop', title: 'Never on your own', items: [
-          '**Get consultant permission before working alone** to start anaesthesia, end cases or perform procedures (airways, blocks, arterial or central lines).',
-          '**Consultant absent?** Call. In month one, if surgery finishes, wait with the patient asleep, oxygenated and monitored.',
-          '**Take particular care** with difficult airways or loose teeth.',
-          '**Unexpected change without your senior?** Call first. While waiting, give `100%` oxygen, hand ventilate and alert the surgeon.',
-        ] },
-        { t: 'callout', kind: 'local', title: 'Two habits that prevent drug errors', items: [
-          '**Elective theatre** — set out phenylephrine, ephedrine, atropine ± adrenaline vials. Draw up only on consultant request.',
-          '**Post-anaesthesia care unit (PACU)** — before any drug, check the anaesthetic chart for problems and all previous drugs and doses.',
-        ] },
-        { t: 'h', text: 'Team habits' },
-        { t: 'list', ordered: true, items: [
-          'Stay alert throughout duty.',
-          'Think before acting. Patient safety comes first.',
-          'Arrive before your senior. Warn them if delayed.',
-          'Be courteous to everyone, including nurses and operating theatre technicians (OTTs).',
-        ] },
-        { t: 'h', text: 'How to use the guide' },
-        { t: 'details', title: 'Guide features and dose calculations', blocks: [
-          { t: 'dl', items: [
-            { term: 'Learn', def: 'Follow clinical order from key points to related topics, tools and crisis cards.' },
-            { term: 'Core and Beyond', def: 'Start with **Core** (first month and handbook). **Beyond** extends into current practice.' },
-            { term: 'Handbook and current aim', def: 'Most values follow the handbook. Before induction, for example, end-tidal oxygen must exceed `80%`. The current aim is `≥90%`.' },
-            { term: 'Drugs', def: "Check the current patient's weight before using calculated adult doses and dilutions. This tab retains weight for up to `6 h`. Your consultant decides doses." },
-            { term: 'Tools', def: 'Calculate fluids, blood loss, local anaesthetic limits and risk. Build premed summaries and PACU handovers.' },
-            { term: 'Crisis', def: 'Read each emergency card beforehand. Refer back during emergencies.' },
-            { term: 'Practice', def: 'Cases, flashcards, quizzes and trolley game. Progress stays on this phone.' },
-          ] },
-        ] },
-        { t: 'details', title: 'Further reading', blocks: [
-          { t: 'p', text: 'Handbook recommendations include **Oxford Handbook of Anaesthesia**, **Drugs in Anaesthesia and Intensive Care** and **Clinical Anesthesia Procedures of the Massachusetts General Hospital**.' },
-          { t: 'links', title: 'Websites', items: [
-            { text: 'BJA Education', href: 'https://www.bjaed.org', note: 'short, reliable reviews' },
-            { text: 'WFSA tutorial of the week', href: 'https://www.wfsahq.org', note: 'free tutorials on one topic each' },
-            { text: 'NYSORA', href: 'https://www.nysora.com', note: 'regional anaesthesia' },
-          ] },
-        ] },
-        { t: 'quiz', id: 'start-rules-q', items: [
-          {
-            q: 'It is your second week. The surgeon is closing and says, “All done, you can wake her up.” Your consultant stepped out ten minutes ago. What do you do?',
-            options: [
-              'Turn off the sevoflurane, reverse the muscle relaxant and extubate once she meets the criteria',
-              'Call your consultant, keep her asleep, oxygenated and monitored, and wait',
-              'Ask the anaesthetic nurse to help you extubate',
-              'Turn off the sevoflurane now so she is nearly awake when your consultant returns',
-            ],
-            answer: 1,
-            explain: 'Never extubate or finish alone in month one. Call and wait. Stopping the agent commits you to managing emergence, including possible laryngospasm or airway problems, alone. Keep her asleep those few extra minutes.',
-          },
-          {
-            q: 'You are setting up for an elective list. What do you do with the emergency drugs?',
-            options: [
-              'Draw up phenylephrine, ephedrine, atropine and adrenaline so they are ready',
-              'Put the vials out on a tray and draw them up only if your consultant asks',
-              'Leave them in the trolley: they are only for emergencies',
-              'Draw up adrenaline only, because it is the most urgent',
-            ],
-            answer: 1,
-            explain: 'Vials within reach take seconds to draw up. This avoids waste and spare syringes that could cause errors. In emergency theatre, prepare emergency drugs before the list starts.',
-          },
-          {
-            q: 'In PACU, a nurse tells you a patient has pain of 8 out of 10. You have seen the patient: airway, breathing and circulation are fine. What must you check before you prescribe anything?',
-            options: [
-              'The anaesthetic chart: what was given in theatre, how much and when, and any problems',
-              'Nothing more: severe pain needs morphine quickly',
-              'The surgical operation note only',
-              'Whether the ward has morphine in stock',
-            ],
-            answer: 0,
-            explain: 'A large opioid dose may already be on board or a block about to work. The handbook requires a chart check to prevent cumulative dosing errors. Then check allergies and treat.',
-          },
-          {
-            q: 'During a case, the blood pressure falls to `75/40 mmHg` and your consultant is in the next theatre. What is your first step?',
-            options: [
-              'Give phenylephrine and see if it works before bothering anyone',
-              'Call for help (your consultant), then start the simple, safe steps while they come',
-              'Turn the sevoflurane down and recheck in five minutes',
-              'Ask the surgeon what they think is happening',
-            ],
-            answer: 1,
-            explain: 'Call first for any unexpected change. Tell the surgeon, recheck the reading, reduce the agent and look for causes while help comes. Your consultant may request an immediate vasopressor (ephedrine for slow heart rate, phenylephrine for normal or fast). See the [low blood pressure card](#/crisis/hypotension).',
-          },
-        ] },
-        { t: 'links', title: 'Next', items: [
-          { text: 'Your first day and week', href: '#/learn/start/first-week' },
-          { text: 'How to call for help and speak up', href: '#/learn/start/calling-for-help' },
-          { text: 'Drug safety', href: '#/learn/start/drug-safety' },
-          { text: 'Flashcards: NTFGH rules and where things are', href: '#/practice/cards/local' },
-        ] },
-      ],
+      "id": "first-week",
+      "title": "Your first week and daily workflow",
+      "level": "core",
+      "summary": "Prepare for the list and track your first month of supervised practice.",
+      "blocks": [
+        {
+          "t": "key",
+          "items": [
+            "Tell the team you are a new medical officer (MO). Confirm each plan with your senior.",
+            "Arrive before your senior. Warn them if delayed.",
+            "No solo calls in month one. Complete four tag calls with the on-call team."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "When surgery ends in month one",
+          "items": [
+            "Never finish or extubate alone. Call your consultant and keep the patient asleep, oxygenated and monitored while you wait.",
+            "Always obtain consultant permission before starting or ending anaesthesia or performing procedures alone, including airways, blocks and lines. Flag difficult airways and loose teeth."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "local",
+          "title": "Before the first case",
+          "items": [
+            "Review tomorrow’s patients, operations, blood loss, positioning, drugs and relevant crisis cards tonight. Choose one skill to practise.",
+            "Arrive `20–30 min` before the `8.30 am` anaesthesia start. [Check the machine](#/learn/setup/machine), suction and kit. Open Epic and prepare one tray."
+          ]
+        },
+        {
+          "t": "steps",
+          "items": [
+            "See the patient. Check changes since [premed](#/learn/preop/premeds). Report findings and preparations to your consultant. Confirm drugs before drawing up.",
+            "Sign in aloud with the awake patient. Apply standard monitors and confirm free intravenous flow. Add a three-way extension if needed.",
+            "Your consultant leads [induction](#/learn/induction/ga-steps). Use capnography from the first circuit breath. Position and protect the patient before time out.",
+            "Watch trends and chart promptly. Plan emergence together, sign out and [hand over](#/learn/maintenance/handover) to the recovery nurse and MO.",
+            "Finish the chart. Discard syringes and open ampoules. Replace filter, catheter mount and mask. Repeat the two-bag test and check suction. Restock for the next patient."
+          ]
+        },
+        {
+          "t": "details",
+          "title": "What to say at each pause",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Pause",
+                "What is checked"
+              ],
+              "rowHead": true,
+              "rows": [
+                [
+                  "Sign in before induction",
+                  "Identity, procedure, marked site, consent, allergies, airway difficulty, aspiration. Blood loss over `500 mL` (child `7 mL/kg`)? Access and blood ready? Machine, drugs and oximeter checked?"
+                ],
+                [
+                  "Time out before the incision",
+                  "Introduce team. Confirm patient, procedure and side aloud. Antibiotic within `60 min`? Anaesthetic concerns?"
+                ],
+                [
+                  "Sign out before leaving theatre",
+                  "Operation recorded, counts correct, specimens labelled, equipment problems. Key concerns for recovery."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "t": "details",
+          "title": "Who can help?",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "The OT coordinator manages list problems. The anaesthetic unit nurse assists with airways and equipment. Theatre technicians help position and transfer patients. Scrub nurses manage instruments and counts. Ask the surgeon about bleeding and finish time."
+            }
+          ]
+        },
+        {
+          "t": "scenario",
+          "id": "first-induction"
+        },
+        {
+          "t": "check",
+          "id": "start-first-week",
+          "title": "Find in week one",
+          "items": [
+            "Drug drawers and contents ([trolley game](#/practice/drawers))",
+            "Emergency tray and vials",
+            "Switch on and test suction",
+            "Bair Hugger, tourniquet and Hotline fluid warmer",
+            "Explore the difficult airway trolley with the anaesthetic unit nurse",
+            "Arrest trolley and defibrillator",
+            "Malignant hyperthermia (MH) box with dantrolene",
+            "Intralipid (local anaesthetic toxicity) and sugammadex",
+            "Pacemaker magnet in the operating theatre (OT) control room"
+          ]
+        },
+        {
+          "t": "check",
+          "id": "start-first-week-do",
+          "title": "Practise in week one",
+          "items": [
+            "Check machine with an experienced colleague",
+            "Learn emergency calls and massive transfusion protocol activation",
+            "Log into Epic and find pre-clerking and anaesthesia plan smartphrases",
+            "Present five premeds to your consultant",
+            "Observe post-anaesthesia care unit (PACU) handover",
+            "Attend target-controlled infusion (TCI) pump training",
+            "Read the crisis cards for [anaphylaxis](#/crisis/anaphylaxis), [failed intubation](#/crisis/failed-intubation) and [local anaesthetic toxicity](#/crisis/last)."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Tick each skill once you can do it without prompting. Log cases without identifiers. Ask teaching questions during quiet periods and try one suggestion on your next list."
+        },
+        {
+          "t": "check",
+          "id": "start-comp-preop",
+          "title": "Before the operation",
+          "items": [
+            "Take a full [history](#/learn/preop/history-exam) and examine.",
+            "Identify relevant diseases and their severity.",
+            "Identify [tests](#/learn/preop/investigations-asa) and optimisation needed.",
+            "Perform full [airway assessment](#/learn/preop/history-exam).",
+            "Compare techniques for the operation.",
+            "Plan anaesthesia and [counsel](#/learn/preop/counselling)."
+          ]
+        },
+        {
+          "t": "check",
+          "id": "start-comp-intraop",
+          "title": "During the operation",
+          "items": [
+            "[Set up](#/learn/setup/machine) for basic anaesthesia.",
+            "Explain [machine functions](#/learn/setup/machine).",
+            "Apply and interpret [standard monitors](#/learn/setup/monitoring).",
+            "Select [airway devices](#/learn/setup/airway-kit).",
+            "Explain [common drug pharmacology](#/learn/induction/induction-drugs).",
+            "Recognise [rapid sequence induction](#/learn/induction/rsi) indications.",
+            "Manage [breathing and circulation problems](#/learn/maintenance/intraop-problems).",
+            "Assess [extubation readiness](#/learn/maintenance/emergence)."
+          ]
+        },
+        {
+          "t": "check",
+          "id": "start-comp-postop",
+          "title": "After the operation",
+          "items": [
+            "Choose [post-anaesthesia care unit (PACU) monitoring](#/learn/pacu/pacu-job).",
+            "Explain [postoperative analgesia options](#/learn/pacu/analgesics).",
+            "Assess and treat [pain](#/learn/pacu/analgesics), [nausea and vomiting](#/learn/pacu/ponv), [pressure problems and low saturation](#/learn/pacu/pacu-problems).",
+            "Assess [PACU discharge](#/learn/pacu/pacu-job) readiness and manage delays."
+          ]
+        },
+        {
+          "t": "check",
+          "id": "start-learning-month1",
+          "title": "My first month of learning",
+          "items": [
+            "Read all five orientation topics.",
+            "Read every crisis card once.",
+            "Learn the drug doses and how-to-draw-up flashcards.",
+            "Learn the numbers-to-know flashcards.",
+            "Do every core scenario.",
+            "Ask for specific feedback at least once a week.",
+            "Go to the department teaching sessions.",
+            "Present a premed list to a consultant clearly in under two minutes.",
+            "Pass the [Baby MO test](../../babymo/) before starting calls."
+          ]
+        },
+        {
+          "t": "quiz",
+          "id": "start-week-q",
+          "items": [
+            {
+              "q": "Week two. The surgeon asks you to wake the patient while your consultant is away. What next?",
+              "options": [
+                "Stop the agent",
+                "Call and maintain anaesthesia",
+                "Extubate with the nurse"
+              ],
+              "answer": 1,
+              "explain": "Your consultant must be present for emergence in month one."
+            },
+            {
+              "q": "After changing the filter and mask, what still needs testing?",
+              "options": [
+                "Only the vaporiser",
+                "Nothing",
+                "Circuit and suction"
+              ],
+              "answer": 2,
+              "explain": "Repeat the two-bag test through the new components."
+            }
+          ]
+        }
+      ]
     },
     {
-      id: 'first-week',
-      title: 'Your first day and week',
-      level: 'core',
-      summary: 'Morning routine, team roles and two first-week checklists.',
-      blocks: [
-        { t: 'key', items: [
-          "**Tonight** — review tomorrow's patients and operations.",
-          "**Before induction** — see the patient and prepare theatre with your senior's plan.",
-          '**Every list** — introduce yourself to everyone and learn their roles.',
-          '**Month one** — no solo calls.',
-        ] },
-        { t: 'h', text: 'Each morning' },
-        { t: 'steps', items: [
-          { title: 'Arrive `20–30 min` early.', text: 'At NTFGH we start anaesthesia at `8.30 am`.' },
-          { title: 'Set up the theatre.', text: 'Check machine, open Epic (electronic record), set out emergency vials and case tray. [Set-up](#/learn/setup/before-patient)' },
-          { title: 'See the patient.', text: 'Introduce yourself. Confirm identity, operation, fasting, allergies, consent and changes since premed.' },
-          { title: 'Establish intravenous (IV) access.', text: 'Check free flow. Add a three-way extension if needed.' },
-          { title: 'Check before you draw up.', text: "Confirm your consultant's preferences. Draw up and label each syringe." },
-          { title: 'Report when your consultant arrives.', text: 'Tell your consultant whom you saw, what changed and what you prepared.' },
-        ] },
-        { t: 'script', title: 'Meeting a consultant for the first time', lines: [
-          "Good morning, I'm the new MO, in my first week.",
-          "I've checked the machine and seen our first patient. She's 54, for laparoscopic cholecystectomy, ASA 2 (mild systemic disease) for hypertension. Last food `10 pm`, water `6 am`. No allergies, straightforward airway.",
-          "What shall I draw up? Anything you'd like done differently?",
-        ] },
-        { t: 'h', text: 'The evening before' },
-        { t: 'p', text: 'Use premed notes, [Common operations](#/learn/cases) and [Drugs](#/drugs) to understand the plan and anticipate what your consultant needs.' },
-        { t: 'details', title: 'Who does what in theatre?', blocks: [
-          { t: 'dl', items: [
-            { term: 'Your consultant or senior', def: 'Leads each anaesthetic. Confirm every plan.' },
-            { term: 'Operating theatre (OT) coordinator (OTC)', def: 'Consultant running theatres today. Report list problems and check before leaving early.' },
-            { term: 'Anaesthetic unit (AU) nurse', def: 'Assists induction, airway care and emergence. Knows equipment locations.' },
-            { term: 'Operating theatre technician (OTT)', def: 'Helps with equipment, positioning and transfers.' },
-            { term: 'Advanced practice nurse (APN)', def: 'Senior nurse usually teaching, assisting and relieving the post-anaesthesia care unit (PACU) MO.' },
-            { term: 'Scrub nurse', def: 'Manages instruments and swab counts with the surgeon.' },
-            { term: 'Surgeon', def: 'Share relevant changes. Ask about bleeding, plans and finish time.' },
-          ] },
-          { t: 'callout', kind: 'tip', text: "Learn the AU nurse's and OTT's names. Both support new MOs and often spot problems first." },
-        ] },
-        { t: 'h', text: 'Calls and the Baby MO test' },
-        { t: 'p', text: "Join the on-call team for four tag calls covering emergencies and evening work. Start calls only after passing the department's [Baby MO test](../../babymo/)." },
-        { t: 'check', id: 'start-first-week', title: 'Find in week one', items: [
-          'Drug drawers and contents ([trolley game](#/practice/drawers))',
-          'Emergency tray and vials',
-          'Switch on and test suction',
-          'Bair Hugger, tourniquet and Hotline fluid warmer',
-          'Explore difficult airway trolley with AU nurse',
-          'Arrest trolley and defibrillator',
-          'Malignant hyperthermia (MH) box with dantrolene',
-          'Intralipid (local anaesthetic toxicity) and sugammadex',
-          'Pacemaker magnet in OT control room',
-        ] },
-        { t: 'check', id: 'start-first-week-do', title: 'Practise in week one', items: [
-          'Check machine with an experienced colleague',
-          'Learn emergency calls and massive transfusion protocol activation',
-          'Log into Epic and find pre-clerking and anaesthesia plan smartphrases',
-          'Present five premeds to your consultant',
-          'Observe PACU handover',
-          'Attend target-controlled infusion (TCI) pump training',
-          'Read the crisis cards for [anaphylaxis](#/crisis/anaphylaxis), [failed intubation](#/crisis/failed-intubation) and [local anaesthetic toxicity](#/crisis/last).',
-        ] },
-        { t: 'links', items: [
-          { text: 'How a list runs, start to finish', href: '#/learn/start/the-list' },
-          { text: 'Seeing your premeds', href: '#/learn/preop/premeds' },
-          { text: 'The drug trolley and E-drugs', href: '#/learn/setup/trolley' },
-          { text: 'Baby MO test', href: '../../babymo/' },
-          { text: 'Flashcards: NTFGH rules and where things are', href: '#/practice/cards/local' },
-        ] },
-      ],
+      "id": "duties",
+      "title": "MO duties",
+      "level": "core",
+      "summary": "Find your responsibilities, reporting times and limits on each duty.",
+      "blocks": [
+        {
+          "t": "key",
+          "items": [
+            "As medical officer (MO), know who is supervising you and who takes over.",
+            "For emergencies, keep the electronic emergency list (e-board) open.",
+            "Flag problems early to your consultant and operating theatre (OT) coordinator (OTC)."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "local",
+          "title": "Elective OT",
+          "items": [
+            "Follow the [daily workflow](#/learn/start/first-week). Set out phenylephrine, ephedrine, atropine and, if needed, adrenaline vials. Draw up emergency drugs only on consultant request.",
+            "See [tomorrow’s premeds](#/learn/preop/premeds) and update the consultant on drugs, kit and high dependency (HD) or intensive care unit (ICU) beds. Before `4 pm`, ask the OTC about other duties before leaving."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Emergency OT (EOT)"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Check machine and prepare emergency drugs before `8.30 am` reception handover.",
+            "Pre-clerk new cases. Alert OT consultant and OT coordinator (OTC) to problems. Send for next case promptly."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Post-anaesthesia care unit (PACU)"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Receive every handover. Follow [PACU escalation](#/learn/start/calling-for-help).",
+            "Stay from `8.30 am` until `5.30 pm` handover to on-call team. Notify OTC and advanced practice nurse before urgent breaks.",
+            "Manage simple problems. Escalate persistent or severe ones to primary anaesthetist.",
+            "Discharge stable patients outside nurse-led discharge."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Acute pain service (APS)"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Maintain the patient list all week. Round with pain nurses and APS consultant. Weekends round alone, then report to duty specialist.",
+            "Review blocks and spinals. Top up patient-controlled analgesia, epidurals and infusions. Remove catheters.",
+            "Take referrals, document plans and hand over fully to next APS MO."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Pre-operative evaluation clinic (PEC)"
+        },
+        {
+          "t": "p",
+          "text": "Complete the [PEC assessment](#/learn/preop/premeds) and discuss uncertainties before the patient leaves."
+        },
+        {
+          "t": "h",
+          "text": "1–9 duty"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Report to OTC at `1 pm`. Relieve theatres and assess inpatient referrals (blue letters).",
+            "Join on-call team from `4 pm` until `9 pm` unless released earlier (possibly PACU or EOT)."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "On call"
+        },
+        {
+          "t": "list",
+          "items": [
+            "From `5 pm` run emergencies with on-call specialist. Pre-clerk e-board cases and flag problems early.",
+            "Complete remaining assessments before finishing after `8.30 am` handover."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Reliever"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Tell your consultant before relieving theatres marked with an asterisk. Regularly offer lone consultants relief or help."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Sunday half call and premeds"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Report inpatient premed count to specialist. See patients, assist EOT and cover breaks.",
+            "Update Monday’s consultant on concerns flagged on Friday and new findings."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Never on your own",
+          "items": [
+            "**PEC** — discuss referrals and cancellations with consultant first. Phone if absent.",
+            "**PACU** — escalate HD or ICU decisions to a senior.",
+            "**APS** — follow consultant plan for top-ups and changes to epidurals and infusions.",
+            "**Before epidural or nerve catheter removal**, check last and next anticoagulant doses against [intervals](../../spinal/#tq-anticoag). If unsafe or uncertain, leave in and ask."
+          ]
+        },
+        {
+          "t": "quiz",
+          "id": "start-duty-q",
+          "items": [
+            {
+              "q": "Which duty needs emergency drugs prepared before reception handover?",
+              "options": [
+                "Elective OT",
+                "EOT",
+                "PEC"
+              ],
+              "answer": 1,
+              "explain": "In EOT prepare them before `8.30 am`."
+            },
+            {
+              "q": "An epidural catheter is due out. The next anticoagulant time is unclear. What now?",
+              "options": [
+                "Remove it now",
+                "Leave it in and ask"
+              ],
+              "answer": 1,
+              "explain": "Confirm both dose times against the neuraxial intervals."
+            }
+          ]
+        }
+      ]
     },
     {
-      id: 'the-list',
-      title: 'How a list runs, start to finish',
-      level: 'core',
-      summary: "From theatre checks to handover and tomorrow's premeds.",
-      blocks: [
-        { t: 'key', items: [
-          '**Before arrival** — check machine, open Epic (electronic record), set out emergency vials, case tray and requested equipment.',
-          '**Speak up** at sign in, time out and sign out.',
-          '**Between cases** — reset equipment and drugs for one patient only.',
-          "**Afterwards** — see tomorrow's premeds and update their consultant.",
-        ] },
-        { t: 'h', text: 'Case sequence' },
-        { t: 'steps', items: [
-          { title: 'Set up.', text: 'Follow [theatre checks](#/learn/setup/before-patient).' },
-          { title: 'Sign in.', text: 'Check aloud with awake patient and team. Include fasting.' },
-          '**Monitors and IV.** Apply electrocardiogram (ECG), blood pressure cuff and pulse oximeter before induction.',
-          'Confirm intravenous (IV) flow. Use capnography from the first circuit breath.',
-          { title: 'Induction.', text: 'Consultant leads. Learn [general anaesthetic (GA) induction](#/learn/induction/ga-steps) by heart.' },
-          { title: 'Position, then time out.', text: 'Help position and protect the patient. Join the team pause.' },
-          { title: 'Maintenance.', text: '[Stay vigilant](#/learn/maintenance/vigilance), anticipate stimulation and chart promptly.' },
-          { title: 'Sign out and emergence.', text: 'Plan with consultant. First month, never alone. Call and wait. [Ending a case](#/learn/emergence/end-of-case)' },
-          { title: 'Transfer to post-anaesthesia care unit (PACU).', text: 'Give [structured handover](#/learn/emergence/handover) to PACU nurse and MO.' },
-          { title: 'Turnover.', text: 'Tidy and reset as below.' },
-        ] },
-        { t: 'scenario', id: 'first-induction' },
-        { t: 'h', text: 'The three safety pauses' },
-        { t: 'p', text: 'Every case uses the World Health Organisation (WHO) surgical checklist beyond the handbook. Voice anaesthetic concerns clearly.' },
-        { t: 'table', head: ['Pause', 'What is checked'], rowHead: true, rows: [
-          ['Sign in: before induction', 'Identity, procedure, marked site, consent, allergies, airway difficulty, aspiration. Blood loss over `500 mL` (child `7 mL/kg`)? Access and blood ready? Machine, drugs and oximeter checked?'],
-          ['Time out: before the incision', 'Introduce team. Confirm patient, procedure and side aloud. Antibiotic within `60 min`? Anaesthetic concerns?'],
-          ['Sign out before leaving theatre', 'Operation recorded, counts correct, specimens labelled, equipment problems. Key concerns for recovery.'],
-        ] },
-        { t: 'callout', kind: 'tip', text: 'Speak up about missed allergies, unavailable blood or a site mark inconsistent with the list.' },
-        { t: 'h', text: 'Between cases' },
-        { t: 'list', items: [
-          '**Discard** all syringes and open ampoules. Never share syringes between patients.',
-          '**Replace** filter, catheter mount and mask. Repeat two-bag test through new components. Check suction.',
-          '**Restock** and prepare next tray after consultant confirmation.',
-          '**Recycle** clean plastic and paper only. Place IV bags beside recycling bags. Exclude bloodstained items.',
-          '**Complete** chart before next arrival.',
-        ] },
-        { t: 'h', text: 'After the list' },
-        { t: 'p', text: 'Include these points in your update.' },
-        { t: 'list', items: [
-          'Case mix and count',
-          'Key problems and airway findings',
-          'Anticipated difficulties and surgeons',
-          'Drugs, equipment, high dependency (HD) or intensive care unit (ICU) beds',
-        ] },
-        { t: 'p', text: "On Friday update Monday's consultant and flag concerns to Sunday's half-call MO. See [premeds](#/learn/preop/premeds) and [summary builder](#/tools/premed)." },
-        { t: 'callout', kind: 'local', title: 'Finished early?', text: 'Finished before `4 pm`? Ask the OT coordinator (OTC) about other duties before leaving.' },
-        { t: 'quiz', id: 'start-list-q', items: [
-          {
-            q: 'At sign in, which of these should anaesthesia raise?',
-            options: [
-              'A known drug allergy',
-              'A difficult airway or a high risk of aspiration',
-              'Expected heavy blood loss, and whether IV access and blood are ready',
-              "The surgeon's choice of suture",
-            ],
-            answer: [0, 1, 2],
-            explain: 'Before induction the team needs to know allergies, difficult airway and aspiration risks. If major bleeding is likely, confirm access and blood are ready. Sutures belong to the surgeon.',
-          },
-          {
-            q: 'Your elective list finishes at `2.30 pm`. What do you do?',
-            options: [
-              'Go home: the list is finished',
-              'Check with the OTC whether you are needed elsewhere, then see your premeds',
-              'See your premeds, then go home without telling anyone',
-              'Wait in the staff room in case someone needs you',
-            ],
-            answer: 1,
-            explain: "Before `4 pm`, check with the OTC before leaving. Still see premeds and update tomorrow's consultant.",
-          },
-          {
-            q: 'Between cases you find a half-used `20 mL` syringe of propofol from the last patient. The next patient is coming in. What do you do?',
-            options: [
-              'Use it for the next induction to save waste',
-              'Discard it and draw up a fresh syringe for the next patient',
-              'Use it if it is clearly labelled',
-              'Keep it for top-ups during the next case',
-            ],
-            answer: 1,
-            explain: 'Sharing syringes risks cross-infection. Propofol supports bacterial growth. Always discard between patients and limit waste by preparing only likely doses.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Before the patient comes in', href: '#/learn/setup/before-patient' },
-          { text: 'The steps of a GA induction', href: '#/learn/induction/ga-steps' },
-          { text: 'Handing over to PACU', href: '#/learn/emergence/handover' },
-          { text: 'PACU handover builder', href: '#/tools/handover' },
-          { text: 'Infection control and sharps', href: '#/learn/good/infection' },
-          { text: 'What each duty involves', href: '#/learn/start/duties' },
-        ] },
-      ],
+      "id": "calling-for-help",
+      "title": "Calling for help and speaking up",
+      "level": "core",
+      "summary": "Recognise deterioration, request help and confirm actions aloud.",
+      "blocks": [
+        {
+          "t": "key",
+          "items": [
+            "Call your consultant first for any unexpected change.",
+            "Say what is wrong so the anaesthetic unit (AU) nurse and surgeon can help.",
+            "Use ISBAR (identify, situation, background, assessment, recommendation).",
+            "Close the loop on every instruction."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Call for help now",
+          "items": [
+            "You cannot oxygenate or ventilate the patient.",
+            "There is no capnograph trace after intubation. No trace means wrong place.",
+            "The saturation is falling despite `100%` oxygen.",
+            "You suspect anaphylaxis, local anaesthetic toxicity, malignant hyperthermia or cardiac arrest."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "When to call"
+        },
+        {
+          "t": "list",
+          "items": [
+            "**Doubt** about plan, dose, reading or request.",
+            "**Deterioration** — falling saturation, pressure or heart rate far from baseline, altered or absent capnograph trace.",
+            "**New signs** — rash, wheeze, raised airway pressure, movement or bleeding concerning the surgeon.",
+            "**Unsupervised request** to start, extubate or perform procedures."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "local",
+          "title": "Unexpected change during anaesthesia",
+          "items": [
+            "Ask the AU nurse to call while you give `100%` oxygen, hand ventilate and alert the surgeon. Start the relevant [crisis card](#/crisis)."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Give your role as medical officer (MO), operating theatre (OT) number and request. Say drug doses with the route, including intravenous (IV)."
+        },
+        {
+          "t": "script",
+          "title": "ISBAR on the phone",
+          "lines": [
+            "**Identify** — Hi, it's the MO in OT 6.",
+            "**Situation** — I'm worried. Her blood pressure's stuck at `70/40 mmHg`.",
+            "**Background** — She's 78, on ramipril, for hip hemiarthroplasty. We induced five minutes ago with propofol and fentanyl.",
+            "**Assessment** — Heart rate `55 beats/min`, sinus rhythm, saturation `99%`. I've reduced sevoflurane and started a fluid bolus.",
+            "**Recommendation or request** — Can you come now, please? Given the slow heart rate, shall I give ephedrine `5 mg` IV?"
+          ]
+        },
+        {
+          "t": "scenario",
+          "id": "hypotension-induction"
+        },
+        {
+          "t": "h",
+          "text": "Closed-loop communication"
+        },
+        {
+          "t": "p",
+          "text": "Assign tasks by name and check acknowledgement. Read-back and confirmation prevent duplicate or missed doses."
+        },
+        {
+          "t": "script",
+          "title": "Closing the loop",
+          "lines": [
+            "**Consultant** — Give ephedrine `5 mg`.",
+            "**You** — Ephedrine `5 mg` IV, that's `1 mL`.",
+            "**You, once given:** Ephedrine `5 mg` given."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Speaking up"
+        },
+        {
+          "t": "p",
+          "text": "Flag falling saturation, allergy risks or missed steps without blame. Start politely and get firmer until heard (graded assertiveness)."
+        },
+        {
+          "t": "script",
+          "title": "Getting firmer with concerned, uncomfortable, unsafe (CUS)",
+          "lines": [
+            "I'm **concerned** that the saturation is `89%` and still falling.",
+            "I'm **uncomfortable** carrying on without the consultant here.",
+            "This is **unsafe**. We need to stop and call for help now."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Ask the surgeon, “Could you pause, please? Heart rate has dropped to `35 beats/min`.” If ignored, call your consultant or operating theatre coordinator (OTC)."
+        },
+        {
+          "t": "h",
+          "text": "Post-anaesthesia care unit (PACU)"
+        },
+        {
+          "t": "p",
+          "text": "Respond to any nurse concern, drowsiness, slow breathing or hypotension. Involve a senior for possible high dependency (HD) or intensive care unit (ICU) admission."
+        },
+        {
+          "t": "steps",
+          "items": [
+            "**Attend immediately** when alerted.",
+            "Check airway, breathing, circulation and vitals.",
+            "Review allergies and medical history.",
+            "**Before any drug**, check anaesthetic chart for theatre problems and doses given.",
+            "Report concerns to primary anaesthetist or OTC.",
+            "Escalate possible HD or ICU admission to a senior. Never decide alone."
+          ]
+        },
+        {
+          "t": "quiz",
+          "id": "start-help-q",
+          "items": [
+            {
+              "q": "Your consultant says, “Give atropine `0.6 mg`.” Which reply closes the loop?",
+              "options": [
+                "“OK.”",
+                "“Atropine `0.6 mg` IV, that's `1 mL`.” Then, once given: “Atropine given.”",
+                "Nod and give it",
+                "“Are you sure?”"
+              ],
+              "answer": 1,
+              "explain": "Read back drug, dose and volume so your consultant can correct mistakes before administration. “Given” confirms completion. Atropine `600 mcg/mL` delivers `0.6 mg` in `1 mL`."
+            },
+            {
+              "q": "You are the PACU MO. Which of these should you take to the primary anaesthetist or a senior?",
+              "options": [
+                "A patient who may need an HD or ICU bed",
+                "Severe pain that has not settled with the usual treatment",
+                "A drowsy patient breathing `7` times a minute",
+                "A comfortable, stable patient with pain of 2 out of 10 who has had paracetamol"
+              ],
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "explain": "Manage simple pain and nausea. Refer persistent or severe problems to the primary anaesthetist and HD or ICU decisions to seniors. Drowsiness with slow breathing needs immediate help. Stimulate, open airway, give oxygen and assist inadequate breathing by bag-mask ventilation. [Opioid overdose](#/crisis/opioid-overdose)"
+            }
+          ]
+        }
+      ]
     },
     {
-      id: 'duties',
-      title: 'What each duty involves',
-      level: 'core',
-      summary: 'Clinical responsibilities and escalation by duty.',
-      blocks: [
-        { t: 'key', items: [
-          "**Elective operating theatre (OT)** — consultant's list, then premeds.",
-          '**Emergency OT (EOT) and calls** — monitor the e-board (electronic emergency list). Assess new cases before theatre.',
-          '**Post-anaesthesia care unit (PACU)** — stay present and receive every handover.',
-          '**Unsure?** Ask. Report concerns to your senior immediately.',
-        ] },
-        { t: 'h', text: 'Elective OT' },
-        { t: 'list', items: [
-          "Update tomorrow's consultant on drugs, kit and high dependency (HD) or intensive care unit (ICU) beds.",
-        ] },
-        { t: 'h', text: 'Emergency OT (EOT)' },
-        { t: 'list', items: [
-          'Check machine and prepare emergency drugs before `8.30 am` reception handover.',
-          'Pre-clerk new cases. Alert OT consultant and OT coordinator (OTC) to problems. Send for next case promptly.',
-        ] },
-        { t: 'h', text: 'PACU' },
-        { t: 'list', items: [
-          'Stay from `8.30 am` until `5.30 pm` handover to on-call team. Notify OTC and advanced practice nurse before urgent breaks.',
-          'Manage simple problems. Escalate persistent or severe ones to primary anaesthetist.',
-          'Discharge stable patients outside nurse-led discharge.',
-        ] },
-        { t: 'h', text: 'Acute pain service (APS)' },
-        { t: 'list', items: [
-          'Maintain the patient list all week. Round with pain nurses and APS consultant. Weekends round alone, then report to duty specialist.',
-          'Review blocks and spinals. Top up patient-controlled analgesia, epidurals and infusions. Remove catheters.',
-          'Take referrals, document plans and hand over fully to next APS MO.',
-        ] },
-        { t: 'h', text: 'Pre-operative evaluation clinic (PEC)' },
-        { t: 'list', items: [
-          'Read guidelines before first clinic. Take detailed history, examine, review national electronic health record and complete form.',
-          "Discuss uncertainties with PEC consultant. Explain every option without promises. Day's anaesthetist decides.",
-        ] },
-        { t: 'h', text: '1–9 duty' },
-        { t: 'list', items: [
-          'Report to OTC at `1 pm`. Relieve theatres and assess inpatient referrals (blue letters).',
-          'Join on-call team from `4 pm` until `9 pm` unless released earlier (possibly PACU or EOT).',
-        ] },
-        { t: 'h', text: 'On call' },
-        { t: 'list', items: [
-          'From `5 pm` run emergencies with on-call specialist. Pre-clerk e-board cases and flag problems early.',
-          'Complete remaining assessments before finishing after `8.30 am` handover.',
-        ] },
-        { t: 'h', text: 'Reliever' },
-        { t: 'list', items: [
-          'Tell your consultant before relieving theatres marked with an asterisk. Regularly offer lone consultants relief or help.',
-        ] },
-        { t: 'h', text: 'Sunday half call and premeds' },
-        { t: 'list', items: [
-          'Report inpatient premed count to specialist. See patients, assist EOT and cover breaks.',
-        ] },
-        { t: 'callout', kind: 'stop', title: 'Never on your own', items: [
-          '**PEC** — discuss referrals and cancellations with consultant first. Phone if absent.',
-          '**PACU** — escalate HD or ICU decisions to a senior.',
-          '**APS** — follow consultant plan for top-ups and changes to epidurals and infusions.',
-          '**Before epidural or nerve catheter removal**, check last and next anticoagulant doses against [intervals](../../spinal/#tq-anticoag). If unsafe or uncertain, leave in and ask.',
-        ] },
-        { t: 'links', title: 'More on each duty', items: [
-          { text: 'The emergency list', href: '#/learn/emergencies/eot' },
-          { text: 'On call', href: '#/learn/emergencies/on-call' },
-          { text: 'Your job in PACU', href: '#/learn/pacu/pacu-job' },
-          { text: 'The acute pain service', href: '#/learn/pain-aps/aps' },
-          { text: 'Working in PEC', href: '#/learn/preop/pec' },
-          { text: 'Seeing your premeds', href: '#/learn/preop/premeds' },
-        ] },
-      ],
+      "id": "drug-safety",
+      "title": "Drug safety and syringe labels",
+      "level": "core",
+      "summary": "Check every ampoule, dilution and dose before it reaches the patient.",
+      "blocks": [
+        {
+          "t": "key",
+          "items": [
+            "Check the RIGHTs for every dose.",
+            "Prepare and label one syringe at a time.",
+            "Read the ampoule with a colleague and calculate aloud.",
+            "Check the patient’s current weight. [Drugs](#/drugs) retains weight for up to `6 h`. Your consultant decides doses."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "The RIGHTs (from the handbook)"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Right…",
+            "Ask yourself"
+          ],
+          "rowHead": true,
+          "rows": [
+            [
+              "Patient",
+              "Correct patient?"
+            ],
+            [
+              "Drug",
+              "Ampoule and label names match?"
+            ],
+            [
+              "Dose",
+              "Adjust for weight, age and condition. Reduce in older, frail or shocked patients."
+            ],
+            [
+              "Dilution",
+              "Strength (mg/mL or mcg/mL) and dose volume (mL)?"
+            ],
+            [
+              "Route",
+              "Correct line? Intravenous (IV), intramuscular, subcutaneous, spinal, epidural or perineural?"
+            ],
+            [
+              "Timing",
+              "Due? Already charted as given?"
+            ],
+            [
+              "Speed",
+              "Slow push, several minutes or pump?"
+            ],
+            [
+              "Allergies",
+              "Ask patient. Check band and chart."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Drawing up safely"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "title": "One drug at a time.",
+              "text": "Finish labelling before the next ampoule."
+            },
+            {
+              "title": "Read the ampoule.",
+              "text": "Say name aloud. Check strength and expiry."
+            },
+            {
+              "title": "Show ampoule.",
+              "text": "Confirm with anaesthetic unit (AU) nurse or consultant."
+            },
+            {
+              "title": "Draw up and dilute.",
+              "text": "Follow departmental preparation and strength in [Drugs](#/drugs)."
+            },
+            {
+              "title": "Label at once.",
+              "text": "Use class colour, e.g. `ephedrine 5 mg/mL`."
+            },
+            {
+              "title": "Keep the ampoule.",
+              "text": "Keep beside syringe until case ends for verification."
+            },
+            {
+              "title": "Give and record.",
+              "text": "Recheck label. Say dose in mg, mcg or units and mL. Give at correct speed and chart."
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Every draw",
+          "items": [
+            "Use a fresh needle and syringe even for the same patient. Never re-enter a vial or bag with used equipment.",
+            "Never pocket syringes."
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Use a clean tray. Avoid touching sterile parts. Scrub ports and vial tops with alcohol and allow to dry. Cap tips and taps. Never share containers. Prepare propofol just before use and discard by case end or `6 h`, whichever comes first."
+        },
+        {
+          "t": "figure",
+          "id": "syringe-labels",
+          "caption": "ISO 26825 colours identify class only. Read the name."
+        },
+        {
+          "t": "details",
+          "title": "Look-alike names and ampoules",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Separate dexamethasone from dexmedetomidine. Check similar ondansetron and dexamethasone ampoules even when the drawer and label colour look right."
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "warn",
+          "title": "Do the sum, every time",
+          "items": [
+            "**Phenylephrine error** — handbook misprints `1 mg` in `100 mL` as `100 mcg/mL`. Actual strength `10 mcg/mL`.",
+            "**Ephedrine** — `30 mg` in `1 mL` plus `5 mL` saline yields `6 mL` at `5 mg/mL`. `5 mg` = `1 mL`.",
+            "**Tenfold discrepancy?** Stop and recheck.",
+            "**[Phenylephrine](#/drugs/phenylephrine) bolus strength** — `100 mcg/mL` from `1 mg` to `10 mL` or `10 mg` in `100 mL`. Read pharmacy syringe labels."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "High-alert drugs"
+        },
+        {
+          "t": "list",
+          "items": [
+            "**Potassium chloride** (drawer three, `10 mmol`) — dilute and use a pump. Boluses can arrest the heart.",
+            "**Insulin** — say and write “units” (“U” resembles zero). Use insulin syringe, second-person dose check and pump for infusions.",
+            "**Vasopressors and antihypertensives** (drawer two, “uppers and downers”) — small diluted boluses. Watch response.",
+            "**Adrenaline** — `1 mg` in `1 mL` (`1:1,000`). Dilute IV boluses to `100 mcg/mL` (`1:10,000`) or `10 mcg/mL` (`1:100,000`).",
+            "**Adrenaline `1 mg` IV only in cardiac arrest** — risks severe hypertension, arrhythmias and myocardial ischaemia with a beating heart.",
+            "**Opioids** — check theatre and post-anaesthesia care unit (PACU) doses before repeating.",
+            "**Local anaesthetics** — calculate [maximum](#/tools/la-max) first. Label and separate block and epidural syringes to prevent accidental IV dosing."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Stop before giving",
+          "items": [
+            "Discard unlabelled syringes. Never share syringes or give potassium chloride as a bolus.",
+            "Separate muscle relaxants. Give only on consultant instruction once asleep. If given awake, announce the error and summon help for immediate anaesthesia and ventilation."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "local",
+          "title": "If an error happens",
+          "text": "Treat patient first and alert consultant immediately. Record facts and [report incidents](#/learn/start/good-practice) honestly to prevent recurrence."
+        },
+        {
+          "t": "quiz",
+          "id": "start-drugs-q",
+          "items": [
+            {
+              "q": "You dilute `1 mg` of phenylephrine to a total volume of `100 mL` with saline. What strength do you write on the label?",
+              "options": [
+                "`1 mcg/mL`",
+                "`10 mcg/mL`",
+                "`100 mcg/mL`",
+                "`1 mg/mL`"
+              ],
+              "answer": 1,
+              "explain": "`1 mg` equals `1000 mcg`. In `100 mL` that's `10 mcg/mL`, one tenth of bolus strength (`1 mg` to `10 mL` or `10 mg` in `100 mL`). Copying the handbook's `100 mcg/mL` misprint would deliver `10 mcg` per intended `100 mcg`. Always calculate independently."
+            },
+            {
+              "q": "You need `10 mL` of bupivacaine for the surgeon to infiltrate the wound and a `10 mL` saline flush, in identical syringes. What is the safe habit?",
+              "options": [
+                "Label the bupivacaine. The saline is harmless, so it does not need a label",
+                "Draw up and label one syringe at a time (including the saline), and keep the bupivacaine apart from the IV syringes",
+                "Draw up both first, then keep one in each hand until the surgeon asks for it",
+                "Put them side by side on the tray assuming you will remember which is which"
+              ],
+              "answer": 1,
+              "explain": "Label each syringe before preparing another, including saline. Nobody can reliably distinguish unlabelled solutions. Separate infiltration and block syringes from IV drugs because accidental IV injection risks local anaesthetic systemic toxicity (LAST). See the [LAST crisis card](#/crisis/last)."
+            }
+          ]
+        }
+      ]
     },
     {
-      id: 'drug-safety',
-      title: 'Drug safety',
-      level: 'core',
-      summary: 'The RIGHTs, drawing up and labelling, doing the sum, high-alert drugs and look-alikes.',
-      blocks: [
-        { t: 'key', items: [
-          '**Every dose** — check all RIGHTs below.',
-          '**Every syringe** — label immediately with name and strength.',
-          '**Every ampoule** — read with another person. Never trust colour or drawer position.',
-          '**Every dilution** — calculate aloud to catch tenfold errors.',
-        ] },
-        { t: 'p', text: 'You often select, prepare and administer drugs quickly without a pharmacist. Use the same routine every time.' },
-        { t: 'h', text: 'The RIGHTs (from the handbook)' },
-        { t: 'table', head: ['Right…', 'Ask yourself'], rowHead: true, rows: [
-          ['Patient', 'Correct patient?'],
-          ['Drug', 'Ampoule and label names match?'],
-          ['Dose', 'Adjust for weight, age and condition. Reduce in older, frail or shocked patients.'],
-          ['Dilution', 'Strength (mg/mL or mcg/mL) and dose volume (mL)?'],
-          ['Route', 'Correct line? IV, intramuscular, subcutaneous, spinal, epidural or perineural?'],
-          ['Timing', 'Due? Already charted as given?'],
-          ['Speed', 'Slow push, several minutes or pump?'],
-          ['Allergies', 'Ask patient. Check band and chart.'],
-        ] },
-        { t: 'h', text: 'Drawing up safely' },
-        { t: 'steps', items: [
-          { title: 'One drug at a time.', text: 'Finish labelling before the next ampoule.' },
-          { title: 'Read the ampoule.', text: 'Say name aloud. Check strength and expiry.' },
-          { title: 'Show ampoule.', text: 'Confirm with anaesthetic unit (AU) nurse or consultant.' },
-          { title: 'Draw up and dilute.', text: 'Follow departmental preparation and strength in [Drugs](#/drugs).' },
-          { title: 'Label at once.', text: 'Use class colour, e.g. `ephedrine 5 mg/mL`.' },
-          { title: 'Keep the ampoule.', text: 'Keep beside syringe until case ends for verification.' },
-          { title: 'Give and record.', text: 'Recheck label. Say dose in mg, mcg or units and mL. Give at correct speed and chart.' },
-        ] },
-        { t: 'figure', id: 'syringe-labels', caption: 'ISO 26825 colours identify class only. Read the name.' },
-        { t: 'callout', kind: 'warn', title: 'Do the sum, every time', items: [
-          '**Phenylephrine error** — handbook misprints `1 mg` in `100 mL` as `100 mcg/mL`. Actual strength `10 mcg/mL`.',
-          '**Ephedrine** — `30 mg` in `1 mL` plus `5 mL` saline yields `6 mL` at `5 mg/mL`. `5 mg` = `1 mL`.',
-          '**Tenfold discrepancy?** Stop and recheck.',
-          '**[Phenylephrine](#/drugs/phenylephrine) bolus strength** — `100 mcg/mL` from `1 mg` to `10 mL` or `10 mg` in `100 mL`. Read pharmacy syringe labels.',
-        ] },
-        { t: 'h', text: 'High-alert drugs' },
-        { t: 'list', items: [
-          '**Potassium chloride** (drawer three, `10 mmol`) — dilute and use a pump. Boluses can arrest the heart.',
-          '**Insulin** — say and write “units” (“U” resembles zero). Use insulin syringe, second-person dose check and pump for infusions.',
-          '**Vasopressors and antihypertensives** (drawer two, “uppers and downers”) — small diluted boluses. Watch response.',
-          '**Adrenaline** — `1 mg` in `1 mL` (`1:1,000`). Dilute IV boluses to `100 mcg/mL` (`1:10,000`) or `10 mcg/mL` (`1:100,000`).',
-          '**Adrenaline `1 mg` IV only in cardiac arrest** — risks severe hypertension, arrhythmias and myocardial ischaemia with a beating heart.',
-          '**Muscle relaxants** — separate syringes. Give only on consultant instruction once asleep.',
-          '**Opioids** — check theatre and post-anaesthesia care unit (PACU) doses before repeating.',
-          '**Local anaesthetics** — calculate [maximum](#/tools/la-max) first. Label and separate block and epidural syringes to prevent accidental IV dosing.',
-        ] },
-        { t: 'callout', kind: 'stop', title: 'Never', items: [
-          'Never give potassium chloride as a bolus.',
-          'Discard unlabelled syringes.',
-          'Never give a muscle relaxant to a patient who is awake.',
-          'Never share syringes between patients.',
-        ] },
-        { t: 'details', title: 'Why limit spare syringes?', blocks: [
-          { t: 'p', text: 'Similar ampoules, hurried restocking and similar names (dexamethasone and dexmedetomidine) invite errors.' },
-          { t: 'p', text: 'Prepare only likely doses. Spare syringes waste drugs and invite mix-ups, so elective emergency drugs stay in vials.' },
-        ] },
-        { t: 'callout', kind: 'local', title: 'If an error happens', text: 'Treat patient first and alert consultant immediately. Record facts and [report incidents](#/learn/good/incidents) honestly to prevent recurrence.' },
-        { t: 'quiz', id: 'start-drugs-q', items: [
-          {
-            q: 'There is a `10 mL` syringe of clear fluid on your tray with no label. You are fairly sure it is the fentanyl you drew up. What do you do?',
-            options: [
-              'Give it: you are sure',
-              'Ask the AU nurse whether they remember what it is',
-              'Throw it away and draw up a fresh, labelled syringe',
-              'Label it as fentanyl now',
-            ],
-            answer: 2,
-            explain: 'Clear solutions look identical. Guessing risks a wrong-drug error. Always discard unlabelled syringes.',
-          },
-          {
-            q: 'You dilute `1 mg` of phenylephrine to a total volume of `100 mL` with saline. What strength do you write on the label?',
-            options: [
-              '`1 mcg/mL`',
-              '`10 mcg/mL`',
-              '`100 mcg/mL`',
-              '`1 mg/mL`',
-            ],
-            answer: 1,
-            explain: "`1 mg` equals `1000 mcg`. In `100 mL` that's `10 mcg/mL`, one tenth of bolus strength (`1 mg` to `10 mL` or `10 mg` in `100 mL`). Copying the handbook's `100 mcg/mL` misprint would deliver `10 mcg` per intended `100 mcg`. Always calculate independently.",
-          },
-          {
-            q: 'You need `10 mL` of bupivacaine for the surgeon to infiltrate the wound and a `10 mL` saline flush, in identical syringes. What is the safe habit?',
-            options: [
-              'Label the bupivacaine; the saline is harmless, so it does not need a label',
-              'Draw up and label one syringe at a time (including the saline), and keep the bupivacaine apart from the IV syringes',
-              'Draw up both first, then keep one in each hand until the surgeon asks for it',
-              'Put them side by side on the tray: you will remember which is which',
-            ],
-            answer: 1,
-            explain: 'Label each syringe before preparing another, including saline. Nobody can reliably distinguish unlabelled solutions. Separate infiltration and block syringes from IV drugs because accidental IV injection risks local anaesthetic systemic toxicity (LAST). See the [LAST crisis card](#/crisis/last).',
-          },
-          {
-            q: 'In PACU, a nurse asks you to push a `10 mmol` ampoule of potassium chloride into the cannula because the potassium is `3.1 mmol/L`. What do you do?',
-            options: [
-              'Push it slowly over one minute',
-              'Give half now and half in an hour',
-              'Do not push it: ask your senior for a plan to give it diluted, by pump',
-              'Give it intramuscularly instead',
-            ],
-            answer: 2,
-            explain: 'A potassium chloride bolus risks fatal arrhythmia. Always dilute and infuse by pump at a controlled rate. Mild PACU hypokalaemia is rarely urgent. Ask your senior.',
-          },
-          {
-            q: 'Your consultant requests `10 mcg` adrenaline boluses. Which dilution of `1 mg` in `1 mL` delivers `10 mcg/mL`?',
-            options: [
-              '`1 mg` made up to `10 mL`',
-              '`1 mg` made up to `10 mL`, then `1 mL` of that made up to `10 mL`',
-              'The neat ampoule: give `0.1 mL`',
-              '`1 mg` in a `100 mL` bag, then `1 mL` of that made up to `10 mL`',
-            ],
-            answer: 1,
-            explain: '`1 mg` equals `1000 mcg`. Diluting to `10 mL` gives `100 mcg/mL` (`1:10,000`), tenfold too strong. Dilute `1 mL` again to `10 mL` for `10 mcg/mL` (`1:100,000`). Neat `0.1 mL` gives `100 mcg` and is hard to measure. The last option gives `1 mcg/mL`.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Percent, ratio and mg/mL converter', href: '#/tools/convert' },
-          { text: 'Flashcards: how to draw up', href: '#/practice/cards/dilutions' },
-          { text: 'The drug trolley and E-drugs', href: '#/learn/setup/trolley' },
-          { text: 'Potassium chloride', href: '#/drugs/potassium-chloride' },
-          { text: 'Phenylephrine', href: '#/drugs/phenylephrine' },
-          { text: 'Find it in the trolley (game)', href: '#/practice/drawers' },
-          { text: 'When something goes wrong', href: '#/learn/good/incidents' },
-        ] },
-      ],
-    },
-    {
-      id: 'calling-for-help',
-      title: 'How to call for help and speak up',
-      level: 'core',
-      summary: 'When to call, how to say it (ISBAR, closed loop), speaking up to seniors and surgeons, and escalating from PACU.',
-      blocks: [
-        { t: 'key', items: [
-          '**Call early** for uncertainty or deterioration. Never wait if oxygenation fails.',
-          '**Speak aloud first** — the anaesthetic unit (AU) nurse and surgeon can help fastest.',
-          '**Phone** — use ISBAR (identify, situation, background, assessment, recommendation) to request help.',
-          '**Close the loop** — repeat instructions and confirm completion.',
-        ] },
-        { t: 'h', text: 'When to call' },
-        { t: 'list', items: [
-          '**Doubt** about plan, dose, reading or request.',
-          '**Deterioration** — falling saturation, pressure or heart rate far from baseline, altered or absent capnograph trace.',
-          '**New signs** — rash, wheeze, raised airway pressure, movement or bleeding concerning the surgeon.',
-          '**Unsupervised request** to start, extubate or perform procedures.',
-          '**Post-anaesthesia care unit (PACU)** — worried nurse, drowsiness, slow breathing, hypotension or possible high dependency (HD) or intensive care (ICU) admission.',
-        ] },
-        { t: 'callout', kind: 'stop', title: 'Call for help now', items: [
-          'You cannot oxygenate or ventilate the patient.',
-          'There is no capnograph trace after intubation: no trace means wrong place.',
-          'The saturation is falling despite `100%` oxygen.',
-          'You suspect anaphylaxis, local anaesthetic toxicity, malignant hyperthermia or cardiac arrest.',
-        ] },
-        { t: 'callout', kind: 'tip', text: "We'd rather you called even if everything turns out fine." },
-        { t: 'h', text: 'How to call' },
-        { t: 'p', text: 'Say “I need help. Saturation is `85%` and falling.” Ask the AU nurse to fetch or phone your consultant while you start crisis card actions.' },
-        { t: 'script', title: 'ISBAR on the phone', lines: [
-          "**Identify** — Hi, it's the MO in OT 6.",
-          "**Situation** — I'm worried. Her blood pressure's stuck at `70/40 mmHg`.",
-          "**Background** — She's 78, on ramipril, for hip hemiarthroplasty. We induced five minutes ago with propofol and fentanyl.",
-          "**Assessment** — Heart rate `55`, sinus rhythm, saturation `99%`. I've reduced sevoflurane and started a fluid bolus.",
-          '**Recommendation or request** — Can you come now, please? Given the slow heart rate, shall I give ephedrine `5 mg` IV?',
-        ] },
-        { t: 'scenario', id: 'hypotension-induction' },
-        { t: 'h', text: 'Closed-loop communication' },
-        { t: 'p', text: 'Assign tasks by name and check acknowledgement. Read-back and confirmation prevent duplicate or missed doses.' },
-        { t: 'script', title: 'Closing the loop', lines: [
-          '**Consultant:** Give ephedrine `5 mg`.',
-          "**You:** Ephedrine `5 mg` IV, that's `1 mL`.",
-          '**You, once given:** Ephedrine `5 mg` given.',
-        ] },
-        { t: 'h', text: 'Speaking up' },
-        { t: 'p', text: 'Flag falling saturation, allergy risks or missed steps without blame. Start politely and get firmer until heard (graded assertiveness).' },
-        { t: 'script', title: 'Getting firmer: concerned, uncomfortable, unsafe (CUS)', lines: [
-          "I'm **concerned** that the saturation is `89%` and still falling.",
-          "I'm **uncomfortable** carrying on without the consultant here.",
-          'This is **unsafe**. We need to stop and call for help now.',
-        ] },
-        { t: 'p', text: 'Ask the surgeon, “Could you pause, please? Heart rate has dropped to `35`.” If ignored, call your consultant or operating theatre coordinator (OTC).' },
-        { t: 'h', text: 'PACU escalation' },
-        { t: 'steps', items: [
-          '**Attend immediately** when alerted.',
-          'Check airway, breathing, circulation and vitals.',
-          'Review allergies and medical history.',
-          '**Before any drug**, check anaesthetic chart for theatre problems and doses given.',
-          'Report concerns to primary anaesthetist or OTC.',
-          'Escalate possible HD or ICU admission to a senior. Never decide alone.',
-        ] },
-        { t: 'quiz', id: 'start-help-q', items: [
-          {
-            q: 'You are alone with an intubated, ventilated patient while your consultant takes a phone call outside. Over a minute the saturation falls from `99%` to `91%`. What do you do first?',
-            options: [
-              'Call for help out loud and get your consultant back, then give `100%` oxygen and check the patient and the circuit',
-              'Turn up the sevoflurane in case the patient is light',
-              'Wait a minute to see whether it recovers',
-              'Change the pulse oximeter probe to another finger',
-            ],
-            answer: 0,
-            explain: 'Call first. Give `100%` oxygen and hand ventilate to assess resistance. Check capnograph, tube, circuit and chest while awaiting help. See [hypoxia card](#/crisis/hypoxia).',
-          },
-          {
-            q: 'Your consultant says, “Give atropine `0.6 mg`.” Which reply closes the loop?',
-            options: [
-              '“OK.”',
-              "“Atropine `0.6 mg` IV, that's `1 mL`.” Then, once given: “Atropine given.”",
-              'Nod and give it',
-              '“Are you sure?”',
-            ],
-            answer: 1,
-            explain: 'Read back drug, dose and volume so your consultant can correct mistakes before administration. “Given” confirms completion. Atropine `600 mcg/mL` delivers `0.6 mg` in `1 mL`.',
-          },
-          {
-            q: 'The surgeon starts insufflating the abdomen and the heart rate falls from `70` to `38`. Your consultant is across the room. What is the best thing to say?',
-            options: [
-              'Nothing yet: it usually recovers by itself',
-              '“Could you stop insufflating, please? The heart rate is `38`.” Then call your consultant over.',
-              'Quietly draw up and give atropine without telling anyone',
-              "“You're hurting the patient!”",
-            ],
-            answer: 1,
-            explain: 'Insufflation can trigger a strong vagal reflex. Stop the stimulus promptly by telling the surgeon what changed. Call your consultant, who may request atropine. Slower glycopyrrolate suits milder slowing. [Practise](#/practice/scenario/brady-pneumoperitoneum)',
-          },
-          {
-            q: 'You are the PACU MO. Which of these should you take to the primary anaesthetist or a senior?',
-            options: [
-              'A patient who may need an HD or ICU bed',
-              'Severe pain that has not settled with the usual treatment',
-              'A drowsy patient breathing `7` times a minute',
-              'A comfortable, stable patient with pain of 2 out of 10 who has had paracetamol',
-            ],
-            answer: [0, 1, 2],
-            explain: 'Manage simple pain and nausea. Refer persistent or severe problems to the primary anaesthetist and HD or ICU decisions to seniors. Drowsiness with slow breathing needs immediate help. Stimulate, open airway, give oxygen and assist inadequate breathing by bag-mask ventilation. [Opioid overdose](#/crisis/opioid-overdose)',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Crisis cards', href: '#/crisis' },
-          { text: 'Hypoxia (crisis card)', href: '#/crisis/hypoxia' },
-          { text: 'Low blood pressure (crisis card)', href: '#/crisis/hypotension' },
-          { text: 'Your job in PACU', href: '#/learn/pacu/pacu-job' },
-          { text: 'Practice: drowsy and breathing slowly in PACU', href: '#/practice/scenario/pacu-drowsy' },
-          { text: 'Flashcards: first actions in a crisis', href: '#/practice/cards/crisis' },
-        ] },
-      ],
-    },
-    {
-      id: 'competencies',
-      title: 'The functional MO',
-      level: 'core',
-      summary: 'First-month goals for medical officers (MOs).',
-      blocks: [
-        { t: 'key', items: [
-          '**First months** — use these handbook goals before, during and after surgery.',
-          '**Tick** when you can perform without prompting.',
-          '**Learn** through each linked topic.',
-          '**Review** priorities with your consultant.',
-        ] },
-        { t: 'p', text: 'These goals guide learning without a test. This phone saves ticks under [progress](#/progress).' },
-        { t: 'check', id: 'start-comp-preop', title: 'Before the operation', items: [
-          'Take a full [history](#/learn/preop/history) and examine.',
-          'Identify [relevant conditions](#/learn/patients).',
-          'Identify [tests](#/learn/preop/investigations) and optimisation needed.',
-          'Perform full [airway assessment](#/learn/preop/airway).',
-          'Identify [anaesthetic options by operation](#/learn/cases).',
-          'Plan anaesthesia and [counsel](#/learn/preop/counselling).',
-        ] },
-        { t: 'check', id: 'start-comp-intraop', title: 'During the operation', items: [
-          '[Set up](#/learn/setup/before-patient) for basic anaesthesia.',
-          'Explain [machine functions](#/learn/setup/machine).',
-          'Apply and interpret [standard monitors](#/learn/setup/monitoring).',
-          'Select [airway devices](#/learn/setup/airway-kit).',
-          'Explain [common drug pharmacology](#/learn/induction/induction-drugs).',
-          'Recognise [rapid sequence induction](#/learn/induction/rsi) indications.',
-          'Recognise, assess and manage [breathing](#/learn/maintenance/problems-breathing) and [circulation](#/learn/maintenance/problems-circulation) problems.',
-          'Assess [extubation readiness](#/learn/emergence/end-of-case).',
-        ] },
-        { t: 'check', id: 'start-comp-postop', title: 'After the operation', items: [
-          'Choose [post-anaesthesia care unit (PACU) monitoring](#/learn/pacu/pacu-job).',
-          'Explain [postoperative analgesia options](#/learn/pain-aps/analgesics).',
-          'Assess and treat [pain](#/learn/pacu/pain), [nausea and vomiting](#/learn/pacu/ponv), [pressure problems and low saturation](#/learn/pacu/pacu-problems).',
-          'Assess [PACU discharge](#/learn/pacu/discharge) readiness and manage delays.',
-        ] },
-        { t: 'h', text: 'Getting there' },
-        { t: 'list', items: [
-          'Choose one or two weekly goals. Read the evening before practice.',
-          'After each list ask for one strength and one improvement.',
-          '[Practice](#/practice) scenarios rehearse decisions. Flashcards reinforce numbers.',
-        ] },
-        { t: 'script', title: 'Asking for what you want to learn', lines: [
-          "Could I choose and size the next airway device? I'd love your feedback.",
-          "What's one thing I could improve?",
-        ] },
-        { t: 'links', items: [
-          { text: 'Checklists and progress', href: '#/progress' },
-          { text: 'Practice', href: '#/practice' },
-          { text: 'Baby MO test', href: '../../babymo/' },
-        ] },
-      ],
-    },
-  ],
+      "id": "good-practice",
+      "title": "Documentation, infection and safe practice",
+      "level": "core",
+      "summary": "Chart accurately, prevent infection and act on incidents or fatigue.",
+      "blocks": [
+        {
+          "t": "key",
+          "items": [
+            "Chart drugs as soon as your hands are free. Use actual times.",
+            "Clean hands before patient contact and aseptic tasks, after exposure, patient contact or touching surroundings.",
+            "Report errors and near misses to your consultant immediately."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "In a crisis",
+          "items": [
+            "Treat first. Ask a colleague to record times and medicines on paper. Chart only actions you performed or witnessed once stable."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "local",
+          "title": "Epic smartphrases",
+          "items": [
+            "Use departmental templates for elective and emergency pre-clerking, examination, plan and post-block instructions.",
+            "Record block consent, asepsis, side, ultrasound, needle, drug, strength, volume, attempts, problems, operator and supervisor. Add nerve block or spinal instructions and refer to acute pain service.",
+            "In the post-anaesthesia care unit (PACU), check the chart before medication. Record assessment, indication and response. Write a discharge note for everyone, including high dependency transfers escorted by the primary anaesthetic medical officer."
+          ]
+        },
+        {
+          "t": "details",
+          "title": "Chart essentials",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "Record milestones, drugs, doses, routes, infusion strengths and rates, lines, positioning, protection and fluid balance.",
+                "Verify automated observations or chart at least every `5 min`. Mark artefacts. Correct with dated, timed late entries. Never overwrite."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Infection and sharps"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Rub hands with alcohol. Wash visible dirt. After airway contact isolate blades, remove gloves and clean hands.",
+            "Dispose of your own sharps immediately at bedside. Never resheath by hand. Replace bins at the fill line."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "warn",
+          "title": "Chlorhexidine is neurotoxic",
+          "items": [
+            "For spinals, epidurals and central lines scrub and use cap, mask, sterile gown, gloves and large sterile drapes. Everyone nearby masks.",
+            "**Spinals and epidurals** — prefer `0.5%` chlorhexidine in alcohol. Central lines use `2%`. Dry fully before needle insertion.",
+            "**Keep away from spinal needles and drugs.** Apply before opening pack or separate as your consultant demonstrates."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "warn",
+          "title": "Aerosol procedures with suspected or known airborne or droplet infection",
+          "items": [
+            "Include mask ventilation, intubation, extubation, open suction, high-flow nasal oxygen and bronchoscopy. Limit staff. Everyone wears a fit-tested N95 respirator, eye protection, gown and gloves. Keep the filter in place and use the most experienced operator."
+          ]
+        },
+        {
+          "t": "details",
+          "title": "Personal protection",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Glove for fluid or mucosal contact. Protect eyes against splashes. For contact precautions add a gown and clean or discard kit. Clean hands throughout removal."
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Needlestick or splash",
+          "items": [
+            "Allow gentle bleeding under running water. Wash with soap. Never scrub or suck. Flush eyes or mouth generously.",
+            "Tell your consultant, arrange cover and start the hospital exposure pathway immediately, day or night. Emergency staff can help. Possible human immunodeficiency virus exposure needs immediate assessment for prophylaxis. Check hepatitis B immunity. Arrange blood tests for yourself and, with consent, the patient. Attend follow-up. Report the incident."
+          ]
+        },
+        {
+          "t": "h",
+          "text": "After an incident"
+        },
+        {
+          "t": "steps",
+          "items": [
+            "Treat first. Monitor drug errors throughout the drug’s action and discuss antidotes. Retain ampoules, syringes and bags. Isolate and label faulty kit without resetting or cleaning it.",
+            "Once stable, record facts, times, actions and response. File a hospital report the same day even without harm.",
+            "Consultant leads disclosure and apology. Debrief now and review together later."
+          ]
+        },
+        {
+          "t": "details",
+          "title": "Follow-up",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "Find missing tooth fragments. Discuss imaging, disclosure and dental review.",
+                "Record awareness verbatim. Alert the anaesthetist and offer follow-up.",
+                "Record airway difficulty, attempts, view, devices and depth. Consultant provides an alert letter.",
+                "Time drugs and tryptase samples in suspected anaphylaxis. Consultant arranges allergy referral."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "local",
+          "title": "Green anaesthesia",
+          "items": [
+            "Sevoflurane is usual. Desflurane is request-only and absent from theatre stock. Use nitrous oxide only with a clear indication.",
+            "Reduce flows once stable as directed. Monitor inspired oxygen and end-tidal agent. Stop gas when disconnected. Switch off idle warmers.",
+            "Open only what you need. Ask the anaesthetic unit nurse for drug bins. Never pour drugs down sinks."
+          ]
+        },
+        {
+          "t": "details",
+          "title": "Sorting waste",
+          "blocks": [
+            {
+              "t": "p",
+              "text": "Separate clean plastic and paper. Empty fluid bags go beside recycling for collection. Glass ampoules go in sharps bins, contaminated items in clinical waste and labels in confidential waste."
+            }
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Before leaving",
+          "items": [
+            "Another anaesthetist must accept full handover before you leave a sedated or anaesthetised patient, even briefly."
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "warn",
+          "title": "Losing track?",
+          "items": [
+            "Tell your senior immediately. Request relief. Seek confidential staff support for persistent distress.",
+            "Report concerns about drug use to a trusted consultant urgently. For thoughts of self-harm tell someone today or attend the emergency department."
+          ]
+        },
+        {
+          "t": "check",
+          "id": "start-postcall",
+          "title": "Before you go home post call",
+          "items": [
+            "Hand over all patients and pre-clerk remaining emergency cases.",
+            "Eat and drink. Discuss lingering concerns.",
+            "Too sleepy to drive? Nap or take public transport. Prioritise sleep."
+          ]
+        },
+        {
+          "t": "quiz",
+          "id": "start-practice-q",
+          "items": [
+            {
+              "q": "A syringe swap was caught before injection. Report it?",
+              "options": [
+                "Yes",
+                "No"
+              ],
+              "answer": 0,
+              "explain": "Report near misses today."
+            },
+            {
+              "q": "Where do empty fluid bags go?",
+              "options": [
+                "In recycling",
+                "Beside recycling"
+              ],
+              "answer": 1,
+              "explain": "Leave them for nurse collection."
+            }
+          ]
+        }
+      ]
+    }
+  ]
 };

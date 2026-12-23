@@ -42,8 +42,12 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
 - **Doses:** adults unless a page says otherwise. The patient's weight (and optional height and sex, for ideal, lean and
   adjusted weight) is kept for the browser tab only and cleared after 6 hours, so yesterday's patient is never used.
   Without height, lean/ideal-weight doses fall back to total weight and say so.
+- **Learn** shows progress, nine modules under four headings, then More. Keep the module order and headings in
+  `js/content/index.js`. When a topic moves, check links in calculators as well as content, scenarios and flashcards.
 - **Progress** (topics read, checklist ticks, quiz answers, flashcard boxes, scenario scores) is in localStorage on the
   phone only. Nothing is sent anywhere; there is no sign-in.
+  `guide/js/learn-upgrade.js` maps legacy bookmarks and read dates to the consolidated topics. Merged topics
+  inherit the latest date only when all their predecessors were read. The next progress save records the upgrade.
 - Content is data (`js/content/*.js`, `js/data/*.js`); the engine never needs editing to change a page. Inline markup is
   only `**bold**`, `` `value` `` and `[link](#/route)`; text is escaped, so content can't inject HTML.
 - Unlisted: not linked from the homepage or main navigation; `noindex`. The owner shares the link.

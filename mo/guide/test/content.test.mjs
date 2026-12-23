@@ -132,6 +132,12 @@ function checkBlocks(blocks, where, inDetails = false) {
   });
 }
 
+// Keep procedure warnings reachable through both the acronym and the clinical term.
+const { search } = await import('../js/search.js');
+for (const term of ['bcis', 'bone cement']) {
+  if (!search(term).some(hit => hit.route === '#/learn/maintenance/intraop-problems')) err('search', term);
+}
+
 // ---------------------------------------------------------------- modules
 for (const m of MODULES) {
   const w = `module ${m.id}`;

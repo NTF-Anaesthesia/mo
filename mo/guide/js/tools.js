@@ -49,7 +49,7 @@ export const TOOLS = {
         ? `<dt>Predicted body weight</dt><dd><b>${fmt(w.pbw)}</b> kg <span class="app-muted">(uncapped, for lung size)</span></dd>` : '';
       const tvRow = w.pbw != null
         ? `<dt>Tidal volume (6–8 mL/kg PBW)</dt><dd><b>${fmt(w.pbw * 6)}–${fmt(w.pbw * 8)} mL</b></dd>` : '';
-      return `<dl class="result"><dt>BMI</dt><dd><b>${fmt(w.bmi)}</b> kg/m² <span class="app-muted">${band}${asian ? ` · ${asian}` : ''}</span></dd><dt>Ideal body weight</dt><dd><b>${fmt(w.ibw)}</b> kg</dd>${pbwRow}<dt>Lean body weight</dt><dd><b>${fmt(w.lbw)}</b> kg</dd><dt>Adjusted body weight</dt><dd><b>${fmt(w.abw)}</b> kg</dd>${tvRow}</dl>${w.warnings.map(x => `<p class="warn-text">${esc(x)}</p>`).join('')}<p class="app-muted app-small">Ideal: Devine (capped at actual weight for dosing; predicted body weight stays uncapped for tidal volumes). Lean: Janmahasatian. Adjusted: ideal + 0.4 × (total − ideal). See [obesity](#/learn/patients/obesity) for which drug uses which weight.</p>`;
+      return `<dl class="result"><dt>BMI</dt><dd><b>${fmt(w.bmi)}</b> kg/m² <span class="app-muted">${band}${asian ? ` · ${asian}` : ''}</span></dd><dt>Ideal body weight</dt><dd><b>${fmt(w.ibw)}</b> kg</dd>${pbwRow}<dt>Lean body weight</dt><dd><b>${fmt(w.lbw)}</b> kg</dd><dt>Adjusted body weight</dt><dd><b>${fmt(w.abw)}</b> kg</dd>${tvRow}</dl>${w.warnings.map(x => `<p class="warn-text">${esc(x)}</p>`).join('')}<p class="app-muted app-small">Ideal: Devine (capped at actual weight for dosing; predicted body weight stays uncapped for tidal volumes). Lean: Janmahasatian. Adjusted: ideal + 0.4 × (total − ideal). See [obesity](#/learn/patients/obesity-osa) for which drug uses which weight.</p>`;
     },
   },
 

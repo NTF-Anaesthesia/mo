@@ -13,7 +13,7 @@ const BASE = 'https://anantf.com/mo/guide/';
 const SHOTS = process.env.SHOTS;
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
 
-const { MODULES } = await import('../js/content/index.js');
+const { MODULES, GROUPS } = await import('../js/content/index.js');
 const { DRUGS } = await import('../js/data/drugs.js');
 const { CRISES } = await import('../js/data/crises.js');
 const { SCENARIOS } = await import('../js/data/scenarios.js');
@@ -103,11 +103,52 @@ try {
   await step('home', async () => {
     await go('');
     assert.equal(await text('h1'), 'Anaesthesia Clinical Handbook');
+    assert.equal(await S('.app-card').count(), 1);
+    assert.equal(await S('.app-large-sub').count(), 0);
+    assert.equal(await S('.app-card .app-kicker').textContent(), 'Your progress');
+    assert.equal(await text('.app-card-title'), '0 of 49 topics read');
+    assert.deepEqual(await S('.app-section-header').allTextContents(), [...Object.values(GROUPS), 'More']);
+    assert.equal(await S('a[href="https://guides.anantf.com/new-mo"]').count(), 1);
     assert.equal(await page.locator('.ui-tab').count(), 5);
     assert.equal(await page.getAttribute('.ui-tab[aria-current=page]', 'href'), '#/learn');
     await oneRow('.ui-tabbar'); await noSideScroll('home');
     assert.match(await page.content(), /noindex/);
     await shot('home'); await axe('home');
+  });
+
+  await step('learn: old bookmarks, merged read marks and Back', async () => {
+    await go('');
+    await page.evaluate(() => localStorage.setItem('mo-guide:v1', JSON.stringify({
+      read: { 'emergence/handover': '2026-12-21', 'setup/machine': '2026-12-22',
+        'emergencies/sick-patient': '2026-12-21', 'cases/laparotomy': '2026-12-22',
+        'emergencies/transfers': '2026-12-21',
+        'preop/history': '2026-12-21', 'preop/airway': '2026-12-22' },
+      checks: { example: [0] },
+    })));
+    await freshPage();
+    await go('#/learn/emergence/handover');
+    assert.equal(new URL(page.url()).hash, '#/learn/maintenance/handover');
+    assert.equal(await S('#markread').getAttribute('aria-pressed'), 'true');
+    await S('#markread').click();
+    await page.goBack(); await settle();
+    assert.equal(new URL(page.url()).hash, '#/learn/maintenance');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mo-guide:v1')));
+    assert.deepEqual(saved.read, {
+      'preop/history-exam': '2026-12-22', 'patients/sick-patient': '2026-12-22', 'patients/transfers': '2026-12-21',
+    });
+    for (const topic of ['sick-patient', 'transfers']) {
+      await go('#/learn/emergencies/' + topic);
+      assert.equal(new URL(page.url()).hash, '#/learn/patients/' + topic);
+      assert.equal(await S('#markread').getAttribute('aria-pressed'), 'true');
+    }
+    assert.deepEqual(saved.checks, { example: [0] });
+    await go('#/learn/pain-aps');
+    assert.equal(new URL(page.url()).hash, '#/learn/pacu');
+    await go('#/learn/cases/hip-fracture');
+    assert.equal(new URL(page.url()).hash, '#/learn/maintenance/intraop-problems');
+    assert.match(await text('main'), /Bone cement implantation syndrome/);
+    await page.evaluate(() => localStorage.clear());
+    await freshPage();
   });
 
   await step('learn: modules and every topic renders', async () => {
@@ -526,10 +567,13 @@ try {
     await go('#/search?q=propofol'); assert.ok(await S('#sres .app-row').count() > 0); await axe('search');
     await S('#sq').first().fill('epinephrine'); await page.waitForTimeout(300);
     if (DRUGS.some(d => d.id === 'adrenaline')) assert.match(await text('#sres'), /Adrenaline/);
-    for (const [term, expectRe] of [['ozempic', /GLP-1|semaglutide|Stopping/i], ['clexane', /enoxaparin|anticoag|Stopping|Epidural/i], ['txa', /Tranexamic/i], ['low blood pressure', /Hypotension/i]]) {
+    for (const [term, expectRe] of [['ozempic', /GLP-1|semaglutide|Stopping/i], ['txa', /Tranexamic/i], ['low blood pressure', /Hypotension/i]]) {
       await S('#sq').first().fill(term); await page.waitForTimeout(260);
       assert.match(await text('#sres'), expectRe, `search synonym "${term}"`);
     }
+    await S('#sq').first().fill('clexane');
+    // Wait for the matching snippet, as the previous query can return the same topic.
+    await S('#sres a[href="#/learn/preop/medicines"] mark', { hasText: /^(LMWH|enoxaparin)$/i }).first().waitFor();
     await go('#/about'); await axe('about'); assert.match(await text('main'), /Version and updates/);
     await go('#/nowhere'); assert.match(await text('h1'), /Not found/);
     await go('#/practice/scenario/nope'); assert.match(await text('h1'), /Not found/);

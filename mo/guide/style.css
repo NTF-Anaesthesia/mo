@@ -224,6 +224,8 @@ pre.built{white-space:pre-wrap;font-family:var(--app-mono);font-size:var(--app-t
 /* long screen names must not squeeze the back button onto two lines: the back label shortens, the (hidden until scrolled) title is capped */
 .mo .ui-back{max-width:44vw;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;justify-content:flex-start;color:var(--app-wine);text-decoration:none;padding:0}
 .mo .ui-bar-title{max-width:34vw;font-family:var(--app-sans)}
+.mo .ui-bar:has(#bar-lead:empty) .ui-bar-side{flex:0 0 44px}
+.mo .ui-bar:has(#bar-lead:empty) .ui-bar-title{max-width:none}
 /* the kit's tab bar along the bottom edge (the look marks html data-tabbar="float" once the theme loads, so the page
    starts with that mark too and nothing moves when it does; the edge shape is drawn here) */
 .mo .ui-tabbar{left:0;right:0;bottom:0;transform:none;max-width:none;justify-content:center;padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px);

@@ -1,479 +1,341 @@
-// Emergencies and on call: the emergency list, on call, the sick emergency patient and transfers. Format: ../../../CONTENT.md.
-// Local rules from the MO handbook (4th edition, 2026), pages 9–11 and 30.
 export default {
   id: 'emergencies',
-  title: 'Emergencies and on call',
-  group: 'oncall',
-  summary: 'The emergency list, on call, the sick emergency patient and moving sick patients safely.',
+  title: 'On call and EOT',
+  group: 'special',
+  summary: 'The emergency list, e-board pre-clerking, on-call duties, blue letters and safe handovers.',
   topics: [
-    // ------------------------------------------------------------------ eot
     {
       id: 'eot',
       title: 'The emergency list',
       level: 'core',
-      summary: 'Emergency OT from the morning check to sending for the next case: the e-board, pre-clerking and flagging problems early.',
+      summary:
+        'Emergency OT from the morning check to sending for the next case: the e-board, pre-clerking and flagging problems early.',
       blocks: [
-        { t: 'key', items: [
-          '**Emergency operating theatre (EOT):** check machine and prepare emergency drugs before handover.',
-          '**Check the electronic emergency list (e-board)** regularly and after each case. Pre-clerk every new patient before sending.',
-          '**Escalate problems early** to theatre consultant and operating theatre coordinator (OTC).',
-          '**Never start, reorder or cancel** a case independently.',
-        ] },
-        { t: 'callout', kind: 'local', text: 'At NTFGH we prepare EOT drugs because sick patients may arrive suddenly. For elective lists, set out emergency vials but draw up only on consultant request.' },
-        { t: 'check', id: 'emergencies-eot-check', title: 'EOT ready before the 8.30 am handover', items: [
-          'Machine checked including backup oxygen cylinder and self-inflating bag',
-          'Working suction with rigid sucker',
-          'Phenylephrine, ephedrine, atropine ± adrenaline prepared and labelled. Consultant’s induction drug preferences confirmed',
-          'Rapid sequence induction (RSI) kit ready. Laryngoscopes checked, two tube sizes, bougie, supraglottic airway and video laryngoscope within reach',
-          'Hotline fluid warmer and Bair Hugger forced-air warmer in room',
-          'Epic e-board open, difficult airway trolley located',
-        ] },
-        { t: 'h', text: 'Handover at theatre reception' },
-        { t: 'list', items: [
-          '**Record post-call report:** procedure, urgency, location, pre-clerk status and outstanding results, blood, consent or beds.',
-          '**Confirm tasks** and pre-clerking priorities with consultant. Surgeons, consultant and OTC prioritise bleeding or ischaemic limbs over stable abscesses.',
-        ] },
-        { t: 'h', text: 'Pre-clerking an emergency case' },
-        { t: 'p', text: 'See patients on the ward before sending. Add these checks to routine assessment as emergency patients are often sicker and less prepared or fasted.' },
-        { t: 'list', items: [
-          '**Confirm** operation, urgency and full airway assessment.',
-          '**Assume full stomach in most:** last food and drink, vomiting, nasogastric tube.',
-          '**[Assess severity](#/learn/emergencies/sick-patient):** pulse, blood pressure (BP), respiratory rate, temperature, urine output and lactate.',
-          '**Results:** full blood count, renal panel including potassium and creatinine, glucose and pregnancy test if pregnancy possible.',
-          '**Blood thinners:** drug and last dose. Check clotting if taking these or bleeding.',
-          '**Blood:** valid group and screen. Crossmatch for likely major bleeding.',
-          '**Consent:** signed surgical consent, site marked, anaesthetic risks explained.',
-          '**Plan recovery:** high dependency (HD) or intensive care unit (ICU) bed needed?',
-        ] },
-        { t: 'callout', kind: 'local', text: 'At NTFGH we document in Epic using the pre-clerking smartphrase for the next team.' },
-        { t: 'callout', kind: 'stop', title: 'Tell consultant and OTC immediately', items: [
-          '**Clinical:** sick or deteriorating, predicted difficult airway, possible HD or ICU need.',
-          '**Potassium** above `5.5 mmol/L` or below `3.0 mmol/L`.',
-          '**Haemoglobin** below `10 g/dL` or falling, platelets below `100 × 10⁹/L` or international normalised ratio (INR) above `1.5`.',
-          '**Bleeding risk:** recent blood thinners or possible bleeding without valid group and screen.',
-          '**Consent** missing or patient declines surgery.',
-        ] },
-        { t: 'script', title: 'Presenting a pre-clerked case to your consultant', lines: [
-          '“Our most urgent case is a man aged 72 for laparotomy with perforated bowel.”',
-          '“Insulin-treated diabetes, atrial fibrillation on apixaban. Last dose last night, last meal yesterday evening. Vomiting, nasogastric tube in, airway unremarkable.”',
-          '“Pulse `115`, BP `95/60`, lactate `4`, potassium `3.2`, creatinine `180`, haemoglobin `11`. Group and screen done, two units crossmatched.”',
-          '“I suspect sepsis. He’s had a litre of fluid and antibiotics. No ICU bed booked yet. Could you review him with me?”',
-        ] },
-        { t: 'h', text: 'Sending for the next case' },
-        { t: 'steps', items: [
-          'Near case end, verify pre-clerk, consent, marking and blood availability if needed.',
-          'Resolve concerns with consultant and OTC before sending. Send promptly once consultant agrees.',
-        ] },
-        { t: 'scenario', id: 'rsi-appendix' },
-        { t: 'quiz', id: 'emergencies-eot-q', items: [
-          {
-            q: "It’s `8.10 am` on your first EOT day. What must happen before `8.30 am` handover?",
-            options: [
-              'Nothing: wait at reception for the post-call team',
-              'Check the anaesthetic machine and prepare the emergency drugs',
-              'Send for the first patient on the e-board',
-              'Draw up induction drugs for every case on the e-board',
-            ],
-            answer: 1,
-            explain: "The handbook asks the EOT MO to check the machine and prepare the emergency drugs before reporting for handover. Patients are sent for after handover and only once your consultant agrees. Drawing up for every case wastes drugs and invites errors.",
-          },
-          {
-            q: "At `11 am` a 24-year-old woman is listed for laparoscopic appendicectomy. Your current case has two hours left. What next?",
-            options: [
-              'Wait until the case is called, then see her in reception',
-              'Pre-clerk her as soon as your consultant can spare you, and tell them about any problems',
-              'Send for her now so she is waiting in reception',
-              'Ask the surgeon to postpone her to tomorrow',
-            ],
-            answer: 1,
-            explain: 'Early review allows time to address full stomach, missing pregnancy test or abnormal results. Waiting until reception wastes theatre time, while sending now leaves her waiting. Leave theatre only with consultant agreement.',
-          },
-          {
-            q: "Pre-clerking for below-knee amputation reveals potassium `6.4 mmol/L`. What do you do?",
-            options: [
-              'Nothing yet: the anaesthetist will see it on the day',
-              'Give insulin and dextrose yourself on the ward',
-              'Tell your consultant and the OTC now',
-              'Cancel the case',
-            ],
-            answer: 2,
-            explain: 'Hyperkalaemia risks arrhythmia and suxamethonium raises potassium further. Alert the primary team too. Usually repeat the sample (haemolysis falsely elevates potassium) and obtain ECG. ECG changes require immediate treatment ([high potassium card](#/crisis/hyperkalaemia)). Consultant and surgeons decide treatment and timing. Never cancel independently.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'On call', href: '#/learn/emergencies/on-call' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
-          { text: 'The anaesthetic machine and its check', href: '#/learn/setup/machine' },
-          { text: 'Fasting', href: '#/learn/preop/fasting' },
-          { text: 'Rapid sequence induction', href: '#/learn/induction/rsi' },
-          { text: 'Which tests and which results matter', href: '#/learn/preop/investigations' },
-          { text: 'How to call for help and speak up', href: '#/learn/start/calling-for-help' },
-          { text: 'Crisis card: hyperkalaemia', href: '#/crisis/hyperkalaemia' },
-        ] },
+        {
+          t: 'key',
+          items: [
+            '**Emergency operating theatre (EOT):** check machine and prepare emergency drugs before handover.',
+            '**Check the electronic emergency list (e-board)** regularly and after each case. Pre-clerk every new patient before sending.',
+            '**Escalate problems early** to theatre consultant and operating theatre coordinator (OTC).',
+            '**Never start, reorder or cancel** a case independently.',
+          ],
+        },
+        {
+          t: 'callout',
+          kind: 'local',
+          text: 'At NTFGH we prepare EOT drugs because sick patients may arrive suddenly. For elective lists, set out emergency vials but draw up only on consultant request.',
+        },
+        {
+          t: 'check',
+          id: 'emergencies-eot-check',
+          title: 'EOT ready before the `8.30 am` handover',
+          items: [
+            'Machine checked including backup oxygen cylinder and self-inflating bag',
+            'Working suction with rigid sucker',
+            'Phenylephrine, ephedrine, atropine ± adrenaline prepared and labelled. Consultant’s induction drug preferences confirmed',
+            'Rapid sequence induction (RSI) kit ready. Laryngoscopes checked, two tube sizes, bougie, supraglottic airway and video laryngoscope within reach',
+            'Hotline fluid warmer and Bair Hugger forced-air warmer in room',
+            'Epic e-board open, difficult airway trolley located',
+          ],
+        },
+        {
+          t: 'h',
+          text: 'Handover at theatre reception',
+        },
+        {
+          t: 'list',
+          items: [
+            '**Record post-call report:** procedure, urgency, location, pre-clerk status and outstanding results, blood, consent or beds.',
+            '**Confirm tasks** and pre-clerking priorities with consultant. Surgeons, consultant and OTC prioritise bleeding or ischaemic limbs over stable abscesses.',
+          ],
+        },
+        {
+          t: 'h',
+          text: 'Pre-clerking an emergency case',
+        },
+        {
+          t: 'p',
+          text: 'See patients on the ward before sending. Add these checks to routine assessment as emergency patients are often sicker and less prepared or fasted.',
+        },
+        {
+          t: 'list',
+          items: [
+            '**Confirm** operation, urgency and full airway assessment.',
+            '**Assume full stomach in most:** last food and drink, vomiting, nasogastric tube.',
+            '**[Assess severity](#/learn/patients/sick-patient):** pulse, blood pressure (BP), respiratory rate, temperature, urine output and lactate.',
+            '**Results:** full blood count, renal panel including potassium and creatinine, glucose and pregnancy test if pregnancy possible.',
+            '**Blood thinners:** drug and last dose. Check clotting if taking these or bleeding.',
+            '**Blood:** valid group and screen. Crossmatch for likely major bleeding.',
+            '**Consent:** signed surgical consent, site marked, anaesthetic risks explained.',
+            '**Plan recovery:** high dependency (HD) or intensive care unit (ICU) bed needed?',
+          ],
+        },
+        {
+          t: 'callout',
+          kind: 'local',
+          text: 'At NTFGH we document in Epic using the pre-clerking smartphrase for the next team.',
+        },
+        {
+          t: 'callout',
+          kind: 'stop',
+          title: 'Tell consultant and OTC immediately',
+          items: [
+            '**Clinical:** sick or deteriorating, predicted difficult airway, possible HD or ICU need.',
+            '**Potassium** above `5.5 mmol/L` or below `3.0 mmol/L`.',
+            '**Haemoglobin** below `10 g/dL` or falling, platelets below `100 × 10⁹/L` or international normalised ratio (INR) above `1.5`.',
+            '**Bleeding risk:** recent blood thinners or possible bleeding without valid group and screen.',
+            '**Consent** missing or patient declines surgery.',
+          ],
+        },
+        {
+          t: 'script',
+          title: 'Presenting a pre-clerked case to your consultant',
+          lines: [
+            '“Our most urgent case is a man aged 72 for laparotomy with perforated bowel.”',
+            '“Insulin-treated diabetes, atrial fibrillation on apixaban. Last dose last night, last meal yesterday evening. Vomiting, nasogastric tube in, airway unremarkable.”',
+            '“Pulse `115 beats/min`, BP `95/60 mmHg`, lactate `4 mmol/L`, potassium `3.2 mmol/L`, creatinine `180 micromol/L`, haemoglobin `11 g/dL`. Group and screen done, two units crossmatched.”',
+            '“I suspect sepsis. He’s had a litre of fluid and antibiotics. No ICU bed booked yet. Could you review him with me?”',
+          ],
+        },
+        {
+          t: 'h',
+          text: 'Sending for the next case',
+        },
+        {
+          t: 'steps',
+          items: [
+            'Near case end, verify pre-clerk, consent, marking and blood availability if needed.',
+            'Resolve concerns with consultant and OTC before sending. Send promptly once consultant agrees.',
+          ],
+        },
+        {
+          t: 'scenario',
+          id: 'rsi-appendix',
+        },
+        {
+          t: 'quiz',
+          id: 'emergencies-eot-q',
+          items: [
+            {
+              q: 'At `11 am` a 24-year-old woman is listed for laparoscopic appendicectomy. Your current case has two hours left. What next?',
+              options: [
+                'Wait until the case is called, then see her in reception',
+                'Pre-clerk her as soon as your consultant can spare you, and tell them about any problems',
+                'Send for her now so she is waiting in reception',
+                'Ask the surgeon to postpone her to tomorrow',
+              ],
+              answer: 1,
+              explain:
+                'Early review allows time to address full stomach, missing pregnancy test or abnormal results. Waiting until reception wastes theatre time, while sending now leaves her waiting. Leave theatre only with consultant agreement.',
+            },
+            {
+              q: 'Pre-clerking for below-knee amputation reveals potassium `6.4 mmol/L`. What do you do?',
+              options: [
+                'Nothing yet: the anaesthetist will see it on the day',
+                'Give insulin and dextrose yourself on the ward',
+                'Tell your consultant and the OTC now',
+                'Cancel the case',
+              ],
+              answer: 2,
+              explain:
+                'Hyperkalaemia risks arrhythmia and suxamethonium raises potassium further. Alert the primary team too. Usually repeat the sample (haemolysis falsely elevates potassium) and obtain an electrocardiogram. Changes require immediate treatment ([high potassium card](#/crisis/hyperkalaemia)). Consultant and surgeons decide treatment and timing. Never cancel independently.',
+            },
+          ],
+        },
+        {
+          t: 'links',
+          items: [
+            {
+              text: 'On call',
+              href: '#/learn/emergencies/on-call',
+            },
+            {
+              text: 'The sick patient',
+              href: '#/learn/patients/sick-patient',
+            },
+            {
+              text: 'The anaesthetic machine and its check',
+              href: '#/learn/setup/machine',
+            },
+            {
+              text: 'Fasting',
+              href: '#/learn/preop/fasting',
+            },
+            {
+              text: 'Rapid sequence induction',
+              href: '#/learn/induction/rsi',
+            },
+            {
+              text: 'Which tests and which results matter',
+              href: '#/learn/preop/investigations-asa',
+            },
+          ],
+        },
       ],
     },
-
-    // ------------------------------------------------------------------ on-call
     {
       id: 'on-call',
       title: 'On call',
       level: 'core',
-      summary: 'Working with the on-call specialist, keeping the e-board pre-clerked, blue letters, and a safe handover in the morning.',
+      summary:
+        'Working with the on-call specialist, keeping the e-board pre-clerked, blue letters, and a safe handover in the morning.',
       blocks: [
-        { t: 'key', items: [
-          '**Report to the on-call specialist:** they direct your work and take your calls, however late.',
-          '**Pre-clerk every e-board case** before leaving. Flag problems promptly.',
-          '**Finish after morning handover** to the incoming emergency theatre team.',
-        ] },
-        { t: 'p', text: 'First month means supervised tag calls only. Learn after-hours routines and equipment locations before starting calls after passing the [Baby MO test](../../babymo/).' },
-        { t: 'table', head: ['When', 'Action'], rows: [
-          ['Weekday morning', 'Work where needed. Eat and rest during any afternoon lull'],
-          [
-            '`5 pm` weekdays or `8.30 am` weekends',
-            'Report to specialist. Review electronic emergency list (e-board), theatre activity and priorities',
+        {
+          t: 'key',
+          items: [
+            '**Report to the on-call specialist:** they direct your work and take your calls, however late.',
+            'Pre-clerk every case on the electronic emergency list (e-board) before leaving. Flag problems promptly.',
+            '**Finish after morning handover** to the incoming emergency theatre team.',
           ],
-          [
-            '`5.30 pm`',
-            'Post-anaesthesia care unit (PACU) MO hands over remaining patients. Receiving on-call team member takes responsibility through discharge',
+        },
+        {
+          t: 'p',
+          text: 'First month means supervised tag calls only. Learn after-hours routines and equipment locations before starting calls after passing the [Baby MO test](../../babymo/).',
+        },
+        {
+          t: 'table',
+          head: ['When', 'Action'],
+          rows: [
+            ['Weekday morning', 'Work where needed. Eat and rest during any afternoon lull'],
+            [
+              '`5 pm` weekdays or `8.30 am` weekends',
+              'Report to the specialist. Review the e-board, theatre activity and priorities.',
+            ],
+            [
+              '`5.30 pm`',
+              'Post-anaesthesia care unit (PACU) medical officer (MO) hands over remaining patients. Receiving on-call team member takes responsibility through discharge',
+            ],
+            [
+              'Evening and night',
+              'Assist specialist in theatre, pre-clerk new cases as soon as listed on the e-board and see assigned referrals',
+            ],
+            ['`8.30 am` next day', 'Hand over each case before finishing'],
           ],
-          [
-            'Evening and night',
-            'Assist specialist in theatre, pre-clerk new cases as soon as listed on the e-board and see assigned referrals',
+        },
+        {
+          t: 'callout',
+          kind: 'stop',
+          title: 'Call specialist at any hour',
+          items: [
+            '**Before** sending for a patient and before any anaesthetic or procedure.',
+            '**Immediately** for sick or deteriorating e-board or PACU patients or unresolved PACU problems.',
+            '**Possible high dependency (HD) or intensive care (ICU) bed** or any uncertainty.',
           ],
-          ['`8.30 am` next day', 'Hand over each case before finishing'],
-        ] },
-        { t: 'callout', kind: 'stop', title: 'Call specialist at any hour', items: [
-          '**Before** sending for a patient and before any anaesthetic or procedure.',
-          '**Immediately** for sick or deteriorating e-board or PACU patients or unresolved PACU problems.',
-          '**Possible high dependency (HD) or intensive care (ICU) bed** or any uncertainty.',
-        ] },
-        { t: 'script', title: 'Calling the specialist at night', lines: [
-          '“Hello, it’s the on-call MO. Sorry to wake you. We have a new urgent laparotomy for bowel obstruction.”',
-          '“She’s 81, vomiting with a nasogastric tube. Pulse `110`, blood pressure `100/60`, potassium `3.0`, raised creatinine, valid group and screen.”',
-          '“I’m concerned she’s dry and needs rapid sequence induction. Surgeons want to start at `2 am`.”',
-          '“Can you come in now? What should I do first?”',
-        ] },
-        { t: 'h', text: 'Clinical cover' },
-        { t: 'list', items: [
-          '**1–9 duty:** report to operating theatre coordinator (OTC, consultant running theatres) at `1 pm`. Cover breaks and blue letters.',
-          '**From** `4 pm`, join specialist and team, covering PACU or emergency theatre until `9 pm` unless released earlier.',
-          '**Sunday half call** (`10 am–7 pm`) report Monday inpatient pre-op visit count to specialist. Complete visits, help emergency theatre and breaks.',
-          '**Relay Monday patient concerns** from elective MOs to Monday consultants.',
-        ] },
-        { t: 'h', text: 'Answering a blue letter' },
-        { t: 'p', text: 'A blue letter requests inpatient anaesthetic advice, such as preoperative assessment or pain review.' },
-        { t: 'steps', items: [
-          'Identify referrer, patient and question.',
-          'Review notes, results and drug chart. Take focused history and examine patient.',
-          'Agree any treatment-changing advice with OTC or on-call specialist first.',
-          'Document findings, plan and senior discussion in Epic.',
-          'Tell referring team and hand over outstanding tasks.',
-        ] },
-        { t: 'h', text: 'The morning handover' },
-        { t: 'list', items: [
-          '**Identify** patient, ward, operation and urgency.',
-          '**Confirm** pre-clerking, consent, fasting, results and blood products.',
-          '**Report** escalated concerns, specialist decisions and pending results, decisions or HD or ICU beds.',
-        ] },
-        { t: 'callout', kind: 'tip', title: 'Fatigue slows responses', text: 'Eat, drink and alternate short breaks with your fellow MO. Tell specialist if unsafe through fatigue. After nights, nap before driving or take a taxi.' },
-        { t: 'quiz', id: 'emergencies-oncall-q', items: [
-          {
-            q: "At `3 am` theatre is quiet. An 85-year-old woman joins the e-board for morning hip fracture fixation. What next?",
-            options: [
-              'Leave her for the day team',
-              'Pre-clerk her before you go post call, and tell the specialist about any problems',
-              'Send for her now so she is first in the morning',
-              'Book an ICU bed for her',
-            ],
-            answer: 1,
-            explain: "Remaining e-board cases should be pre-clerked before you go post call, so the day team starts with a known list. Problems (blood thinners, a low haemoglobin, a new murmur) go to the specialist. Sending for patients and booking beds are your seniors' decisions.",
-          },
-          {
-            q: "Who takes over two remaining PACU patients at `5.30 pm`?",
-            options: [
-              'Nobody: the PACU nurses manage them',
-              'The on-call team: whoever takes the handover is responsible until the patients leave',
-              'The primary anaesthetists, who must come back',
-              'The surgeons',
-            ],
-            answer: 1,
-            explain: "At `5.30 pm` the PACU MO hands the remaining patients to the on-call team. Whoever takes the handover looks after those patients, including their discharge, until they leave PACU.",
-          },
-          {
-            q: "At `1 am` a patient you pre-clerked becomes more breathless on the ward. You’re unsure how significant this is. What next?",
-            options: [
-              'Mention it at the morning handover',
-              'Call the specialist now and say what you found',
-              'Ask the ward to repeat the observations in four hours',
-              'Change the plan to a spinal anaesthetic',
-            ],
-            answer: 1,
-            explain: 'Report deterioration immediately at any hour. Explain findings and concerns for the specialist to decide. Waiting or changing plans independently is unsafe.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'The emergency list', href: '#/learn/emergencies/eot' },
-          { text: 'What each duty involves', href: '#/learn/start/duties' },
-          { text: 'How to call for help and speak up', href: '#/learn/start/calling-for-help' },
-          { text: 'Your job in PACU', href: '#/learn/pacu/pacu-job' },
-          { text: 'Looking after yourself', href: '#/learn/good/wellbeing' },
-          { text: 'Baby MO test', href: '../../babymo/' },
-        ] },
-      ],
-    },
-
-    // ------------------------------------------------------------------ sick-patient
-    {
-      id: 'sick-patient',
-      title: 'The sick emergency patient',
-      level: 'core',
-      summary: 'Full stomach, sepsis, bleeding and shock: what to look for, what to prepare, and why induction is the dangerous moment.',
-      blocks: [
-        { t: 'key', items: [
-          '**Deterioration:** call now. Never induce a sick, septic or bleeding patient without your consultant in the room.',
-          '**Assume a full stomach:** most need [rapid sequence induction](#/learn/induction/rsi) (RSI).',
-          '**Resuscitate before induction** where possible. Your consultant and surgeons decide when surgery cannot wait.',
-          '**Major bleeding:** call early for help fetching and checking blood.',
-        ] },
-        { t: 'h', text: 'Spot the sick patient' },
-        { t: 'p', text: 'Young patients may hide shock until collapse. Beta-blockers mask tachycardia and apparently normal blood pressure (BP) may represent shock in hypertension.' },
-        { t: 'table', caption: 'Signs that a patient is sick', head: ['Look at', 'Worry if'], rowHead: true, rows: [
-          ['Heart rate', 'Above `100`, or higher than the systolic BP'],
-          ['Blood pressure', 'Systolic below `90 mmHg`, mean below `65 mmHg`, or well below their usual'],
-          ['Breathing', 'Rate above `22`, or oxygen saturation (SpO2) falling'],
-          ['Perfusion', 'Cold, mottled skin; capillary refill over `3 s`; urine below `0.5 mL/kg/h`'],
-          ['Brain', 'New confusion or drowsiness'],
-          [
-            'Blood gas',
-            'Lactate above `2 mmol/L` (`4 mmol/L` or more is severe), a large base deficit, high potassium',
+        },
+        {
+          t: 'script',
+          title: 'Calling the specialist at night',
+          lines: [
+            '“Hello, it’s the on-call MO. Sorry to wake you. We have a new urgent laparotomy for bowel obstruction.”',
+            '“She’s vomiting despite a nasogastric tube. Pulse `110 beats/min`, blood pressure `100/60 mmHg`, potassium `3.0 mmol/L`, raised creatinine, valid group and screen.”',
+            '“I’m concerned she’s dry and needs rapid sequence induction. Surgeons want to start at `2 am`.”',
+            '“Can you come in now? What should I do first?”',
           ],
-        ] },
-        { t: 'h', text: 'Before induction' },
-        { t: 'list', items: [
-          '**Agree RSI with your consultant.** Aspirate any nasogastric tube. In bowel obstruction ask about insertion first as stomach may hold litres.',
-          '**Access:** two large cannulas (`18 G` or larger, `14–16 G` for bleeding). Warm fluids.',
-          '**Hartmann’s:** balanced crystalloid boluses `250–500 mL`. Reassess pulse, BP and perfusion each time. Bleeding needs blood.',
-          '**Septic shock:** verify antibiotics within `1 h`. Alert surgeons and consultant if outstanding.',
-          '**Blood gas:** lactate, potassium, haemoglobin and glucose. Correct high or low potassium as directed.',
-          '**Shock:** your consultant often inserts an arterial line first for continuous BP and gases. [Set up transducer](#/learn/setup/iv-lines).',
-          '**Draw up and label** phenylephrine and ephedrine. Prepare noradrenaline infusion if consultant anticipates need.',
-        ] },
-        { t: 'callout', kind: 'note', title: 'Surgery may be essential to resuscitation', text: 'Ward care alone cannot correct a ruptured aortic aneurysm, ruptured ectopic pregnancy, ongoing bleeding or ischaemic bowel.' },
-        { t: 'h', text: 'Induction in shock' },
-        { t: 'steps', items: [
-          '**Any agent:** vasopressor in hand first. Cycle BP every `1–2 min` or use arterial line. Announce changes.',
-          '**Give smaller doses slowly** for both induction agent and opioid. Your consultant decides doses and repeats.',
-          '**Full relaxant dose:** slow circulation delays onset. Confirm sleep before paralysis or intubation.',
-          '**Once tube confirmed:** start maintenance immediately as BP permits under consultant guidance. Small doses wear off quickly, risking awareness during paralysis.',
-        ] },
-        { t: 'table', head: ['Agent', 'Typical IV induction in shock'], rows: [
-          ['Propofol', '`0.5–1 mg/kg` or less'],
-          ['Ketamine', 'Often `0.5–1 mg/kg`'],
-          ['Etomidate', 'Low end of range. Transient adrenal suppression is a concern in sepsis'],
-        ] },
-        { t: 'callout', kind: 'warn', text: 'Ketamine and etomidate usually preserve BP better, but BP may still fall if the stress response is exhausted.' },
-        { t: 'details', title: 'Why fasting and usual doses can mislead', blocks: [
-          { t: 'p', text: 'Pain, opioids, trauma, pregnancy and bowel problems delay gastric emptying despite fasting.' },
-          { t: 'p', text: 'Hypovolaemia triggers vasoconstriction. Sepsis dilates vessels and causes leakage, leaving BP dependent on tachycardia and stress responses.' },
-          { t: 'p', text: 'Induction suppresses compensation, dilates vessels and weakens contraction. Positive pressure ventilation compresses chest veins, reducing venous return.' },
-          { t: 'p', text: 'Slow circulation delays brain delivery but intensifies effect. Early repeats stack doses.' },
-        ] },
-        { t: 'details', title: 'Doses for your patient: induction drugs and vasopressors', blocks: [
-          { t: 'drugs', title: 'Induction drugs (usual doses: much less in shock)', ids: ['ketamine', 'etomidate', 'propofol'] },
-          { t: 'drugs', title: 'Vasopressors to have ready', ids: ['phenylephrine', 'ephedrine', 'noradrenaline'] },
-        ] },
-        { t: 'h', text: 'Major bleeding and massive transfusion' },
-        { t: 'list', items: [
-          '**Report losses:** check suction, swabs, drapes and floor. Assign someone solely to collect and check blood.',
-          '**Consultant or surgeon activates massive transfusion protocol (MTP).** Blood bank sends packs of red cells, plasma and platelets without individual orders.',
-        ] },
-        { t: 'crisis', id: 'haemorrhage' },
-        { t: 'list', items: [
-          '**Early:** roughly equal red cell and plasma units. Excess crystalloid dilutes clotting factors.',
-          '**Tranexamic acid:** `1 g` IV over `10 min`, then `1 g` over `8 h`. In trauma start within `3 h` of injury.',
-          '**Blood gases** roughly every `30 min` for haemoglobin, lactate, glucose, potassium (stored blood raises it) and ionised calcium.',
-          '**Each gas:** replace calcium to normal (above about `1.1 mmol/L`). Stored blood citrate binds calcium.',
-          '**Send clotting and fibrinogen** to guide platelets and cryoprecipitate.',
-          '**Warm room, Hotline and forced-air warming:** cold, acidosis and poor clotting compound each other.',
-          '**Chart** each unit, time and cumulative blood loss.',
-          '**Bleeding trauma without head injury:** consultant may accept systolic `80–90 mmHg` until control. Raising BP with fluid worsens bleeding.',
-        ] },
-        { t: 'script', title: 'If you are asked to call the blood bank', lines: [
-          '"This is the anaesthetic MO in operating theatre 5. My consultant has asked me to activate the massive transfusion protocol."',
-          '"The patient is (full name and identity number), in theatre 5, bleeding from a ruptured spleen."',
-          '"Please send the first pack now. A porter is on the way. My name is (your name)."',
-        ] },
-        { t: 'h', text: 'After surgery: HD or ICU?' },
-        { t: 'p', text: 'Flag ventilation, vasopressor or close monitoring needs at pre-clerking. Your senior decides and books high dependency (HD) or intensive care (ICU) beds early as availability takes time.' },
-        { t: 'scenario', id: 'rsi-appendix' },
-        { t: 'quiz', id: 'emergencies-sick-q', items: [
-          {
-            q: "A man aged 70 with bowel perforation has pulse `120`, BP `85/50`, lactate `5 mmol/L`. Your consultant is coming. What should you prepare?",
-            options: [
-              'Arterial line kit and a transducer',
-              'Phenylephrine and ephedrine drawn up and labelled; noradrenaline if your consultant wants it',
-              'Two large-bore cannulas and fluid through a warmer',
-              'Propofol `2 mg/kg` as the only induction drug, to be sure he is asleep',
-            ],
-            answer: [0, 1, 2],
-            explain: "He is in shock. An arterial line, vasopressors in hand and good access with warm fluid are the basics. A full dose of propofol in shock can cause cardiovascular collapse: your consultant will use a much smaller dose, or ketamine or etomidate.",
-          },
-          {
-            q: "Why does the BP often fall sharply at induction in a septic patient?",
-            options: [
-              'The muscle relaxant depresses the heart',
-              'The drugs relax the vessels and switch off the stress response, and positive pressure ventilation cuts the blood returning to the heart',
-              'The patient is cold',
-              'Septic patients break the drugs down too quickly',
-            ],
-            answer: 1,
-            explain: "The septic patient's BP depends on a maximal stress response holding up vessels that sepsis has already dilated. Induction drugs dilate them further and switch off the stress response, and ventilation lowers venous return. That is why doses are smaller and a vasopressor is ready before the drug goes in.",
-          },
-          {
-            q: "Your consultant asks you to confirm sleep before relaxation after reduced induction dosing in shock. At `30 s` the patient is still talking. What should you do?",
-            options: [
-              'Give the same dose again at once',
-              'Wait: a slow circulation delays the effect. Tell your consultant what you see',
-              'Switch to a gas induction',
-              'Intubate now, before the BP falls',
-            ],
-            answer: 1,
-            explain: 'Slow circulation delays drug arrival at the brain. Early repeats stack doses and can crash BP. Observe, report and let your consultant decide on more. Never paralyse or intubate while still awake here.',
-          },
-          {
-            q: "What helps during massive transfusion?",
-            options: [
-              'Warming all fluids and blood',
-              'Tranexamic acid `1 g` over `10 min`',
-              'Calcium guided by the ionised calcium on the blood gas',
-              'Several litres of crystalloid to keep the BP normal',
-            ],
-            answer: [0, 1, 2],
-            explain: 'Warmth, tranexamic acid and calcium support clotting. Excess crystalloid cools patients and dilutes factors. Replace losses with blood and plasma.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Rapid sequence induction', href: '#/learn/induction/rsi' },
-          { text: 'Induction drugs', href: '#/learn/induction/induction-drugs' },
-          { text: 'Blood products and transfusion reactions', href: '#/learn/maintenance/blood' },
-          { text: 'When the circulation goes wrong', href: '#/learn/maintenance/problems-circulation' },
-          { text: 'Emergency laparotomy', href: '#/learn/cases/laparotomy' },
-          { text: 'RSI drug sheet', href: '#/tools/rsi' },
-          { text: 'Infusion rates calculator', href: '#/tools/infusions' },
-          { text: 'Crisis card: hypotension', href: '#/crisis/hypotension' },
-          { text: 'Crisis card: aspiration', href: '#/crisis/aspiration' },
-          { text: 'Tranexamic acid', href: '#/drugs/tranexamic-acid' },
-        ] },
-      ],
-    },
-
-    // ------------------------------------------------------------------ transfers
-    {
-      id: 'transfers',
-      title: 'Moving a sick patient',
-      level: 'beyond',
-      summary: 'Taking a patient to HD, ICU or CT safely: what to take, how long the oxygen lasts, and what to do when things go wrong on the way.',
-      blocks: [
-        { t: 'key', items: [
-          '**Stabilise first:** secure airway, settle breathing and check lines and infusions before leaving help and equipment behind.',
-          '**First months:** ask your consultant before every transfer. Experienced staff must accompany unstable or ventilated patients.',
-          '**Prepare for delays:** calculate oxygen needs before leaving for imaging, high dependency (HD) or intensive care (ICU).',
-        ] },
-        { t: 'callout', kind: 'local', text: 'At NTFGH the primary anaesthetic MO who gave the anaesthetic escorts patients from post-anaesthesia care unit (PACU) to HD after discharge documentation. The PACU MO always stays in PACU.' },
-        { t: 'check', id: 'emergencies-transfer-check', title: 'Ready to move', items: [
-          'Receiving team informed, bed and ventilator ready',
-          'Consultant confirms stability and escort',
-          'Tube position and tape secure or awake and protecting airway',
-          'Charged monitor on battery with ECG, pulse oximetry (SpO2) and non-invasive blood pressure (BP)',
-          'Capnography if intubated, arterial monitoring if line present',
-          'Full oxygen cylinder on, with at least twice the expected journey time in reserve',
-          'Airway kit, self-inflating bag and mask, portable suction, spare tube and laryngoscope if intubated',
-          'Emergency drugs including vasopressor, plus sedation and muscle relaxant if ventilated',
-          'IV access patent, pumps charged, labelled infusions sufficient. Replace low vasopressor syringe before leaving',
-          'Notes, anaesthetic chart, PACU discharge note, imaging and enough hands for bed',
-        ] },
-        { t: 'h', text: 'How long will the oxygen last?' },
-        { t: 'steps', items: [
-          '**Read gauge and label:** check size, full contents and pressure. Some newer cylinders show contents directly and fill to `230 bar`.',
-          '**Litres left:** full contents × (gauge pressure ÷ full pressure).',
-          '**Oxygen-driven ventilator:** confirm consumption with consultant. Allow patient minute volume plus driving gas.',
-          '**Minutes available:** divide remaining litres by total flow in `L/min`.',
-          '**Take at least twice expected needs** for lift or scan delays. Take another cylinder if unsure.',
-        ] },
-        { t: 'details', title: 'Worked example – size E', blocks: [
-          { t: 'p', text: 'Full size E holds about `680 L` at `137 bar` (`2000 psi`). Half pressure means `680 L × 0.5 = 340 L`.' },
-          { t: 'p', text: 'At `10 L/min`, `340 ÷ 10 = 34 min` before allowing for reserve.' },
-        ] },
-        { t: 'h', text: 'On the way' },
-        { t: 'list', items: [
-          '**Continuously watch** patient and visible monitor. Recheck tube, lines and monitor after each move including bed, trolley and lift transitions.',
-          '**CT:** allow tubing and cable slack for table movement. Observe through window and on monitor during scan.',
-          '**MRI:** never enter without radiographer’s metal safety checks.',
-        ] },
-        { t: 'callout', kind: 'stop', title: 'Falling SpO2', items: [
-          '**Call for help.** Stop or reach nearest help and phone consultant.',
-          '**Disconnect ventilator.** Hand-ventilate with self-inflating bag on `100%` oxygen.',
-          '**Cylinder:** open and gas remaining?',
-          '**Tube:** confirm capnography trace, check kinks or blockage and suction.',
-          '**Chest:** bilateral movement? Consider pneumothorax.',
-          '**Circulation:** check pulse, BP and end-tidal CO2. Falling cardiac output lowers SpO2.',
-        ] },
-        { t: 'h', text: 'Arrival and handover' },
-        { t: 'steps', items: [
-          'Switch to receiving oxygen then monitor, one at a time without interruption.',
-          'Ask team to listen before starting tasks. Use PACU structure ([handover builder](#/tools/handover)).',
-          'Stay until acceptance. Document times, vital signs and events.',
-        ] },
-        { t: 'script', title: 'Handing over in HD', lines: [
-          '“He’s 67, after emergency laparotomy for a perforated ulcer. No known drug allergies. Uneventful general anaesthesia with rapid sequence induction.”',
-          '“Blood loss `400 mL`, Hartmann’s `2 L`. Low-dose noradrenaline stopped an hour ago. BP stable around `110/65`.”',
-          '“Morphine patient-controlled analgesia, paracetamol at `10 am`, ondansetron and dexamethasone given.”',
-          '“Stable throughout transfer. Please watch BP and urine output. Surgical review at `6 pm`.”',
-        ] },
-        { t: 'quiz', id: 'emergencies-transfers-q', items: [
-          {
-            q: "An intubated patient needs `40 min` for CT and return at `10 L/min`. The cylinder is half full (`340 L`). What next?",
-            options: [
-              'Go: `34 min` is close enough',
-              'Take enough cylinders for at least twice the expected oxygen use',
-              'Turn the oxygen down to `5 L/min` to make it last',
-              'Go, and ask CT to lend you a cylinder if you run low',
-            ],
-            answer: 1,
-            explain: '`340 L ÷ 10 L/min = 34 min` falls short. Allow twice expected use (`800 L` here) for lift or scan delays. Reducing flow risks hypoxia.',
-          },
-          {
-            q: "Your patient from an emergency laparotomy is in PACU and ready to go to HD. You are the primary anaesthetic MO and your next case is not ready yet. What happens?",
-            options: [
-              'The PACU MO takes him, as he is a PACU patient',
-              'You take him, once the PACU discharge note is written, with a monitor, oxygen and a bag',
-              'A porter and a nurse take him on their own',
-              'He waits in PACU until the HD team can collect him',
-            ],
-            answer: 1,
-            explain: 'At NTFGH the primary anaesthetic MO escorts after PACU discharge documentation. The PACU MO stays with other patients at all times. Confirm stability and escort arrangements with your consultant first.',
-          },
-          {
-            q: "In the lift a ventilated patient’s SpO2 drops to `88%`. First action?",
-            options: [
-              'Turn up the ventilator rate',
-              'Hand-ventilate with the self-inflating bag on `100%` oxygen, then check the cylinder and the tube, and call for help',
-              'Wait until you reach ICU, two floors up',
-              'Give a muscle relaxant',
-            ],
-            answer: 1,
-            explain: 'Call early. Bagging with oxygen bypasses ventilator problems and reveals clues like resistance or absent capnography. Check oxygen supply, tube and chest.',
-          },
-        ] },
-        { t: 'links', items: [
-          { text: 'Handing over to PACU', href: '#/learn/emergence/handover' },
-          { text: 'Discharge from PACU', href: '#/learn/pacu/discharge' },
-          { text: 'The sick emergency patient', href: '#/learn/emergencies/sick-patient' },
-          { text: 'Handover builder', href: '#/tools/handover' },
-          { text: 'Infusion rates calculator', href: '#/tools/infusions' },
-          { text: 'Crisis card: hypoxia', href: '#/crisis/hypoxia' },
-          { text: 'Crisis card: equipment failure', href: '#/crisis/equipment-failure' },
-        ] },
+        },
+        {
+          t: 'h',
+          text: 'Clinical cover',
+        },
+        {
+          t: 'list',
+          items: [
+            '**`1–9 pm` duty** report to operating theatre coordinator (OTC, consultant running theatres) at `1 pm`. Cover breaks and blue letters.',
+            '**From** `4 pm`, join specialist and team, covering PACU or emergency theatre until `9 pm` unless released earlier.',
+            '**Sunday half call** (`10 am–7 pm`) report Monday inpatient pre-op visit count to specialist. Complete visits, help emergency theatre and breaks.',
+            '**Relay Monday patient concerns** from elective MOs to Monday consultants.',
+          ],
+        },
+        {
+          t: 'h',
+          text: 'Answering a blue letter',
+        },
+        {
+          t: 'p',
+          text: 'A blue letter requests inpatient anaesthetic advice, such as preoperative assessment or pain review.',
+        },
+        {
+          t: 'steps',
+          items: [
+            'Identify referrer, patient and question.',
+            'Review notes, results and drug chart. Take focused history and examine patient.',
+            'Agree any treatment-changing advice with OTC or on-call specialist first.',
+            'Document findings, plan and senior discussion in Epic.',
+            'Tell referring team and hand over outstanding tasks.',
+          ],
+        },
+        {
+          t: 'h',
+          text: 'The morning handover',
+        },
+        {
+          t: 'list',
+          items: [
+            '**Identify** patient, ward, operation and urgency.',
+            '**Confirm** pre-clerking, consent, fasting, results and blood products.',
+            '**Report** escalated concerns, specialist decisions and pending results, decisions or HD or ICU beds.',
+          ],
+        },
+        {
+          t: 'callout',
+          kind: 'tip',
+          title: 'Fatigue slows responses',
+          text: 'Eat, drink and alternate short breaks with your fellow MO. Tell specialist if unsafe through fatigue. After nights, nap before driving or take a taxi.',
+        },
+        {
+          t: 'quiz',
+          id: 'emergencies-oncall-q',
+          items: [
+            {
+              q: 'Who takes over two remaining PACU patients at `5.30 pm`?',
+              options: [
+                'Nobody: the PACU nurses manage them',
+                'The on-call team: whoever takes the handover is responsible until the patients leave',
+                'The primary anaesthetists, who must come back',
+                'The surgeons',
+              ],
+              answer: 1,
+              explain:
+                'At `5.30 pm` the PACU MO hands the remaining patients to the on-call team. Whoever takes the handover looks after those patients, including their discharge, until they leave PACU.',
+            },
+            {
+              q: 'At `1 am` a patient you pre-clerked becomes more breathless on the ward. You’re unsure how significant this is. What next?',
+              options: [
+                'Mention it at the morning handover',
+                'Call the specialist now and say what you found',
+                'Ask the ward to repeat the observations in four hours',
+                'Change the plan to a spinal anaesthetic',
+              ],
+              answer: 1,
+              explain:
+                'Report deterioration immediately at any hour. Explain findings and concerns for the specialist to decide. Waiting or changing plans independently is unsafe.',
+            },
+          ],
+        },
+        {
+          t: 'links',
+          items: [
+            {
+              text: 'The emergency list',
+              href: '#/learn/emergencies/eot',
+            },
+            {
+              text: 'What each duty involves',
+              href: '#/learn/start/duties',
+            },
+            {
+              text: 'How to call for help and speak up',
+              href: '#/learn/start/calling-for-help',
+            },
+            {
+              text: 'Your job in PACU',
+              href: '#/learn/pacu/pacu-job',
+            },
+            {
+              text: 'Looking after yourself',
+              href: '#/learn/start/good-practice',
+            },
+          ],
+        },
       ],
     },
   ],
