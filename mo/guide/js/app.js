@@ -65,7 +65,18 @@ function setBar(titleText, back) {
   $('#bar-title').textContent = titleText || '';
 }
 const barTitle = largeTitle($('#bar'), null);
-const watchTitle = screen => barTitle.watch(screen.querySelector('.ui-large-title'));
+// A retained screen can contain the same topics as the one showing. Only the
+// visible reader owns the stable jump IDs, including when Back restores it.
+let jumpTargets = [];
+function watchScreen(screen) {
+  barTitle.watch(screen.querySelector('.ui-large-title'));
+  const continuous = !!screen.querySelector('.onepage');
+  $('#contents').hidden = !continuous;
+  $('#bar-title').hidden = continuous;
+  for (const el of jumpTargets) el.removeAttribute('id');
+  jumpTargets = screen.querySelectorAll('[data-op-id]');
+  for (const el of jumpTargets) el.id = el.dataset.opId;
+}
 
 const toasts = toaster(document.body);
 const toast = msg => toasts.show(msg);
@@ -93,12 +104,13 @@ const bar = (r, n) => `<progress class="app-progress" max="${n}" value="${r}" ar
 const rowmeta = (r, n) => `<span>${r} of ${n} read</span>`;
 
 // ---------------------------------------------------------------- screens
-/** Learn: the home screen. Progress, every module by group, and the guide's own pages. */
-function learnHome() {
+function progressCard() {
   const tops = allTopics(), read = tops.filter(({ m, t }) => isRead(topicKey(m.id, t.id))).length;
-  return `${title('Anaesthesia Clinical Handbook')}
-  <div class="app-card"><p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}</div>
-  ${Object.entries(GROUPS).map(([g, name]) => {
+  return `<p class="app-kicker">Your progress</p><p class="app-card-title">${read} of ${tops.length} topics read</p>${bar(read, tops.length)}`;
+}
+
+function moduleList() {
+  return `${Object.entries(GROUPS).map(([g, name]) => {
     const ms = MODULES.filter(m => m.group === g); if (!ms.length) return '';
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
   }).join('')}
@@ -106,18 +118,106 @@ function learnHome() {
   <p class="app-small"><a href="https://guides.anantf.com/new-mo">Looking for rosters, leave or first-day instructions?</a></p>`;
 }
 
-function moduleScreen(m) {
-  return `${title(m.title, esc(m.summary))}
-  ${section('', m.topics.map(t => { const r = isRead(topicKey(m.id, t.id)); return row({ href: `#/learn/${m.id}/${t.id}`, title: t.title, sub: t.summary || '', meta: `${levelBadge(t.level)} <span>${words(t)} min${r ? ' · <span class="readmark">read</span>' : ''}</span>` }); }).join(''))}`;
+function topicList(m) {
+  return section('', m.topics.map(t => { const r = isRead(topicKey(m.id, t.id)); return row({ href: `#/learn/${m.id}/${t.id}`, title: t.title, sub: t.summary || '', meta: `${levelBadge(t.level)} <span>${words(t)} min${r ? ' · <span class="readmark">read</span>' : ''}</span>` }); }).join(''));
+}
+
+const hasDoses = t => t.blocks.some(b => b.t === 'drug' || b.t === 'drugs' || (b.t === 'details' && hasDoses(b)));
+const articleId = (m, t) => `op-${m.id}-${t.id}`;
+const readLabel = read => read ? 'Read ✓' : 'Mark as read';
+
+// The router keeps earlier screens in the DOM. Give each radio group its own name.
+let viewGroup = 0;
+function learnScreen(q, m) {
+  const view = m ? 'one' : 'all', continuous = q.get('view') === view;
+  const name = `learn-view-${++viewGroup}`;
+  const header = m ? title(m.title, esc(m.summary))
+    : `${title('Anaesthesia Clinical Handbook')}<div class="app-card learn-progress">${progressCard()}</div>`;
+  return `${header}
+  <fieldset class="app-segmented learn-view"><legend>${m ? 'Module' : 'Handbook'} view</legend>
+    <label class="app-seg"><input type="radio" name="${name}" value=""${continuous ? '' : ' checked'}><span>${m ? 'Topics' : 'By module'}</span></label>
+    <label class="app-seg"><input type="radio" name="${name}" value="${view}"${continuous ? ' checked' : ''}><span>${m ? 'Read as 1 page' : '1 page'}</span></label>
+  </fieldset>
+  ${continuous ? onePage(m) : m ? topicList(m) : moduleList()}`;
+}
+
+function onePage(module) {
+  const pill = (id, label) => `<button type="button" class="toc-pill" data-jump="${id}">${esc(label)}</button>`;
+  const pills = module ? module.topics.map(t => pill(articleId(module, t), t.title)) : MODULES.map(m => pill(`op-${m.id}`, m.title));
+  const topics = m => m.topics.map(t => {
+    const key = topicKey(m.id, t.id), read = isRead(key);
+    const heading = module ? 'h2' : 'h3';
+    return `<article class="onepage-topic" data-op-id="${articleId(m, t)}" tabindex="-1">
+      <header class="onepage-topic-head"><${heading} class="app-h2">${esc(t.title)}</${heading}>
+        <p class="rowmeta">${levelBadge(t.level)} ${words(t)} min read</p></header>
+      <div class="topic">${renderBlocks(t.blocks, { module: m.id, topic: t.id, topicTitle: t.title, noToc: true, heading: module ? 'h3' : 'h4' })}</div>
+      <button type="button" class="app-btn app-btn--outline app-btn--compact onepage-mark" data-mark-read="${key}" aria-pressed="${read}">${readLabel(read)}</button>
+    </article>`;
+  }).join('');
+  return `<div class="onepage">
+    <div class="onepage-tools">
+      <button type="button" class="app-btn app-btn--secondary app-btn--compact" data-print>${module ? 'Print' : 'Print / Save PDF'}</button>
+      <nav class="toc-pills" aria-label="${module ? 'Topics' : 'Modules'}">${pills.join('')}</nav>
+    </div>
+    ${!module || module.topics.some(hasDoses) ? patientPanel() : ''}
+    ${module ? topics(module) : MODULES.map(m => `<section class="onepage-mod">
+      <h2 class="app-h2" data-op-id="op-${m.id}" tabindex="-1">${esc(m.title)}</h2>
+      <p class="app-large-sub">${esc(m.summary)}</p>${topics(m)}
+    </section>`).join('')}
+  </div>`;
+}
+
+function wireLearn(root, module) {
+  const toggle = root.querySelector('.learn-view');
+  toggle.addEventListener('change', async e => {
+    if (e.target.value) {
+      // Let the browser paint feedback before building the long page.
+      toggle.disabled = true;
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      status.textContent = 'Loading one-page view…';
+      toggle.after(status);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!toggle.isConnected || router.current()?.screen !== root) {
+        status.remove();
+        toggle.disabled = false;
+        toggle.querySelector('input[checked]').checked = true;
+        return;
+      }
+    }
+    const path = module ? `/learn/${module.id}` : '/learn';
+    router.setUrl(e.target.value ? `${path}?view=${e.target.value}` : path);
+    redraw('.learn-view input:checked');
+  });
+  const page = root.querySelector('.onepage');
+  if (!page) return;
+  const quizzes = {};
+  for (const m of module ? [module] : MODULES) for (const t of m.topics) collectQuizzes(t.blocks, quizzes);
+  // Writes already reflected here should only invalidate other retained screens.
+  const saved = () => {
+    if (Number(root.dataset.v) === dataVersion() - 1) root.dataset.v = String(dataVersion());
+  };
+  wire(root, { quizzes, mount: mountEmbeds, saved });
+  wirePatient(root, patientChanged);
+  page.querySelector('[data-print]').addEventListener('click', () => window.print());
+  page.addEventListener('click', e => {
+    const button = e.target.closest('[data-mark-read]');
+    if (!button) return;
+    const key = button.dataset.markRead, read = !isRead(key);
+    markRead(key, read);
+    button.setAttribute('aria-pressed', String(read));
+    button.textContent = readLabel(read);
+    if (!module) root.querySelector('.learn-progress').innerHTML = progressCard();
+    saved();
+  });
 }
 
 function topicScreen(m, t) {
   const list = allTopics(), i = list.findIndex(x => x.m === m && x.t === t);
   const prev = list[i - 1], next = list[i + 1];
   const key = topicKey(m.id, t.id), read = isRead(key);
-  const hasDoses = JSON.stringify(t.blocks).match(/"t":"drugs?"/);
   return `${title(t.title, `${levelBadge(t.level)} ${words(t)} min read`)}
-  ${hasDoses ? patientPanel() : ''}
+  ${hasDoses(t) ? patientPanel() : ''}
   <div class="topic">${renderBlocks(t.blocks, { module: m.id, topic: t.id })}</div>
   <div class="app-btn-stack"><button type="button" class="app-btn app-btn--block ${read ? 'app-btn--outline' : 'app-btn--primary'}" id="markread" aria-pressed="${read}">${read ? 'Read ✓ (tap to undo)' : 'Mark as read'}</button></div>
   ${prev || next ? `<nav class="pager" aria-label="Topics">${section('', (prev ? row({ href: `#/learn/${prev.m.id}/${prev.t.id}`, title: prev.t.title, sub: 'Previous', cls: 'prev' }).replace('class="app-row prev"', 'class="app-row" rel="prev"') : '') + (next ? row({ href: `#/learn/${next.m.id}/${next.t.id}`, title: next.t.title, sub: 'Next' }).replace('class="app-row"', 'class="app-row" rel="next"') : ''))}</nav>` : ''}`;
@@ -216,12 +316,13 @@ const notFound = () => `${title('Not found')}<p class="app-text">That page is no
 
 // ---------------------------------------------------------------- embeds (drug cards, tables, tools, links) inside a screen
 function mountEmbeds(root) {
-  root.querySelectorAll('.drug-embed').forEach(el => { el.innerHTML = drugCard(drugById[el.dataset.drug], { full: false, link: true }); });
-  root.querySelectorAll('.drugtable').forEach(el => { el.innerHTML = drugTable(el.dataset.drugs.split(' '), el.dataset.title); });
+  root.querySelectorAll('.drug-embed').forEach(el => { el.innerHTML = drugCard(drugById[el.dataset.drug], { full: false, link: true, level: Number(el.dataset.heading.slice(1)) }); });
+  root.querySelectorAll('.drugtable').forEach(el => { el.innerHTML = drugTable(el.dataset.drugs.split(' '), el.dataset.title, el.dataset.heading); });
   root.querySelectorAll('.tool-embed').forEach(el => {
     if (el.closest('.topic')) {
       const t = TOOLS[el.dataset.tool]; if (!t) return;
-      el.innerHTML = `<div class="tool-head"><p class="kind">Calculator</p><h3>${esc(t.title)}</h3><p class="app-muted app-small">${esc(t.summary)} <a href="#/tools/${esc(el.dataset.tool)}">Open on its own →</a></p></div><div class="tool-body"></div>`;
+      const heading = el.dataset.heading;
+      el.innerHTML = `<div class="tool-head"><p class="kind">Calculator</p><${heading}>${esc(t.title)}</${heading}><p class="app-muted app-small">${esc(t.summary)} <a href="#/tools/${esc(el.dataset.tool)}">Open on its own →</a></p></div><div class="tool-body"></div>`;
       mountTool(el.querySelector('.tool-body'), el.dataset.tool);
     } else mountTool(el, el.dataset.tool);
   });
@@ -242,8 +343,8 @@ function learnTopic(p) {
 }
 const LEARN_UP = () => '/learn';
 const SCREENS = {
-  '/learn': { tab: 'learn', title: () => 'Anaesthesia Handbook', short: () => 'Learn', html: () => learnHome() },
-  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[learnKey(p.m)], m => ({ title: m.title, html: () => moduleScreen(m) })) },
+  '/learn': { tab: 'learn', title: () => 'Anaesthesia Handbook', short: () => 'Learn', html: (p, q) => learnScreen(q), after: root => wireLearn(root) },
+  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[learnKey(p.m)], m => ({ title: m.title, html: q => learnScreen(q, m), after: root => wireLearn(root, m) })) },
   '/learn/:m/:t': {
     tab: 'learn', parent: p => `/learn/${learnTopic(p)?.m.id ?? p.m}`,
     ...each(learnTopic, ({ m, t }) => ({
@@ -306,7 +407,7 @@ const SCREENS = {
 /** A route whose id must name something (a module, a drug): `find` gives it, `make` the screen; an unknown id is Not found. */
 function each(find, make) {
   const of = p => { const x = find(p); return x ? make(x) : null; };
-  return { title: p => of(p)?.title ?? 'Not found', html: p => of(p)?.html() ?? notFound(), after: (root, p) => of(p)?.after?.(root, p) };
+  return { title: p => of(p)?.title ?? 'Not found', html: (p, q) => of(p)?.html(q) ?? notFound(), after: (root, p) => of(p)?.after?.(root, p) };
 }
 function notFoundScreen() { return { title: () => 'Not found', html: () => notFound() }; }
 
@@ -344,7 +445,7 @@ const router = createRouter({ host: app, routes, render, fallback: '/learn', tab
 /** After every change of screen: bar, tab bar, title, focus. Refresh stale screens when returning to them. */
 function onShow(screen, m, how) {
   const r = m.route;
-  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== String(dataVersion()))) { router.refresh(); }
+  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== String(dataVersion()))) { refreshScreen(screen); }
   if (!r.parent) leaveSessions();
   // Canonicalise old bookmarks and restored history entries without adding a Back step.
   if (r.tab === 'learn' && m.params.m) {
@@ -360,7 +461,7 @@ function onShow(screen, m, how) {
   document.body.classList.toggle('app-has-tabbar', !r.session);
   document.title = `${r.path === '/' || r.path === '/learn' ? '' : `${title} · `}Anaesthesia Clinical Handbook · NTF Anaesthesia`;
   if (r.path === '/search' && how === 'push') screen.querySelector('#sq')?.focus();
-  watchTitle(screen);
+  watchScreen(screen);
   applyUpdate();
 }
 /** The name a back button gives the screen at `url`. */
@@ -370,11 +471,25 @@ function shortOf(url) {
   return (m.route.short ?? m.route.title)(m.params);
 }
 
+// A change of weight (including expiry) or progress elsewhere can change the
+// length of earlier topics. Restore disclosures before aligning the same article.
+function refreshScreen(screen) {
+  const page = screen.querySelector('.onepage');
+  if (!page) return router.refresh();
+  const open = [...page.querySelectorAll('details')].map(d => d.open);
+  const anchor = [...page.querySelectorAll('.onepage-topic')].find(el => el.getBoundingClientRect().bottom > 64);
+  const top = anchor?.getBoundingClientRect().top;
+  router.refresh();
+  screen.querySelectorAll('.onepage details').forEach((d, i) => { d.open = open[i]; });
+  const restored = anchor && screen.querySelector(`[data-op-id="${anchor.dataset.opId}"]`);
+  if (restored) window.scrollBy(0, restored.getBoundingClientRect().top - top);
+}
+
 /** Draws the screen showing again in place (an answer, a weight, a tick) and moves focus to what changed. */
 function redraw(focusSel) {
-  router.refresh();
   const screen = router.current()?.screen; if (!screen) return;
-  watchTitle(screen);
+  refreshScreen(screen);
+  watchScreen(screen);
   const f = focusSel && screen.querySelector(focusSel);
   if (f) { if (!f.hasAttribute('tabindex') && f.tabIndex < 0) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
 }
@@ -392,14 +507,17 @@ function announce(msg) {
 const topScreen = () => router.current()?.screen ?? app;
 // a weight older than 6 hours is dropped when the app comes back to the front
 document.addEventListener('visibilitychange', () => { if (!document.hidden && patientExpired()) redraw(); });
+$('#contents').addEventListener('click', () => {
+  topScreen().querySelector('.learn-view input:checked')?.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
 $('.app-skip')?.addEventListener('click', e => { e.preventDefault(); (topScreen().querySelector('h1') || app).focus(); });
 // iOS only shows :active styles once a touch listener exists
 document.addEventListener('touchstart', () => {}, { passive: true });
-// print opens collapsed crisis and script accordions so printed copies include warnings and aftercare
+// Include clinical explanations in print, then restore only what we opened.
 const printOpened = [];
 window.addEventListener('beforeprint', () => {
-  printOpened.length = 0;
-  topScreen().querySelectorAll('details.crisis-more:not([open]), details.script-more:not([open])').forEach(d => {
+  topScreen().querySelectorAll('details.more:not(.quiz-more):not([open])').forEach(d => {
     d.open = true; printOpened.push(d);
   });
 });
