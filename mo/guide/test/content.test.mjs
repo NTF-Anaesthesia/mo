@@ -245,10 +245,20 @@ for (const c of CARDS) {
 for (const d of DECKS) if (!CARDS.some(c => c.deck === d.id)) err(`deck ${d.id}`, 'has no cards');
 
 // ---------------------------------------------------------------- figures
+const guideDir = path.resolve(here, '..');
 for (const [id, f] of Object.entries(FIGURES)) {
-  if (!/^<svg[\s\S]*<\/svg>\s*$/.test(f.svg || '')) err(`figure ${id}`, 'svg must be one <svg> element');
-  if (!/<title>/.test(f.svg || '')) err(`figure ${id}`, 'svg needs a <title> for screen readers');
-  if (!/role="img"/.test(f.svg || '')) err(`figure ${id}`, 'svg needs role="img"');
+  if (f.src) {
+    if (!fs.existsSync(path.join(guideDir, f.src))) err(`figure ${id}`, `missing image file ${f.src}`);
+    if (!isStr(f.alt)) err(`figure ${id}`, 'image figure needs alt text');
+    if (!Number.isInteger(f.width) || f.width <= 0 || !Number.isInteger(f.height) || f.height <= 0) err(`figure ${id}`, 'image figure needs positive integer width and height');
+    checkText(f.alt, `figure ${id} alt`);
+    if (f.credit) checkText(f.credit, `figure ${id} credit`);
+  } else {
+    if (!/^<svg[\s\S]*<\/svg>\s*$/.test(f.svg || '')) err(`figure ${id}`, 'svg must be one <svg> element');
+    if (!/<title>/.test(f.svg || '')) err(`figure ${id}`, 'svg needs a <title> for screen readers');
+    if (!/role="img"/.test(f.svg || '')) err(`figure ${id}`, 'svg needs role="img"');
+  }
+  if (f.caption) checkText(f.caption, `figure ${id} caption`);
 }
 
 const n = { modules: MODULES.length, topics: topicIds.size, drugs: DRUGS.length, crises: CRISES.length, scenarios: SCENARIOS.length, cards: CARDS.length, figures: Object.keys(FIGURES).length };
