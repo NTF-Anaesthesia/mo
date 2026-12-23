@@ -10,7 +10,7 @@ import { learnKey } from './learn-upgrade.js';
 import { MODULES, GROUPS } from './content/index.js';
 import { DRUGS, DRUG_GROUPS } from './data/drugs.js';
 import { CRISES } from './data/crises.js';
-import { renderBlocks, wire, collectQuizzes, jumpTo } from './render.js';
+import { renderBlocks, wire, collectQuizzes } from './render.js';
 import { drugById, drugCard, drugTable, doseLine, labelChip, patientPanel, wirePatient, weightsNow } from './drugs-ui.js';
 import { TOOLS, TOOL_GROUPS, mountTool } from './tools.js';
 import * as PR from './practice.js';
@@ -70,6 +70,9 @@ const barTitle = largeTitle($('#bar'), null);
 let jumpTargets = [];
 function watchScreen(screen) {
   barTitle.watch(screen.querySelector('.ui-large-title'));
+  const continuous = !!screen.querySelector('.onepage');
+  $('#contents').hidden = !continuous;
+  $('#bar-title').hidden = continuous;
   for (const el of jumpTargets) el.removeAttribute('id');
   jumpTargets = screen.querySelectorAll('[data-op-id]');
   for (const el of jumpTargets) el.id = el.dataset.opId;
@@ -147,7 +150,7 @@ function onePage(module) {
     return `<article class="onepage-topic" data-op-id="${articleId(m, t)}" tabindex="-1">
       <header class="onepage-topic-head"><${heading} class="app-h2">${esc(t.title)}</${heading}>
         <p class="rowmeta">${levelBadge(t.level)} ${words(t)} min read</p></header>
-      <div class="topic">${renderBlocks(t.blocks, { module: m.id, topic: t.id, noToc: true, heading: module ? 'h3' : 'h4' })}</div>
+      <div class="topic">${renderBlocks(t.blocks, { module: m.id, topic: t.id, topicTitle: t.title, noToc: true, heading: module ? 'h3' : 'h4' })}</div>
       <button type="button" class="app-btn app-btn--outline app-btn--compact onepage-mark" data-mark-read="${key}" aria-pressed="${read}">${readLabel(read)}</button>
     </article>`;
   }).join('');
@@ -165,7 +168,23 @@ function onePage(module) {
 }
 
 function wireLearn(root, module) {
-  root.querySelector('.learn-view').addEventListener('change', e => {
+  const toggle = root.querySelector('.learn-view');
+  toggle.addEventListener('change', async e => {
+    if (e.target.value) {
+      // Let the browser paint feedback before building the long page.
+      toggle.disabled = true;
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      status.textContent = 'Loading one-page view…';
+      toggle.after(status);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!toggle.isConnected || router.current()?.screen !== root) {
+        status.remove();
+        toggle.disabled = false;
+        toggle.querySelector('input[checked]').checked = true;
+        return;
+      }
+    }
     const path = module ? `/learn/${module.id}` : '/learn';
     router.setUrl(e.target.value ? `${path}?view=${e.target.value}` : path);
     redraw('.learn-view input:checked');
@@ -174,27 +193,22 @@ function wireLearn(root, module) {
   if (!page) return;
   const quizzes = {};
   for (const m of module ? [module] : MODULES) for (const t of m.topics) collectQuizzes(t.blocks, quizzes);
-  wire(root, { quizzes, mount: mountEmbeds });
+  // Writes already reflected here should only invalidate other retained screens.
+  const saved = () => {
+    if (Number(root.dataset.v) === dataVersion() - 1) root.dataset.v = String(dataVersion());
+  };
+  wire(root, { quizzes, mount: mountEmbeds, saved });
   wirePatient(root, patientChanged);
   page.querySelector('[data-print]').addEventListener('click', () => window.print());
   page.addEventListener('click', e => {
     const button = e.target.closest('[data-mark-read]');
-    if (button) {
-      const key = button.dataset.markRead, read = !isRead(key);
-      markRead(key, read);
-      button.setAttribute('aria-pressed', String(read));
-      button.textContent = readLabel(read);
-      if (!module) root.querySelector('.learn-progress').innerHTML = progressCard();
-      return;
-    }
-    // Leave modified clicks and destinations outside this page to the browser and router.
-    const link = e.target.closest('a[href^="#/learn/"]');
-    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const match = matchRoute(routes, link.hash.slice(1));
-    if (match?.route.path !== '/learn/:m/:t') return;
-    const hit = learnTopic(match.params);
-    const target = hit && page.querySelector(`#${CSS.escape(articleId(hit.m, hit.t))}`);
-    if (target) { e.preventDefault(); jumpTo(target); }
+    if (!button) return;
+    const key = button.dataset.markRead, read = !isRead(key);
+    markRead(key, read);
+    button.setAttribute('aria-pressed', String(read));
+    button.textContent = readLabel(read);
+    if (!module) root.querySelector('.learn-progress').innerHTML = progressCard();
+    saved();
   });
 }
 
@@ -302,12 +316,13 @@ const notFound = () => `${title('Not found')}<p class="app-text">That page is no
 
 // ---------------------------------------------------------------- embeds (drug cards, tables, tools, links) inside a screen
 function mountEmbeds(root) {
-  root.querySelectorAll('.drug-embed').forEach(el => { el.innerHTML = drugCard(drugById[el.dataset.drug], { full: false, link: true }); });
-  root.querySelectorAll('.drugtable').forEach(el => { el.innerHTML = drugTable(el.dataset.drugs.split(' '), el.dataset.title); });
+  root.querySelectorAll('.drug-embed').forEach(el => { el.innerHTML = drugCard(drugById[el.dataset.drug], { full: false, link: true, level: Number(el.dataset.heading.slice(1)) }); });
+  root.querySelectorAll('.drugtable').forEach(el => { el.innerHTML = drugTable(el.dataset.drugs.split(' '), el.dataset.title, el.dataset.heading); });
   root.querySelectorAll('.tool-embed').forEach(el => {
     if (el.closest('.topic')) {
       const t = TOOLS[el.dataset.tool]; if (!t) return;
-      el.innerHTML = `<div class="tool-head"><p class="kind">Calculator</p><h3>${esc(t.title)}</h3><p class="app-muted app-small">${esc(t.summary)} <a href="#/tools/${esc(el.dataset.tool)}">Open on its own →</a></p></div><div class="tool-body"></div>`;
+      const heading = el.dataset.heading;
+      el.innerHTML = `<div class="tool-head"><p class="kind">Calculator</p><${heading}>${esc(t.title)}</${heading}><p class="app-muted app-small">${esc(t.summary)} <a href="#/tools/${esc(el.dataset.tool)}">Open on its own →</a></p></div><div class="tool-body"></div>`;
       mountTool(el.querySelector('.tool-body'), el.dataset.tool);
     } else mountTool(el, el.dataset.tool);
   });
@@ -430,7 +445,7 @@ const router = createRouter({ host: app, routes, render, fallback: '/learn', tab
 /** After every change of screen: bar, tab bar, title, focus. Refresh stale screens when returning to them. */
 function onShow(screen, m, how) {
   const r = m.route;
-  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== String(dataVersion()))) { router.refresh(); }
+  if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== String(dataVersion()))) { refreshScreen(screen); }
   if (!r.parent) leaveSessions();
   // Canonicalise old bookmarks and restored history entries without adding a Back step.
   if (r.tab === 'learn' && m.params.m) {
@@ -456,10 +471,24 @@ function shortOf(url) {
   return (m.route.short ?? m.route.title)(m.params);
 }
 
+// A change of weight (including expiry) or progress elsewhere can change the
+// length of earlier topics. Restore disclosures before aligning the same article.
+function refreshScreen(screen) {
+  const page = screen.querySelector('.onepage');
+  if (!page) return router.refresh();
+  const open = [...page.querySelectorAll('details')].map(d => d.open);
+  const anchor = [...page.querySelectorAll('.onepage-topic')].find(el => el.getBoundingClientRect().bottom > 64);
+  const top = anchor?.getBoundingClientRect().top;
+  router.refresh();
+  screen.querySelectorAll('.onepage details').forEach((d, i) => { d.open = open[i]; });
+  const restored = anchor && screen.querySelector(`[data-op-id="${anchor.dataset.opId}"]`);
+  if (restored) window.scrollBy(0, restored.getBoundingClientRect().top - top);
+}
+
 /** Draws the screen showing again in place (an answer, a weight, a tick) and moves focus to what changed. */
 function redraw(focusSel) {
-  router.refresh();
   const screen = router.current()?.screen; if (!screen) return;
+  refreshScreen(screen);
   watchScreen(screen);
   const f = focusSel && screen.querySelector(focusSel);
   if (f) { if (!f.hasAttribute('tabindex') && f.tabIndex < 0) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
@@ -478,6 +507,10 @@ function announce(msg) {
 const topScreen = () => router.current()?.screen ?? app;
 // a weight older than 6 hours is dropped when the app comes back to the front
 document.addEventListener('visibilitychange', () => { if (!document.hidden && patientExpired()) redraw(); });
+$('#contents').addEventListener('click', () => {
+  topScreen().querySelector('.learn-view input:checked')?.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
 $('.app-skip')?.addEventListener('click', e => { e.preventDefault(); (topScreen().querySelector('h1') || app).focus(); });
 // iOS only shows :active styles once a touch listener exists
 document.addEventListener('touchstart', () => {}, { passive: true });

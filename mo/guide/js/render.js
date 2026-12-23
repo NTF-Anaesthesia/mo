@@ -37,9 +37,10 @@ function items(list, tag = 'ul', cls = '') {
 
 function block(b, ctx) {
   const heading = ctx.heading || 'h2';
+  const sub = ctx.heading || 'h3';
   switch (b.t) {
     case 'key':
-      return `<section class="keypts" aria-labelledby="${ctx.kid = nid('k')}"><${heading} class="kicker" id="${ctx.kid}">Key points</${heading}>${items(b.items)}</section>`;
+      return `<div class="keypts"><${heading} class="kicker">Key points</${heading}>${items(b.items)}</div>`;
     case 'p': return `<p>${md(b.text)}</p>`;
     case 'h': return `<${heading} class="sub">${md(b.text)}</${heading}>`;
     case 'list': return items(b.items, b.ordered ? 'ol' : 'ul', 'list');
@@ -57,12 +58,12 @@ function block(b, ctx) {
       return `<details class="more script-more"><summary><span class="more-label"><span class="script-kicker">What to say</span><span>${md(b.title || 'Script')}</span></span></summary><div class="more-body">${fig}</div></details>`;
     }
     case 'compare':
-      return `<div class="compare c${(b.cols || []).length}">${(b.cols || []).map(c => `<div><h3>${md(c.title)}</h3>${items(c.items)}</div>`).join('')}</div>`;
+      return `<div class="compare c${(b.cols || []).length}">${(b.cols || []).map(c => `<div><${sub}>${md(c.title)}</${sub}>${items(c.items)}</div>`).join('')}</div>`;
     case 'check': return check(b);
     case 'quiz': return quiz(b);
-    case 'drug': return `<div class="embed drug-embed" data-drug="${esc(b.id)}"></div>`;
-    case 'drugs': return `<div class="embed drugtable" data-drugs="${esc((b.ids || []).join(' '))}" data-title="${esc(b.title || '')}"></div>`;
-    case 'tool': return `<div class="embed tool-embed" data-tool="${esc(b.id)}"></div>`;
+    case 'drug': return `<div class="embed drug-embed" data-heading="${sub}" data-drug="${esc(b.id)}"></div>`;
+    case 'drugs': return `<div class="embed drugtable" data-heading="${sub}" data-drugs="${esc((b.ids || []).join(' '))}" data-title="${esc(b.title || '')}"></div>`;
+    case 'tool': return `<div class="embed tool-embed" data-heading="${sub}" data-tool="${esc(b.id)}"></div>`;
     case 'crisis': return `<div class="embed crisis-link" data-crisis="${esc(b.id)}"></div>`;
     case 'scenario': return `<div class="embed scen-link" data-scenario="${esc(b.id)}"></div>`;
     case 'figure': {
@@ -78,7 +79,7 @@ function block(b, ctx) {
     case 'details':
       return `<details class="more"><summary><span class="more-label">${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true })}</div></details>`;
     case 'links':
-      return `<nav class="links" aria-label="${esc(b.title || 'Related')}"><${heading} class="kicker">${esc(b.title || 'Related')}</${heading}><ul class="pill-links">${(b.items || []).map(l => {
+      return `<nav class="links" aria-label="${esc(b.title || 'Related')}${ctx.topicTitle ? ' – ' + esc(ctx.topicTitle) : ''}"><${heading} class="kicker">${esc(b.title || 'Related')}</${heading}><ul class="pill-links">${(b.items || []).map(l => {
         const ok = safeHref(l.href);
         const inner = `${md(l.text)}${l.note ? ` <span class="muted">· ${md(l.note)}</span>` : ''}`;
         if (!ok) return `<li><span class="pill-link">${inner}</span></li>`;
@@ -94,7 +95,7 @@ export function table(b) {
   const head = b.head ? `<thead><tr>${b.head.map(h => `<th scope="col">${md(h)}</th>`).join('')}</tr></thead>` : '';
   const rows = (b.rows || []).map(r => `<tr>${r.map((c, i) => i === 0 && b.rowHead ? `<th scope="row">${md(c)}</th>` : `<td>${md(c)}</td>`).join('')}</tr>`).join('');
   const label = b.caption ? ` aria-label="${esc(b.caption.replace(/[*`[\]]/g, ''))}"` : '';
-  return `<div class="tablewrap" role="region" tabindex="0"${label || ' aria-label="Table"'}><table>${cap}${head}<tbody>${rows}</tbody></table></div>`;
+  return `<div class="tablewrap" role="${label ? 'region' : 'group'}" tabindex="0"${label || ' aria-label="Table"'}><table>${cap}${head}<tbody>${rows}</tbody></table></div>`;
 }
 
 function check(b) {
@@ -159,7 +160,7 @@ export function markQuiz(form, q) {
 }
 
 /** Wire the interactive blocks inside root. `quizzes` maps quiz id → items; `mount` fills embeds (drugs, tools, links). */
-export function wire(root, { quizzes = {}, mount } = {}) {
+export function wire(root, { quizzes = {}, mount, saved } = {}) {
   root.querySelectorAll('fieldset.check').forEach(fs => {
     const id = fs.dataset.check, n = fs.querySelectorAll('input').length;
     const clearBtn = fs.querySelector('.check-clear');
@@ -172,11 +173,13 @@ export function wire(root, { quizzes = {}, mount } = {}) {
       const box = e.target.closest('input[type=checkbox]'); if (!box) return;
       setCheck(id, +box.dataset.i, box.checked);
       sync();
+      saved?.();
     });
     clearBtn?.addEventListener('click', () => {
       clearChecks(id);
       fs.querySelectorAll('input[type=checkbox]').forEach(b => { b.checked = false; });
       sync();
+      saved?.();
     });
   });
   root.querySelectorAll('form.qitem').forEach(form => {
@@ -188,6 +191,7 @@ export function wire(root, { quizzes = {}, mount } = {}) {
       if (ok != null) {
         const qid = form.dataset.quizid;
         setQuiz(`${qid}:${form.dataset.q}`, ok);
+        saved?.();
         const meta = form.closest('.quiz-more')?.querySelector('.more-meta');
         const list = quizzes[qid] || [];
         if (meta && list.length) {
@@ -207,7 +211,7 @@ export function wire(root, { quizzes = {}, mount } = {}) {
   if (mount) mount(root);
 }
 
-export function jumpTo(target) {
+function jumpTo(target) {
   const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   target.focus({ preventScroll: true });
   target.scrollIntoView({ behavior, block: 'start' });

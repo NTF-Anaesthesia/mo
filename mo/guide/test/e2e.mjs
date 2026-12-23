@@ -122,7 +122,7 @@ try {
   };
   const switchView = async (label, hash) => {
     await S('.learn-view .app-seg', { hasText: label }).click();
-    assert.equal(new URL(page.url()).hash, hash);
+    await page.waitForURL(BASE + hash);
     assert.equal(await text('.learn-view input:checked + span'), label);
   };
   const checkReadToggle = async (mark, whole) => {
@@ -146,10 +146,47 @@ try {
     assert.ok(top >= 0 && top < 120, `${id} landed at ${top}`);
   };
 
+  const checkReadingPlace = async () => {
+    const hash = new URL(page.url()).hash;
+    const open = await S('details.more').evaluateAll(list => {
+      for (const el of list) el.open = true;
+      return list.length;
+    });
+    assert.ok(open > 0);
+    const mark = S('#op-preop-fasting .onepage-mark');
+    const tick = S('[data-check="preop-premeds-check"] input').first();
+    await mark.click();
+    await tick.check();
+    const quiz = S('.onepage .qitem').first();
+    await quiz.locator('label.app-choice').first().click();
+    await quiz.locator('button[type=submit]').click();
+    const link = S('#op-preop-fasting a[href="#/learn/induction/rsi"]').first();
+    await link.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const before = await y();
+    for (const [target, destination] of [[page.locator('.ui-tab[href="#/drugs"]'), '#/drugs'], [link, '#/learn/induction/rsi']]) {
+      await target.click();
+      await page.waitForURL(BASE + destination);
+      await page.goBack();
+      await page.waitForURL(BASE + hash);
+      await settle();
+      assert.equal(await S('details.more[open]').count(), open);
+      assert.ok(Math.abs(await y() - before) <= 1, 'Back should return to the same sentence');
+      assert.equal(await mark.getAttribute('aria-pressed'), 'true');
+      assert.ok(await tick.isChecked());
+      assert.ok(await quiz.locator('.qfb').textContent());
+    }
+    await mark.click();
+    await tick.uncheck();
+    await page.locator('#contents').click();
+    assert.equal(await y(), 0);
+    assert.ok(await S('.learn-view input:checked').evaluate(el => el === document.activeElement));
+  };
+
   await step('learn 1-page view', async () => {
     await go('#/learn');
     await switchView('1 page', '#/learn?view=all');
     assert.equal(await S('.onepage-mod').count(), 9);
+    assert.equal(await S('.onepage-topic .topic :is(h2,h3)').count(), 0);
     assert.equal(await S('.onepage-topic').count(), 49);
     assert.deepEqual(await S('.onepage-topic-head h3').allTextContents(), MODULES.flatMap(m => m.topics.map(t => t.title)));
     assert.equal(await S('.patient-form').count(), 1);
@@ -157,27 +194,40 @@ try {
     await uniqueIds();
     await noSideScroll('learn 1-page view');
     await axe('learn 1-page view');
+    if (fs.existsSync(AXE)) {
+      const issues = await page.evaluate(async () => (await window.axe.run(document, {
+        runOnly: ['landmark-unique', 'heading-order'],
+      })).violations.map(v => v.id));
+      assert.deepEqual(issues, []);
+    }
+    const scripts = S('details.script-more');
+    assert.ok(await scripts.count());
+    await scripts.first().evaluate(el => { el.open = true; });
     const baseline = await S('.dl-calc').allTextContents();
     await S('.patient-edit').click();
     await S('.p-weight').fill('70');
     await S('.patient-form button[type=submit]').click();
     assert.ok(await S('.onepage-mod:has(.dl-calc:text("70 kg"))').count() > 1);
+    assert.ok(await scripts.first().evaluate(el => el.open));
+    await page.emulateMedia({ media: 'print' });
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await S('details.more:not(.quiz-more):not([open])').count(), 0);
+    assert.equal(await S('.quiz-more[open]').count(), 0);
+    for (const sel of ['.app-skip', '#contents', '.patient', '.dl-calc', '.dl-warn', '.tool-embed', '.quiz-more', '.onepage-tools']) {
+      assert.equal(await page.locator(sel + ':visible').count(), 0, sel + ' should be hidden in print');
+    }
+    assert.ok(await S('.print-basis:visible').count());
+    assert.ok(await S('.dl-dose:visible').count());
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await page.emulateMedia({ media: 'screen' });
+    assert.equal(await S('details.more[open]').count(), 1);
+    assert.ok(await scripts.first().evaluate(el => el.open));
     await S('.patient-edit').click();
     await S('.p-clear').click();
     assert.deepEqual(await S('.dl-calc').allTextContents(), baseline);
     await checkJump(S('[data-jump="op-preop"]'), 'op-preop');
     await checkReadToggle(S('#op-preop-premeds .onepage-mark'), true);
-    await checkJump(S('#op-preop-fasting a[href="#/learn/induction/rsi"]').first(), 'op-induction-rsi');
-    assert.equal(new URL(page.url()).hash, '#/learn?view=all');
-    const scripts = S('details.script-more');
-    assert.ok(await scripts.count());
-    await scripts.first().evaluate(el => { el.open = true; });
-    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-    assert.equal(await S('details.more:not(.quiz-more):not([open])').count(), 0);
-    assert.equal(await S('.quiz-more[open]').count(), 0);
-    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-    assert.equal(await S('details.more[open]').count(), 1);
-    assert.ok(await scripts.first().evaluate(el => el.open));
+    await checkReadingPlace();
     await switchView('By module', '#/learn');
     assert.equal(await S('a.app-row[href^="#/learn/"]').count(), 9);
   });
@@ -191,11 +241,31 @@ try {
     await axe('module 1-page view');
     await checkJump(S('[data-jump="op-preop-fasting"]'), 'op-preop-fasting');
     await checkReadToggle(S('#op-preop-fasting .onepage-mark'), false);
-    await S('#op-preop-fasting a[href="#/learn/induction/rsi"]').first().click();
-    assert.equal(new URL(page.url()).hash, '#/learn/induction/rsi');
-    await page.goBack(); await settle();
+    await checkReadingPlace();
     await switchView('Topics', '#/learn/preop');
     assert.equal(await S('a.app-row[href^="#/learn/preop/"]').count(), 6);
+  });
+
+  await step('1-page view keeps the current topic when weight expires', async () => {
+    await freshPage();
+    await go('#/learn?view=all');
+    await S('.patient-edit').click();
+    await S('.p-weight').fill('70');
+    await S('.patient-form button[type=submit]').click();
+    await S('details.more').first().evaluate(el => { el.open = true; });
+    await checkJump(S('[data-jump="op-patients"]'), 'op-patients');
+    const topic = S('#op-patients + p + article');
+    await topic.evaluate(el => el.scrollIntoView());
+    const top = await topic.evaluate(el => el.getBoundingClientRect().top);
+    await page.evaluate(() => {
+      const now = Date.now;
+      Date.now = () => now() + 6 * 60 * 60 * 1000;
+      document.dispatchEvent(new Event('visibilitychange'));
+      Date.now = now;
+    });
+    assert.equal(await S('details.more[open]').count(), 1);
+    assert.equal(await S('.dl-calc:text("70 kg")').count(), 0);
+    assert.ok(Math.abs(await topic.evaluate(el => el.getBoundingClientRect().top) - top) <= 1);
   });
 
   await step('1-page views kept for Back have distinct IDs', async () => {

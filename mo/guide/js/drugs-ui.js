@@ -63,7 +63,7 @@ export function doseLine(d, dose, w = weightsNow()) {
       calc = `<span class="dl-calc">= <b>${range(r.min, r.max)} ${r.unit}</b>${vol}${basis}${r.capped ? ` (capped at ${dose.max.value} ${esc(dose.max.unit)})` : ''}</span>${fallbackNote(dose, r)}`;
     }
   }
-  const basisNote = dose.weight && dose.weight !== 'TBW' && !calc ? ` <span class="app-muted">(${esc(WEIGHT_NAMES[dose.weight])})</span>` : '';
+  const basisNote = dose.weight && dose.weight !== 'TBW' ? ` <span class="app-muted${calc ? ' print-basis' : ''}">(${esc(WEIGHT_NAMES[dose.weight])})</span>` : '';
   return `<li>${label}<span class="dl-dose"><span class="v">${esc(perText)}</span>${basisNote}${dose.max ? ` <span class="app-muted">max ${dose.max.value} ${esc(dose.max.unit)}</span>` : ''}</span>${calc}${dose.note ? `<span class="dl-note">${md(dose.note)}</span>` : ''}</li>`;
 }
 
@@ -73,11 +73,11 @@ export function drugCard(d, { full = true, link = false, level = 3, panel = '', 
   if (!d) return '';
   const g = DRUG_GROUPS[d.group]?.name || '';
   const name = link ? `<a href="#/drugs/${esc(d.id)}">${esc(d.name)}</a>` : esc(d.name);
-  const hn = level === 1 ? 'h1' : 'h3', sub = level === 1 ? 'h2' : 'h4';
+  const hn = `h${level}`, sub = `h${level + 1}`;
   // on the drug's own screen the name is the large title, so the card keeps just the syringe label and other names
   const head = level === 1
     ? `<header class="druglabel">${labelChip(d)}<p class="app-muted app-small">${d.aka?.length ? `Also called ${esc(d.aka.join(', '))}. ` : ''}${d.label && LABELS[d.label] ? `Syringe label: ${esc(LABELS[d.label].name.toLowerCase())}.` : ''}</p></header>`
-    : `<header>${labelChip(d, true)}<div><h3>${name}</h3><p class="app-muted app-small">${esc(d.cls || g)}${d.aka?.length ? ` · also ${esc(d.aka.join(', '))}` : ''}</p></div></header>`;
+    : `<header>${labelChip(d, true)}<div><${hn}>${name}</${hn}><p class="app-muted app-small">${esc(d.cls || g)}${d.aka?.length ? ` · also ${esc(d.aka.join(', '))}` : ''}</p></div></header>`;
   return `<article class="drugcard${level === 1 ? ' page' : ''}" data-drugcard="${esc(d.id)}">
   ${head}${panel}
   <dl class="facts">${d.presentation ? `<dt>Comes as</dt><dd>${md(d.presentation)}</dd>` : ''}${d.prep ? `<dt>Draw up</dt><dd>${md(d.prep)}${d.conc ? ` → <span class="v">${fmt(d.conc.value)} ${esc(d.conc.unit)}</span>` : ''}</dd>` : ''}${d.infusionPrep ? `<dt>Infusion</dt><dd>${md(d.infusionPrep)}${d.infusionConc ? ` → <span class="v">${fmt(d.infusionConc.value)} ${esc(d.infusionConc.unit)}</span>` : ''}</dd>` : ''}${d.onset ? `<dt>Onset</dt><dd>${md(d.onset)}</dd>` : ''}${d.duration ? `<dt>Lasts</dt><dd>${md(d.duration)}</dd>` : ''}</dl>
@@ -89,9 +89,9 @@ export function drugCard(d, { full = true, link = false, level = 3, panel = '', 
 }
 
 /** Compact dose table for several drugs (topic `drugs` blocks, crisis cards). */
-export function drugTable(ids, title = '', w = weightsNow()) {
+export function drugTable(ids, title = '', heading = 'h3', w = weightsNow()) {
   const ds = ids.map(id => drugById[id]).filter(Boolean);
-  return `<div class="drugtable-in">${title ? `<h3>${md(title)}</h3>` : ''}<ul class="dtable">${ds.map(d => `<li>${labelChip(d, true)}<div><a class="dname" href="#/drugs/${esc(d.id)}">${esc(d.name)}</a><ul class="doses">${(d.doses || []).slice(0, 4).map(x => doseLine(d, x, w)).join('')}</ul></div></li>`).join('')}</ul></div>`;
+  return `<div class="drugtable-in">${title ? `<${heading}>${md(title)}</${heading}>` : ''}<ul class="dtable">${ds.map(d => `<li>${labelChip(d, true)}<div><a class="dname" href="#/drugs/${esc(d.id)}">${esc(d.name)}</a><ul class="doses">${(d.doses || []).slice(0, 4).map(x => doseLine(d, x, w)).join('')}</ul></div></li>`).join('')}</ul></div>`;
 }
 
 // ---------------------------------------------------------------- the patient panel

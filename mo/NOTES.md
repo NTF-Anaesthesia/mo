@@ -44,7 +44,9 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
   Without height, lean/ideal-weight doses fall back to total weight and say so.
 - **Learn** shows progress, nine modules under four headings, then More. Keep the module order and headings in
   `js/content/index.js`. The optional one-page views (`#/learn?view=all` and `#/learn/<module>?view=one`) share
-  a patient panel across topics with doses. Printing expands clinical explanations and leaves out quizzes.
+  a patient panel across topics with doses. Use Contents to return to the top. Cross-references open
+  the topic so Back keeps the reading position. Printing expands clinical explanations, keeps generic doses
+  and leaves out patient calculations, calculators and quizzes.
   When a topic moves, check links in calculators as well as content, scenarios and flashcards.
 - **Progress** (topics read, checklist ticks, quiz answers, flashcard boxes, scenario scores) is in localStorage on the
   phone only. Nothing is sent anywhere; there is no sign-in.
