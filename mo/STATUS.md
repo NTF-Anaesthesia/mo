@@ -9,6 +9,7 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 23 Dec 2026. Revised the nine Learn modules in the handbook’s clinical voice. Clarified OT relief, clinical cover, SGA insertion and PACU discharge checks.
 - 23 Dec 2026. Added one-page reading and printing for the handbook and individual modules. Topic lists remain the default.
 - 23 Dec 2026. Restored procedure warnings, neuraxial timing, diabetes and crisis steps. Added redirects for
   previous Learn links and migrated read marks for completed topics.

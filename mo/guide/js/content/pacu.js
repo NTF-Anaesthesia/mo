@@ -2,21 +2,21 @@ export default {
   "id": "pacu",
   "title": "PACU and acute pain",
   "group": "workflow",
-  "summary": "Assess recovery, manage pain and nausea and decide who needs more help before discharge.",
+  "summary": "Review patients in PACU, manage pain and PONV and assess fitness for discharge.",
   "topics": [
     {
       "id": "pacu-job",
       "title": "PACU duties, discharge and day surgery",
       "level": "core",
-      "summary": "Cover recovery, choose a discharge route and check readiness for home.",
+      "summary": "Know whom to review, when to call and who can discharge each patient.",
       "blocks": [
         {
           "t": "key",
           "items": [
-            "**Stay physically present** throughout your post-anaesthesia care unit (PACU) shift, 8.30 am to 5.30 pm.",
-            "**Every call** needs immediate bedside assessment. Never prescribe by phone for an unseen patient.",
-            "**Before any drug**, check allergies, notes and anaesthetic chart to prevent repeat doses.",
-            "**Escalate** severe or persistent problems. A senior decides high dependency (HD) or intensive care (ICU)."
+            "**Be physically present in PACU** from 8.30 am to 5.30 pm.",
+            "**See the patient immediately** whenever a nurse calls. Never prescribe over the phone without seeing the patient.",
+            "**Before giving any drug**, check allergies, notes and the anaesthetic chart to avoid duplicate doses.",
+            "**Escalate persistent or severe problems.** A senior decides on HD or ICU admission."
           ]
         },
         {
@@ -24,62 +24,62 @@ export default {
           "kind": "local",
           "title": "PACU cover",
           "items": [
-            "The advanced practice nurse (APN) usually helps, teaches and provides relief.",
-            "**Urgent break** — first tell the APN and operating theatre coordinator (OTC), the consultant running theatres."
+            "The APN is usually around to teach, assist and relieve you.",
+            "For an **urgent break**, first inform the APN and OTC (OT coordinator, the consultant running OT)."
           ]
         },
         {
           "t": "check",
           "id": "pacu-job-check",
-          "title": "Start of a PACU day",
+          "title": "At the start of the day",
           "items": [
-            "Arrest trolley and defibrillator",
-            "Difficult airway trolley and a self-inflating bag",
-            "Suction working at the bed spaces",
-            "Where naloxone and the other PACU drugs are kept",
-            "The nurse-led discharge criteria list",
-            "Glucose meter and bladder scanner",
-            "How to reach the OTC and each OT’s anaesthetist"
+            "Locate the arrest trolley and defibrillator.",
+            "Locate the difficult airway trolley and self-inflating bag.",
+            "Check that suction works at each bed.",
+            "Find out where naloxone and other PACU drugs are kept.",
+            "Review the nurse-led discharge criteria.",
+            "Locate the glucometer and bladder scanner.",
+            "Check how to contact the OTC and the anaesthetist in each OT."
           ]
         },
         {
           "t": "callout",
           "kind": "stop",
-          "title": "Falling SpO2 or barely breathing",
+          "title": "Falling SpO2 or minimal respiratory effort",
           "items": [
-            "Call for help now. Start jaw thrust, oxygen and bag-mask ventilation immediately."
+            "Call for help immediately. Apply jaw thrust and start bag-mask ventilation with O2 at once."
           ]
         },
         {
           "t": "p",
-          "text": "Start with the nurse in charge. Take [handover](#/learn/maintenance/handover) for each arrival. Supervise observations after general anaesthesia (GA), regional anaesthesia or sedation."
+          "text": "Start with the nurse in charge. Take [handover](#/learn/maintenance/handover) from the primary anaesthetic team for every arrival. Oversee monitoring after GA, RA or sedation."
         },
         {
           "t": "steps",
           "items": [
-            "Check airway, breathing, circulation, oxygen saturation (SpO2), respiratory rate, pulse, blood pressure (BP), temperature, alertness and pain.",
-            "Check comorbidities, theatre events and all doses and times, including opioids, paracetamol, antiemetics, reversal, blocks and spinals.",
-            "Treat [pain](#/learn/pacu/analgesics), [nausea](#/learn/pacu/ponv) or [other problems](#/learn/pacu/pacu-problems) and reassess. If worried or no improvement, call the primary anaesthetist or OTC.",
+            "Assess airway, breathing and circulation. Check SpO2, RR, HR, BP, temperature, conscious level and pain.",
+            "Review comorbidities, intraoperative events and all drug doses and timings, including opioids, paracetamol, antiemetics, reversal, blocks and spinals.",
+            "Treat [pain](#/learn/pacu/analgesics), [PONV](#/learn/pacu/ponv) or [other problems](#/learn/pacu/pacu-problems) and reassess. If concerned or the patient fails to improve, call the primary anaesthetist or OTC.",
             "Document findings, drugs, doses and times."
           ]
         },
         {
           "t": "p",
-          "text": "At 5.30 pm hand over all remaining patients, concerns, events and outstanding tasks to on-call staff."
+          "text": "At 5.30 pm, hand over all remaining patients to the on-call team. Highlight any events, concerns and outstanding tasks."
         },
         {
           "t": "h",
-          "text": "Who can discharge?"
+          "text": "Who can discharge the patient?"
         },
         {
           "t": "p",
-          "text": "Use the [ASA physical status grade](#/learn/preop/investigations-asa). Confirm whether the patient received monitored anaesthesia care (MAC)."
+          "text": "Check the [ASA status](#/learn/preop/investigations-asa) and confirm whether the patient had MAC."
         },
         {
           "t": "table",
           "head": [
             "Route",
-            "Who",
+            "Patients",
             "Who decides"
           ],
           "rowHead": true,
@@ -91,33 +91,33 @@ export default {
             ],
             [
               "Nurse-led",
-              "ASA physical status I–II after GA, regional or MAC, plus exception below",
-              "PACU nurse using full criteria list"
+              "ASA I–II after GA, RA or MAC, with the cataract exception below",
+              "PACU nurse using the full criteria list"
             ],
             [
-              "Other routine discharge",
-              "Everyone else stable",
-              "You"
+              "MO discharge",
+              "All other stable patients",
+              "PACU MO"
             ],
             [
-              "High dependency (HD) or ICU",
-              "Closer care",
-              "Senior decides, primary anaesthetic MO transports"
+              "HD or ICU",
+              "Closer monitoring",
+              "A senior decides. The primary anaesthetic MO escorts the patient"
             ]
           ]
         },
         {
           "t": "callout",
           "kind": "local",
-          "title": "Not for nurse-led discharge (handbook)",
+          "title": "Exclusions from nurse-led discharge",
           "items": [
             "ASA III or IV (except ASA III cataract patients under MAC)",
-            "Obstructive sleep apnoea (OSA)",
-            "A high BMI",
-            "Ear, nose and throat (ENT), major abdominal, chest or vascular surgery",
-            "A difficult airway",
-            "Any complication in theatre, or one expected afterwards",
-            "The full list is in the post-anaesthesia care unit (PACU)."
+            "OSA",
+            "High BMI",
+            "ENT, major intra-abdominal, intrathoracic or vascular surgery",
+            "Difficult airway",
+            "Intraoperative or anticipated complications",
+            "Refer to the full list in PACU if unsure."
           ]
         },
         {
@@ -125,17 +125,17 @@ export default {
           "id": "pacu-discharge-check",
           "title": "Before a patient leaves PACU",
           "items": [
-            "Stay ≥ `30 min` unless fast-tracked. Allow full IV opioid effect (morphine peaks at `15–20 min`).",
-            "Awake or easily roused, airway clear, breathing comfortably",
-            "SpO2 at their usual level, on air or the oxygen they will have on the ward",
-            "BP and heart rate stable and near their pre-op values",
-            "Pain and nausea controlled",
-            "Temperature `36 °C` or more",
-            "Wound and drains not bleeding",
-            "Spinal or block regressing as expected. Post-spinal or post-block instructions written",
-            "Aldrete score `9` or more",
-            "Ward orders written: analgesia, antiemetics, fluids, oxygen",
-            "PACU discharge note done"
+            "Observe for at least `30 min` unless fast-tracked. Allow for peak IV opioid effect (`15–20 min` for morphine).",
+            "Check that the patient is awake or easily roused and breathing comfortably with a patent airway.",
+            "Confirm that SpO2 is at baseline on air or the planned ward O2.",
+            "Check that BP and HR are stable and close to pre-op values.",
+            "Ensure pain and PONV are controlled.",
+            "Check that the temperature is at least `36 °C`.",
+            "Confirm there is no bleeding from the wound or drains.",
+            "Check that the spinal or block is regressing as expected. Write the post-spinal or post-block instructions.",
+            "Confirm that the Aldrete score is at least `9`.",
+            "Prescribe ward analgesia, antiemetics, fluids and O2.",
+            "Complete the PACU discharge note."
           ]
         },
         {
@@ -145,11 +145,11 @@ export default {
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Recheck before departure and after changes",
+          "title": "Reassess before discharge and after any change",
           "items": [
-            "Reassess after fainting on sitting, fresh bleeding or new pain.",
-            "**Naloxone** wears off before morphine (`30–60 min`). Sedation may return.",
-            "Observe ≥ `2 h` after last naloxone, longer after intrathecal or slow-release opioids. Primary anaesthetist decides timing and destination."
+            "Review the patient again after syncope on sitting up, fresh bleeding or new pain.",
+            "**Naloxone** wears off in `30–60 min`, before morphine. Sedation may recur.",
+            "Observe ≥ `2 h` after the last naloxone dose, longer for intrathecal or sustained-release opioids. The primary anaesthetist decides timing and destination."
           ]
         },
         {
@@ -158,7 +158,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Stay in PACU and complete the discharge note even for HD. Consider ward VitalScout monitoring for sleep apnoea with opioids."
+          "text": "Stay in PACU and complete the discharge note even for HD. Consider ward VitalScout monitoring for patients with OSA on opioids."
         },
         {
           "t": "h",
@@ -166,17 +166,17 @@ export default {
         },
         {
           "t": "p",
-          "text": "Choose stable patients with low bleeding risk, early oral intake, a phone and clear instructions. For [sleep apnoea](#/learn/patients/obesity-osa), discuss home breathing support and opioid needs with your consultant."
+          "text": "Choose stable patients with low bleeding risk, early oral intake and phone access. Give clear instructions. For [OSA](#/learn/patients/obesity-osa), discuss home respiratory support and opioid needs with your consultant."
         },
         {
           "t": "p",
-          "text": "Before home confirm orientation, steady walking, a dry wound, oral pain control and minimal nausea. Check voiding after spinal, hernia, anal or urological surgery."
+          "text": "Before discharge home, confirm orientation, steady gait, a dry wound, adequate oral analgesia and minimal nausea. Check voiding after spinal anaesthesia or hernia, anal or urological surgery."
         },
         {
           "t": "list",
           "items": [
-            "**Spinal** — sensation and strength restored, steady walking, urine passed. Bladder recovers last. Scan if full and uncomfortable before discharge.",
-            "**Numb limb** — discharge only with protection (sling, crutches) and [post-block instructions](#/learn/pacu/regional-pain). No driving until normal function."
+            "After a **spinal**, confirm normal sensation and power, steady gait and voiding. Bladder function returns last. Scan if full and uncomfortable before discharge.",
+            "For a **numb limb**, discharge only with protection (sling or crutches) and [post-block instructions](#/learn/pacu/regional-pain). Avoid driving until function is normal."
           ]
         },
         {
@@ -184,20 +184,20 @@ export default {
           "kind": "stop",
           "title": "No escort after GA or sedation",
           "items": [
-            "Even by taxi, never discharge alone. Admit and inform nurses, surgeon and primary anaesthetist.",
-            "For `24 h` avoid driving, machinery, alcohol and important decisions."
+            "Never discharge the patient alone, even by taxi. Admit and inform the nurses, surgeon and primary anaesthetist.",
+            "Advise against driving, machinery, alcohol and major decisions for `24 h`."
           ]
         },
         {
           "t": "p",
-          "text": "Arrange adult supervision for `24 h`. Seek help for soaked dressings, uncontrolled pain, persistent vomiting, retention or fever. Call an ambulance for chest pain or breathlessness."
+          "text": "Arrange adult supervision for `24 h`. Advise patients to seek help for soaked dressings, uncontrolled pain, persistent vomiting, urinary retention or fever, and to call an ambulance for chest pain or dyspnoea."
         },
         {
           "t": "quiz",
           "id": "pacu-pacu-job-review",
           "items": [
             {
-              "q": "Stable cataract patient with ASA III status and topical drops alone. Who approves fast track?",
+              "q": "A stable ASA III cataract patient had topical drops only. Who approves fast tracking?",
               "options": [
                 "Primary anaesthetist",
                 "PACU nurse",
@@ -207,10 +207,10 @@ export default {
               "explain": "Nurse-led discharge uses separate criteria."
             },
             {
-              "q": "Walking after spinal but uncomfortable and unable to void. Next step?",
+              "q": "After a spinal, your patient walks steadily but has discomfort and cannot void. What next?",
               "options": [
                 "Send home",
-                "Scan bladder",
+                "Scan the bladder",
                 "Give more opioid"
               ],
               "answer": 1,
@@ -222,17 +222,17 @@ export default {
     },
     {
       "id": "ponv",
-      "title": "Nausea and vomiting (PONV)",
+      "title": "PONV",
       "level": "core",
-      "summary": "Plan prevention by risk and choose rescue from the anaesthetic chart.",
+      "summary": "Assess risk before surgery and check the anaesthetic chart before treating PONV.",
       "blocks": [
         {
           "t": "key",
           "items": [
-            "**Score** postoperative nausea and vomiting (PONV) risk with Apfel.",
-            "**Prevent** in theatre with at least two classes for most at-risk adults.",
-            "**Rescue** with a different class. Check causes and [Parkinson’s disease](#/learn/patients/older-neuro) precautions first.",
-            "**Protect the airway** immediately if vomiting while drowsy."
+            "Use the **Apfel score** to assess PONV risk.",
+            "Give **prophylaxis in OT** with at least two drug classes for most adults at risk.",
+            "For **rescue**, choose a different class. Check the cause and precautions in [Parkinson’s disease](#/learn/patients/older-neuro) first.",
+            "**Protect the airway** immediately if a drowsy patient vomits."
           ]
         },
         {
@@ -242,14 +242,14 @@ export default {
         {
           "t": "list",
           "items": [
-            "**Apfel** — one point each for female sex, non-smoking, previous PONV or motion sickness, and postoperative opioids.",
-            "**Scores** `0–4` give approximate risks of `10%, 20%, 40%, 60%, 80%` respectively.",
-            "**Additional risks** — laparoscopy, gynaecological surgery, prolonged anaesthesia, volatile agents and nitrous oxide."
+            "Give **one point** each for female sex, non-smoking, previous PONV or motion-induced nausea or vomiting, and postoperative opioid use.",
+            "**Scores** of `0–4` correspond to approximate risks of `10%, 20%, 40%, 60%, 80%` respectively.",
+            "**Additional risks** include laparoscopy, gynaecological surgery, prolonged anaesthesia, volatile agents and N2O."
           ]
         },
         {
           "t": "h",
-          "text": "Prevention in theatre by intravenous (IV) injection"
+          "text": "IV prophylaxis in OT"
         },
         {
           "t": "table",
@@ -280,33 +280,33 @@ export default {
           "kind": "local",
           "title": "At NTFGH",
           "items": [
-            "Top trolley drawer. Use dexamethasone (`4 mg/mL`) and metoclopramide (`5 mg/mL`) neat. Clarify “dual antiemetics” at handover.",
-            "Higher risk? Your consultant may add a third agent or use propofol total intravenous anaesthesia (TIVA), avoiding volatiles.",
-            "Other options include avoiding nitrous oxide and reducing opioids with blocks or local anaesthetic."
+            "Antiemetics are in the top drawer. Use dexamethasone (`4 mg/mL`) and metoclopramide (`5 mg/mL`) neat. Clarify “dual antiemetics” at handover.",
+            "For higher-risk patients, your consultant may add a third agent or use propofol TIVA to avoid volatile agents.",
+            "You can also avoid N2O and reduce opioid requirements with blocks or LA."
           ]
         },
         {
           "t": "h",
-          "text": "Rescue in the post-anaesthesia care unit (PACU)"
+          "text": "Rescue in PACU"
         },
         {
           "t": "steps",
           "items": [
             {
-              "title": "Safety first.",
-              "text": "Drowsy and vomiting: on their side, suction, oxygen. A threatened airway: call for help now."
+              "title": "Protect the airway.",
+              "text": "If drowsy and vomiting, turn the patient lateral, suction and give O2. Call immediately for a threatened airway."
             },
-            "Check blood pressure (BP) and oxygen saturation (SpO2). Sudden nausea can signal hypotension, especially after spinal.",
-            "Consider pain, opioids, anxiety, swallowed blood after nose/mouth/throat surgery or gastric air from mask ventilation.",
+            "Check BP and SpO2. Sudden nausea may indicate hypotension, especially after a spinal.",
+            "Consider pain, opioids, anxiety, swallowed blood after nasal, oral or pharyngeal surgery and gastric insufflation during mask ventilation.",
             {
-              "title": "Read the chart:",
-              "text": "which antiemetics, and when."
+              "title": "Review the anaesthetic chart.",
+              "text": "Check which antiemetics were given and when."
             },
             {
-              "title": "Rescue with a different class",
-              "text": "(table below), slowly."
+              "title": "Choose a different class.",
+              "text": "Give the rescue drug slowly as below."
             },
-            "**Still vomiting?** Tell the primary anaesthetist."
+            "If **vomiting persists**, inform the primary anaesthetist."
           ]
         },
         {
@@ -321,12 +321,12 @@ export default {
             [
               "Metoclopramide",
               "`10 mg` IV over at least `3 min`",
-              "Dystonia and restlessness (young women). Avoid in bowel obstruction"
+              "Dystonia and restlessness, especially in young women. Avoid in bowel obstruction"
             ],
             [
               "Haloperidol",
               "`0.5–1 mg` IV",
-              "Long QT. Ask your senior first"
+              "Check for QT prolongation and ask your senior first"
             ],
             [
               "Ondansetron",
@@ -334,16 +334,16 @@ export default {
               "Only if none was given in the past `6 h`"
             ]
           ],
-          "caption": "A repeat of the same class within `6 h` adds little. Dexamethasone is for prevention: too slow for rescue."
+          "caption": "Repeating the same class within `6 h` adds little. Dexamethasone acts too slowly for rescue. Use it for prophylaxis."
         },
         {
           "t": "callout",
           "kind": "stop",
           "title": "Parkinson’s disease or Lewy body dementia",
           "items": [
-            "Never use metoclopramide, haloperidol or prochlorperazine. Dopamine blockade risks severe stiffness and confusion.",
-            "Give Parkinson’s medicines on time. Use ondansetron unless taking apomorphine. See [neurological disease](#/learn/patients/older-neuro).",
-            "**Apomorphine** — avoid ondansetron too (severe hypotension). Ask your senior."
+            "Never give metoclopramide, haloperidol or prochlorperazine. Dopamine blockade can cause severe rigidity and confusion.",
+            "Give Parkinson’s medications on time. Use ondansetron unless the patient takes apomorphine. See [neurological disease](#/learn/patients/older-neuro).",
+            "Avoid ondansetron with **apomorphine** as severe hypotension may occur. Ask your senior."
           ]
         },
         {
@@ -351,13 +351,13 @@ export default {
           "kind": "tip",
           "title": "Treat the cause",
           "items": [
-            "Fluid bolus if dry or hypotensive, analgesia for pain, oxygen for low SpO2.",
+            "Give a fluid bolus for hypovolaemia or hypotension, analgesia for pain and O2 for low SpO2.",
             "Plan ward antiemetics from different classes."
           ]
         },
         {
           "t": "details",
-          "title": "Intravenous (IV) dose cards",
+          "title": "IV doses",
           "blocks": [
             {
               "t": "drugs",
@@ -376,29 +376,29 @@ export default {
           "id": "pacu-ponv-review",
           "items": [
             {
-              "q": "A 35-year-old non-smoking woman who gets car sick is having a laparoscopic cholecystectomy and will need opioids afterwards. What is her simplified Apfel score?",
+              "q": "A `35`-year-old non-smoker gets nauseated on car journeys. She is having a laparoscopic cholecystectomy and will need postoperative opioids. What is her simplified Apfel score?",
               "options": [
-                "1",
-                "2",
-                "3",
-                "4"
+                "`1`",
+                "`2`",
+                "`3`",
+                "`4`"
               ],
               "answer": 3,
-              "explain": "Female, non-smoker, motion sickness, opioids after surgery: 4 points, a risk of about `80%`. Your consultant will plan several antiemetics and may choose TIVA."
+              "explain": "Female sex, non-smoking, motion-induced nausea and postoperative opioids give `4` points and a risk of about `80%`. Your consultant will plan several antiemetics and may opt for TIVA."
             },
             {
-              "q": "After spinal anaesthesia for transurethral prostate resection, a man suddenly feels sick and looks pale in PACU. First check?",
+              "q": "After TURP under spinal anaesthesia, a patient in PACU becomes pale and suddenly complains of nausea. What should you check first?",
               "options": [
-                "Nothing: give ondansetron",
+                "Give ondansetron without further checks",
                 "His BP",
                 "His temperature",
                 "When he last ate"
               ],
               "answer": 1,
-              "explain": "Sudden nausea can signal hypotension. Lie flat, give fluid and a vasopressor as directed by the primary anaesthetist. Nausea usually settles."
+              "explain": "Sudden nausea may indicate hypotension. Lie the patient flat and give fluids and a vasopressor as directed by the primary anaesthetist. Nausea usually settles."
             },
             {
-              "q": "Vomiting persists despite dexamethasone `8 mg` and ondansetron `4 mg` in theatre `40 min` ago. BP, SpO2 and pain normal. Best rescue?",
+              "q": "Vomiting persists despite dexamethasone `8 mg` and ondansetron `4 mg` in OT `40 min` ago. BP and SpO2 are normal and pain is controlled. Which rescue drug?",
               "options": [
                 "Ondansetron `4 mg` IV",
                 "Dexamethasone `8 mg` IV",
@@ -406,10 +406,10 @@ export default {
                 "Nothing more can be given"
               ],
               "answer": 2,
-              "explain": "Choose a class she hasn’t had. Repeating ondansetron within `6 h` adds little, and dexamethasone is too slow for rescue."
+              "explain": "Choose a different class. Repeating ondansetron within `6 h` adds little and dexamethasone acts too slowly for rescue."
             },
             {
-              "q": "Which antiemetic is safe for a patient with Parkinson’s disease (not taking apomorphine)?",
+              "q": "Which antiemetic is suitable for a patient with Parkinson’s disease who is not on apomorphine?",
               "options": [
                 "Metoclopramide",
                 "Haloperidol",
@@ -417,7 +417,7 @@ export default {
                 "Prochlorperazine"
               ],
               "answer": 2,
-              "explain": "Metoclopramide, haloperidol and prochlorperazine block dopamine and worsen Parkinson’s disease. Ondansetron doesn’t (but not with apomorphine: ask your senior)."
+              "explain": "Metoclopramide, haloperidol and prochlorperazine block dopamine and worsen Parkinson’s disease. Ondansetron avoids dopamine blockade. Avoid it with apomorphine and ask your senior."
             }
           ]
         }
@@ -427,40 +427,40 @@ export default {
       "id": "pacu-problems",
       "title": "Other PACU problems",
       "level": "core",
-      "summary": "Investigate changes in breathing, alertness, circulation and temperature in recovery.",
+      "summary": "Assess changes in respiration, conscious level, haemodynamics and temperature in PACU.",
       "blocks": [
         {
           "t": "key",
           "items": [
-            "**Attend immediately** — airway, breathing, circulation, oxygen. Call early, compare observations with baseline and review the chart.",
-            "**Low blood pressure (BP) and tachycardia** mean bleeding until excluded.",
+            "**See the patient immediately.** Check ABC and give O2. Call early, compare observations with baseline and review the chart.",
+            "Assume **hypotension with tachycardia** is due to bleeding until proven otherwise.",
             "**Agitation** can signal hypoxia. Never sedate first.",
-            "**Swollen neck and breathing difficulty** after neck surgery — call surgeon and consultant now. Bring difficult airway trolley."
+            "For **neck swelling with dyspnoea** after neck surgery, call the surgeon and your consultant immediately. Bring the difficult airway trolley."
           ]
         },
         {
           "t": "h",
-          "text": "Low oxygen saturation"
+          "text": "Desaturation"
         },
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Oxygen can mask slow breathing",
+          "title": "Supplemental O2 can mask hypoventilation",
           "items": [
-            "Oxygen saturation (SpO2) may stay normal as carbon dioxide (CO2) rises. Count breaths and assess rousability."
+            "SpO2 may remain normal despite rising CO2. Count the RR and check how easily you can rouse the patient."
           ]
         },
         {
           "t": "list",
           "items": [
-            "**Obstruction** — snoring, see-saw chest. Jaw thrust, chin lift, sit up. Oral airway if tolerated.",
-            "**Nasal airway** unless nasal/skull-base surgery. For sleep apnoea use their continuous positive airway pressure (CPAP) machine.",
-            "**Opioid** — slow breathing, pinpoint pupils. Call for help, stop opioids, rouse, open airway and give oxygen. Immediately bag-mask ventilate for apnoea or very slow breathing.",
-            "**Slow breathing** — titrate naloxone `40 mcg` IV every `2 min` until rousable and ventilating adequately. **Apnoea** — ventilate and give `400 mcg` IV immediately. Monitor for recurrent sedation.",
-            "**Residual muscle relaxant** — awake, frightened, shallow jerky breaths, weak grip/head lift. Sit up, oxygen, reassure, bag-mask ventilate if needed.",
-            "Check [quantitative monitoring](#/learn/maintenance/nmb-reversal). The primary anaesthetist decides further reversal.",
-            "**Atelectasis** (lung collapse) — sit up, breathe deeply, cough.",
-            "**Call for help** for laryngospasm, stridor (noisy inspiration), bronchospasm (wheeze), aspiration, pulmonary oedema, embolism or pneumothorax (central line/near-lung block)."
+            "For **obstruction** (snoring, paradoxical chest movement), apply jaw thrust and chin lift. Sit the patient up and use an oral airway if tolerated.",
+            "Consider a **nasal airway** unless the patient had nasal or skull base surgery. For OSA, use the patient’s own CPAP machine.",
+            "For **opioid excess** (bradypnoea, pinpoint pupils), call for help, stop opioids, rouse the patient, open the airway and give O2. Bag-mask ventilate immediately for apnoea or very slow breathing.",
+            "For **bradypnoea**, titrate naloxone `40 mcg` IV every `2 min` until rousable and ventilating adequately. For **apnoea**, ventilate and give `400 mcg` IV immediately. Watch for recurrent sedation.",
+            "With **residual NMB**, patients may be awake but frightened with shallow jerky breaths, poor grip or weak head lift. Sit them up, give O2, reassure and bag-mask ventilate if needed.",
+            "Check TOFR with [quantitative monitoring](#/learn/maintenance/nmb-reversal). The primary anaesthetist decides on further reversal.",
+            "For **atelectasis**, sit the patient up and encourage deep breathing and coughing.",
+            "**Call for help** for laryngospasm, stridor (noisy inspiration), bronchospasm (wheeze), aspiration, pulmonary oedema, embolism or pneumothorax. Consider pneumothorax after central line insertion or a block near the pleura."
           ]
         },
         {
@@ -484,11 +484,11 @@ export default {
           "kind": "stop",
           "title": "Before diagnosing delirium or emergence agitation",
           "items": [
-            "**Possible stroke** — new weakness, facial droop or slurred speech. Tell a senior immediately.",
-            "**Before sedation** exclude hypoxia, high CO2, hypoglycaemia, pain and bladder distension (scan). Speak to primary anaesthetist.",
-            "**Glucose** — check every diabetic patient and anyone slow to wake.",
-            "**Also check** low BP, cold, opioids, benzodiazepines, atropine, hyoscine and residual muscle relaxant.",
-            "**After transurethral resection or hysteroscopy** irrigation absorption can lower sodium. Check blood gas sodium and tell a senior."
+            "New weakness, facial droop or dysarthria may indicate **stroke**. Inform a senior immediately.",
+            "**Before sedation**, exclude hypoxia, hypercapnia, hypoglycaemia, pain and bladder distension (scan the bladder). Discuss with the primary anaesthetist.",
+            "Check **glucose** in all patients with DM or delayed emergence.",
+            "**Also check** for hypotension, hypothermia, opioids, benzodiazepines, atropine, hyoscine and residual NMB.",
+            "After **transurethral resection or hysteroscopy**, absorption of irrigation fluid may cause hyponatraemia. Check sodium on a blood gas and inform a senior."
           ]
         },
         {
@@ -501,7 +501,7 @@ export default {
         },
         {
           "t": "h",
-          "text": "Blood pressure and heart rate"
+          "text": "BP and HR"
         },
         {
           "t": "table",
@@ -513,30 +513,30 @@ export default {
           "rowHead": true,
           "rows": [
             [
-              "Low BP",
-              "Bleeding, too little fluid, a spinal or epidural, drugs, sepsis, anaphylaxis, the heart",
-              "Lie flat, legs up, oxygen, fluid bolus `250 mL` if likely hypovolaemic (not in heart failure or fluid overload). Check drains, wound and chart. Tell the primary anaesthetist"
+              "Hypotension",
+              "Bleeding, hypovolaemia, spinal or epidural anaesthesia, drugs, sepsis, anaphylaxis or cardiac causes",
+              "Lie the patient flat, raise the legs and give O2. For likely hypovolaemia, give `250 mL` fluid unless in heart failure or fluid overload. Check drains, wound and chart. Inform the primary anaesthetist"
             ],
             [
-              "High BP",
-              "Pain, a full bladder, high CO2 or low oxygen, cold, missed usual BP medicines",
-              "Treat the cause and recheck. Still above about `180/110 mmHg`, or symptoms: primary anaesthetist (labetalol or hydralazine as they ask)"
+              "Hypertension",
+              "Pain, bladder distension, hypercapnia, hypoxia, hypothermia or missed antihypertensives",
+              "Treat the cause and recheck. If BP remains above about `180/110 mmHg` or symptoms occur, call the primary anaesthetist for advice on labetalol or hydralazine"
             ],
             [
-              "Fast heart",
-              "Pain, bleeding, fever or sepsis, low oxygen, atrial fibrillation, atropine",
-              "Treat the cause. 12-lead ECG if irregular or new. Tell the primary anaesthetist"
+              "Tachycardia",
+              "Pain, bleeding, fever, sepsis, hypoxia, AF or atropine",
+              "Treat the cause. Obtain a 12-lead ECG if new or irregular. Inform the primary anaesthetist"
             ],
             [
-              "Slow heart",
-              "Low oxygen (a late, dangerous sign), opioids, neostigmine, beta-blockers, a high spinal, vomiting",
-              "Check the airway, oxygen and BP first. Low BP or unwell: call for help. Atropine or glycopyrrolate as the anaesthetist advises"
+              "Bradycardia",
+              "Hypoxia (bradycardia is a late, ominous sign), opioids, neostigmine, beta-blockers, high spinal or vomiting",
+              "Check airway, oxygenation and BP first. Call for help if hypotensive or unwell. Give atropine or glycopyrrolate as directed by the anaesthetist"
             ]
           ]
         },
         {
           "t": "h",
-          "text": "Cold and shivering"
+          "text": "Hypothermia and shivering"
         },
         {
           "t": "callout",
@@ -544,16 +544,16 @@ export default {
           "title": "Rigors with fever or during or after transfusion",
           "items": [
             "**Stop any transfusion immediately**. Maintain IV access with saline.",
-            "Check airway, breathing, circulation and patient/unit identity. Call primary anaesthetist and blood bank."
+            "Check ABC and match the patient’s details against the unit. Call the primary anaesthetist and blood bank."
           ]
         },
         {
           "t": "list",
           "items": [
-            "**Hypothermia** below `36 °C` increases bleeding, wound infection, discomfort and delayed waking. Use forced-air warming, warm blankets and warmed fluids.",
-            "**Shivering** increases oxygen consumption. Give oxygen.",
-            "**Persistent despite warming** — pethidine `12.5–25 mg` IV once (lower dose if older). Repeat once if needed.",
-            "**Never** combine with monoamine oxidase inhibitors or linezolid. Avoid in kidney failure."
+            "**Hypothermia** below `36 °C` increases bleeding, wound infection, discomfort and delayed emergence. Use forced-air warming, warm blankets and warmed fluids.",
+            "**Shivering** increases O2 consumption. Give O2.",
+            "If shivering **persists despite warming**, give pethidine `12.5–25 mg` IV once (lower dose in the elderly). Repeat once if needed.",
+            "**Never combine pethidine** with MAO inhibitors or linezolid. Avoid it in renal failure."
           ]
         },
         {
@@ -565,10 +565,10 @@ export default {
           "id": "pacu-pacu-problems-review",
           "items": [
             {
-              "q": "A 68-year-old after a cholecystectomy is restless and pulling off his mask. SpO2 `89%`. The nurse asks for midazolam. What first?",
+              "q": "A `68`-year-old man is restless after cholecystectomy and keeps removing his mask. SpO2 is `89%`. The nurse asks for midazolam. What would you do first?",
               "options": [
                 "Midazolam `1 mg` IV",
-                "Airway and oxygen, then check breathing, glucose and bladder",
+                "Open the airway and give O2, then check breathing, glucose and bladder distension",
                 "Haloperidol `1 mg` IV",
                 "Restrain his arms"
               ],
@@ -576,26 +576,26 @@ export default {
               "explain": "Hypoxia alone can cause agitation. Correct it and investigate. Sedation risks apnoea."
             },
             {
-              "q": "Ten minutes after neostigmine reversal, a woman is awake but frightened, breathing shallowly and jerkily, and can’t lift her head. Most likely cause?",
+              "q": "`10 min` after neostigmine, a woman is awake but frightened, breathing shallowly and jerkily. She cannot lift her head. What is the likely cause?",
               "options": [
-                "Too much opioid",
-                "Leftover muscle relaxant",
+                "Opioid excess",
+                "Residual NMB",
                 "Anxiety",
                 "Asthma"
               ],
               "answer": 1,
-              "explain": "Suspect residual block in an awake, weak patient breathing shallowly. Sit up, oxygen, reassure, check TOF ratio and alert primary anaesthetist."
+              "explain": "Suspect residual NMB in an awake, weak patient with shallow breathing. Sit the patient up, give O2, reassure, check TOFR and alert the primary anaesthetist."
             },
             {
-              "q": "Thirty minutes after a laparoscopic hysterectomy: BP `82/45` (pre-op `140/80`), heart rate `118`, pale. What do you do?",
+              "q": "`30 min` after laparoscopic hysterectomy, your patient is pale with BP `82/45` (preoperative `140/80`) and HR `118`. What would you do?",
               "options": [
-                "Ephedrine and recheck in an hour",
-                "Treat as bleeding: lie flat, oxygen, fluid bolus, check drains and abdomen, tell the primary anaesthetist and the surgeon",
-                "Reassure her: it is anxiety",
-                "Nothing: normal after anaesthesia"
+                "Give ephedrine and recheck in an hour",
+                "Assume bleeding. Lie her flat, give O2 and a fluid bolus, check drains and abdomen and alert the primary anaesthetist and surgeon",
+                "Reassure her that this is anxiety",
+                "Observe as this is normal after anaesthesia"
               ],
               "answer": 1,
-              "explain": "Low BP with a fast heart after surgery is bleeding until proven otherwise. Resuscitate and escalate."
+              "explain": "Assume postoperative hypotension with tachycardia is due to bleeding until proven otherwise. Resuscitate and escalate."
             }
           ]
         }
@@ -603,60 +603,60 @@ export default {
     },
     {
       "id": "analgesics",
-      "title": "Post-op pain and the acute pain service",
+      "title": "Postoperative analgesia and APS",
       "level": "core",
-      "summary": "Build a pain plan from recovery through the acute pain service round.",
+      "summary": "Plan analgesia in PACU and follow up on APS rounds.",
       "blocks": [
         {
           "t": "key",
           "items": [
             "Aim for an alert patient who can breathe deeply, cough and move.",
-            "Check the chart for all routes, doses, times and blocks before prescribing.",
-            "Reassess pain, alertness and breathing before each intravenous (IV) opioid dose."
+            "Check the chart for all drugs, routes, doses, timings and blocks before prescribing.",
+            "Reassess pain, sedation and breathing before each IV opioid dose."
           ]
         },
         {
           "t": "p",
-          "text": "Score pain `0–10` at rest and moving. Ask where it hurts. Reposition, warm and reassure. Scan for a full bladder."
+          "text": "Ask about pain location and score (`0–10`) at rest and on movement. Reposition, warm and reassure. Scan for bladder distension."
         },
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Unexpected site, disproportionate pain or worsening despite opioid",
+          "title": "Pain at an unexpected site, out of proportion or worsening despite opioids",
           "items": [
-            "Examine before redosing. Tell the primary anaesthetist and surgeon.",
-            "Consider bleeding, tight cast, compartment syndrome, full bladder, leak, perforation or myocardial infarction (chest pain)."
+            "Examine before redosing. Inform the primary anaesthetist and surgeon.",
+            "Consider bleeding, a tight cast, compartment syndrome, bladder distension, a leak or perforation. Consider AMI with chest pain."
           ]
         },
         {
           "t": "h",
-          "text": "Build the plan in the post-anaesthesia care unit (PACU)"
+          "text": "Analgesia in PACU"
         },
         {
           "t": "list",
           "items": [
-            "Start regular oral paracetamol. Count combination tablets and ward doses. If using IV paracetamol, allow `6 h` since any dose. Reduce the daily limit for low weight, liver disease, malnutrition or heavy alcohol use.",
-            "Add one non-steroidal anti-inflammatory drug (NSAID) if safe. Exclude pre-op doses and confirm surgeon agreement.",
-            "Discuss infiltration or a [regional technique](#/learn/pacu/regional-pain). Report patchy blocks. After intrathecal morphine ask the primary anaesthetist before any further opioid."
+            "Start regular oral paracetamol. Include combination tablets and ward doses in the total. Allow `6 h` after any dose before giving IV paracetamol. Reduce the daily limit for low body weight, liver disease, malnutrition or heavy alcohol use.",
+            "If safe, add one NSAID after checking for preoperative doses and confirming with the surgeon.",
+            "Discuss LA infiltration or a [regional technique](#/learn/pacu/regional-pain). Report patchy blocks. After intrathecal morphine, check with the primary anaesthetist before giving any further opioid."
           ]
         },
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Avoid NSAIDs, including parecoxib, with",
+          "title": "When to avoid NSAIDs, including parecoxib",
           "items": [
-            "Kidney impairment, dehydration, hypovolaemia or major bleeding, especially with an angiotensin-converting enzyme (ACE) inhibitor, an angiotensin receptor blocker or a diuretic.",
-            "An active peptic ulcer or gut bleeding.",
-            "A bleeding risk: coagulopathy, low platelets, or surgery where bleeding would be disastrous (ask the surgeon).",
-            "Asthma made worse by aspirin or other NSAIDs. Most people with asthma take NSAIDs safely: ask.",
-            "Late pregnancy (third trimester).",
-            "A previous reaction to an NSAID. For parecoxib, also a sulphonamide allergy.",
-            "COX-2 drugs (cyclo-oxygenase-2 inhibitors) such as parecoxib, also: after coronary bypass surgery, and with ischaemic heart disease, stroke or heart failure."
+            "Renal impairment, dehydration, hypovolaemia or major bleeding, particularly in patients on an ACE inhibitor, ARB or diuretic.",
+            "Active peptic ulcer or GI bleeding.",
+            "Coagulopathy, thrombocytopenia or surgery where bleeding would be disastrous. Check with the surgeon.",
+            "Asthma exacerbated by aspirin or other NSAIDs. Most patients with asthma tolerate NSAIDs, so ask about previous use.",
+            "Third trimester of pregnancy.",
+            "Previous NSAID reaction, or sulphonamide allergy if considering parecoxib.",
+            "Also avoid COX-2 inhibitors such as parecoxib after CABG or in IHD, stroke or heart failure."
           ]
         },
         {
           "t": "details",
-          "title": "Dose cards and kidney impairment",
+          "title": "Doses and renal impairment",
           "blocks": [
             {
               "t": "drugs",
@@ -673,13 +673,13 @@ export default {
               "t": "table",
               "head": [
                 "Drug",
-                "With poor kidney function"
+                "In renal impairment"
               ],
               "rowHead": true,
               "rows": [
                 [
                   "Paracetamol",
-                  "Usual dose. Space IV doses at least `6 h` apart when impairment is severe."
+                  "Give the usual dose. In severe impairment, space IV doses at least `6 h` apart."
                 ],
                 [
                   "NSAIDs",
@@ -687,23 +687,23 @@ export default {
                 ],
                 [
                   "Tramadol",
-                  "Reduce and space doses. Clearance below `30 mL/min` — every `12 h`, maximum `200 mg` daily."
+                  "Reduce the dose and extend the interval. For CrCl below `30 mL/min`, give every `12 h` up to `200 mg` daily."
                 ],
                 [
                   "Morphine",
-                  "Avoid or markedly reduce. Morphine-6-glucuronide accumulates, causing delayed prolonged sedation and slow breathing."
+                  "Avoid or markedly reduce the dose. Morphine-6-glucuronide accumulates, causing delayed, prolonged sedation and respiratory depression."
                 ],
                 [
                   "Oxycodone",
-                  "Reduce and space doses. Accumulates in severe impairment."
+                  "Reduce and space doses to avoid accumulation in severe impairment."
                 ],
                 [
                   "Fentanyl",
-                  "Preferred in small IV increments. No active metabolites."
+                  "Prefer small IV increments of fentanyl as it has no active metabolites."
                 ],
                 [
                   "Pethidine",
-                  "Avoid: its metabolite norpethidine causes seizures."
+                  "Avoid pethidine as norpethidine can cause seizures."
                 ]
               ]
             }
@@ -728,7 +728,7 @@ export default {
               "`10–25 mcg` every `5 min`"
             ],
             [
-              "PACU total — stop and call at about",
+              "Stop and call at a cumulative PACU dose of about",
               "`0.1 mg/kg` (`7 mg` for `70 kg`, less if older or frail)",
               "`1 mcg/kg`"
             ],
@@ -738,14 +738,14 @@ export default {
               "`3–5 min`"
             ],
             [
-              "Lasts",
+              "Duration",
               "`3–4 h`",
               "`30–60 min`"
             ],
             [
-              "Good for",
-              "Lasting relief before the ward",
-              "Fast relief of severe pain, including in kidney impairment"
+              "Indication",
+              "Longer analgesia before ward transfer",
+              "Rapid relief of severe pain, including in renal impairment"
             ]
           ]
         },
@@ -754,13 +754,13 @@ export default {
           "kind": "stop",
           "title": "Stop and call the primary anaesthetist",
           "items": [
-            "Stop for drowsiness, fewer than `10 breaths/min` or the total above. Never shorten intervals. Doses accumulate with age, renal impairment or sleep apnoea.",
-            "Observe at least `20–30 min` after the last dose. For [opioid overdose](#/crisis/opioid-overdose) support breathing immediately."
+            "Stop for drowsiness, RR below `10 breaths/min` or the cumulative dose above. Never shorten intervals. Watch for accumulation in the elderly and in renal impairment or OSA.",
+            "Observe for at least `20–30 min` after the last dose. Support ventilation immediately for [opioid overdose](#/crisis/opioid-overdose)."
           ]
         },
         {
           "t": "p",
-          "text": "Titrate before [patient-controlled analgesia (PCA)](#/learn/pacu/pca-opioids). Once eating, continue regular non-opioids and use immediate-release oral opioid only as needed."
+          "text": "Titrate before starting [PCA](#/learn/pacu/pca-opioids). Once the patient is eating, continue regular non-opioid analgesics and give immediate-release oral opioids only as needed."
         },
         {
           "t": "scenario",
@@ -768,28 +768,28 @@ export default {
         },
         {
           "t": "h",
-          "text": "Acute pain service (APS)"
+          "text": "APS rounds"
         },
         {
           "t": "callout",
           "kind": "local",
           "title": "At NTFGH",
           "items": [
-            "Cover a full week. Round with the consultant and pain nurses on weekdays. Round alone at weekends then report to the duty operating theatre specialist.",
-            "Notify your consultant of every referral, including uncontrolled ward pain. Update the list with pain nurses on theatre arrivals and APS discharge. Refill prescribed infusions. Only the APS consultant approves changes to settings or technique."
+            "APS cover runs for a full week. Round with the APS consultant and pain nurses on weekdays. On weekends, round on your own and report to the specialist on duty in OT.",
+            "Inform the APS consultant of every referral, including uncontrolled ward pain. Update the list with the pain nurses as patients arrive from OT or leave APS care. Top up prescribed infusions. Only the APS consultant can approve changes to settings or technique."
           ]
         },
         {
           "t": "p",
-          "text": "Check Epic for anticoagulants, observations and previous plans. Review side effects, function, PCA use, catheter site, cold levels and strength. Agree next steps, record in Epic and brief the ward nurse."
+          "text": "Review anticoagulants, observations and previous plans in Epic. Check side effects, function, PCA use, catheter site, sensory level to cold and power. Agree on a plan, document it in Epic and update the ward nurse."
         },
         {
           "t": "callout",
           "kind": "stop",
           "title": "Call now, even between rounds",
           "items": [
-            "Escalate reduced responsiveness, slow breathing, persistent hypotension, new back pain, leg weakness or a rising block immediately.",
-            "Weak hands, breathlessness or speech difficulty suggest [high block](#/crisis/high-spinal). Tingling lips, metallic taste, ringing ears, confusion, fits or arrhythmia suggest [toxicity](#/crisis/last)."
+            "Escalate reduced responsiveness, bradypnoea, persistent hypotension, new back pain, leg weakness or a rising block immediately.",
+            "Weak hands, dyspnoea or difficulty speaking suggest a [high block](#/crisis/high-spinal). Perioral tingling, metallic taste, tinnitus, confusion, seizures or arrhythmia suggest [LAST](#/crisis/last)."
           ]
         },
         {
@@ -797,13 +797,13 @@ export default {
           "id": "pain-aps-handover-check",
           "title": "Handing over to the next APS MO",
           "items": [
-            "Every patient on the list: ward and bed, operation, day number",
-            "Technique: PCA, epidural, nerve catheter, single shot, intrathecal morphine",
-            "Drug, strength and rate in each pump, and when a syringe is due",
-            "When each catheter comes out, and the anticoagulant timing for it",
-            "Problems so far and what was done: poor block, low blood pressure, sedation, nausea",
-            "Referrals waiting, and patients to see again",
-            "Who steps down to oral pain relief next"
+            "For each patient, give the ward, bed, operation and postoperative day.",
+            "Describe the technique (PCA, epidural, nerve catheter, single-shot block or intrathecal morphine).",
+            "Give each pump’s drug, concentration, rate and next syringe change.",
+            "Give the planned catheter removal time and anticoagulant timings.",
+            "Highlight problems such as a patchy block, hypotension, sedation or nausea and how you managed them.",
+            "Flag outstanding referrals and patients needing review.",
+            "Identify patients ready to convert to oral analgesia."
           ]
         },
         {
@@ -811,24 +811,24 @@ export default {
           "id": "pacu-analgesics-review",
           "items": [
             {
-              "q": "Pain persists but breathing slows to `9 breaths/min`. What now?",
+              "q": "Pain persists but RR falls to `9 breaths/min`. What now?",
               "options": [
-                "Stop opioid and call",
+                "Stop the opioid and call for help",
                 "Repeat morphine",
-                "Switch opioid"
+                "Change opioids"
               ],
               "answer": 0,
-              "explain": "Breathing takes priority."
+              "explain": "Ventilation takes priority."
             },
             {
-              "q": "New leg weakness during an epidural at weekends. Who needs to know?",
+              "q": "Over the weekend, a patient on epidural analgesia develops leg weakness. Whom do you call?",
               "options": [
                 "Monday team",
                 "APS consultant immediately",
                 "Next shift"
               ],
               "answer": 1,
-              "explain": "Stop the infusion. Suspect haematoma."
+              "explain": "Stop the infusion and suspect an epidural haematoma."
             }
           ]
         }
@@ -838,15 +838,15 @@ export default {
       "id": "pca-opioids",
       "title": "PCA and opioid-tolerant patients",
       "level": "core",
-      "summary": "Check the pump, recognise sedation and cover baseline opioid needs.",
+      "summary": "Check PCA settings, recognise oversedation and cover baseline opioid requirements.",
       "blocks": [
         {
           "t": "key",
           "items": [
-            "Only the patient presses for patient-controlled analgesia (PCA). Exclude anyone unable to understand or press independently.",
-            "The acute pain service (APS) or consultant prescribes pump settings.",
-            "Watch for falling asleep mid-sentence. Oxygen can mask slow breathing.",
-            "Verify regular opioid doses and plan extra surgical analgesia with APS."
+            "**Only the patient may press the PCA button.** Exclude patients who cannot understand PCA or press independently.",
+            "APS or the consultant prescribes the pump settings.",
+            "Watch for patients dozing off mid-sentence. Supplemental O2 can mask hypoventilation.",
+            "Verify regular opioid doses and plan additional perioperative analgesia with APS."
           ]
         },
         {
@@ -854,23 +854,23 @@ export default {
           "kind": "local",
           "title": "At NTFGH",
           "items": [
-            "At premed explain PCA use, nausea, vomiting, giddiness, itch, sedation, slow breathing and oxygen needs."
+            "At premed, explain PCA use, nausea, vomiting, giddiness, pruritus, sedation, respiratory depression and O2 requirements."
           ]
         },
         {
           "t": "details",
-          "title": "Explaining the handset",
+          "title": "How to explain PCA",
           "blocks": [
             {
               "t": "script",
-              "title": "Explaining PCA to a patient",
+              "title": "What to say to the patient",
               "lines": [
-                "“When pain starts, press once. The pump gives a little strong painkiller through your drip. It works within minutes.”",
-                "“Press too soon and the safety lock holds back the next dose.”",
-                "Press before things that hurt, like moving, coughing or physiotherapy.",
-                "Only you press it: not your family, not the nurses. If you're too sleepy to press, you don't need more.",
-                "It can make you sick, itchy, giddy or sleepy. Tell the nurse and we'll treat it. It can slow your breathing, so you'll have oxygen and regular checks.",
-                "The aim is that you can breathe deeply, cough and move, not that the pain is zero."
+                "“Press once when pain starts. The pump gives a small dose of a strong analgesic through your IV line. It works within minutes.”",
+                "“If you press too soon, the pump won’t give another dose.”",
+                "“Press before moving, coughing or having physiotherapy if you expect it to hurt.”",
+                "“Only you should press, never your family or nurses. If you’re too drowsy to press, you don’t need more.”",
+                "“Tell the nurse if you feel nauseated, itchy, giddy or drowsy so we can help. The drug can slow your breathing, so we’ll give you oxygen and check on you regularly.”",
+                "“You may still have some pain. We want you comfortable enough to breathe deeply, cough and move.”"
               ]
             }
           ]
@@ -884,7 +884,7 @@ export default {
             "Background"
           ],
           "rowHead": true,
-          "caption": "Common intravenous (IV) starting settings",
+          "caption": "Usual initial IV PCA settings",
           "rows": [
             [
               "Morphine",
@@ -903,17 +903,17 @@ export default {
         {
           "t": "list",
           "items": [
-            "**Extra opioids or sedatives** by any route require APS consultant prescription.",
-            "**Always prescribe** as-needed naloxone and antiemetic.",
+            "The APS consultant must prescribe any **additional opioids or sedatives**, regardless of route.",
+            "**Always prescribe** PRN naloxone and an antiemetic.",
             "**Constipation** is common. Prescribe regular laxatives with regular opioids unless contraindicated.",
-            "**Two people** verify syringe drug, strength and pump settings against prescription at setup and every change.",
-            "**Dedicated line or one-way valve** prevents backflow and sudden delivery of accumulated doses.",
-            "**Renal impairment** — APS usually prefers fentanyl."
+            "**Two people** must check the syringe contents, concentration and pump settings against the prescription at setup and every change.",
+            "Use a **dedicated line or one-way valve** to prevent backflow and sudden delivery of accumulated doses.",
+            "In **renal impairment**, APS usually prefers fentanyl."
           ]
         },
         {
           "t": "p",
-          "text": "Nurses record pain, sedation, respiratory rate and saturation regularly, often hourly initially. Saturation falls late and supplemental oxygen can mask rising carbon dioxide."
+          "text": "Nurses record pain, sedation, RR and SpO2 regularly, often hourly at first. SpO2 falls late and supplemental O2 can mask rising CO2."
         },
         {
           "t": "table",
@@ -930,24 +930,24 @@ export default {
               "Continue"
             ],
             [
-              "0",
+              "`0`",
               "Awake and alert",
               "Continue"
             ],
             [
-              "1",
+              "`1`",
               "Mildly drowsy, easy to rouse",
-              "Continue. Watch closely"
+              "Continue with close monitoring"
             ],
             [
-              "2",
+              "`2`",
               "Rousable but falls asleep mid-sentence",
-              "Stop PCA and act below"
+              "Stop PCA and follow the steps below"
             ],
             [
-              "3",
+              "`3`",
               "Hard to rouse",
-              "Emergency help and overdose card"
+              "Call for emergency help and follow the overdose card"
             ]
           ]
         },
@@ -956,9 +956,9 @@ export default {
           "kind": "stop",
           "title": "Suspected overdose",
           "items": [
-            "Stop PCA, remove handset, give oxygen, stay and call a senior at score `2` or below `10 breaths/min`.",
-            "Score `3` or below `8 breaths/min` needs immediate help, airway support and [emergency naloxone](#/crisis/opioid-overdose). Ventilate for apnoea and start resuscitation if pulseless.",
-            "Monitor at least `2 h` after the last dose. Sedation can return."
+            "At score `2` or RR below `10 breaths/min`, stop PCA, remove the handset and give O2. Stay with the patient and call a senior.",
+            "At score `3` or RR below `8 breaths/min`, call for help immediately, support the airway and give [emergency naloxone](#/crisis/opioid-overdose). Ventilate for apnoea and start resuscitation if pulseless.",
+            "Monitor for at least `2 h` after the last naloxone dose as sedation can recur."
           ]
         },
         {
@@ -976,19 +976,19 @@ export default {
             {
               "t": "steps",
               "items": [
-                "**Examine** for bleeding, tight cast, bladder distension or compartment syndrome. Alert surgeons for disproportionate pain.",
-                "**Check** connections, cannula patency, remaining drug and settings against prescription.",
-                "**Compare total and successful presses**. Many attempts, few doses suggest uncontrolled pain, small bolus or misunderstood lockout.",
-                "**Few attempts** suggest fear, nausea or misunderstanding. Explain again.",
-                "**Add missing basics** — regular paracetamol and NSAID if safe.",
-                "**Discuss** loading dose, larger bolus or alternative technique with APS consultant. Never adjust independently."
+                "**Examine the patient** for bleeding, a tight cast, bladder distension or compartment syndrome. Alert the surgeons if pain is disproportionate.",
+                "**Check** connections, IV cannula patency and remaining drug. Compare settings with the prescription.",
+                "**Compare attempts with doses delivered.** Many attempts with few doses suggest uncontrolled pain, an inadequate bolus or misunderstanding of the lockout.",
+                "**Few attempts** may reflect fear, nausea or misunderstanding. Explain PCA again.",
+                "Add **regular paracetamol and an NSAID** if safe and not already prescribed.",
+                "Discuss a **loading dose**, larger bolus or another technique with the APS consultant. Never adjust settings yourself."
               ]
             }
           ]
         },
         {
           "t": "p",
-          "text": "**Stopping** (often day `1–3`) when eating, drinking and needing few doses. Chart regular oral analgesia and as-needed oral oxycodone before stopping PCA, avoiding late-night changes."
+          "text": "**Stop PCA** once the patient is eating, drinking and requiring few doses, usually on day `1–3`. Prescribe regular oral analgesia and PRN oral oxycodone first. Avoid late-night changes."
         },
         {
           "t": "h",
@@ -996,50 +996,50 @@ export default {
         },
         {
           "t": "p",
-          "text": "Record dose, route, last dose and patch details. Verify with records or prescriber. Ask what worked before. Refer to APS."
+          "text": "Record the dose, route, last dose and patch details. Verify with records or the prescriber. Ask what worked before and refer to APS."
         },
         {
           "t": "table",
           "head": [
             "Drug",
-            "Around surgery"
+            "Perioperative plan"
           ],
           "rowHead": true,
-          "caption": "Their usual drugs",
+          "caption": "Regular opioids",
           "rows": [
             [
               "Oral oxycodone, morphine, tramadol",
-              "Continue including surgery morning. APS converts to IV for prolonged fasting."
+              "Continue on the morning of surgery. APS converts to IV if fasting is prolonged."
             ],
             [
               "Fentanyl patch",
-              "Leave on and hand over. Keep forced-air warmers and heat pads away as heat increases absorption."
+              "Leave in place and hand over. Keep forced-air warmers and heat pads away as heat increases absorption."
             ],
             [
               "Buprenorphine patch/tablet",
-              "Usually maintain dose. Tight binding blunts other opioids. APS emphasises regional and non-opioid options, carefully titrating other opioids."
+              "Usually continue the dose. Tight binding blunts other opioids. APS favours RA and non-opioids and titrates additional opioids carefully."
             ],
             [
               "Methadone",
-              "Continue verified daily dose. Long acting, risks arrhythmia through QT prolongation. Review ECG and beware other QT-prolonging drugs including ondansetron and haloperidol."
+              "Continue the verified daily dose. Methadone is long-acting and QT prolongation can cause arrhythmias. Review the ECG and check for other QT-prolonging drugs, including ondansetron and haloperidol."
             ]
           ]
         },
         {
           "t": "list",
           "items": [
-            "APS may increase patient-controlled analgesia (PCA) bolus or replace missed oral doses with background infusion.",
-            "Watch sedation as for anyone. Tolerance protects only partly, and needs fall as the surgical pain settles.",
-            "**Withdrawal** — restlessness, yawning, sweating, rhinorrhoea, goosebumps, dilated pupils, tachycardia, diarrhoea, cramps. Check baseline dose given."
+            "APS may increase the PCA bolus or replace missed oral doses with a background infusion.",
+            "Monitor sedation as usual. Tolerance offers only partial protection and requirements fall as surgical pain settles.",
+            "Suspect **withdrawal** with restlessness, yawning, sweating, rhinorrhoea, piloerection, dilated pupils, tachycardia, diarrhoea or cramps. Check that the usual dose was given."
           ]
         },
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Treat dangerous sedation",
+          "title": "Oversedation in opioid-tolerant patients",
           "items": [
-            "**Breathing** — titrate naloxone `20–40 mcg` IV to adequate ventilation. Large doses risk abrupt withdrawal, severe pain, vomiting and agitation.",
-            "**Apnoea** — ventilate and give standard emergency naloxone. Buprenorphine may require much more. Call for help."
+            "For **respiratory depression**, titrate naloxone `20–40 mcg` IV until ventilation is adequate. Large doses may precipitate withdrawal, severe pain, vomiting and agitation.",
+            "For **apnoea**, call for help, ventilate and give the standard emergency naloxone dose. Buprenorphine may require much higher doses."
           ]
         },
         {
@@ -1053,7 +1053,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "**Taper** extra opioid over days to baseline with clear end date. Write for usual prescriber and give only a short supply.",
+            "**Taper to baseline** over several days. Set a stop date, write to the usual prescriber and give only a short supply.",
             "**Never discharge** on slow-release opioids started for acute pain."
           ]
         },
@@ -1062,24 +1062,24 @@ export default {
           "id": "pacu-pca-opioids-review",
           "items": [
             {
-              "q": "A relative presses while the patient sleeps. What next?",
+              "q": "A relative presses the PCA button while the patient sleeps. What should you do?",
               "options": [
                 "Stop them and assess sedation",
                 "Allow occasional presses",
                 "Shorten lockout"
               ],
               "answer": 0,
-              "explain": "Proxy dosing risks overdose."
+              "explain": "Pressing for the patient risks overdose."
             },
             {
-              "q": "Does maintenance methadone cover surgery?",
+              "q": "Does maintenance methadone provide adequate surgical analgesia?",
               "options": [
                 "Yes",
                 "Plan additional analgesia",
                 "Stop it for surgery"
               ],
               "answer": 1,
-              "explain": "Baseline treatment prevents withdrawal."
+              "explain": "Baseline methadone prevents withdrawal. Surgery requires extra analgesia."
             }
           ]
         }
@@ -1094,9 +1094,9 @@ export default {
         {
           "t": "key",
           "items": [
-            "Ask the acute pain service (APS) consultant before any epidural bolus or rate change.",
-            "Compare sensation on both sides and document leg strength, site, pump and observations.",
-            "Report every suspected post-dural puncture headache (PDPH) to the APS consultant today."
+            "Check with the APS consultant before any epidural bolus or rate change.",
+            "Compare sensation bilaterally and document leg power, the catheter site, pump settings and observations.",
+            "Report every suspected PDPH to the APS consultant on the same day."
           ]
         },
         {
@@ -1104,12 +1104,12 @@ export default {
           "id": "pain-aps-after-block-check",
           "title": "After every block or spinal",
           "items": [
-            "Procedure note: block, side, drug, dose and volume, any problems",
-            "Epic instructions using `POSTPNBINSTR1` for nerve blocks or `POSTSPINAL` for spinals",
-            "APS referral made",
-            "Regular oral analgesia charted, with an opioid as needed",
-            "Limb protection and rebound pain explained to the patient and the nurse",
-            "The ward knows what to watch for and when to call"
+            "Document the block, side, drug, dose, volume and any problems.",
+            "Enter instructions in Epic using `POSTPNBINSTR1` for PNB or `POSTSPINAL` for spinal anaesthesia.",
+            "Refer to APS.",
+            "Chart regular oral analgesia and a PRN opioid.",
+            "Explain limb protection and rebound pain to the patient and nurse.",
+            "Tell the ward team what to watch for and when to call."
           ]
         },
         {
@@ -1117,12 +1117,12 @@ export default {
           "kind": "local",
           "title": "At NTFGH",
           "items": [
-            "Referral triggers next-day APS MO and pain nurse review of every single-shot block or spinal for resolution, analgesia and complications."
+            "On referral, the APS MO and pain nurse review every single-shot PNB or spinal the next day. Check block resolution, analgesia and complications."
           ]
         },
         {
           "t": "p",
-          "text": "Start tablets before sensation returns. Protect the arm in a sling, avoid heat and ice, assist walking and check pressure areas. Avoid driving or machinery until normal. Disproportionate pain needs urgent surgical review."
+          "text": "Start oral analgesia before sensation returns. Use a sling for the arm, avoid heat and ice, assist walking and check pressure areas. Avoid driving or machinery until function normalises. Disproportionate pain needs urgent surgical review."
         },
         {
           "t": "details",
@@ -1147,25 +1147,25 @@ export default {
               "t": "table",
               "head": [
                 "Technique",
-                "Usually wears off",
-                "Worry if"
+                "Expected recovery",
+                "When to be concerned"
               ],
               "rowHead": true,
               "rows": [
                 [
                   "Heavy bupivacaine spinal",
-                  "Movement in `2–4 h`",
-                  "Dense at `6 h` or recurrent"
+                  "Motor recovery in `2–4 h`",
+                  "Dense block at `6 h` or recurrence"
                 ],
                 [
                   "Long-acting nerve block",
                   "`8–24 h`, longer with additives",
-                  "Worse or persistent at `48 h`"
+                  "Worsening block or persistence at `48 h`"
                 ],
                 [
                   "Catheter",
                   "Hours after stopping",
-                  "Dense next day"
+                  "Dense block the next day"
                 ]
               ]
             }
@@ -1173,18 +1173,18 @@ export default {
         },
         {
           "t": "p",
-          "text": "After spinal anaesthesia check blood pressure and bladder function. After intrathecal morphine monitor sedation and breathing for `24 h`, initially hourly."
+          "text": "Check BP and bladder function after spinal anaesthesia. After intrathecal morphine, monitor sedation and respiration for `24 h`, initially hourly."
         },
         {
           "t": "callout",
           "kind": "stop",
           "title": "Call your senior or the APS consultant now",
           "items": [
-            "**Spinal or epidural** — new/severe back pain, spreading or recurrent weakness/numbness, bowel/bladder dysfunction. Suspect [haematoma or abscess](../../spinal/#cx-red-flags).",
-            "**Local anaesthetic systemic toxicity (LAST)** — tingling lips, metallic taste, tinnitus, confusion, twitching, seizure, slow/irregular pulse. Stop infusion and summon help.",
-            "**Timing** — usually minutes, up to about an hour after large-volume blocks or anytime during infusion.",
-            "**Intrathecal morphine** — drowsiness or slow breathing even hours later.",
-            "**Breathlessness** after supraclavicular or interscalene block. One-sided diaphragm weakness is common, almost universal after interscalene, poorly tolerated with obesity/lung disease."
+            "After a **spinal or epidural**, suspect [haematoma or abscess](../../spinal/#cx-red-flags) with new or severe back pain, spreading or recurrent weakness or numbness, or bowel or bladder dysfunction.",
+            "Suspect **LAST** with perioral tingling, metallic taste, tinnitus, confusion, twitching, seizures, bradycardia or arrhythmia. Stop the infusion and call for help.",
+            "**LAST** usually presents within minutes, but may occur up to about an hour after a large-volume block or at any time during an infusion.",
+            "After **intrathecal morphine**, report drowsiness or bradypnoea even hours later.",
+            "Report **dyspnoea** after a supraclavicular or interscalene block. Hemidiaphragmatic weakness is common, almost universal after an interscalene block, and poorly tolerated in obesity or lung disease."
           ]
         },
         {
@@ -1205,11 +1205,11 @@ export default {
           "title": "Leg weakness that is new, dense or getting worse",
           "items": [
             "**Stop the infusion and call the APS consultant now.**",
-            "Suspect haematoma or abscess, especially with dilute thoracic epidural. Recheck strength and sensation every `30 min`.",
-            "**Urgent MRI and neurosurgical review** via consultant immediately for deterioration, back pain or bladder/bowel dysfunction.",
-            "Otherwise arrange urgently if strength fails to improve clearly soon after stopping. Never wait overnight.",
-            "**Haematoma needs surgery within hours**. Best recovery with decompression within about `6–8 h` of weakness onset.",
-            "**Abscess** usually presents days later with fever, back pain, tenderness or pus at site, then weakness."
+            "Suspect haematoma or abscess, especially with a dilute thoracic epidural. Recheck power and sensation every `30 min`.",
+            "For deterioration, back pain or bladder or bowel dysfunction, get your consultant to arrange **urgent MRI and neurosurgical review** immediately.",
+            "Otherwise, arrange both urgently if power fails to improve clearly soon after stopping the infusion. Never wait overnight.",
+            "**Haematoma requires surgery within hours.** Recovery is best with decompression within about `6–8 h` of onset of weakness.",
+            "An **abscess** usually presents days later with fever, back pain, tenderness or pus at the site, followed by weakness."
           ]
         },
         {
@@ -1221,7 +1221,7 @@ export default {
           "kind": "stop",
           "title": "Prevent wrong-route errors",
           "items": [
-            "Clearly label port-free epidural lines. Only prescribed epidural solutions. Never give IV drugs epidurally or epidural solutions IV."
+            "Label port-free epidural lines clearly and use only prescribed epidural solutions. Never give IV drugs epidurally or epidural solutions IV."
           ]
         },
         {
@@ -1230,11 +1230,11 @@ export default {
           "blocks": [
             {
               "t": "p",
-              "text": "Map cold bilaterally. Check skin mark, dressing and delivery. If patchy, provide analgesia and call APS. Cover disconnected ends with sterile gauze. Never reconnect."
+              "text": "Check the level to cold bilaterally, catheter marking at the skin, dressing and infusion. For a patchy block, give analgesia and call APS. Cover disconnected ends with sterile gauze. Never reconnect."
             },
             {
               "t": "p",
-              "text": "For hypotension assess block height, bleeding and sepsis. Call for help. Stop infusion for high block or opioid depression and support breathing."
+              "text": "For hypotension, call for help and assess block height, bleeding and sepsis. For high block or opioid depression, stop the infusion and support ventilation."
             }
           ]
         },
@@ -1244,18 +1244,18 @@ export default {
           "blocks": [
             {
               "t": "p",
-              "text": "Agree analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with APS. Check last dose, regimen and renal function. Apply insertion precautions."
+              "text": "Agree on analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with APS. Check regimen, last dose and renal function. Use insertion precautions."
             },
             {
               "t": "steps",
               "items": [
-                "**Low molecular weight heparin (LMWH)** — before removal wait ≥ `12 h` after a prophylactic dose or ≥ `24 h` after a treatment dose. Renal impairment may require longer.",
-                "**Restart LMWH** ≥ `4 h` after removal and only when safe after surgery. Avoid treatment doses with a catheter in place.",
-                "**Prepare** — stop infusion, explain. Curl patient sitting or side-lying to open vertebral spaces.",
-                "**Remove** — clean hands, gloves, dressing off. Pull gently and steadily. Resistance? Stop, curl further and retry.",
-                "**Still stuck?** Call consultant. Force can break the catheter.",
-                "**Show nurse** intact marked tip. Report missing tip to consultant.",
-                "**Dress** and document time, tip and site. Continue leg checks `24 h` as removal also risks haematoma."
+                "Before removal, wait at least `12 h` after prophylactic **LMWH** or `24 h` after a therapeutic dose. Allow longer if required in renal impairment.",
+                "**Restart LMWH** at least `4 h` after removal and only when safe postoperatively. Avoid therapeutic doses while the catheter is in situ.",
+                "**Stop the infusion** and explain the procedure. Ask the patient to curl up sitting or on their side to open the intervertebral spaces.",
+                "**Clean your hands**, don gloves and remove the dressing. Pull gently and steadily. If there is resistance, stop, increase flexion and retry.",
+                "**If resistance persists**, call your consultant. Forcing the catheter can break it.",
+                "**Show the nurse** the intact marked tip. Report a missing tip to your consultant.",
+                "**Dress the site** and document the time, tip and site. Continue leg checks for `24 h` as removal also risks haematoma."
               ]
             }
           ]
@@ -1271,23 +1271,23 @@ export default {
         {
           "t": "callout",
           "kind": "stop",
-          "title": "Call senior now for any red flag",
+          "title": "Call your senior immediately for any red flag",
           "items": [
             "Fever with stiff neck, or back pain with leg weakness or numbness (see above).",
-            "Confusion, drowsiness, seizure, focal weakness or numbness, sudden worst-ever or non-postural headache, or high BP after childbirth (pre-eclampsia)."
+            "Confusion, drowsiness, seizures, focal weakness or numbness, sudden worst-ever or non-postural headache, or postpartum hypertension (pre-eclampsia)."
           ]
         },
         {
           "t": "p",
-          "text": "Offer oral fluids, regular paracetamol, anti-inflammatory treatment if safe and an antiemetic. Lie flat for relief and mobilise as able."
+          "text": "Offer oral fluids, regular paracetamol, an NSAID if safe and an antiemetic. Advise lying flat for relief and mobilisation as tolerated."
         },
         {
           "t": "callout",
           "kind": "warn",
           "title": "Early consultant review for severe symptoms",
           "items": [
-            "Consider a patch if severe, bedbound, unimproved after `24–48 h`, or with double vision or hearing loss.",
-            "Only the consultant decides and performs the epidural blood patch."
+            "Consider a patch for severe symptoms, bedbound patients, no improvement after `24–48 h`, diplopia or hearing loss.",
+            "Only the consultant decides on and performs the blood patch."
           ]
         },
         {
@@ -1295,24 +1295,24 @@ export default {
           "id": "pacu-regional-pain-review",
           "items": [
             {
-              "q": "New leg weakness during an epidural. First action?",
+              "q": "A patient with an epidural develops new leg weakness. What do you do first?",
               "options": [
-                "Stop infusion and call APS",
+                "Stop the infusion and call APS",
                 "Reassess tomorrow",
                 "Increase rate"
               ],
               "answer": 0,
-              "explain": "Compression needs urgent assessment."
+              "explain": "Suspected cord compression requires urgent assessment."
             },
             {
-              "q": "Which headache fits PDPH?",
+              "q": "Which presentation suggests PDPH?",
               "options": [
-                "Sudden worst ever",
-                "Worse upright after spinal",
+                "Sudden onset of the worst headache ever",
+                "Headache worse on sitting up after a spinal",
                 "Fever with confusion"
               ],
               "answer": 1,
-              "explain": "Lying down typically helps."
+              "explain": "PDPH typically improves on lying flat."
             }
           ]
         }

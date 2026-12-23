@@ -7,18 +7,25 @@ words), so run it after any edit.
 
 ## Voice and rules
 
-- Plain English, British spelling (anaesthesia, haemorrhage, oesophagus, colour, centre, litre, programme,
-  recognise, organise), sentence case for titles, short sentences, second person ("you"). Explain each acronym the
-  first time it appears in a topic, e.g. "post-anaesthesia care unit (PACU)".
-- Write as the department: "At NTFGH we…". No "check local policy" (this is the local guide), no citations or
-  reference lists. "Ask your consultant" and "call for help" are the department's own rules for baby MOs and stay.
-- Numbers: use the handbook's local doses and dilutions where it gives them (`HANDBOOK` below). Put doses and values in
-  backticks so they show in the mono font: `` `1–2 mg/kg` ``, `` `0.5 mL` ``. Use an en dash for ranges (1–2), a
-  space before units (`5 mg`, `10 mL`, `37 °C`), `mcg` for micrograms (never µg or mcg/kg/hr: write `mcg/kg/h`), `mL`.
-- Adults unless a topic says otherwise. Never present a dose without its unit and route when the route is not obvious.
-- No administrative content (rosters, leave, MC, who to email), no personal names, no phone numbers, no patient
-  details. Examples use invented patients ("a 68-year-old man").
-- No emoji. Arrows only from → ← ↑ ↓ (never ↗ ↘ ↔ ↩ ▶).
+- Write as an NTFGH anaesthetist guiding a new MO through a case. Address the MO as “you” and use sentence case
+  for headings. Keep the clinical steps together in short, natural sentences. For example, “Check that the IV line
+  flushes well and attach a three-way extension if needed. Ask the AU nurse if everything is ready for induction.”
+- Use Singapore clinical terms. Write OT, medications or drugs, antiplatelets and anticoagulants, IV cannula,
+  ETT, LMA or SGA, muscle relaxant, analgesics and PONV. Use the specific drug class whenever it matters.
+- Use familiar MBBS and anaesthesia abbreviations directly, including IV, BP, ECG, SpO2, GA, RA, PACU and MO.
+  Briefly explain local terms such as OTC (OT coordinator), e-board or blue letters on first use where helpful.
+- Keep British medical spelling and drug names, including anaesthesia, haemorrhage, haemoglobin, oesophagus,
+  oedema, ischaemia, paediatric, colour, centre, litre, programme, recognise, organise, adrenaline, noradrenaline,
+  paracetamol and suxamethonium. Use `-ise` and `-isation`.
+- State what we do at NTFGH. Say when to ask your consultant or call for help. Avoid generic policy referrals,
+  citations and reference lists.
+- Use handbook doses and dilutions where given (see `HANDBOOK`). Preserve verified corrections and safety warnings.
+  Put clinical values in backticks, e.g. `` `1–2 mg/kg` ``, `` `0.5 mL` ``. Use an en dash for ranges and a space
+  before units (`5 mg`, `10 mL`, `37 °C`). Use `mcg`, `mL` and `/h` (e.g. `mcg/kg/h`).
+- Assume adults unless stated otherwise. Include units with every dose and specify the route whenever unclear.
+- Omit administrative content, personal names, phone numbers, email addresses and identifying details. Use
+  fictional patients for examples.
+- No emoji or raw HTML. Use only → ← ↑ ↓ for arrows.
 
 ## Inline text
 
