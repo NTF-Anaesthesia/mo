@@ -11,7 +11,21 @@ let uid = 0;
 const nid = p => `${p}-${++uid}`;
 
 export function renderBlocks(blocks = [], ctx = {}) {
-  return blocks.map(b => block(b, ctx)).join('');
+  const toc = !ctx.nested && ctx.topic ? [] : null;
+  const parts = blocks.map(b => {
+    if (toc && b.t === 'h') {
+      const id = nid('sec');
+      toc.push({ id, text: b.text });
+      return `<h2 class="sub" id="${id}">${md(b.text)}</h2>`;
+    }
+    return block(b, ctx);
+  });
+  if (toc && toc.length >= 3) {
+    const nav = `<nav class="toc-pills" aria-label="In this topic">${toc.map(s => `<button type="button" class="toc-pill" data-jump="${s.id}">${md(s.text)}</button>`).join('')}</nav>`;
+    const at = blocks[0]?.t === 'key' ? 1 : 0;
+    parts.splice(at, 0, nav);
+  }
+  return parts.join('');
 }
 
 function items(list, tag = 'ul', cls = '') {
@@ -33,8 +47,11 @@ function block(b, ctx) {
       return `<div class="callout ${k}" role="note"><p class="callout-t">${b.title ? md(b.title) : CALLOUT[k]}</p>${b.text ? `<p>${md(b.text)}</p>` : ''}${b.items ? items(b.items) : ''}</div>`;
     }
     case 'dl': return `<dl class="dl">${(b.items || []).map(i => `<dt>${md(i.term)}</dt><dd>${md(i.def)}</dd>`).join('')}</dl>`;
-    case 'script':
-      return `<figure class="script"><figcaption>${md(b.title || 'Say')}</figcaption>${(b.lines || []).map(l => `<p>${md(l)}</p>`).join('')}</figure>`;
+    case 'script': {
+      const fig = `<figure class="script">${ctx.nested ? `<figcaption>${md(b.title || 'Say')}</figcaption>` : ''}${(b.lines || []).map(l => `<p>${md(l)}</p>`).join('')}</figure>`;
+      if (ctx.nested) return fig;
+      return `<details class="more script-more"><summary><span class="more-label"><span class="script-kicker">What to say</span><span>${md(b.title || 'Script')}</span></span></summary><div class="more-body">${fig}</div></details>`;
+    }
     case 'compare':
       return `<div class="compare c${(b.cols || []).length}">${(b.cols || []).map(c => `<div><h3>${md(c.title)}</h3>${items(c.items)}</div>`).join('')}</div>`;
     case 'check': return check(b);
@@ -55,9 +72,9 @@ function block(b, ctx) {
       return `<figure class="fig">${svg}<figcaption>${md(b.caption || f.caption || '')}</figcaption></figure>`;
     }
     case 'details':
-      return `<details class="more"><summary>${md(b.title || 'More')}</summary><div class="more-body">${renderBlocks(b.blocks, ctx)}</div></details>`;
+      return `<details class="more"><summary><span>${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true })}</div></details>`;
     case 'links':
-      return `<nav class="links" aria-label="${esc(b.title || 'Related')}"><h2 class="kicker">${esc(b.title || 'Related')}</h2><ul>${(b.items || []).map(l => `<li>${md(`[${l.text}](${l.href})`)}${l.note ? ` <span class="muted">${md(l.note)}</span>` : ''}</li>`).join('')}</ul></nav>`;
+      return `<nav class="links" aria-label="${esc(b.title || 'Related')}"><h2 class="kicker">${esc(b.title || 'Related')}</h2><ul class="pill-links">${(b.items || []).map(l => `<li><a class="pill-link" href="${esc(l.href)}">${md(l.text)}${l.note ? ` <span class="muted">· ${md(l.note)}</span>` : ''}</a></li>`).join('')}</ul></nav>`;
     default: return '';
   }
 }
@@ -84,7 +101,14 @@ function check(b) {
 }
 
 function quiz(b) {
-  return `<section class="quiz" data-quiz="${esc(b.id)}"><h2 class="kicker">Check yourself</h2>${(b.items || []).map((q, i) => quizItem(b.id, q, i)).join('')}</section>`;
+  const list = b.items || [];
+  let done = 0, right = 0;
+  list.forEach((_, i) => {
+    const p = getQuiz(`${b.id}:${i}`);
+    if (p) { done++; if (p.ok) right++; }
+  });
+  const meta = done ? `${right}/${list.length} right` : `${list.length} question${list.length === 1 ? '' : 's'}`;
+  return `<details class="more quiz-more" data-quiz-wrap="${esc(b.id)}"><summary><span class="more-label">Check yourself</span><span class="more-meta">${esc(meta)}</span></summary><div class="more-body"><section class="quiz" data-quiz="${esc(b.id)}">${list.map((q, i) => quizItem(b.id, q, i)).join('')}</section></div></details>`;
 }
 
 export function quizItem(qid, q, i) {
@@ -152,6 +176,12 @@ export function wire(root, { quizzes = {}, mount } = {}) {
       const q = quizzes[form.dataset.quizid]?.[+form.dataset.q]; if (!q) return;
       const ok = markQuiz(form, q);
       if (ok != null) setQuiz(`${form.dataset.quizid}:${form.dataset.q}`, ok);
+    });
+  });
+  root.querySelectorAll('.toc-pill[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = root.querySelector(`#${CSS.escape(btn.dataset.jump)}`);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
   if (mount) mount(root);

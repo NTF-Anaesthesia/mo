@@ -34,10 +34,10 @@ const hasTool = id => id != null && Object.hasOwn(TOOLS, id);
 const topicKey = (m, t) => `${m}/${t}`;
 const allTopics = () => MODULES.flatMap(m => m.topics.map(t => ({ m, t })));
 const blockText = b => {
-  if (!b) return '';
+  if (!b || b.t === 'quiz') return '';
   if (typeof b === 'string') return b;
   if (Array.isArray(b)) return b.map(blockText).join(' ');
-  return [b.text, b.title, b.caption, b.term, b.def, b.q, b.explain, b.items, b.lines, b.head, b.rows, b.cols, b.blocks, b.options].map(blockText).join(' ');
+  return [b.text, b.title, b.caption, b.term, b.def, b.items, b.lines, b.head, b.rows, b.cols, b.blocks].map(blockText).join(' ');
 };
 const words = t => Math.max(1, Math.round(plain(blockText(t.blocks)).trim().split(/\s+/).filter(Boolean).length / 200));
 
@@ -171,12 +171,12 @@ function crisisScreen(c) {
   };
   return `<div class="crisis-card">${title(c.title)}
   <p class="callfirst" role="note"><strong>Call for help.</strong> Say the problem out loud. Note the time.</p>
-  ${c.recognise?.length ? `<h2 class="csec">Recognise</h2><ul class="list">${c.recognise.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}
+  ${c.recognise?.length ? `<section class="crisis-recog"><h2 class="kicker">Recognise</h2><ul class="list">${c.recognise.map(x => `<li>${md(x)}</li>`).join('')}</ul></section>` : ''}
   ${(c.steps || []).map(s => `<h2 class="csec">${md(s.title)}</h2><ol class="steps big">${(s.items || []).map(x => `<li>${md(x)}</li>`).join('')}</ol>`).join('')}
-  ${c.doses?.length ? `<h2 class="csec">Doses</h2>${w.tbw != null ? `<p class="app-muted app-small">Your patient: ${w.tbw} kg. Tap a drug for its worked-out dose.</p>` : ''}<ul class="doses crisis-doses">${c.doses.map(doseItem).join('')}</ul>` : ''}
-  ${c.pitfalls?.length ? `<h2 class="csec">Watch out</h2><ul class="list">${c.pitfalls.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}
-  ${c.after?.length ? `<h2 class="csec">Afterwards</h2><ul class="list">${c.after.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}
-  ${c.related?.length ? `<p class="related">See also: ${c.related.filter(r => crisisById[r]).map(r => `<a href="#/crisis/${esc(r)}">${esc(crisisById[r].title)}</a>`).join(' · ')}</p>` : ''}</div>`;
+  ${c.doses?.length ? `<section class="crisis-dosebox"><h2 class="kicker">Doses</h2>${w.tbw != null ? `<p class="app-muted app-small" style="margin:0 0 var(--app-s2)">Your patient: ${w.tbw} kg. Tap a drug for its worked-out dose.</p>` : ''}<ul class="doses crisis-doses">${c.doses.map(doseItem).join('')}</ul></section>` : ''}
+  ${c.pitfalls?.length ? `<details class="more crisis-more"><summary><span class="more-label">Watch out</span><span class="more-meta">${c.pitfalls.length}</span></summary><div class="more-body"><ul class="list">${c.pitfalls.map(x => `<li>${md(x)}</li>`).join('')}</ul></div></details>` : ''}
+  ${c.after?.length ? `<details class="more crisis-more"><summary><span class="more-label">After the crisis</span><span class="more-meta">${c.after.length}</span></summary><div class="more-body"><ul class="list">${c.after.map(x => `<li>${md(x)}</li>`).join('')}</ul></div></details>` : ''}
+  ${c.related?.length ? `<nav class="related" aria-label="Related crisis cards"><h2 class="kicker">See also</h2><ul class="pill-links">${c.related.filter(r => crisisById[r]).map(r => `<li><a class="pill-link crisis" href="#/crisis/${esc(r)}">${esc(crisisById[r].title)}</a></li>`).join('')}</ul></nav>` : ''}</div>`;
 }
 
 function progressScreen() {
