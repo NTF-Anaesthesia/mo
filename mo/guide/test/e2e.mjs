@@ -120,6 +120,8 @@ try {
     await go('');
     await page.evaluate(() => localStorage.setItem('mo-guide:v1', JSON.stringify({
       read: { 'emergence/handover': '2026-12-21', 'setup/machine': '2026-12-22',
+        'emergencies/sick-patient': '2026-12-21', 'cases/laparotomy': '2026-12-22',
+        'emergencies/transfers': '2026-12-21',
         'preop/history': '2026-12-21', 'preop/airway': '2026-12-22' },
       checks: { example: [0] },
     })));
@@ -131,7 +133,14 @@ try {
     await page.goBack(); await settle();
     assert.equal(new URL(page.url()).hash, '#/learn/maintenance');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mo-guide:v1')));
-    assert.deepEqual(saved.read, { 'preop/history-exam': '2026-12-22' });
+    assert.deepEqual(saved.read, {
+      'preop/history-exam': '2026-12-22', 'patients/sick-patient': '2026-12-22', 'patients/transfers': '2026-12-21',
+    });
+    for (const topic of ['sick-patient', 'transfers']) {
+      await go('#/learn/emergencies/' + topic);
+      assert.equal(new URL(page.url()).hash, '#/learn/patients/' + topic);
+      assert.equal(await S('#markread').getAttribute('aria-pressed'), 'true');
+    }
     assert.deepEqual(saved.checks, { example: [0] });
     await go('#/learn/pain-aps');
     assert.equal(new URL(page.url()).hash, '#/learn/pacu');
