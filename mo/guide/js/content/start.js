@@ -433,7 +433,7 @@ export default {
           "lines": [
             "**Consultant** — Give ephedrine `5 mg`.",
             "**You** — Ephedrine `5 mg` IV, that's `1 mL`.",
-            "**You, once given say** Ephedrine `5 mg` given."
+            "**You, once given:** Ephedrine `5 mg` given."
           ]
         },
         {
@@ -484,7 +484,7 @@ export default {
               "q": "Your consultant says, “Give atropine `0.6 mg`.” Which reply closes the loop?",
               "options": [
                 "“OK.”",
-                "“Atropine `0.6 mg` IV, that's `1 mL`.” Then, once given say “Atropine given.”",
+                "“Atropine `0.6 mg` IV, that's `1 mL`.” Then, once given: “Atropine given.”",
                 "Nod and give it",
                 "“Are you sure?”"
               ],

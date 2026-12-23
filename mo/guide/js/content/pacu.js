@@ -455,7 +455,8 @@ export default {
           "items": [
             "**Obstruction** — snoring, see-saw chest. Jaw thrust, chin lift, sit up. Oral airway if tolerated.",
             "**Nasal airway** unless nasal/skull-base surgery. For sleep apnoea use their continuous positive airway pressure (CPAP) machine.",
-            "**Opioid** — slow breathing, pinpoint pupils. Rouse, open airway, oxygen. Immediately bag-mask ventilate for apnoea or very slow breathing.",
+            "**Opioid** — slow breathing, pinpoint pupils. Call for help, stop opioids, rouse, open airway and give oxygen. Immediately bag-mask ventilate for apnoea or very slow breathing.",
+            "**Slow breathing** — titrate naloxone `40 mcg` IV every `2 min` until rousable and ventilating adequately. **Apnoea** — ventilate and give `400 mcg` IV immediately. Monitor for recurrent sedation.",
             "**Residual muscle relaxant** — awake, frightened, shallow jerky breaths, weak grip/head lift. Sit up, oxygen, reassure, bag-mask ventilate if needed.",
             "Check [quantitative monitoring](#/learn/maintenance/nmb-reversal). The primary anaesthetist decides further reversal.",
             "**Atelectasis** (lung collapse) — sit up, breathe deeply, cough.",
@@ -602,7 +603,7 @@ export default {
     },
     {
       "id": "analgesics",
-      "title": "Post-op pain and multimodal analgesia",
+      "title": "Post-op pain and the acute pain service",
       "level": "core",
       "summary": "Build a pain plan from recovery through the acute pain service round.",
       "blocks": [
@@ -868,7 +869,7 @@ export default {
                 "“Press too soon and the safety lock holds back the next dose.”",
                 "Press before things that hurt, like moving, coughing or physiotherapy.",
                 "Only you press it: not your family, not the nurses. If you're too sleepy to press, you don't need more.",
-                "It can make you sick, itchy, giddy or sleepy. Tell the nurse and we'll treat it. You'll have oxygen on while you use it.",
+                "It can make you sick, itchy, giddy or sleepy. Tell the nurse and we'll treat it. It can slow your breathing, so you'll have oxygen and regular checks.",
                 "The aim is that you can breathe deeply, cough and move, not that the pain is zero."
               ]
             }
@@ -904,6 +905,7 @@ export default {
           "items": [
             "**Extra opioids or sedatives** by any route require APS consultant prescription.",
             "**Always prescribe** as-needed naloxone and antiemetic.",
+            "**Constipation** is common. Prescribe regular laxatives with regular opioids unless contraindicated.",
             "**Two people** verify syringe drug, strength and pump settings against prescription at setup and every change.",
             "**Dedicated line or one-way valve** prevents backflow and sudden delivery of accumulated doses.",
             "**Renal impairment** — APS usually prefers fentanyl."
@@ -1124,6 +1126,21 @@ export default {
         },
         {
           "t": "details",
+          "title": "Bromage score for leg strength",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "`0` — lifts the straight leg off the bed.",
+                "`1` — bends the knee but cannot lift the straight leg.",
+                "`2` — moves the ankle but cannot bend the knee.",
+                "`3` — cannot move the leg or foot."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "details",
           "title": "Expected recovery",
           "blocks": [
             {
@@ -1227,11 +1244,13 @@ export default {
           "blocks": [
             {
               "t": "p",
-              "text": "Agree analgesia and [blood thinner timing](#/learn/preop/medicines) for removal and restart with APS. Apply insertion precautions."
+              "text": "Agree analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with APS. Check last dose, regimen and renal function. Apply insertion precautions."
             },
             {
               "t": "steps",
               "items": [
+                "**Low molecular weight heparin (LMWH)** — before removal wait ≥ `12 h` after a prophylactic dose or ≥ `24 h` after a treatment dose. Renal impairment may require longer.",
+                "**Restart LMWH** ≥ `4 h` after removal and only when safe after surgery. Avoid treatment doses with a catheter in place.",
                 "**Prepare** — stop infusion, explain. Curl patient sitting or side-lying to open vertebral spaces.",
                 "**Remove** — clean hands, gloves, dressing off. Pull gently and steadily. Resistance? Stop, curl further and retry.",
                 "**Still stuck?** Call consultant. Force can break the catheter.",

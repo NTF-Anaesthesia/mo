@@ -116,6 +116,32 @@ try {
     await shot('home'); await axe('home');
   });
 
+  await step('learn: old bookmarks, merged read marks and Back', async () => {
+    await go('');
+    await page.evaluate(() => localStorage.setItem('mo-guide:v1', JSON.stringify({
+      read: { 'emergence/handover': '2026-12-21', 'setup/machine': '2026-12-22',
+        'preop/history': '2026-12-21', 'preop/airway': '2026-12-22' },
+      checks: { example: [0] },
+    })));
+    await freshPage();
+    await go('#/learn/emergence/handover');
+    assert.equal(new URL(page.url()).hash, '#/learn/maintenance/handover');
+    assert.equal(await S('#markread').getAttribute('aria-pressed'), 'true');
+    await S('#markread').click();
+    await page.goBack(); await settle();
+    assert.equal(new URL(page.url()).hash, '#/learn/maintenance');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mo-guide:v1')));
+    assert.deepEqual(saved.read, { 'preop/history-exam': '2026-12-22' });
+    assert.deepEqual(saved.checks, { example: [0] });
+    await go('#/learn/pain-aps');
+    assert.equal(new URL(page.url()).hash, '#/learn/pacu');
+    await go('#/learn/cases/hip-fracture');
+    assert.equal(new URL(page.url()).hash, '#/learn/maintenance/intraop-problems');
+    assert.match(await text('main'), /Bone cement implantation syndrome/);
+    await page.evaluate(() => localStorage.clear());
+    await freshPage();
+  });
+
   await step('learn: modules and every topic renders', async () => {
     await go('#/learn'); await axe('learn'); await shot('learn');
     assert.equal(await S('a.app-row[href^="#/learn/"]').count(), MODULES.length);

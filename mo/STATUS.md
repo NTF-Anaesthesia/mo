@@ -9,6 +9,8 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 23 Dec 2026. Restored procedure warnings, neuraxial timing, diabetes and crisis steps. Added redirects for
+  previous Learn links and migrated read marks for completed topics.
 - 23 Dec 2026. Consolidated Learn into 9 modules and 49 topics under 4 headings. A single progress card now sits above the modules.
 - 23 Dec 2026: concise readability and layout overhaul across all 94 topics and 21 crisis cards:
   - Tightened and de-duplicated all 94 topics (body words reduced ~36%, 0/94 over 800 body words; median visible-on-open ~428 words) and all 21 crisis cards to QRH/Stanford Emergency Manual style (median 276 words, ~215 visible on open).

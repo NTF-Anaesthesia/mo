@@ -125,6 +125,7 @@ export default {
           items: [
             '**Report losses:** check suction, swabs, drapes and floor. Assign someone solely to collect and check blood.',
             '**Consultant or surgeon activates massive transfusion protocol (MTP).** Blood bank sends packs of red cells, plasma and platelets without individual orders.',
+            'Start red cells and plasma at about `1:1`, then adjust to results. For bleeding trauma give tranexamic acid (TXA) `1 g` IV as early as possible within `3 h` of injury under consultant direction.',
           ],
         },
         {
@@ -580,19 +581,8 @@ export default {
         {
           t: 'callout',
           kind: 'stop',
-          title: 'No suxamethonium in',
-          items: [
-            'High potassium',
-            'Malignant hyperthermia susceptibility, personal or family',
-            'Muscular dystrophies and myotonia',
-            'Denervation: motor neurone disease, Guillain–Barré syndrome, spinal cord injury or a stroke with paralysis, from a day or two after onset',
-            'Burns and crush injuries after the first day, and long immobility',
-            'Known suxamethonium apnoea',
-          ],
-        },
-        {
-          t: 'p',
-          text: 'The handbook also lists raised intracranial and intraocular pressure as cautions for suxamethonium: ask your consultant.',
+          title: 'Suxamethonium and denervation',
+          text: 'Paralysis after stroke or spinal injury can make suxamethonium fatal. Check [all contraindications and timing](#/learn/maintenance/nmb-reversal) with your consultant.',
         },
         {
           t: 'details',
@@ -848,7 +838,7 @@ export default {
           kind: 'stop',
           title: 'Treat hypoglycaemia immediately',
           items: [
-            'Below `4 mmol/L`, treat now and tell your consultant. Use intravenous dextrose if swallowing is unsafe, anaesthesia has started or theatre is imminent. Recheck in `15 min` and repeat if still low. Follow the crisis card.',
+            'Below `4 mmol/L`, treat now and tell your consultant. Use intravenous dextrose if swallowing is unsafe, anaesthesia has started or theatre is imminent. Recheck in `15 min` and repeat if still low. Follow the [hypoglycaemia crisis card](#/crisis/hypoglycaemia).',
           ],
         },
         {
@@ -983,6 +973,25 @@ export default {
         },
         {
           t: 'details',
+          title: 'Normal observations in an awake child',
+          blocks: [
+            {
+              t: 'table',
+              head: ['Age', 'Heart rate (beats/min)', 'Systolic BP (mmHg)'],
+              rowHead: true,
+              rows: [
+                ['Newborn', '`110–160`', '`60–80`'],
+                ['1–12 months', '`110–160`', '`70–90`'],
+                ['1–2 years', '`100–150`', '`80–95`'],
+                ['2–5 years', '`95–140`', '`80–100`'],
+                ['5–12 years', '`80–120`', '`90–110`'],
+                ['Over 12 years', '`60–100`', '`100–120`'],
+              ],
+            },
+          ],
+        },
+        {
+          t: 'details',
           title: 'Airway preparation',
           blocks: [
             {
@@ -1008,7 +1017,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Blood, secretions or stimulation can close cords during light induction or emergence. Look for crowing or absent airflow, throat and chest tug, flat capnograph and falling oxygen saturation. Call immediately, stop stimulation and support breathing with oxygen.',
+          text: 'Blood, secretions or stimulation can close cords during light induction or emergence. Look for crowing or absent airflow, throat and chest tug, flat capnograph and falling oxygen saturation. Call immediately, stop stimulation, thrust the jaw and apply mask positive pressure with `100%` oxygen. For persistent laryngospasm or falling saturation, prepare suxamethonium for your consultant and atropine `20 mcg/kg` IV for bradycardia.',
         },
         {
           t: 'crisis',
@@ -1034,6 +1043,12 @@ export default {
         {
           t: 'h',
           text: 'Pregnancy',
+        },
+        {
+          t: 'callout',
+          kind: 'stop',
+          title: 'Ruptured ectopic pregnancy',
+          text: 'Suspect hidden bleeding with abdominal pain, hypotension and a positive pregnancy test. Call your consultant now. Prepare two large cannulas, crossmatch and [blood](#/crisis/haemorrhage). The surgeon must be scrubbed and ready before consultant-led rapid sequence induction because circulation may collapse.',
         },
         {
           t: 'p',
@@ -1084,6 +1099,13 @@ export default {
         {
           t: 'p',
           text: 'Aspiration risk persists `1–2 days`. After standard anaesthesia, breastfeed when awake and alert. Minimal drug enters milk, so no need to discard it.',
+        },
+        {
+          t: 'links',
+          items: [
+            { text: 'Hysteroscopy fluid limits', href: '#/learn/maintenance/intraop-problems' },
+            { text: 'Blue dye in breast surgery', href: '#/learn/patients/allergy-history' },
+          ],
         },
         {
           t: 'quiz',
@@ -1197,10 +1219,10 @@ export default {
         },
         {
           t: 'callout',
-          kind: 'local',
+          kind: 'warn',
           title: 'MH preparation',
           items: [
-            'At NTFGH we locate dantrolene (initial dose `2.5 mg/kg` intravenously) and the [MH crisis card](#/crisis/mh) before the case.',
+            'Locate dantrolene (initial dose `2.5 mg/kg` intravenously) and the [MH crisis card](#/crisis/mh) before the case.',
           ],
         },
         {

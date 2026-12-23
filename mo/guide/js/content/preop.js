@@ -591,8 +591,9 @@ export default {
             "**Sodium–glucose co-transporter 2 (SGLT2) inhibitors** — ask by name even without diabetes (heart failure or kidney disease).",
             "**Stop** dapagliflozin, empagliflozin and canagliflozin `3 days` before surgery, ertugliflozin `4 days`.",
             "**Late dose?** Alert consultant. Euglycaemic ketoacidosis can occur with near-normal glucose. If unwell or fasted check blood ketones and blood gas.",
-            "**Metformin, sulphonylureas and insulin** — follow PEC diabetes guideline.",
-            "**While fasting** — usually omit sulphonylureas (gliclazide) and mealtime insulin to avoid hypoglycaemia. Continue reduced long-acting insulin.",
+            "**Restart SGLT2 inhibitors** only when stable, eating and drinking normally and blood ketones are normal. Confirm with your consultant.",
+            "**For one missed meal** follow the PEC diabetes plan. Usually continue DPP-4 inhibitors (e.g. sitagliptin) and metformin. Review metformin if renal impairment, contrast or prolonged fasting is expected.",
+            "**While fasting** — usually omit sulphonylureas (gliclazide) and mealtime insulin to avoid hypoglycaemia. Usually give `80%` of long-acting basal insulin or, for premixed insulin, half the usual morning dose. Confirm the regimen and monitor glucose.",
             "**Type 1 diabetes** — never omit basal insulin."
           ]
         },
@@ -1193,17 +1194,7 @@ export default {
           "t": "list",
           "items": [
             "**Match to procedure** — paracetamol, non-steroidal anti-inflammatory drugs (NSAIDs), tramadol (weak opioid), morphine or oxycodone (strong opioids).",
-            "**PCA** — fentanyl or morphine. Add nerve blocks or spinal analgesia as appropriate."
-          ]
-        },
-        {
-          "t": "script",
-          "title": "Explaining a PCA",
-          "lines": [
-            "When you hurt after surgery, press the pump button for a small painkiller dose through your drip.",
-            "It locks for a few minutes after each dose to prevent excess. Only you may press it. Never let anyone press while you're asleep.",
-            "You may feel sick, itchy, giddy or sleepy. Breathing may slow, so you'll have oxygen and frequent nursing checks.",
-            "Tell your nurse about sickness or itching. We can help."
+            "**[Explain PCA](#/learn/pacu/pca-opioids)** with fentanyl or morphine. Add nerve blocks or spinal analgesia as appropriate."
           ]
         },
         {

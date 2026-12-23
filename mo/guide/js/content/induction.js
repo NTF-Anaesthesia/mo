@@ -643,6 +643,12 @@ export default {
           text: 'Flag inadequate [fasting](#/learn/preop/fasting), acute abdomen, obstruction, trauma, poorly controlled diabetes, significant reflux, obesity and pregnancy from mid-term. Report opioids and [medicines that delay gastric emptying](#/learn/preop/medicines), even without symptoms. Your consultant decides whether RSI is needed.',
         },
         {
+          t: 'callout',
+          kind: 'stop',
+          title: 'Bleeding tonsil',
+          text: 'Call your consultant now. Swallowed blood hides the loss and means a full stomach. Resuscitate first with large-bore access, crossmatch and fluid or blood. Test two suctions and prepare for consultant-led RSI.',
+        },
+        {
           t: 'check',
           id: 'induction-rsi-check',
           title: 'RSI ready',
@@ -665,8 +671,7 @@ export default {
               items: [
                 '`1–1.5 mg/kg` total body weight.',
                 'Onset `45–60 s`. Wait for twitching (fasciculations) to stop, though it may be absent. Lasts `5–10 min`.',
-                'Never with personal or family malignant hyperthermia history or muscular dystrophy.',
-                'Ask first about high potassium, burns or crush injuries (danger from `1–2 days` later), raised intracranial or eye pressure.',
+                'Check [suxamethonium contraindications](#/learn/maintenance/nmb-reversal) with your consultant before drawing up.',
               ],
             },
             {
@@ -758,6 +763,7 @@ export default {
             { text: "When it's difficult", href: '#/learn/induction/difficult-airway' },
             { text: 'The sick patient', href: '#/learn/patients/sick-patient' },
             { text: 'Fasting', href: '#/learn/preop/fasting' },
+            { text: 'Thyroidectomy and waking', href: '#/learn/maintenance/emergence' },
             { text: 'RSI drug sheet', href: '#/tools/rsi' },
           ],
         },

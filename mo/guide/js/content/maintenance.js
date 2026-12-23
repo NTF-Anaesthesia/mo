@@ -104,6 +104,20 @@ export default {
         },
         {
           "t": "details",
+          "title": "MAC and inhaled agents",
+          "blocks": [
+            {
+              "t": "list",
+              "items": [
+                "At age `40`, `1 MAC` is roughly [sevoflurane](#/drugs/sevoflurane) `2–2.2%`, [desflurane](#/drugs/desflurane) `6–6.6%` or nitrous oxide (N2O) `104%`. MAC falls about `6%` per decade after `40`.",
+                "**MAC-awake** is the concentration at which half respond to a command. Typically `0.3–0.4 MAC` (handbook `0.2 MAC`).",
+                "**N2O** limits inspired oxygen, raises pulmonary pressure and increases nausea and vomiting. It expands trapped gas. Avoid with pneumothorax, obstructed bowel, middle ear surgery or an intraocular gas bubble."
+              ]
+            }
+          ]
+        },
+        {
+          "t": "details",
           "title": "Interpreting processed EEG",
           "blocks": [
             {
@@ -522,9 +536,9 @@ export default {
           "title": "Suxamethonium: when to avoid it",
           "items": [
             "**Arrest risk from potassium rise** avoid with high potassium, prolonged immobility or injuries below.",
-            "Avoid from `1–2 days` after burns, crush, spinal cord or other nerve injury.",
+            "Avoid from `1–2 days` after burns, crush injury or denervation (including spinal cord injury or stroke with paralysis). Avoid in motor neurone disease and Guillain–Barré syndrome.",
             "Avoid with personal or family history of malignant hyperthermia or suxamethonium apnoea (rare enzyme deficiency prolonging block for hours).",
-            "Avoid muscular dystrophies and other muscle disorders.",
+            "Avoid in muscular dystrophies, myotonia and other muscle disorders.",
             "Raised intracranial or eye pressure requires consultant decision."
           ]
         },
@@ -983,6 +997,10 @@ export default {
           ]
         },
         {
+          "t": "p",
+          "text": "**Falling saturation** — call for help, give `100%` oxygen and hand-ventilate. Check pulse, capnogram, chest movement and both breath sounds. Inspect tube depth and pass a suction catheter."
+        },
+        {
           "t": "table",
           "head": [
             "Finding",
@@ -991,7 +1009,7 @@ export default {
           "rows": [
             [
               "[Falling saturation](#/crisis/hypoxia)",
-              "Displaced or blocked tube, pneumothorax, equipment failure or stacked breaths. Consider collapse and aspiration."
+              "**DOPES** — displacement, obstruction, pneumothorax, equipment failure, stacked breaths. For severe breath stacking disconnect briefly to allow full exhalation, reconnect and ventilate more slowly. Consider collapse and aspiration."
             ],
             [
               "[High pressure](#/crisis/high-airway-pressure)",
@@ -1028,6 +1046,14 @@ export default {
         {
           "t": "p",
           "text": "Confirm mean arterial pressure (MAP) goal. Usually above `65 mmHg` within `20%` of baseline, higher with hypertension, cardiac or renal disease."
+        },
+        {
+          "t": "steps",
+          "items": [
+            "**Hypotension** — call your consultant. Check pulse, cuff or arterial trace, rhythm and blood loss. Reduce excessive anaesthetic as directed.",
+            "Follow the agreed plan. For a normal or fast pulse give phenylephrine `50–100 mcg` IV, for a slow pulse ephedrine `5 mg` IV. If dry, give `250 mL` balanced crystalloid and reassess.",
+            "Escalate immediately for deterioration or after `2–3` ineffective doses. Look for bleeding or anaphylaxis."
+          ]
         },
         {
           "t": "table",
@@ -1107,6 +1133,27 @@ export default {
               ],
               "title": "Heart rate and BP drugs"
             }
+          ]
+        },
+        {
+          "t": "h",
+          "text": "Procedure-specific risks"
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Bone cement implantation syndrome (BCIS)",
+          "items": [
+            "Before cementing a hip or other joint, ask the surgeon to warn you. Acknowledge the warning, increase inspired oxygen (FiO2) and have a vasopressor ready.",
+            "Watch for sudden falls in end-tidal CO2, saturation or BP, arrhythmia or loss of consciousness. Announce suspected BCIS, call your consultant and give `100%` oxygen.",
+            "Support BP with vasopressor and fluids as directed. If pulseless start [CPR](#/crisis/cardiac-arrest)."
+          ]
+        },
+        {
+          "t": "list",
+          "items": [
+            "**Tourniquet** — finish antibiotics before inflation. Record time and pressure. Alert the surgeon at `60 min` and `90 min`. Prepare a vasopressor before release and watch for hypotension and rising end-tidal CO2 (EtCO2).",
+            "**Hysteroscopy** — agree limits before starting and track irrigation fluid deficit. Ask the surgeon to stop at `1000 mL` for glycine or `2500 mL` for saline in healthy adults. Set lower limits for older patients or cardiac or renal disease."
           ]
         },
         {
@@ -1214,7 +1261,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Stridor or silent inspiratory effort without airflow suggests laryngospasm. Call immediately. Never suction or tug on a tube during bucking. For agitation protect the patient and lines and exclude hypoxia, pain, high carbon dioxide and a full bladder before sedation."
+          "text": "Stridor or silent inspiratory effort without airflow suggests laryngospasm. Call immediately and stop stimulation. Thrust the jaw and seal the mask with `100%` oxygen and continuous positive airway pressure. Prepare for consultant-led deepening and suxamethonium if persistent. Never suction or tug on a tube during bucking. For agitation protect the patient and lines and exclude hypoxia, pain, high carbon dioxide and a full bladder before sedation."
         },
         {
           "t": "crisis",
@@ -1226,7 +1273,13 @@ export default {
         },
         {
           "t": "p",
-          "text": "Slow to wake? Maintain the airway and ventilate. Check drugs, temperature, glucose, blood gas and neurological signs with your consultant."
+          "text": "**Slow to wake?** Call your consultant, maintain the airway and ventilate. Check drug doses, pumps, end-tidal agent and residual block by quantitative train-of-four. Check CO2, temperature, glucose and blood gas including sodium. Examine pupils and limb movement for asymmetry. Escalate focal signs immediately."
+        },
+        {
+          "t": "callout",
+          "kind": "warn",
+          "title": "Thyroidectomy",
+          "text": "For recurrent laryngeal nerve monitoring, avoid further relaxant after intubation. Report new hoarseness after extubation. Stridor or neck swelling is an airway emergency. Call for help immediately. Tingling around the lips or fingers and cramps after total thyroidectomy suggest hypocalcaemia."
         },
         {
           "t": "p",

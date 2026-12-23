@@ -6,6 +6,7 @@
 // The look is the shared phone-app kit (https://design.anantf.com/v1/app.css, DESIGN-APP.md): large titles that collapse into the top
 // bar, a bottom tab bar, grouped lists, cards, buttons, choices, sheets and toasts.
 import { md, esc } from './md.js';
+import { learnKey } from './learn-upgrade.js';
 import { MODULES, GROUPS } from './content/index.js';
 import { DRUGS, DRUG_GROUPS } from './data/drugs.js';
 import { CRISES } from './data/crises.js';
@@ -234,13 +235,18 @@ function mountEmbeds(root) {
 // Back shows them at once where they were.
 //   title: the screen's name (bar, document title); short: its name on a back button; html: its markup;
 //   after: wires it (root = the screen); session: a practice session (no tab bar; drawn anew whenever it shows again).
+function learnTopic(p) {
+  const [module, topic] = learnKey(topicKey(p.m, p.t)).split('/');
+  const m = modById[module], t = m?.topics.find(x => x.id === topic);
+  return t && { m, t };
+}
 const LEARN_UP = () => '/learn';
 const SCREENS = {
   '/learn': { tab: 'learn', title: () => 'Anaesthesia Handbook', short: () => 'Learn', html: () => learnHome() },
-  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[p.m], m => ({ title: m.title, html: () => moduleScreen(m) })) },
+  '/learn/:m': { tab: 'learn', parent: LEARN_UP, ...each(p => modById[learnKey(p.m)], m => ({ title: m.title, html: () => moduleScreen(m) })) },
   '/learn/:m/:t': {
-    tab: 'learn', parent: p => `/learn/${p.m}`,
-    ...each(p => modById[p.m]?.topics.find(x => x.id === p.t) && { m: modById[p.m], t: modById[p.m].topics.find(x => x.id === p.t) }, ({ m, t }) => ({
+    tab: 'learn', parent: p => `/learn/${learnTopic(p)?.m.id ?? p.m}`,
+    ...each(learnTopic, ({ m, t }) => ({
       title: t.title, html: () => topicScreen(m, t),
       after: root => {
         wire(root, { quizzes: collectQuizzes(t.blocks), mount: mountEmbeds });
@@ -340,6 +346,12 @@ function onShow(screen, m, how) {
   const r = m.route;
   if ((how === 'back' || how === 'forward') && (r.session || screen.dataset.v !== String(dataVersion()))) { router.refresh(); }
   if (!r.parent) leaveSessions();
+  // Canonicalise old bookmarks and restored history entries without adding a Back step.
+  if (r.tab === 'learn' && m.params.m) {
+    const { m: module, t } = m.params;
+    const key = t ? topicKey(module, t) : module;
+    if (learnKey(key) !== key) router.setUrl(m.url.replace('/learn/' + key, '/learn/' + learnKey(key)));
+  }
   const title = r.title(m.params);
   const up = router.backTarget();
   // a tab's first screen has no back button; any other names the screen Back goes to

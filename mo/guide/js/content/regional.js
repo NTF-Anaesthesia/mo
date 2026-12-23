@@ -89,6 +89,7 @@ export default {
           kind: 'stop',
           title: 'Spinal drug errors are irreversible',
           items: [
+            '**Never give tranexamic acid (TXA) intrathecally.** Keep TXA off the spinal tray.',
             'Use single-use spinal ampoule and filter needle.',
             'Read label aloud. Verify heavy/plain and strength with consultant before injection.',
           ],
@@ -118,6 +119,7 @@ export default {
             '**Cycle NIBP** every `2–3 min` for `20 min`, then every `3–5 min`. Watch pulse, colour and speech. Treat falls immediately.',
             '**Test cold** (ice/spray) up both legs at `5, 10, 20 min` and before incision.',
             'Compare with arm. Record levels both sides. Consultant confirms surgical adequacy.',
+            '**Dermatome landmarks** — perineum `S2–S4`, umbilicus `T10`, nipples `T4`. Spread to hands or arms (`C6–T1`) suggests a high spinal. Call immediately.',
             '**Heat shifts to legs**. Use forced-air warming, warm fluids and temperature probe for longer cases.',
           ],
         },
@@ -127,6 +129,17 @@ export default {
           title: 'Transurethral resection of the prostate (TURP)',
           items: [
             'Check for a bilateral `T10` level (umbilicus). New confusion, restlessness or nausea may signal irrigation fluid absorption (TURP syndrome). Alert consultant and surgeon immediately.',
+            '**Suspect TURP syndrome?** Ask the surgeon to stop irrigation, control bleeding and finish promptly. Give oxygen and check sodium and haemoglobin on a blood gas now.',
+            'Restrict IV fluid for overload while replacing blood losses. For severe hyponatraemia with seizures or coma, support the airway and give `3%` saline only under consultant direction.',
+          ],
+        },
+        {
+          t: 'callout',
+          kind: 'warn',
+          title: 'Side-wall bladder tumour resection (TURBT)',
+          items: [
+            'Diathermy can trigger forceful thigh adduction (obturator jerk) despite a spinal and perforate the bladder. Discuss an obturator block or general anaesthesia with full relaxation before resection.',
+            'If the leg jerks, alert the surgeon to stop and check for perforation. Call your consultant.',
           ],
         },
         {
