@@ -38,12 +38,12 @@ Nothing else (no HTML: it is shown as text).
 export default {
   id: 'preop',                       // kebab-case, unique, same as the file name
   title: 'Pre-op assessment',
-  group: 'before',                   // see GROUPS in js/content/index.js
+  group: 'workflow',                 // see GROUPS in js/content/index.js
   summary: 'One sentence shown in the module list.',
   topics: [
     {
-      id: 'airway',                  // unique inside the module
-      title: 'Airway assessment',
+      id: 'history-exam',            // unique inside the module
+      title: 'History, exam and airway',
       level: 'core',                 // core = handbook and first-month essentials; beyond = extension
       summary: 'One sentence shown in the topic list.',
       blocks: [ /* see below */ ],
