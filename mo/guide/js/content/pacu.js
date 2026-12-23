@@ -128,7 +128,7 @@ export default {
           '**Parecoxib IV** `40 mg` (`20 mg` if over 65 and under `50 kg`). Check exclusions first.',
           '**Comfort** — position, warmth, reassurance. Scan bladder for lower abdominal pain.',
         ] },
-        { t: 'callout', kind: 'warn', title: 'Avoid parecoxib if unsure and ask', items: [
+        { t: 'callout', kind: 'warn', title: 'Check parecoxib exclusions (ask if unsure)', items: [
           'Exclude prior non-steroidal anti-inflammatory drugs (NSAIDs), including pre-op tablets.',
           'Avoid with renal impairment, dehydration, hypovolaemia, bleeding, ulcer, NSAID-sensitive asthma, heart disease or surgeon objection.',
         ] },
@@ -382,7 +382,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           '**Recovery** means less supervision after discharge. Check stability for the destination.',
-          '**Minimum stay** applies after general anaesthesia (GA) or regional anaesthesia. Never rush discharge.',
+          '**Minimum `30 min` stay** applies after general anaesthesia (GA) or regional anaesthesia. Never rush discharge.',
           '**Check eligibility** for fast track or nurse-led discharge, including monitored anaesthesia care (MAC).',
           '**If unsure**, ask the primary anaesthetist or operating theatre coordinator (OTC).',
         ] },

@@ -31,7 +31,7 @@ export default {
           { title: 'Connect extra kit.', text: 'Plug in and switch on.' },
         ] },
         { t: 'callout', kind: 'local', title: 'E-drugs at NTFGH', items: [
-          '**Elective** — unused preparations waste drugs and extra syringes invite errors.',
+          '**Elective lists** — set vials out on the side tray; don’t draw up until needed or requested (unused syringes waste drugs and invite errors).',
           '**Emergency theatre** — check machine and prepare E-drugs before `8.30 am` handover. Ask consultant if unsure about drugs or strengths.',
           '**Why prepare early?** Emergency patients are sicker and less predictable.',
         ] },

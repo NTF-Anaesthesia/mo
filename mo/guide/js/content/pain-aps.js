@@ -237,7 +237,7 @@ export default {
         { t: 'callout', kind: 'stop', title: 'Too much opioid', items: [
           '**Score 2** or under `10` breaths/min — remove handset, give oxygen, stay and call APS consultant or senior.',
           '**Score 3** or under `8` breaths/min — call for immediate help, stimulate, open airway and give oxygen.',
-          '**Score 3 or very slow breathing with breaths present** — naloxone `40 mcg` IV every `2 min` until breathing improves.',
+          '**Score 3 or under `8` breaths/min with breaths present** — naloxone `40 mcg` IV every `2 min` until breathing improves.',
           '**Dilution** — `400 mcg` to `10 mL` gives `40 mcg` per `1 mL`.',
           '**Apnoea** — call for help, bag-mask ventilate, check pulse. Start CPR if pulseless.',
           '**Apnoea dose** — naloxone `400 mcg` IV (IM without IV access).',
@@ -345,6 +345,7 @@ export default {
           ['Disconnected', 'Contamination', 'Cover end with sterile gauze. Never reconnect. Tell APS consultant (often removed).'],
         ] },
         { t: 'callout', kind: 'stop', title: 'Leg weakness that is new, dense or getting worse', items: [
+          '**Stop the infusion and call the APS consultant now.**',
           'Suspect haematoma or abscess, especially with dilute thoracic epidural. Recheck strength and sensation every `30 min`.',
           '**Urgent MRI and neurosurgical review** via consultant immediately for deterioration, back pain or bladder/bowel dysfunction.',
           'Otherwise arrange urgently if strength fails to improve clearly soon after stopping. Never wait overnight.',
@@ -505,7 +506,7 @@ export default {
         { t: 'key', items: [
           '**Suspect post-dural puncture headache (PDPH)** after spinal or accidental epidural dural puncture (wet tap).',
           '**Check posture** and associated neck pain, nausea, ringing ears or muffled hearing.',
-          '**Red flags** in the last column need senior review now.',
+          '**Red flags** (fever, stiff neck, back pain with leg weakness, confusion, seizure, sudden/non-postural headache, high BP) need senior review now.',
           '**Every suspected case** — notify acute pain service (APS) consultant today, document and explain.',
         ] },
         { t: 'details', title: 'Why does posture matter?', blocks: [
@@ -527,7 +528,8 @@ export default {
           ['Course', 'Slowly improves', 'A postural headache turning constant: subdural haematoma'],
         ] },
         { t: 'callout', kind: 'stop', title: 'Call senior now for any red flag', items: [
-          'Include fever with stiff neck or back pain with leg weakness or numbness ([epidurals](#/learn/pain-aps/epidurals)).',
+          'Fever with stiff neck, or back pain with leg weakness or numbness ([epidurals](#/learn/pain-aps/epidurals)).',
+          'Confusion, drowsiness, seizure, focal weakness or numbness, sudden worst-ever or non-postural headache, or high BP after childbirth (pre-eclampsia).',
         ] },
         { t: 'h', text: 'First-line care' },
         { t: 'list', items: [

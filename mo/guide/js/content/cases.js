@@ -322,7 +322,7 @@ export default {
             explain: 'Suspect bone cement implantation syndrome. Give oxygen, support BP and summon help immediately. Prepare for CPR if output stops. Consultant may direct small adrenaline doses.',
           },
           {
-            q: "For a `45 kg` woman, is `40 mL` of `0.25%` bupivacaine within the fascia iliaca block limit for fascia iliaca block?",
+            q: "For a `45 kg` woman, is `40 mL` of `0.25%` bupivacaine within the safe maximum for a fascia iliaca block?",
             options: [
               'Yes: blocks need large volumes',
               'No: `0.25%` is `2.5 mg/mL`, so `40 mL` is `100 mg`, above the `90 mg` maximum (`2 mg/kg`)',
@@ -387,7 +387,7 @@ export default {
           '**Optional low-dose intrathecal morphine** prolongs analgesia. Ensure ward follows Epic post-spinal instructions.',
           '**Watch for** respiratory depression up to about `24 h` later, itch, nausea and urinary retention.',
         ] },
-        { t: 'callout', kind: 'stop', title: 'Tranexamic acid (TXA) reduces bleeding', text: 'Intrathecal TXA causes seizures and can kill. Keep ampoules off the spinal tray and read each label before spinal injection.' },
+        { t: 'callout', kind: 'stop', title: 'Never give tranexamic acid (TXA) intrathecally', text: 'Intrathecal TXA causes seizures and can kill. Keep ampoules off the spinal tray and read each label before spinal injection.' },
         { t: 'drug', id: 'tranexamic-acid' },
         { t: 'drug', id: 'cefazolin' },
         { t: 'check', id: 'cases-joints-check', title: 'Before knife to skin', items: [
@@ -851,7 +851,7 @@ export default {
         { t: 'h', text: 'Cataract and other eye cases' },
         { t: 'list', items: [
           '**At premed:** can they lie flat and still `30–45 min`, follow instructions, talk and suppress coughing?',
-          '**Alert consultant early** for limiting back pain, breathlessness, tremor, confusion or claustrophobia. Blood thinners usually continue for these cataracts.',
+          '**Alert consultant early** for limiting back pain, breathlessness, tremor, confusion or claustrophobia. Blood thinners usually continue for topical or sub-Tenon’s cataracts.',
           '**Monitor** ECG, oxygen saturation (SpO2) and blood pressure (BP). Flow air or oxygen under drapes for comfort.',
           '**Agree a signal** to speak or cough (raise hand or squeeze).',
           '**Ask senior before drawing up sedation.** Use minimal doses as drowsy patients may startle and move.',

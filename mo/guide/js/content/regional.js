@@ -187,8 +187,8 @@ export default {
           '**Keep talking**. Detect high block or TURP fluid absorption (new confusion, restlessness, nausea).',
         ] },
         { t: 'h', text: 'Hypotension' },
-        { t: 'table', head: ['If', 'Do'], rows: [
-          ['Normal/fast pulse', 'Phenylephrine `50–100 mcg` IV'],
+        { t: 'table', head: ['If BP is low with', 'Do'], rows: [
+          ['Normal or fast pulse', 'Phenylephrine `50–100 mcg` IV'],
           ['Slow pulse', 'Ephedrine `5 mg` IV, then atropine `0.3–0.6 mg` IV if still slow'],
           ['Always', 'Run fluid, elevate legs, tell consultant'],
           ['Two failed doses or unwell', 'Call consultant to attend immediately'],
@@ -287,7 +287,7 @@ export default {
         { t: 'p', text: 'Check chart and block note. With consultant, tell surgeon remaining allowance before infiltration. Half the bupivacaine maximum leaves half the lignocaine maximum.' },
         { t: 'details', title: 'How to convert strengths', blocks: [
           { t: 'p', text: 'The [converter](#/tools/convert) uses grams per `100 mL` for percentage. Multiply by ten for mg/mL. At `1%, 0.5%, 0.25%` concentrations are `10, 5, 2.5 mg/mL` respectively.' },
-          { t: 'p', text: 'Lignocaine `2%` gives `20 mg/mL`. A `10 mL` syringe reaches the plain cap for `67 kg`. Adrenaline `1:200,000` gives `5 mcg/mL`.' },
+          { t: 'p', text: 'Lignocaine `2%` is `20 mg/mL`, so one `10 mL` syringe (`200 mg`) reaches the `3 mg/kg` plain maximum for a `67 kg` adult. Adrenaline `1:200,000` is `5 mcg/mL`.' },
         ] },
         { t: 'details', title: 'Drug cards: lignocaine, bupivacaine, ropivacaine, levobupivacaine', blocks: [
           { t: 'drugs', ids: ['lignocaine', 'bupivacaine', 'ropivacaine', 'levobupivacaine'], title: 'The local anaesthetics' },

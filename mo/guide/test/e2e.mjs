@@ -347,6 +347,7 @@ try {
     for (const a of ans) await f.locator('label.app-choice').nth(a).click();
     await f.locator('button[type=submit]').click();
     assert.match(await f.locator('.qfb').innerText(), /^Right\./);
+    assert.match(await wrap.locator('.more-meta').innerText(), /^1\/\d+ right$/, 'quiz accordion badge updates live');
     // changing the selected option clears stale grading immediately
     const other = q.options.findIndex((_, i) => !ans.includes(i));
     if (other >= 0) {

@@ -37,7 +37,7 @@ export const CRISES = [
         '**Stop traction/insufflation** for vagal asystole/extreme bradycardia. Give atropine `0.6 mg` IV, repeat to `3 mg`.',
       ] },
       { title: 'All the time: find the cause', items: [
-        '**Check four Hs.** Hypoxia, hypovolaemia (bleeding), high/low potassium, metabolic disturbance, hypothermia.',
+        '**Check four Hs.** Hypoxia, hypovolaemia (bleeding), hypo/hyperkalaemia & metabolic, hypothermia.',
         '**Check four Ts.** Coronary/pulmonary thrombosis, tension pneumothorax, tamponade, toxins.',
         '**Consider** anaphylaxis, LAST, high spinal, gas embolism, vagal reflex, malignant hyperthermia, asthmatic air trapping.',
         '**Verify syringe/infusion drugs and strengths.** Gas for potassium, haemoglobin, glucose, calcium, pH.',
@@ -50,7 +50,7 @@ export const CRISES = [
       ] },
     ],
     doses: [
-      { label: 'Adrenaline', text: 'Arrest only. `1 mg` IV to `10 mL` (`1:10,000`) every `3–5 min`.', drug: 'adrenaline' },
+      { label: 'Adrenaline', text: 'Arrest only. `1 mg` = `10 mL` of `1:10,000` IV every `3–5 min`.', drug: 'adrenaline' },
       { label: 'Amiodarone', text: '`300 mg` IV after third shock, `150 mg` after fifth. Flush.', drug: 'amiodarone' },
       { label: 'Lignocaine', text: 'If amiodarone unavailable, `100 mg` IV (`1–1.5 mg/kg`, `10 mL` of `1%`) after shock `3`, `50 mg` after shock `5`. Contraindicated in LAST.', drug: 'lignocaine' },
       { label: 'Defibrillation', text: 'Biphasic `150–200 J` then same/higher per device.' },
@@ -138,7 +138,7 @@ export const CRISES = [
     title: "Can't intubate, can't oxygenate (CICO)",
     summary: 'Failed oxygenation from above. Cut now.',
     recognise: [
-      '**Failed intubation**, supraglottic airway (SGA), then two-person facemask with oral airway.',
+      '**Failed intubation**, **failed** supraglottic airway (SGA), then **failed** two-person facemask with oral airway.',
       '**Low/falling SpO2**, absent capnogram.',
       '**Bradycardia**, then arrest.',
     ],
@@ -190,7 +190,7 @@ export const CRISES = [
     ],
     steps: [
       { title: 'Immediately', items: [
-        '**Treat as real** until disproved. Give `100%` oxygen at high fresh gas flow.',
+        '**Treat low SpO2 as real** until disproved. Give `100%` oxygen at high fresh gas flow.',
         '**Hand-ventilate.** Assess resistance, airflow and bilateral chest movement.',
         '**Check capnogram.** Absent? Feel pulse. Exclude arrest, displacement, disconnection, obstruction.',
         '**Trace oxygen path** through pipeline, cylinder, machine, circuit, filter and tube.',
@@ -214,7 +214,7 @@ export const CRISES = [
     ],
     pitfalls: [
       'Flat post-intubation capnogram? Assume oesophageal placement until disproved despite visualised passage through cords.',
-      'SpO2 may fall `1 min` after correction, rapidly below `90%`.',
+      'SpO2 may keep falling for `1 min` after correction; falls fast below `90%`.',
       'Oxygen buys time. Treat cause. Hypoxic bradycardia signals late danger.',
     ],
     after: [
@@ -230,7 +230,7 @@ export const CRISES = [
     title: 'Failed intubation',
     summary: 'Failed view or tube passage. Prioritise oxygenation.',
     recognise: [
-      '**Unexpected difficulty** after induction despite normal airway assessment.',
+      '**Can’t see the larynx or pass the tube** after induction, even with a normal airway exam.',
       '**Falling SpO2** with repeated attempts.',
     ],
     steps: [
@@ -260,7 +260,7 @@ export const CRISES = [
       { label: 'Sugammadex', text: 'Immediate rocuronium reversal `16 mg/kg` IV (`100 mg/mL`, approximately `11 mL` at `70 kg`).', drug: 'sugammadex' },
     ],
     pitfalls: [
-      'Attempts compound swelling/difficulty. Stop during desaturation.',
+      'Repeated attempts worsen swelling and difficulty. Stop at three attempts, or sooner if SpO2 falls.',
       'Never await suxamethonium recovery (minutes). Sugammadex reverses neither suxamethonium nor atracurium.',
     ],
     after: [
@@ -294,8 +294,8 @@ export const CRISES = [
         '**Maintain mask CPAP** until spasm resolves.',
       ] },
       { title: 'If not improving', items: [
-        '**Prepare suxamethonium early.** Ask consultant now.',
-        '**Give suxamethonium** `0.25–0.5 mg/kg` IV for complete obstruction or falling SpO2. Never await severe desaturation.',
+        '**Prepare suxamethonium early.** Your consultant decides when to give it.',
+        '**Suxamethonium** `0.25–0.5 mg/kg` IV (consultant-directed) for complete obstruction or falling SpO2. Never await severe desaturation.',
         '**Prepare atropine** for hypoxia/suxamethonium bradycardia.',
         '**Mask-ventilate** until spontaneous breathing. Intubate if needed.',
         '**Pass orogastric tube afterwards** for gastric inflation.',
@@ -343,7 +343,7 @@ export const CRISES = [
         '**Give hydrocortisone** `100 mg` IV.',
       ] },
       { title: 'If not improving', items: [
-        '**Give salbutamol** `250 mcg` IV with consultant.',
+        '**Give salbutamol** `250 mcg` IV over `5–10 min` with consultant.',
         '**Give adrenaline** `10–50 mcg` IV boluses for severe spasm. Use anaphylaxis doses if indicated.',
         '**Ask consultant** about ketamine `0.5–1 mg/kg` IV.',
         '**Disconnect** `10–30 s` for rising pressures with falling BP. Allow exhalation, resume slower.',
@@ -437,7 +437,7 @@ export const CRISES = [
         '**Suction mouth and pharynx** with wide-bore sucker.',
         '**Maintain existing cricoid pressure.** Release during active vomiting to prevent oesophageal tear.',
         '**Give `100%` oxygen.**',
-        '**Retain supraglottic airway.** Suction device and drain port head-down. Consultant decides on intubation.',
+        '**Leave supraglottic airway in place.** Suction down the device and gastric drain port head-down. Consultant decides on intubation.',
       ] },
       { title: 'Then', items: [
         '**Intubate with consultant.** Suction tube before ventilation if possible.',
@@ -508,7 +508,7 @@ export const CRISES = [
     ],
     pitfalls: [
       'Vasopressors buy time. Check field, suction and swabs for bleeding.',
-      'Waning ephedrine effect despite `30 mg`? Stop. Investigate.',
+      'Ephedrine waning after `30 mg`? Stop giving more and investigate the cause.',
       'High airway pressure or rash suggests anaphylaxis.',
       'At NTFGH we bring the E-drug tray every case (phenylephrine, ephedrine, atropine, sometimes adrenaline).',
       'Elective lists, draw up only on consultant request or immediate need.',
@@ -542,7 +542,7 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Start red cells and plasma** approximately `1:1`. Limit clear fluids.',
-        '**Use emergency uncrossmatched O** if necessary. RhD-negative for women of childbearing potential (<`50`), RhD-positive acceptable for men.',
+        '**Use emergency uncrossmatched group O red cells** if needed: RhD-negative for women of childbearing potential (<`50`), RhD-positive acceptable for men.',
         '**Use Hotline fluid warmer and forced air.** Maintain >`36 °C`.',
         '**Give tranexamic acid** `1 g` IV within `3 h` of bleeding onset.',
         '**Replace calcium** to maintain ionised calcium >`1.1 mmol/L`.',
@@ -616,8 +616,8 @@ export const CRISES = [
     ],
     pitfalls: [
       'Vagal slowing usually resolves off traction. If recurrent, give atropine before pulling again.',
-      'Diathermy may inhibit pacing. Ask surgeon to stop. Consultant decides on magnet.',
-      'Magnet usually gives fixed-rate pacing. Implanted defibrillator? Magnet disables shocks, leaves pacing unchanged. Apply external defibrillator pads.',
+      'Diathermy may inhibit an implanted pacemaker. Ask surgeon to stop; consultant decides on placing a magnet over the pacemaker.',
+      'A magnet over a pacemaker usually gives fixed-rate pacing; over an implanted defibrillator it disables shocks without changing pacing. Apply external defibrillator pads.',
       'NTFGH magnet in OT control room. Ask nurse in charge.',
     ],
     after: [
@@ -643,7 +643,7 @@ export const CRISES = [
         '**Check pulse.** Pulseless? Follow [cardiac arrest](#/crisis/cardiac-arrest).',
         '**Give `100%` oxygen.** Check airway and ventilation.',
         '**Record 12-lead ECG.** Regular? Narrow?',
-        '**Treat sinus triggers** including light anaesthesia, pain, bleeding, hypoxia, hypercapnia, drugs, anaphylaxis, sepsis, malignant hyperthermia.',
+        '**Treat causes of sinus tachycardia:** light anaesthesia, pain, bleeding, hypoxia, hypercapnia, drugs, anaphylaxis, sepsis, malignant hyperthermia.',
       ] },
       { title: 'Danger signs: unstable', items: [
         '**Synchronise consultant-led shocks** (maximum `3`). Sedate/anaesthetise awake patients first.',
@@ -773,7 +773,7 @@ export const CRISES = [
       { label: 'Suxamethonium', text: 'RSI `1–1.5 mg/kg` IV. Reduce induction agent dose for hypotension.', drug: 'suxamethonium' },
     ],
     pitfalls: [
-      'Explain actions despite absent speech/breathing. Maintain post-intubation anaesthesia/sedation to prevent awareness during paralysis.',
+      'Reassure the patient and explain every action even if they cannot speak or breathe. Maintain anaesthesia/sedation after intubation to prevent awareness.',
       'Use test doses. Aspirate epidural catheter before each top-up. Inject slowly in small increments.',
     ],
     after: [
@@ -827,7 +827,7 @@ export const CRISES = [
       { label: 'Sodium bicarbonate 8.4%', text: 'Metabolic acidosis pH <`7.2`. Consultant-directed `50 mL` (`50 mmol`) IV.' },
     ],
     pitfalls: [
-      'Consider CO2 insufflation, light anaesthesia, sepsis, thyroid storm and exhausted soda lime.',
+      'Rising EtCO2 has other causes too: check CO2 insufflation, light anaesthesia, sepsis, thyroid storm and exhausted soda lime.',
       'Treat unexplained rising EtCO2 with tachycardia as MH. Never await fever.',
       'Classic vials mix slowly. Mannitol causes diuresis.',
       'Alert consultant immediately for post-suxamethonium jaw rigidity. Possible MH requires TIVA if continuing.',
@@ -851,7 +851,7 @@ export const CRISES = [
       '**Potassium** ≥`6.5 mmol/L` (severe) or raised with ECG changes.',
       '**ECG** peaked T waves, flat/absent P waves, wide QRS, sinusoidal pattern.',
       '**Bradycardia**, ventricular tachycardia/fibrillation, asystole.',
-      '**Triggers** include renal failure, missed dialysis, massive transfusion, tourniquet/clamp release, malignant hyperthermia, acidosis.',
+      '**Triggers** include renal failure, missed dialysis, suxamethonium in at-risk patients, massive transfusion, tourniquet/clamp release, malignant hyperthermia, acidosis.',
     ],
     steps: [
       { title: 'Immediately', items: [
@@ -876,7 +876,7 @@ export const CRISES = [
       { label: 'Calcium chloride 10%', text: '`10 mL` IV over `5–10 min` via large vein (rapid in arrest). Repeat for persistent ECG changes.', drug: 'calcium-chloride' },
       { label: 'Calcium gluconate 10%', text: '`30 mL` IV over `5–10 min` equals `10 mL` calcium chloride.', drug: 'calcium-gluconate' },
       { label: 'Insulin and glucose', text: 'Soluble insulin `10 units` with glucose `25 g` IV (`250 mL` of `10%` over `15 min` or `50 mL` of `50%` via large vein).', drug: 'insulin' },
-      { label: 'Glucose', text: 'Baseline glucose <`7 mmol/L`. Consultant decides on subsequent `10%` dextrose infusion.', drug: 'dextrose' },
+      { label: 'Dextrose infusion', text: 'If baseline glucose <`7 mmol/L`, consultant decides on a follow-up `10%` dextrose infusion.', drug: 'dextrose' },
       { label: 'Salbutamol', text: 'Awake `10–20 mg` nebulised.', drug: 'salbutamol' },
       { label: 'Sodium bicarbonate 8.4%', text: 'Severe acidosis/arrest `50 mL` (`50 mmol`) IV.' },
     ],
@@ -886,7 +886,7 @@ export const CRISES = [
       'High-alert insulin. Use insulin syringe and vial. Write “units” fully. Second checker essential.',
       '`10 units` equals only `0.1 mL`.',
       'Hypoglycaemia risk. Check glucose before insulin then every `30–60 min` for ≥`6 h`.',
-      'Avoid potassium-raising suxamethonium, especially after burns, crush, immobility or neuromuscular disease. Consultant intubates using rocuronium.',
+      '**No suxamethonium** in hyperkalaemia or after burns, crush injury, immobility or neuromuscular disease. Consultant intubates with rocuronium.',
     ],
     after: [
       'Recheck potassium at `1`, `2`, `4` and `6 h`. Continue glucose checks.',
@@ -930,7 +930,7 @@ export const CRISES = [
       { label: 'Naloxone IV', text: 'Dilute `400 mcg` to `10 mL` with saline (`40 mcg/mL`). Give `40 mcg` (`1 mL`) every `2 min`. Apnoea requires ventilation and `400 mcg` immediately.', drug: 'naloxone' },
       { label: 'Naloxone IM', text: '`400 mcg` IM. Repeat after `2–3 min` if needed.', drug: 'naloxone' },
       { label: 'Naloxone infusion', text: 'Two-thirds effective cumulative dose hourly IV in saline. Titrate to breathing/sedation.', drug: 'naloxone' },
-      { label: 'Flumazenil', text: '`200 mcg` IV then `100 mcg` every minute to `1 mg`.', drug: 'flumazenil' },
+      { label: 'Flumazenil', text: 'Consultant only: `200 mcg` IV then `100 mcg` every minute to `1 mg`.', drug: 'flumazenil' },
     ],
     pitfalls: [
       'Risks include advanced age, renal failure, obstructive sleep apnoea, sedatives (benzodiazepines, gabapentinoids).',
@@ -1012,7 +1012,7 @@ export const CRISES = [
         '**Open wound at bedside now** for stridor/worsening breathing. Never await theatre.',
       ] },
       { title: 'SCOOP: open the wound', items: [
-        '**Strip dressing** to expose skin.',
+        '**Skin exposure:** remove dressing to inspect wound.',
         '**Cut sutures** or remove clips.',
         '**Open skin.**',
         '**Open muscle layer.**',

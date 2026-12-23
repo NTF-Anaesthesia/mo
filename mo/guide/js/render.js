@@ -1,6 +1,6 @@
 // Content blocks (CONTENT.md, "Blocks") → HTML, and wire() for the interactive ones (checklists, check-yourself,
 // drug cards and calculators drawn inside a topic).
-import { md, esc } from './md.js';
+import { md, esc, safeHref } from './md.js';
 import { getChecks, setCheck, clearChecks, setQuiz, getQuiz } from './store.js';
 import { FIGURES } from './figures.js';
 
@@ -72,9 +72,15 @@ function block(b, ctx) {
       return `<figure class="fig">${svg}<figcaption>${md(b.caption || f.caption || '')}</figcaption></figure>`;
     }
     case 'details':
-      return `<details class="more"><summary><span>${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true })}</div></details>`;
+      return `<details class="more"><summary><span class="more-label">${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true })}</div></details>`;
     case 'links':
-      return `<nav class="links" aria-label="${esc(b.title || 'Related')}"><h2 class="kicker">${esc(b.title || 'Related')}</h2><ul class="pill-links">${(b.items || []).map(l => `<li><a class="pill-link" href="${esc(l.href)}">${md(l.text)}${l.note ? ` <span class="muted">· ${md(l.note)}</span>` : ''}</a></li>`).join('')}</ul></nav>`;
+      return `<nav class="links" aria-label="${esc(b.title || 'Related')}"><h2 class="kicker">${esc(b.title || 'Related')}</h2><ul class="pill-links">${(b.items || []).map(l => {
+        const ok = safeHref(l.href);
+        const inner = `${md(l.text)}${l.note ? ` <span class="muted">· ${md(l.note)}</span>` : ''}`;
+        if (!ok) return `<li><span class="pill-link">${inner}</span></li>`;
+        const ext = /^https:/i.test(ok);
+        return `<li><a class="pill-link" href="${esc(ok)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a></li>`;
+      }).join('')}</ul></nav>`;
     default: return '';
   }
 }
@@ -175,13 +181,24 @@ export function wire(root, { quizzes = {}, mount } = {}) {
       e.preventDefault();
       const q = quizzes[form.dataset.quizid]?.[+form.dataset.q]; if (!q) return;
       const ok = markQuiz(form, q);
-      if (ok != null) setQuiz(`${form.dataset.quizid}:${form.dataset.q}`, ok);
+      if (ok != null) {
+        const qid = form.dataset.quizid;
+        setQuiz(`${qid}:${form.dataset.q}`, ok);
+        const meta = form.closest('.quiz-more')?.querySelector('.more-meta');
+        const list = quizzes[qid] || [];
+        if (meta && list.length) {
+          let done = 0, right = 0;
+          list.forEach((_, idx) => { const p = getQuiz(`${qid}:${idx}`); if (p) { done++; if (p.ok) right++; } });
+          meta.textContent = done ? `${right}/${list.length} right` : `${list.length} question${list.length === 1 ? '' : 's'}`;
+        }
+      }
     });
   });
   root.querySelectorAll('.toc-pill[data-jump]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = root.querySelector(`#${CSS.escape(btn.dataset.jump)}`);
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      target?.scrollIntoView({ behavior, block: 'start' });
     });
   });
   if (mount) mount(root);

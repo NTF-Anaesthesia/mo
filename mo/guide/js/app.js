@@ -395,6 +395,17 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && pa
 $('.app-skip')?.addEventListener('click', e => { e.preventDefault(); (topScreen().querySelector('h1') || app).focus(); });
 // iOS only shows :active styles once a touch listener exists
 document.addEventListener('touchstart', () => {}, { passive: true });
+// print opens collapsed crisis and script accordions so printed copies include warnings and aftercare
+const printOpened = [];
+window.addEventListener('beforeprint', () => {
+  printOpened.length = 0;
+  topScreen().querySelectorAll('details.crisis-more:not([open]), details.script-more:not([open])').forEach(d => {
+    d.open = true; printOpened.push(d);
+  });
+});
+window.addEventListener('afterprint', () => {
+  printOpened.splice(0).forEach(d => { d.open = false; });
+});
 
 // ---------------------------------------------------------------- installable app (service worker)
 // As in the Baby MO test: a new version takes over by itself, but the page reloads only when it is safe (never on the first

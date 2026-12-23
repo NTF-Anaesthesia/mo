@@ -261,7 +261,7 @@ export default {
         { t: 'tool', id: 'abl' },
         { t: 'h', text: 'When blood is needed' },
         { t: 'list', items: [
-          '**Stable** haemoglobin around `7 g/dL`, or `8 g/dL` with cardiovascular disease or orthopaedic surgery.',
+          '**Stable patients:** most are transfused around haemoglobin `7 g/dL`, or `8 g/dL` with cardiovascular disease or orthopaedic surgery.',
           '**Rapid bleeding or acute myocardial ischaemia** individualise earlier transfusion using point-of-care haemoglobin and trends.',
           '**Every unit** [check at bedside](#/learn/maintenance/blood) with second person and use fluid warmer.',
           '**Massive bleeding** call early and use [haemorrhage card](#/crisis/haemorrhage).',
@@ -474,7 +474,7 @@ export default {
           ['TOF `4`, ratio `0.4` to below `0.9`', 'Minimal', 'Neostigmine with glycopyrrolate or atropine, or sugammadex `2 mg/kg`'],
           ['Measured ratio ≥ `0.9`', 'Recovered', 'No reversal required'],
         ] },
-        { t: 'p', text: 'After atracurium wait for minimal block before neostigmine. The handbook requires a measured ratio above `0.9` before waking and extubation ([Reversal](#/learn/emergence/reversal)).' },
+        { t: 'p', text: 'After atracurium wait for TOF count `4` (ideally measured ratio `≥ 0.4`) before neostigmine. The handbook requires a measured ratio above `0.9` before waking and extubation ([Reversal](#/learn/emergence/reversal)).' },
         { t: 'h', text: 'Top-ups' },
         { t: 'list', items: [
           '**Straining** check depth. Light patients strain.',
@@ -575,7 +575,7 @@ export default {
         { t: 'h', text: 'Low saturation' },
         { t: 'steps', items: [
           'Call your consultant. Say “Saturation is `88%` and falling.”',
-          'Increase oxygen as above with high fresh gas flow.',
+          'Give `100%` oxygen with high fresh gas flow.',
           'Treat as real. Check probe waveform on warm finger.',
           'Bag and watch both sides. Stiff suggests kink, bronchospasm or bronchial tube. Leak suggests disconnection or cuff.',
           'Use DOPES below. Inspect capnogram, listen bilaterally, check depth at teeth and pass suction catheter.',

@@ -138,7 +138,7 @@ export default {
           ],
           [
             'Evening and night',
-            'Assist specialist in theatre, pre-clerk new cases as soon as released by specialist and see assigned referrals',
+            'Assist specialist in theatre, pre-clerk new cases as soon as listed on the e-board and see assigned referrals',
           ],
           ['`8.30 am` next day', 'Hand over each case before finishing'],
         ] },
@@ -386,7 +386,7 @@ export default {
           'Tube position and tape secure or awake and protecting airway',
           'Charged monitor on battery with ECG, pulse oximetry (SpO2) and non-invasive blood pressure (BP)',
           'Capnography if intubated, arterial monitoring if line present',
-          'Full oxygen cylinder on, sufficient reserve confirmed',
+          'Full oxygen cylinder on, with at least twice the expected journey time in reserve',
           'Airway kit, self-inflating bag and mask, portable suction, spare tube and laryngoscope if intubated',
           'Emergency drugs including vasopressor, plus sedation and muscle relaxant if ventilated',
           'IV access patent, pumps charged, labelled infusions sufficient. Replace low vasopressor syringe before leaving',

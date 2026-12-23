@@ -71,9 +71,9 @@ export default {
         ] },
         { t: 'check', id: 'emergence-end-check', title: 'Before the airway comes out', items: [
           'Consultant present (month 1), plan agreed',
-          'Agent off, oxygen and wash-out flow set',
-          'Quantitative TOF target met after reversal or recovery',
-          'Regular spontaneous rate and tidal volume meet targets above',
+          'Agent off, `100%` oxygen and wash-out flow set',
+          'Quantitative TOF ratio `> 0.9` after reversal or recovery',
+          'Regular spontaneous breaths: rate `10–30/min`, tidal volume `5–8 mL/kg` ideal weight',
           'SpO2 on target and circulation stable',
           'Suction on and in hand, face mask and oral airway ready',
           'Bite block in, throat pack confirmed out, AU nurse present',
@@ -158,7 +158,7 @@ export default {
         ] },
         { t: 'list', items: [
           '**Total body weight** unless consultant chooses lower weight in severe obesity. Underdosing to save vials risks recurrent block in recovery.',
-          '**Emergency dose above** about `3 min` after rocuronium `1.2 mg/kg` permits waking. Over `1 g` at `70 kg` (several vials).',
+          '**Emergency reversal (`16 mg/kg`):** about `3 min` after rocuronium `1.2 mg/kg` permits waking (over `1 g` for a `70 kg` adult — several vials).',
           '**Can’t intubate, can’t oxygenate (CICO)** reversal cannot guarantee airway rescue.',
           '**Repeat paralysis within `24 h`** warn consultant rocuronium may act unpredictably.',
           '**Monitor during injection** for rare anaphylaxis or profound bradycardia. Not recommended in severe kidney failure.',
@@ -253,7 +253,7 @@ export default {
           '**Older patients** often show quiet delirium. Prioritise calm reassurance, glasses, hearing aids and family over medication.',
         ] },
         { t: 'h', text: 'Slow to wake' },
-        { t: 'p', text: 'Maintain airway and ventilation. For low end-tidal agent levels, assess with your consultant.' },
+        { t: 'p', text: 'Keep the airway open and ventilate. If end-tidal agent is already low and the patient is still not waking, work through the causes with your consultant.' },
         { t: 'table', head: [
           'Cause',
           'Check',

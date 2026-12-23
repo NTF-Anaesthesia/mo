@@ -121,7 +121,7 @@ export default {
           "**Screen everyone** with STOP-BANG. Obstructive sleep apnoea (OSA) often goes undiagnosed.",
           "**Known OSA** — ask patients to bring their continuous positive airway pressure (CPAP) machine and mask.",
           "**Expect difficult masking and intubation**, rapid desaturation and sensitivity to opioids and sedatives.",
-          "**Plan overnight monitoring** with your consultant.",
+          "**Moderate/severe OSA or opioid need** — plan postoperative monitoring and destination with your consultant.",
         ] },
         { t: 'h', text: "At the premed" },
         { t: 'tool', id: "stopbang" },
@@ -815,7 +815,7 @@ export default {
       blocks: [
         { t: 'key', items: [
           "**Screen for pregnancy** before surgery. Positive results may change elective timing. Tell your consultant.",
-          "**Treat as full stomach** from about `18–20 weeks`.",
+          "**From `18–20 weeks`:** treat as full stomach and use `15°` left lateral tilt (or right-hip wedge) to avoid aortocaval compression.",
           "**Expect difficult intubation and rapid desaturation.** Preoxygenate well. Consultant leads with difficult airway trolley nearby.",
           "**Never delay urgent surgery** such as appendicitis. Diagnostic delay threatens the baby more than anaesthesia.",
         ] },
@@ -891,7 +891,7 @@ export default {
           "**Chart the reaction** to each suspected allergy. Distinguish side effects from immediate and delayed allergy.",
           "**Ask everyone** about previous surgery, anaesthetic problems and family reactions.",
           "**Tell your consultant** about severe reactions, unexplained events or concerning family history.",
-          "**Suspected malignant hyperthermia (MH)** — avoid all volatile agents and suxamethonium.",
+          "**MH-susceptible (personal or family history)** — avoid all volatile agents and suxamethonium.",
         ] },
         { t: 'script', title: "Asking about allergies and family history", lines: [
           "Are you allergic to any medicines, plasters, latex or foods?",
@@ -942,8 +942,8 @@ export default {
         ] },
         { t: 'drug', id: "dantrolene" },
         { t: 'h', text: "Suxamethonium apnoea" },
-        { t: 'callout', kind: "stop", title: "Paralysis may hide awareness", items: [
-          "**Tell your consultant.** Maintain anaesthesia and ventilation until full train-of-four recovery. Arrange patient and family testing.",
+        { t: 'callout', kind: "stop", title: "Still paralysed: paralysis may hide awareness", items: [
+          "**Still paralysed when suxamethonium should have worn off?** Tell your consultant immediately. Maintain anaesthesia and ventilation until full train-of-four recovery, and arrange patient and family testing.",
         ] },
         { t: 'details', title: "Why paralysis can last hours", blocks: [
           { t: 'p', text: "Deficient plasma cholinesterase (pseudocholinesterase) prolongs suxamethonium paralysis from `5–10 min` to hours. Mivacurium is similarly affected." },

@@ -1,6 +1,6 @@
 # MO guide status
 
-Last updated 21 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
+Last updated 23 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
 Pick up from "Not done yet".
 
 ## Open check
@@ -9,6 +9,9 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 23 Dec 2026: concise readability and layout overhaul across all 94 topics and 21 crisis cards:
+  - Tightened and de-duplicated all 94 topics (body words reduced ~36%, 0/94 over 800 body words; median visible-on-open ~428 words) and all 21 crisis cards to QRH/Stanford Emergency Manual style (median 276 words, ~215 visible on open).
+  - Upgraded mobile scanning and progressive disclosure: bordered Key Points card, horizontal section jump pills on topics with ≥ 3 headings, collapsible Check yourself quizzes with live score badge, collapsible What to say scripts, pill-style related links, QRH-style crisis Doses card with collapsed Watch out / After the crisis accordions, safe-area scroll offset, and print-friendly accordion expansion.
 - 21 Dec 2026: full clinical fact-check and UX upgrade across all modules, drugs, crisis cards, scenarios, flashcards, figures and calculators:
   - Updated airway and crisis guidance (DAS 2025 video laryngoscopy first-line, CICO vertical midline cut default, RCUK anaphylaxis without routine steroids/antihistamines, NAP6 vasopressin, ASA/ESAIC 2023 quantitative NMB reversal at TOFR ≥ 0.4, AHA/ACC 2024 antiplatelet/DOAC/stent holds, 2024–2026 GLP-1/dual GIP-GLP-1 guidance, ASRA 2025 neuraxial LMWH wording, APLS 7th ed paediatric vitals, 0.5% chlorhexidine for neuraxial vs 2% central lines, 10%/20% dextrose preference, Agilus dantrolene).
   - Reconciled cross-module consistency across modules, drug cards, crisis cards, scenarios and flashcards (suxamethonium laryngospasm dose, atropine paradoxical bradycardia, LA lean weight at BMI ≥ 30, ephedrine/phenylephrine dilutions, ASA BMI 40 boundary, ISO 26825 antagonist syringe labels).
@@ -49,13 +52,12 @@ Pick up from "Not done yet".
 
 1. **Faculty read-through** before sharing widely. Points for a consultant to decide:
    - rocuronium RSI dose basis (ideal vs lean weight)
-   - whether the longest crisis cards should be shorter, and whether to keep the recruitment manoeuvre on the hypoxia card
+   - whether to keep the recruitment manoeuvre on the hypoxia card
    - whether a junior may give suxamethonium for laryngospasm before the consultant arrives
    - atropine dose in cardiac arrest (0.6 mg up to 3 mg, vagal cause) as the department's preference
    - confirm the standard pharmacy phenylephrine syringe is 100 mcg/mL
    - scenario pacu-drowsy gives sugammadex 2 mg/kg after neostigmine (TOF ratio 0.6)
    - the needlestick pathway wording (where NTFGH sends staff)
-   - some core topics run 1,200-1,400 words with quizzes; split into two screens?
 2. Optional: a link from the Baby MO test start page to the guide (needs `node babymo/tools/stamp.mjs`; the Baby MO
    session owns that app, so ask it).
 

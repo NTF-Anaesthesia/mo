@@ -255,13 +255,13 @@ export default {
         { t: 'steps', items: [
           'Say “I’m finding this hard to bag.”',
           'Tilt head, lift chin, thrust jaw and reseat mask.',
-          'Oral airway only when deep (gagging, laryngospasm). Size front teeth to jaw angle.',
+          'Insert an oral (Guedel) airway only when deeply asleep (too light triggers gagging and laryngospasm). Size from front teeth to jaw angle.',
           'Alternatively use nasal airway unless skull base fracture possible. Beware bleeding risk.',
           'Use two hands with assistant bagging.',
           'Call consultant now if absent. They decide on deepening, relaxation or supraglottic airway.',
-          'Falling oxygen saturation (SpO2)? Say “I can’t ventilate” loudly if ventilation fails. [Failed intubation](#/crisis/failed-intubation), then [can’t intubate, can’t oxygenate (CICO)](#/crisis/cico).',
+          'If SpO2 is falling and you cannot ventilate, this is an emergency: say “I can’t ventilate” loudly. Follow [failed intubation](#/crisis/failed-intubation), then [can’t intubate, can’t oxygenate (CICO)](#/crisis/cico).',
         ] },
-        { t: 'callout', kind: 'warn', title: 'Don\'t push hard', text: 'Exceeding the suggested pressure inflates the stomach, worsens bagging and risks regurgitation. Troubleshoot immediately.' },
+        { t: 'callout', kind: 'warn', title: 'Don\'t push hard', text: 'Pushing above `20 cmH2O` inflates the stomach, worsens bagging and risks regurgitation. Troubleshoot immediately.' },
         { t: 'callout', kind: 'note', title: 'Beyond the handbook', text: 'Handbook step 8 checks bagging first. Current guidance advises against delaying block as relaxation usually improves ventilation and relieves laryngospasm or chest stiffness. Follow your consultant’s plan.' },
         { t: 'crisis', id: 'laryngospasm' },
         { t: 'quiz', id: 'induction-mask-q', items: [
