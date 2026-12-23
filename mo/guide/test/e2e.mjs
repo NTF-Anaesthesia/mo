@@ -336,6 +336,10 @@ try {
     const hit = MODULES.flatMap(m => m.topics.map(t => ({ m, t, b: t.blocks.find(x => x.t === 'quiz') }))).find(x => x.b);
     if (!hit) return;
     await go(`#/learn/${hit.m.id}/${hit.t.id}`);
+    const wrap = S(`details.quiz-more[data-quiz-wrap="${hit.b.id}"]`).first();
+    assert.equal(await wrap.evaluate(el => el.open), false, 'quiz starts collapsed to keep topics concise');
+    await wrap.locator('summary').click();
+    assert.equal(await wrap.evaluate(el => el.open), true, 'quiz opens on tap');
     const f = S(`form.qitem[data-quizid="${hit.b.id}"]`).first();
     await f.locator('button[type=submit]').click();
     assert.match(await f.locator('.qfb').innerText(), /Choose an answer/);
@@ -343,6 +347,7 @@ try {
     for (const a of ans) await f.locator('label.app-choice').nth(a).click();
     await f.locator('button[type=submit]').click();
     assert.match(await f.locator('.qfb').innerText(), /^Right\./);
+    assert.match(await wrap.locator('.more-meta').innerText(), /^1\/\d+ right$/, 'quiz accordion badge updates live');
     // changing the selected option clears stale grading immediately
     const other = q.options.findIndex((_, i) => !ans.includes(i));
     if (other >= 0) {
@@ -463,7 +468,17 @@ try {
     await go('#/crisis'); await axe('crisis list');
     assert.equal(await S('a.app-row[href^="#/crisis/"]').count(), CRISES.length);
     for (const c of CRISES) { await go(`#/crisis/${c.id}`); assert.equal(await text('h1'), c.title); assert.match(await text('.callfirst'), /Call for help/); await noSideScroll(c.id); }
-    if (CRISES[0]) { await go(`#/crisis/${CRISES[0].id}`); await shot('crisis'); await axe('crisis card'); }
+    if (CRISES[0]) {
+      await go(`#/crisis/${CRISES[0].id}`);
+      await shot('crisis'); await axe('crisis card');
+      const more = S('details.crisis-more').first();
+      if (await more.count()) {
+        assert.equal(await more.evaluate(el => el.open), false, 'crisis pitfalls/aftercare start collapsed');
+        await more.locator('summary').click();
+        assert.equal(await more.evaluate(el => el.open), true, 'crisis accordion opens on tap');
+        await axe('crisis accordion open');
+      }
+    }
   });
 
   await step('scenarios: play each one through on the good choices', async () => {
