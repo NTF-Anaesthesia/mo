@@ -15,6 +15,13 @@ node mo/guide/test/version.test.mjs
 Once green, commit the edits and stamp and push directly to `main`. `deploy.yml` updates mo.anantf.com in about 30 s.
 Use the full Playwright E2E suite and a PR for code, calculator or layout changes.
 
+For a single Learn prose edit, run `node mo/guide/tools/apply-edit.mjs request.json` on Node 22 or newer.
+The command also reads JSON from stdin. Supply `src`, `oldText`, and `newText`. The source address uses
+`<module>/<topic>#<blockIndex>/<fieldPath>`, with zero-based indexes. For example,
+`sample/example#3.blocks.1/text` selects the text of the second block inside the fourth block's details.
+Set `"dryRun": true` to verify the replacement in memory. An applied edit stamps the service worker and runs
+the content checks. A check failure rolls back both files. The command returns JSON, with a nonzero exit status on failure.
+
 ## Purpose
 
 A practical learning web app for new anaesthesia medical officers ("baby MOs") at NTFGH. It covers the department's MO
