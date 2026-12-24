@@ -38,8 +38,9 @@ Any `text` field may use:
 | `**words**` | bold |
 | `` `5 mg` `` | value in the mono font |
 | `[words](#/drugs/propofol)` | a link. Inside the app: `#/learn/<module>/<topic>`, `#/drugs/<id>`, `#/tools/<id>`, `#/crisis/<id>`, `#/practice/scenario/<id>`, `#/practice/cards/<deck>`. Other site pages: `../spinal/#tq-anticoag`, `../airway.html`. Outside: full `https://` address |
+| a line break (`\n`) | a new line |
 
-Nothing else (no HTML: it is shown as text).
+Nothing else (no HTML, italics or strikethrough: the marks are shown as text).
 
 ## A learn module (`js/content/<module>.js`)
 

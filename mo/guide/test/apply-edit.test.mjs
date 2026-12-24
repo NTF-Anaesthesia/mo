@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkProseText, checkTopicBlocks } from '../js/content-rules.js';
 import { MODULES } from '../js/content/index.js';
+import { md as inline } from '../js/md.js';
 import { markQuiz, readEditText, renderBlocks } from '../js/render.js';
 import { blocksToMarkdown, markdownToBlocks } from '../js/topic-md.js';
 
@@ -232,7 +234,7 @@ test('stale text, including whitespace differences, leaves files intact', () => 
 
 test('allows clinical comparisons with angle brackets', async () => {
   let oldText = 'Original paragraph.';
-  for (const newText of ['< 5 mL/kg', '> 30 min']) {
+  for (const newText of ['< 5 mL/kg', '> 30 min', 'MAP <baseline', 'pH <7.2', 'MAP <baseline and HR >100']) {
     const result = run({ src: src + '1/text', oldText, newText });
     assert.equal(result.status, 0, JSON.stringify(result.body));
     assert.equal((await loadModule()).topics[0].blocks[1].text, newText);
@@ -241,7 +243,7 @@ test('allows clinical comparisons with angle brackets', async () => {
 });
 
 test('rejects HTML tags, control characters and new HTTP or HTTPS URLs', () => {
-  const invalid = ['<script>', '<b>bold</b>', 'NUL\0',
+  const invalid = ['<script>', '<b>bold</b>', '<b>', '<img src="x">', '<img src=x', '<br/>', '<x-tag y=1>', '</a>', '<!-- note', '<!DOCTYPE html>', 'NUL\0',
     'Tab\t', 'Bare CR\r', 'DEL\x7f', 'C1\x85', '[Example](https://example.test/)',
     'HTTPS://example.test/', 'Plain https://example.test/', 'Plain http://example.test/'];
   for (const newText of invalid) {
@@ -280,6 +282,15 @@ test('rejects non-prose targets, missing fields and path traversal', () => {
 
 test('rolls back the content and stamp when content checks fail', () => {
   assertError({ src: src + '1/text', oldText: 'Original paragraph.', newText: 'Unpaired **' }, 'check_failed');
+  const reason = newText => run({ src: src + '1/text', oldText: 'Original paragraph.', newText }).body.error.message;
+  assert.equal(reason('Unpaired **'),
+    'test/content.test.mjs failed. The edit was rolled back. sample/example#1(p).text: unpaired **: "Unpaired **"');
+  assert.match(reason('Call 91234567.'), /looks like a phone number: "91234567"/);
+  assert.match(reason('Give ~~5 mg~~ now.'), /strikethrough/);
+  const long = reason('The color, center, liter, edema, behavior, favor, program and hemoglobin. '.repeat(3));
+  assert.match(long, /…$/);
+  assert.ok(long.length < 370 && !long.includes('\n') && !long.includes(fixture));
+  assertUnchanged();
   assert.match(check('tools/stamp.mjs', ['--check']), /VERSION ok/);
 });
 
@@ -408,7 +419,7 @@ test('text that looks like Markdown is escaped and comes back', () => {
 
 test('prose that Markdown cannot hold exactly is locked, not changed', () => {
   const blocks = [
-    { t: 'p', text: 'Two\n\nparagraphs' }, { t: 'p', text: ' spaces ' }, { t: 'p', text: 23 }, { t: 'p', text: 'x', extra: 1 },
+    { t: 'p', text: '\nblank line first' }, { t: 'p', text: ' spaces ' }, { t: 'p', text: 23 }, { t: 'p', text: 'x', extra: 1 },
     { t: 'p', text: 'Table: not a caption' }, { t: 'table', head: ['a'], rows: [['b']] },
     { t: 'mystery', value: [1] }, { t: 'callout', kind: 'odd', text: 'x' },
   ];
@@ -437,9 +448,9 @@ test('content that would be lost or misplaced is refused with a reason', () => {
   const refused = [
     ['', /at least one block/], [':::callout tip\nOpen', /closing :::/], ['Text\n\n:::', /no card to close/],
     [':::callout tip\n:::', /empty/], [':::callout odd Title\nText\n:::', /Unknown card kind/], [':::video x\n:::', /Unknown card type/],
-    [':::callout tip\nOne\n\nTwo\n:::', /one paragraph/], [':::callout tip\n1. One\n:::', /bullet list/],
+    [':::callout tip\nOne\n\n- Two\n\nThree\n:::', /paragraphs, then one bullet list/], [':::callout tip\n1. One\n:::', /bullet list/],
     [':::callout key My title\n- One\n:::', /fixed title/], [':::callout key\nText\n:::', /one bullet list/],
-    [':::steps Title\n1. One\n:::', /no title/], [':::steps\n- One\n:::', /numbered list/],
+    [':::steps\nText\n:::', /one list/], [':::steps\n- One\n\nText\n:::', /one list/],
     ['- One\n  - Two', /inside lists/], ['- One\n\n  Two', /one paragraph/], ['- ', /empty item/], ['Text\n---', /not supported/],
     ['```\ncode\n```', /not supported/], ['| a | b |\n| --- | --- |\n| 1 | 2 | 3 |', /more cells/],
     ['| a | b |\n| --- | --- |\n| 1 | 2 |\nText', /blank line/], [':::details More\n:::callout key\n- One\n:::\n:::', /cannot go inside/],
@@ -582,4 +593,119 @@ test('topic mode rolls back when content checks fail, and refuses bad requests',
     assertError({ ...input, ...bad }, 'invalid_input');
   }
   assertError({ ...input, src: 'sample/missing' }, 'rejected');
+});
+
+// ---------------------------------------------------------------- edge cases found in QA
+test('numeric entities from the wiki editor become the characters they stand for', () => {
+  const text = md => parse(md)[0].text;
+  assert.equal(text('Fo&#x72;**bold**'), 'For**bold**');
+  assert.equal(text('Fo&#114;**bold**&#xA0;'), 'For**bold**');
+  assert.equal(text('Give&#xa0;**now**&#x20;\nthen&#x20;stop'), 'Give **now**\nthen stop');
+  assert.deepEqual(parse('- Fo&#x72;**b**\n\n| a&#x62; |\n| --- |\n| c&#x64; |').slice(1), [{ t: 'table', head: ['ab'], rows: [['cd']] }]);
+  assert.deepEqual(parse(':::steps\n1. **One**&#x20;— first\n:::'), [{ t: 'steps', items: [{ title: 'One', text: 'first' }] }]);
+  for (const bad of ['&#0;', '&#x7;', '&#x1b;', '&#x85;', '&#xd800;', '&#x110000;', '&#99999999999;']) {
+    assert.throws(() => parse('A' + bad), /hidden control character/, bad);
+  }
+  // text that really has an entity in it, and an entity in a value, stay as they are
+  const blocks = [{ t: 'p', text: 'Type &#x72; or &#114; here, `&#x72;` too.' }];
+  assert.equal(embeds(blocksToMarkdown(blocks)), 0);
+  assert.match(blocksToMarkdown(blocks), /Type \\&#x72;/);
+  assert.deepEqual(roundTrip(blocks), blocks);
+  assert.deepEqual(parse(blocksToMarkdown(blocks)), blocks);
+});
+
+test('an entity cannot hide a tag or a new address', async () => {
+  for (const text of ['&#x3c;b>bold', '&#60;/b>', 'https&#x3a;//new.test/', 'A&#0;']) {
+    assertError({ ...await topicEdit(md => md + '\n\n' + text), dryRun: true }, 'rejected');
+  }
+});
+
+test('strikethrough, italics and quotes are refused wherever they are', () => {
+  const places = [x => x, x => '## ' + x, x => '- ' + x, x => `| a |\n| --- |\n| ${x} |`, x => `:::callout tip ${x}\nText\n:::`,
+    x => `:::callout tip\n${x}\n:::`, x => `:::steps\n1. **Title** — ${x}\n:::`, x => `:::details ${x}\nText\n:::`];
+  for (const place of places) {
+    for (const x of ['~~old dose~~', 'Give ~~5 mg~~ 10 mg', '~~`5 mg`~~', '~5 mg~']) assert.throws(() => parse(place(x)), /Remove strikethrough/, place(x));
+    for (const x of ['*italic*', 'an *italic phrase*, here', '_italic_', '***both***', '**bold *and* more**', 'Fo*od* x', '*`5 mg`*']) {
+      assert.throws(() => parse(place(x)), /Remove italics/, place(x));
+    }
+  }
+  for (const md of ['> quote', '>quote', 'Text\n> quote', '- > quote', '- One\n  > quote', ':::callout tip\n> quote\n:::']) {
+    assert.throws(() => parse(md), /Quote blocks are not supported/, md);
+  }
+});
+
+test('sums, names and marks that are not formatting are kept', () => {
+  const kept = ['a * b * c', '2*3*4', '5*3 and 2*4', '2*3 mL, BMI 30* noted', 'mg*kg*h', 'BMI 30* and 35*', '*A footnote', 'snake_case_name', 'some_id and other_id',
+    'Name ____ and ____', '~5 to ~10 mL', '~5–~10 mL', '**bold** and **more**', '**5*** and **6***', '`~~x~~ *y* _z_`', '[a](#/learn/_x_)', 'MAP >65 and <90'];
+  for (const text of kept) assert.deepEqual(parse(text), [{ t: 'p', text }], text);
+  // written with backslashes, or already in the guide, they are plain characters
+  assert.deepEqual(parse('\\*a\\* \\~\\~b\\~\\~ \\_c\\_ \\> d'), [{ t: 'p', text: '*a* ~~b~~ _c_ > d' }]);
+  const blocks = ['*a* ~~b~~ _c_ ~d~', '***e***', '> 30 min', ...kept].map(text => ({ t: 'p', text }));
+  assert.equal(embeds(blocksToMarkdown(blocks)), 0);
+  assert.deepEqual(blocks.flatMap(b => parse(blocksToMarkdown([b]))), blocks);
+});
+
+test('line breaks are drawn, after the text is escaped', () => {
+  assert.equal(inline('One\nTwo\r\n**Three**'), 'One<br>Two<br><strong>Three</strong>');
+  assert.equal(inline('<br>\n<b>'), '&lt;br&gt;<br>&lt;b&gt;');
+  assert.equal(inline('`a\nb`'), '<span class="v nw">a<br>b</span>');
+  assert.match(renderBlocks([{ t: 'callout', kind: 'tip', text: 'One\nTwo' }]), /<p>One<br>Two<\/p>/);
+});
+
+test('a card keeps its paragraphs as lines', () => {
+  const card = { t: 'callout', kind: 'warn', title: 'Title', text: 'One\nTwo\nThree', items: ['Item'] };
+  assert.deepEqual(parse(':::callout warn Title\nOne\n\nTwo\\\nThree\n\n- Item\n:::'), [card]);
+  assert.deepEqual(parse(blocksToMarkdown([card])), [card]);
+  const gap = [{ t: 'p', text: 'One\n\nTwo' }];
+  assert.deepEqual(parse(blocksToMarkdown(gap)), gap);
+  assert.match(blocksToMarkdown([card]), /One\\\nTwo\\\nThree/); // hard breaks, which no editor joins up
+  assert.throws(() => parse(':::callout key\nText\n\nMore\n\n- One\n:::'), /one bullet list/);
+});
+
+test('a card with bullets can be turned into steps', () => {
+  const steps = { t: 'steps', items: [{ title: 'One', text: 'first' }, 'Two'] };
+  assert.deepEqual(parse(':::steps\n- **One** — first\n- Two\n:::'), [steps]);
+  const titled = [{ t: 'h', text: 'Before you start' }, steps];
+  assert.deepEqual(parse(':::steps Before you start\n- **One** — first\n- Two\n:::'), titled);
+  assert.deepEqual(parse(':::details More\n:::steps Before you start\n1. **One** — first\n2. Two\n:::\n:::'), [{ t: 'details', title: 'More', blocks: titled }]);
+  assert.deepEqual(checkTopicBlocks(titled), []);
+});
+
+test('the shared rules catch each kind of mistake and pass clinical text', () => {
+  const wrong = [
+    ['The color', /colour/], ['5 mL/hr', /\/h not \/hr/], ['5 µg', /mcg/], ['Ask Dr Sample', /personal name/], ['Good 👍', /emoji/], ['Go ↔', /arrow/, 2],
+    ['Fo&#x72;**bold**', /garbled character "&#x72;"/], ['A&#160;b', /garbled/], ['`5 mg', /backtick/], ['**bold', /unpaired \*\*/], ['~~5 mg~~', /strikethrough/],
+    ['<b>x</b>', /HTML/], ['< b >', /HTML/], ['<a href=x>', /HTML/],
+    ['Call 91234567.', /phone number: "91234567"/], ['Call 9123 4567, then wait', /phone/], ['(+65 61234567)', /phone/], ['Tel.91234567', /phone/], ['91234567!', /phone/],
+    ['[x](/guides)', /link format not allowed: \/guides/], ['[x](mailto:a@example.test)', /link format/], ['[x](http://example.test)', /link format/], ['[x](#/nowhere/a)', /link format/],
+  ];
+  for (const [text, reason, count = 1] of wrong) {
+    assert.equal(checkProseText(text).length, count, text);
+    assert.match(checkProseText(text)[0], reason);
+  }
+  for (const text of ['MAP <baseline', 'pH <7.2', 'MAP <baseline and HR >100', '1.91234567', '91234567.5', '91,234,567', '123456789', '600 mg', 'A&E', '© 2026',
+    '[a](#/drugs/propofol) [b](../spinal/#x) [c](https://example.test/)', '#/practice/drawers']) assert.deepEqual(checkProseText(text), [], text);
+
+  const cells = n => Array.from({ length: n }, (_, i) => 'c' + i);
+  assert.deepEqual(checkTopicBlocks([{ t: 'table', head: cells(5), rows: [cells(5)] }]), ['#0(table): 5 columns: keep tables to 4 or fewer for phones']);
+  assert.deepEqual(checkTopicBlocks([{ t: 'table', head: cells(4), rows: [cells(4), cells(3)] }]), ['#0(table): row 1 has 3 cells, expected 4']);
+  assert.deepEqual(checkTopicBlocks([{ t: 'details', title: 'More', blocks: [{ t: 'key', items: ['`x'] }] }]),
+    ['#0(details)#0(key): key is not allowed inside details', '#0(details)#0(key).items[0]: unpaired backtick: "`x"']);
+  assert.equal(checkTopicBlocks([{ t: 'links', items: [{ text: 'x', href: '/guides' }] }]).length, 1);
+  assert.equal(checkTopicBlocks([null, { t: 'odd' }, { t: 'constructor' }]).length, 3);
+  assert.equal(checkTopicBlocks([]).length, 1);
+  for (const m of MODULES) for (const t of m.topics) assert.deepEqual(checkTopicBlocks(t.blocks), [], t.id);
+  assert.doesNotMatch(fs.readFileSync(path.join(guide, 'js', 'content-rules.js'), 'utf8'), /^\s*import\b|\bimport\(|\bprocess\b|\brequire\(/m);
+});
+
+test('a topic edit with every fix in it is saved', async () => {
+  const input = await topicEdit(md => md.replace('Original paragraph.', 'Fo&#x72;**bold** and MAP <baseline.')
+    .replace('Callout text.', 'Callout text.\n\nSecond paragraph.').replace(':::steps\n1. A simple', ':::steps\n- A simple').replace('\n2. **Step', '\n- **Step'));
+  const expected = await loadModule();
+  const { blocks } = expected.topics[0];
+  blocks[1].text = 'For**bold** and MAP <baseline.';
+  blocks.find(b => b.t === 'callout').text = 'Callout text.\nSecond paragraph.';
+  const result = run(input);
+  assert.equal(result.status, 0, JSON.stringify(result.body));
+  assert.deepEqual(await loadModule(), expected);
 });

@@ -1,5 +1,6 @@
 // Checks every content and data file against CONTENT.md: ids, links, drug/tool/crisis/scenario/figure names, block
-// fields, scenario graphs, and the writing rules (British spelling, no phone numbers, no emoji, no HTML).
+// fields, scenario graphs, and the writing rules (British spelling, no phone numbers, no emoji, no HTML). The writing,
+// table and link rules are in ../js/content-rules.js, which the guides wiki can use too.
 // Run from anywhere: node mo/guide/test/content.test.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +17,7 @@ const { TOOLS } = await import('../js/tools.js');
 const { FIGURES } = await import('../js/figures.js');
 const { LABELS } = await import('../js/drugs-ui.js');
 const { convertAmount } = await import('../js/calc.js');
+const { checkProseText, checkTopicBlocks, eachText, isLinkFormat, proseLinks } = await import('../js/content-rules.js');
 
 const errors = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -27,37 +29,18 @@ const drugIds = new Set(DRUGS.map(d => d.id)), crisisIds = new Set(CRISES.map(c 
 const deckIds = new Set(DECKS.map(d => d.id));
 const topicIds = new Set(MODULES.flatMap(m => m.topics.map(t => `${m.id}/${t.id}`))), modIds = new Set(MODULES.map(m => m.id));
 
-// ---------------------------------------------------------------- text rules
-const AMERICAN = [
-  [/\banesthe/i, 'anaesthe-'], [/\bhemorrh/i, 'haemorrh-'], [/\bhemato/i, 'haemato-'], [/\bhemoglobin/i, 'haemoglobin'], [/\besophag/i, 'oesophag-'],
-  [/\bcolor/i, 'colour'], [/\bcenter\b/i, 'centre'], [/\bliters?\b/i, 'litre'], [/\bprogram\b/i, 'programme'], [/\b\w+iz(e|es|ed|ing|ation)\b/i, '-ise/-isation'],
-  [/\bfavor/i, 'favour'], [/\bbehavior/i, 'behaviour'], [/\bpediatric/i, 'paediatric'], [/\bedema/i, 'oedema'],
-  [/\bischemi/i, 'ischaemi-'], [/\bleukocyte/i, 'leucocyte'], [/\bepinephrine/i, 'adrenaline'], [/\bnorepinephrine/i, 'noradrenaline'], [/\bacetaminophen/i, 'paracetamol'],
-  [/\bsuccinylcholine/i, 'suxamethonium'], [/\bcheck local (policy|guidelines)/i, 'this is the local guide'], [/µg|\bug\b/, 'mcg'], [/mcg\/kg\/hr\b|mg\/kg\/hr\b|mL\/hr\b/i, '/h not /hr'],
-];
-const OK_WORDS = /\b(size|sizes|sized|seize\w*|prize\w*|capsize)\b|Clinical Anesthesia/gi;
-const ARROWS = /[↗↘↔↩▶]/u;
-const EMOJI = /\p{Extended_Pictographic}/u;
-const PHONE = /(?<![\d.,])(?:\+65\s?)?[689]\d{3}\s?\d{4}(?![\d.,])/;
-const HTML = /<\s*[a-z/!]/i;
-
+// ---------------------------------------------------------------- text and links
 function checkText(s, where) {
   if (typeof s !== 'string') return;
-  const t = s.replace(OK_WORDS, '');
-  for (const [re, want] of AMERICAN) if (re.test(t)) err(where, `spelling/style "${t.match(re)[0]}" (use ${want}): "${s.slice(0, 80)}"`);
-  if (ARROWS.test(s)) err(where, `arrow that phones draw as emoji: "${s.slice(0, 60)}"`);
-  if (EMOJI.test(s.replace(/[©®™]/g, ''))) err(where, `emoji: "${s.slice(0, 60)}"`);
-  if (PHONE.test(s)) err(where, `looks like a phone number: "${s.match(PHONE)[0]}"`);
-  if (HTML.test(s)) err(where, `HTML is shown as text, not markup: "${s.slice(0, 60)}"`);
-  if (/\bDr\.? [A-Z][a-z]+/.test(s)) err(where, `personal name? "${s.match(/\bDr\.? [A-Z][a-z]+/)[0]}"`);
-  if ((s.match(/`/g) || []).length % 2) err(where, `unpaired backtick: "${s.slice(0, 60)}"`);
-  if ((s.match(/\*\*/g) || []).length % 2) err(where, `unpaired **: "${s.slice(0, 60)}"`);
-  for (const m of s.matchAll(/\[([^\]]+)\]\(([^)\s]*)\)/g)) checkHref(m[2], where);
+  for (const message of checkProseText(s)) err(where, message);
+  checkLinks(s, where);
 }
+const checkLinks = (s, where) => { for (const href of proseLinks(s)) checkTarget(href, where); };
 
 const ANANTF_PAGES = /^(spinal|airway\.html|airway-3d-models\.html|regional\.html|brachial-plexus|head-neck|lower-limb|truncal|upper-limb|popliteal|plexus|blocks|exams|pocus|bis|eeg|ot)(\/|$)/;
-function checkHref(h, where) {
-  if (/^https:\/\//.test(h)) return;
+/** Does a link in an allowed format lead somewhere? */
+function checkTarget(h, where) {
+  if (!isLinkFormat(h) || /^https:\/\//.test(h)) return;
   let m;
   if ((m = h.match(/^#\/learn\/([\w-]+)\/([\w-]+)$/))) { if (!topicIds.has(`${m[1]}/${m[2]}`)) err(where, `link to missing topic ${h}`); return; }
   if ((m = h.match(/^#\/learn\/([\w-]+)$/))) { if (!modIds.has(m[1])) err(where, `link to missing module ${h}`); return; }
@@ -66,68 +49,33 @@ function checkHref(h, where) {
   if ((m = h.match(/^#\/crisis\/([\w-]+)$/))) { if (!crisisIds.has(m[1])) err(where, `link to missing crisis card ${h}`); return; }
   if ((m = h.match(/^#\/practice\/scenario\/([\w-]+)$/))) { if (!scenIds.has(m[1])) err(where, `link to missing scenario ${h}`); return; }
   if ((m = h.match(/^#\/practice\/cards\/([\w-]+)$/))) { if (!deckIds.has(m[1])) err(where, `link to missing deck ${h}`); return; }
-  if (/^#\/(learn|drugs|tools|crisis|practice|progress|about|search)?$/.test(h) || h === '#/practice/drawers') return;
   if (/^\.\.\//.test(h)) {
     const file = h.replace(/[#?].*$/, '');
     const abs = path.resolve(repo, 'mo/guide', file);
     const f = file.endsWith('/') ? path.join(abs, 'index.html') : abs;
     // pages of anantf.com itself are not in this repo: mo.anantf.com forwards them there (worker/sites.js)
     if (!fs.existsSync(f) && !ANANTF_PAGES.test(path.relative(path.join(repo, 'mo/guide'), abs).replace(/^(\.\.\/)+/, ''))) err(where, `link to missing site page ${h}`);
-    return;
   }
-  err(where, `link format not allowed: ${h}`);
 }
 
-// walk every string in an object (for the writing rules)
-function walkStrings(x, where) {
-  if (typeof x === 'string') return checkText(x, where);
-  if (Array.isArray(x)) return x.forEach((y, i) => walkStrings(y, `${where}[${i}]`));
-  if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (!['id', 'next', 'start', 'href', 'svg'].includes(k)) walkStrings(v, `${where}.${k}`);
-}
+const walkStrings = (x, where) => eachText(x, (text, at) => checkText(text, where + at));
 
-// ---------------------------------------------------------------- blocks
-const NEED = {
-  key: ['items'], p: ['text'], h: ['text'], list: ['items'], steps: ['items'], table: ['rows'], callout: [], dl: ['items'], script: ['lines'],
-  compare: ['cols'], check: ['id', 'title', 'items'], quiz: ['id', 'items'], drug: ['id'], drugs: ['ids'], tool: ['id'], crisis: ['id'],
-  scenario: ['id'], figure: ['id'], details: ['title', 'blocks'], links: ['items'],
-};
-function checkBlocks(blocks, where, inDetails = false) {
-  if (!Array.isArray(blocks) || !blocks.length) return err(where, 'no blocks');
+// ---------------------------------------------------------------- blocks: names that must exist elsewhere in the guide
+function checkNames(blocks, where) {
+  if (!Array.isArray(blocks)) return;
   blocks.forEach((b, i) => {
     const w = `${where}#${i}(${b?.t})`;
-    if (!b || !NEED[b.t]) return err(w, `unknown block type "${b?.t}"`);
-    for (const f of NEED[b.t]) if (b[f] == null || (Array.isArray(b[f]) && !b[f].length)) err(w, `missing ${f}`);
-    if (inDetails && ['key', 'check', 'quiz'].includes(b.t)) err(w, `${b.t} is not allowed inside details`);
-    switch (b.t) {
-      case 'callout': if (!['stop', 'warn', 'local', 'tip', 'note'].includes(b.kind)) err(w, `callout kind "${b.kind}"`); if (!b.text && !b.items) err(w, 'callout needs text or items'); break;
-      case 'table': {
-        const n = b.head?.length || b.rows?.[0]?.length;
-        (b.rows || []).forEach((r, j) => { if (!Array.isArray(r) || r.length !== n) err(w, `row ${j} has ${r?.length} cells, expected ${n}`); });
-        if (n > 4) err(w, `${n} columns: keep tables to 4 or fewer for phones`);
-        break;
-      }
-      case 'check': uniq('check', b.id, w); break;
-      case 'quiz':
-        uniq('quiz', b.id, w);
-        (b.items || []).forEach((q, j) => {
-          const wq = `${w} q${j}`;
-          if (!isStr(q.q)) err(wq, 'no question');
-          if (!Array.isArray(q.options) || q.options.length < 2) err(wq, 'needs 2+ options');
-          const ans = Array.isArray(q.answer) ? q.answer : [q.answer];
-          if (!ans.length || ans.some(a => !Number.isInteger(a) || a < 0 || a >= (q.options || []).length)) err(wq, `answer ${JSON.stringify(q.answer)} out of range`);
-          if (!isStr(q.explain)) err(wq, 'no explanation');
-        });
-        break;
+    if (b?.t === 'details') { checkLinks(String(b.title ?? ''), w); checkNames(b.blocks, w); return; }
+    eachText(b, (text, at) => checkLinks(text, w + at));
+    switch (b?.t) {
+      case 'check': case 'quiz': uniq(b.t, b.id, w); break;
       case 'drug': if (!drugIds.has(b.id)) err(w, `unknown drug ${b.id}`); break;
       case 'drugs': (b.ids || []).forEach(d => { if (!drugIds.has(d)) err(w, `unknown drug ${d}`); }); break;
       case 'tool': if (!TOOLS[b.id]) err(w, `unknown tool ${b.id}`); break;
       case 'crisis': if (!crisisIds.has(b.id)) err(w, `unknown crisis ${b.id}`); break;
       case 'scenario': if (!scenIds.has(b.id)) err(w, `unknown scenario ${b.id}`); break;
       case 'figure': if (!FIGURES[b.id]) err(w, `unknown figure ${b.id}`); break;
-      case 'details': checkBlocks(b.blocks, w, true); break;
-      case 'links': (b.items || []).forEach(l => { if (!isStr(l.text) || !isStr(l.href)) err(w, 'link needs text and href'); else checkHref(l.href, w); }); break;
-      case 'steps': (b.items || []).forEach(s => { if (typeof s !== 'string' && !isStr(s?.title)) err(w, 'step needs text or {title}'); }); break;
-      case 'compare': if (b.cols.length < 2 || b.cols.length > 3) err(w, 'compare needs 2 or 3 columns'); break;
+      case 'links': (b.items || []).forEach(l => { if (isStr(l?.href)) checkTarget(l.href, w); }); break;
     }
   });
 }
@@ -154,8 +102,9 @@ for (const m of MODULES) {
     if (!['core', 'beyond'].includes(t.level)) err(wt, `level "${t.level}"`);
     if (!isStr(t.title) || !isStr(t.summary)) err(wt, 'needs title and summary');
     if (t.blocks?.[0]?.t !== 'key') err(wt, 'first block must be key points');
-    checkBlocks(t.blocks, wt);
-    walkStrings({ title: t.title, summary: t.summary, blocks: t.blocks }, wt);
+    for (const message of checkTopicBlocks(t.blocks)) errors.push(wt + message);
+    checkNames(t.blocks, wt);
+    walkStrings({ title: t.title, summary: t.summary }, wt);
   }
   walkStrings({ title: m.title, summary: m.summary }, w);
 }

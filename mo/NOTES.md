@@ -20,7 +20,8 @@ The command also reads JSON from stdin. Supply `src`, `oldText`, and `newText`. 
 `<module>/<topic>#<blockIndex>/<fieldPath>`, with zero-based indexes. For example,
 `sample/example#3.blocks.1/text` selects the text of the second block inside the fourth block's details.
 Set `"dryRun": true` to verify the replacement in memory. An applied edit stamps the service worker and runs
-the content checks. A check failure rolls back both files. The command returns JSON, with a nonzero exit status on failure.
+the content checks. A check failure rolls back both files, and the error message gives the reason (at most 300 characters).
+The command returns JSON, with a nonzero exit status on failure.
 
 To edit a whole topic, add `"mode": "topic"` and use `<module>/<topic>` as `src`. `oldText` and `newText` are then the
 topic in the guides wiki's `:::` Markdown, made by `blocksToMarkdown` in `guide/js/topic-md.js`.
@@ -30,8 +31,14 @@ topic in the guides wiki's `:::` Markdown, made by `blocksToMarkdown` in `guide/
   hash is of its contents, so an edit is `stale` if any locked block has changed or moved since.
 - A card that holds other cards has a longer fence (`::::details`), as the wiki requires.
 - A `Table: …` line above a table is its caption. A table keeps the row headings of the original it most resembles.
+- Strikethrough, italics and `>` quotes are refused, because the guide would show the marks as text. Sums such as `a * b` are kept.
+- Paragraphs in a coloured card become lines of its text. A steps card may use bullets; a title on it becomes a heading above.
+- Numeric entities the wiki's editor writes (`&#x72;`, `&#xa0;`) are turned back into characters.
 - Removing any locked card is refused. Remove one in the module itself, bearing in mind that ticks and answers are saved
   on phones under the `id` of a quiz or checklist.
+
+The writing, table and link rules live in `guide/js/content-rules.js`. It has no imports, so the content test and the
+guides wiki's Worker can share the same file. Whether a link's target exists is checked only in the content test.
 
 ## Purpose
 
