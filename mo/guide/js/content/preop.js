@@ -352,7 +352,7 @@ export default {
         {
           "t": "figure",
           "id": "mallampati",
-          "caption": "Mallampati I–IV. Look for the posterior arch of the fauces and the pillars on either side."
+          "caption": "Mallampati I–IV. Estimates tongue size relative to oral space: less room makes it harder to displace the tongue on direct laryngoscopy. Do not let the patient say “ah” (lifting the soft palate falsely lowers the class), and never rely on Mallampati alone."
         },
         {
           "t": "callout",
