@@ -14,6 +14,10 @@ const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: '
 let swVersion = null, swExtra = '', swDown = false;
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\//, '');
+  if (rel === 'ntf/can-edit') {
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+    return res.end(JSON.stringify({ canEdit: false }));
+  }
   const f = path.join(root, rel.endsWith('/') || rel === '' ? rel + 'index.html' : rel);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
   if (swDown && rel === 'mo/guide/sw.js') return req.socket.destroy();
@@ -88,6 +92,7 @@ try {
   });
   await step('offline: the guide opens from the cache with the app kit styled and the fonts loaded', async () => {
     await page.goto(BASE); await ready();
+    await page.evaluate(() => localStorage.setItem('mo-edit-mode', '1'));
     await ctx.setOffline(true);
     const failed = []; const onFail = r => failed.push(r.url()); page.on('requestfailed', onFail);
     await page.reload(); await ready();
@@ -97,7 +102,13 @@ try {
     // Settings load app core's settings screen on first use: from the cache too
     await page.goto(BASE + '#/settings'); await page.waitForSelector(`${TOP} .ui-version`);
     page.off('requestfailed', onFail);
-    assert.deepEqual(failed.filter(u => u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/') || u.startsWith('https://core.anawj.com/')), [], 'files that failed to load offline');
+    const permissionUrl = new URL('/ntf/can-edit', BASE).href;
+    assert.ok(failed.includes(permissionUrl), 'the permission check reached the offline network');
+    assert.equal(await page.locator('.mo-edit-toggle').count(), 0);
+    assert.equal(await page.locator('html').getAttribute('data-edit-mode'), null);
+    const failedAssets = failed.filter(u => u !== permissionUrl &&
+      (u.startsWith('http://localhost') || u.startsWith('https://design.anantf.com/') || u.startsWith('https://core.anawj.com/')));
+    assert.deepEqual(failedAssets, [], 'files that failed to load offline');
     await ctx.setOffline(false);
   });
   await step('"Get the latest version" with no signal changes nothing', async () => {

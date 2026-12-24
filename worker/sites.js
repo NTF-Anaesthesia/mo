@@ -1,10 +1,9 @@
 // The Cloudflare Worker behind mo.anantf.com. It serves the repo's files (the static assets, bound as ASSETS;
 // .assetsignore keeps the upload to the apps' folders) and decides which folder an address may see (routes.js).
-// No data, no storage, no secrets: just files, plus one address, /ntf/firebase-token (ntf.js), that passes the anantf
-// sign-in cookie to the shared sign-in service over a service binding and hands Baby MO faculty a Firebase token.
+// The sign-in routes in ntf.js use a service binding to issue Baby MO faculty tokens and report MO guide edit access.
 // wrangler.jsonc: "run_worker_first" sends every request here.
 import { resolve, isSite, APEX } from './routes.js';
-import { TOKEN_PATH, firebaseToken } from './ntf.js';
+import { TOKEN_PATH, firebaseToken, CAN_EDIT_PATH, canEdit } from './ntf.js';
 
 const NOINDEX = 'noindex, nofollow';
 
@@ -12,6 +11,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === TOKEN_PATH) return firebaseToken(request, env);
+    if (url.pathname === CAN_EDIT_PATH) return canEdit(request, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
     const r = resolve(url.hostname, url.pathname);
     if (r.redirect) return redirect(url, r.redirect);

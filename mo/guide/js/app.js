@@ -10,8 +10,8 @@ import { learnKey } from './learn-upgrade.js';
 import { MODULES, GROUPS } from './content/index.js';
 import { DRUGS, DRUG_GROUPS } from './data/drugs.js';
 import { CRISES } from './data/crises.js';
-import { renderBlocks, wire, collectQuizzes } from './render.js';
-import { drugById, drugCard, drugTable, doseLine, labelChip, patientPanel, wirePatient, weightsNow } from './drugs-ui.js';
+import { renderBlocks, readEditText, wire, collectQuizzes } from './render.js';
+import { drugById, drugCard, doseLine, labelChip, patientPanel, wirePatient, weightsNow } from './drugs-ui.js';
 import { TOOLS, TOOL_GROUPS, mountTool } from './tools.js';
 import * as PR from './practice.js';
 import { search } from './search.js';
@@ -76,6 +76,53 @@ function watchScreen(screen) {
   for (const el of jumpTargets) el.removeAttribute('id');
   jumpTargets = screen.querySelectorAll('[data-op-id]');
   for (const el of jumpTargets) el.id = el.dataset.opId;
+}
+
+async function setupEditMode() {
+  try {
+    const response = await fetch('/ntf/can-edit', { credentials: 'same-origin' });
+    if (!response.ok || (await response.json())?.canEdit !== true) return;
+  } catch {
+    return;
+  }
+
+  const storageKey = 'mo-edit-mode';
+  const root = document.documentElement;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'mo-edit-toggle';
+  button.textContent = 'Edit';
+  const setMode = active => {
+    if (active) root.dataset.editMode = '1';
+    else delete root.dataset.editMode;
+    button.setAttribute('aria-pressed', String(active));
+  };
+  let remembered = false;
+  try { remembered = localStorage.getItem(storageKey) === '1'; } catch {}
+  setMode(remembered);
+  button.addEventListener('click', () => {
+    const active = root.dataset.editMode !== '1';
+    setMode(active);
+    try {
+      if (active) localStorage.setItem(storageKey, '1');
+      else localStorage.removeItem(storageKey);
+    } catch {}
+  });
+  $('#bar .ui-bar-end').prepend(button);
+
+  app.addEventListener('click', e => {
+    if (root.dataset.editMode !== '1') return;
+    const target = e.target.closest('[data-src][data-f]');
+    if (!target) return;
+    const { src, f } = target.dataset;
+    const quote = readEditText(MODULES, src, f);
+    if (quote === undefined) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const url = 'https://guides.anantf.com/edit-mo'
+      + `?page=${encodeURIComponent(location.hash)}&src=${encodeURIComponent(src + '/' + f)}&quote=${encodeURIComponent(quote)}`;
+    window.open(url, '_blank', 'noopener');
+  }, true);
 }
 
 const toasts = toaster(document.body);
@@ -317,7 +364,6 @@ const notFound = () => `${title('Not found')}<p class="app-text">That page is no
 // ---------------------------------------------------------------- embeds (drug cards, tables, tools, links) inside a screen
 function mountEmbeds(root) {
   root.querySelectorAll('.drug-embed').forEach(el => { el.innerHTML = drugCard(drugById[el.dataset.drug], { full: false, link: true, level: Number(el.dataset.heading.slice(1)) }); });
-  root.querySelectorAll('.drugtable').forEach(el => { el.innerHTML = drugTable(el.dataset.drugs.split(' '), el.dataset.title, el.dataset.heading); });
   root.querySelectorAll('.tool-embed').forEach(el => {
     if (el.closest('.topic')) {
       const t = TOOLS[el.dataset.tool]; if (!t) return;
@@ -628,5 +674,6 @@ async function getLatest() {
 window.addEventListener('beforeinstallprompt', ev => ev.preventDefault());
 
 router.start();   // last: the first screen's render and onShow use everything above
+setupEditMode();
 setupPwa();
 document.body.dataset.ready = 'true';

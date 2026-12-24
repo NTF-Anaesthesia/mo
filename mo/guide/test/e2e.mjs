@@ -33,6 +33,8 @@ const serve = async route => {
   await route.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
 };
 await ctx.route(/^https:\/\/(www\.)?anantf\.com\//, serve);
+let canEdit = false;
+await ctx.route('https://anantf.com/ntf/can-edit', route => route.fulfill({ json: { canEdit } }));
 const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY, 'i') : null;   // ONLY=<regex> runs the matching steps alone
 const errors = [];
 let page;
@@ -800,6 +802,53 @@ try {
     await page.focus('.app-skip'); await page.keyboard.press('Enter');
     assert.equal(await text('h1'), 'Anaesthesia Clinical Handbook');
     assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'H1');
+  });
+
+  await step('Edit mode opens the raw Learn field and requires edit access after reload', async () => {
+    await freshPage();
+    const hash = '#/learn/start/duties';
+    const src = 'start/duties#9';
+    const block = MODULES.find(m => m.id === 'start').topics.find(t => t.id === 'duties').blocks[9];
+    const button = page.getByRole('button', { name: 'Edit', exact: true });
+    const link = S(`[data-src="${src}"][data-f="text"] a`).first();
+    const editMode = () => page.locator('html').getAttribute('data-edit-mode');
+    try {
+      canEdit = true;
+      await go(hash);
+      await button.waitFor();
+      assert.equal(await button.getAttribute('aria-pressed'), 'false');
+      assert.equal(await editMode(), null);
+
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert.equal(await editMode(), '1');
+      await page.reload();
+      await button.waitFor();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      assert.equal(await editMode(), '1');
+
+      await page.evaluate(() => { window.open = url => { window.editUrl = url; }; });
+      await link.click();
+      assert.equal(new URL(page.url()).hash, hash);
+      const editUrl = new URL(await page.evaluate(() => window.editUrl));
+      assert.equal(editUrl.origin + editUrl.pathname, 'https://guides.anantf.com/edit-mo');
+      assert.deepEqual(Object.fromEntries(editUrl.searchParams), { page: hash, src: src + '/text', quote: block.text });
+
+      canEdit = false;
+      await Promise.all([page.waitForResponse('https://anantf.com/ntf/can-edit'), page.reload()]);
+      await page.waitForSelector('body[data-ready]');
+      assert.equal(await button.count(), 0);
+      assert.equal(await editMode(), null);
+
+      canEdit = true;
+      await page.reload();
+      await button.waitFor();
+      await button.click();
+      assert.equal(await editMode(), null);
+      assert.equal(await page.evaluate(() => localStorage.getItem('mo-edit-mode')), null);
+    } finally {
+      canEdit = false;
+    }
   });
 
   await step('no console errors', async () => { assert.deepEqual(errors, []); });

@@ -89,9 +89,9 @@ export function drugCard(d, { full = true, link = false, level = 3, panel = '', 
 }
 
 /** Compact dose table for several drugs (topic `drugs` blocks, crisis cards). */
-export function drugTable(ids, title = '', heading = 'h3', w = weightsNow()) {
+export function drugTable(ids, title = '', heading = 'h3', w = weightsNow(), titleAttrs = '') {
   const ds = ids.map(id => drugById[id]).filter(Boolean);
-  return `<div class="drugtable-in">${title ? `<${heading}>${md(title)}</${heading}>` : ''}<ul class="dtable">${ds.map(d => `<li>${labelChip(d, true)}<div><a class="dname" href="#/drugs/${esc(d.id)}">${esc(d.name)}</a><ul class="doses">${(d.doses || []).slice(0, 4).map(x => doseLine(d, x, w)).join('')}</ul></div></li>`).join('')}</ul></div>`;
+  return `<div class="drugtable-in">${title ? `<${heading}${titleAttrs}>${md(title)}</${heading}>` : ''}<ul class="dtable">${ds.map(d => `<li>${labelChip(d, true)}<div><a class="dname" href="#/drugs/${esc(d.id)}">${esc(d.name)}</a><ul class="doses">${(d.doses || []).slice(0, 4).map(x => doseLine(d, x, w)).join('')}</ul></div></li>`).join('')}</ul></div>`;
 }
 
 // ---------------------------------------------------------------- the patient panel

@@ -88,3 +88,62 @@ test('the rest of the site is unchanged: POST elsewhere is still 405', async () 
   const r = await worker.fetch(new Request('https://mo.anantf.com/test/', { method: 'POST' }), { ASSETS: assets });
   assert.equal(r.status, 405);
 });
+
+const askCanEdit = (env, headers = { 'Sec-Fetch-Site': 'same-origin', Cookie: SID }, method = 'GET') =>
+  worker.fetch(new Request('https://mo.anantf.com/ntf/can-edit', { method, headers }), env);
+
+async function assertCanEdit(response, allowed, status = 200) {
+  assert.equal(response.status, status);
+  assert.deepEqual(await response.json(), { canEdit: allowed });
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+}
+
+test('can-edit without a session cookie returns false without touching ID', async () => {
+  let reads = 0;
+  const env = { get ID() { reads++; } };
+  for (const headers of [{}, { Cookie: 'other=1' }]) {
+    await assertCanEdit(await askCanEdit(env, headers), false);
+  }
+  assert.equal(reads, 0);
+});
+
+test('can-edit allows only admins and users with the mo-editor tag', async () => {
+  for (const [who, allowed] of [
+    [null, false], [{ tags: ['member'] }, false], [{ tags: 'mo-editor' }, false],
+    [{ tags: ['member', 'mo-editor'] }, true], [{ admin: true }, true],
+  ]) {
+    const calls = [];
+    const env = { ID: { session: async cookie => { calls.push(cookie); return who; } } };
+    await assertCanEdit(await askCanEdit(env, { Cookie: 'other=1; ' + SID }), allowed);
+    assert.deepEqual(calls, [SID]);
+  }
+});
+
+test('can-edit passes through a renewed cookie and checks the renewed session', async () => {
+  const setCookie = '__Secure-ntf_sid=renewed; Path=/; HttpOnly; Secure';
+  const env = { ID: {
+    session: () => assert.fail('sessionAndCookie provides both results'),
+    sessionAndCookie: async cookie => {
+      assert.equal(cookie, SID);
+      return { who: { tags: ['member'] }, setCookie };
+    },
+  } };
+  const response = await askCanEdit(env);
+  await assertCanEdit(response, false);
+  assert.equal(response.headers.get('Set-Cookie'), setCookie);
+});
+
+test('can-edit fails closed on origin, method, missing binding and RPC errors', async () => {
+  let calls = 0;
+  const env = { ID: { session: async () => { calls++; throw new Error('unavailable'); } } };
+  await assertCanEdit(await askCanEdit(env, { Cookie: SID, 'Sec-Fetch-Site': 'same-site' }), false, 403);
+  await assertCanEdit(await askCanEdit(env, { Cookie: SID, Origin: 'https://foreign.example' }), false, 403);
+  const post = await askCanEdit(env, { Cookie: SID }, 'POST');
+  await assertCanEdit(post, false, 405);
+  assert.equal(post.headers.get('Allow'), 'GET');
+  assert.equal(calls, 0);
+  await assertCanEdit(await askCanEdit(env, { Cookie: SID, Origin: 'https://mo.anantf.com' }), false);
+  assert.equal(calls, 1);
+  await assertCanEdit(await askCanEdit({}), false);
+  await assertCanEdit(await askCanEdit({ ID: {} }), false);
+});

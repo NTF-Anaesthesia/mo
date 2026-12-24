@@ -263,6 +263,12 @@ pre.built{white-space:pre-wrap;font-family:var(--app-mono);font-size:var(--app-t
 .mo .ui-bar:not(.is-collapsed) .ui-bar-title{visibility:hidden;transition:opacity var(--app-d-fast) linear,visibility 0s linear var(--app-d-fast)}
 .mo .ui-bar-btn{display:inline-grid;place-items:center;min-width:44px;min-height:44px;color:var(--app-wine)}
 .mo .ui-bar-btn svg{width:22px;height:22px}
+.mo .ui-bar .ui-bar-end:has(.mo-edit-toggle){flex:0 0 auto}
+.mo .ui-bar .mo-edit-toggle{min-width:44px;color:var(--app-wine);font-size:var(--app-t-footnote)}
+.mo .ui-bar .mo-edit-toggle[aria-pressed="true"]{background:var(--app-blush);border-radius:var(--app-r-sm)}
+@media screen{
+  [data-edit-mode="1"] .topic [data-src][data-f]{outline:1px dashed var(--app-line-strong);outline-offset:2px;cursor:pointer}
+}
 /* long screen names must not squeeze the back button onto two lines: the back label shortens, the (hidden until scrolled) title is capped */
 .mo .ui-back{max-width:44vw;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;justify-content:flex-start;color:var(--app-wine);text-decoration:none;padding:0}
 .mo .ui-bar-title{max-width:34vw;font-family:var(--app-sans)}

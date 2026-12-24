@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { MODULES } from '../js/content/index.js';
+import { markQuiz, readEditText, renderBlocks } from '../js/render.js';
 
 const repo = fileURLToPath(new URL('../../..', import.meta.url));
 const scratch = process.env.STEPRUN_SCRATCH || repo;
@@ -35,7 +37,7 @@ export default {
     blocks: [
       { t: 'key', items: ['A sample key point.'] },
       { t: 'p', text: 'Original paragraph.' },
-      { t: 'table', rows: [["A", "Yes"], ["B", "Yes"], ["C", "Yes"]], rowHead: true },
+      { t: 'table', caption: 'Sample table', head: ['Key', 'Result'], rows: [["A", "Yes"], ["B", "Yes"], ["C", "Yes"]], rowHead: true },
       { t: 'details', title: 'More', blocks: [
         { t: 'p', text: 'Another paragraph.' },
         { t: 'p', text: "A \"quote\", a \\ and a line break.\r\nNext line." },
@@ -43,11 +45,21 @@ export default {
       { t: 'quiz', id: 'sample-quiz', items: [
         { q: 'Which option?', options: ['First', 'Second'], answer: 0, explain: 'The first option.' },
       ] },
-      { t: 'links', items: [{ text: 'Related page', href: '#/learn/sample/example' }] },
+      { t: 'links', title: 'Sample links', items: [{ text: 'Related page', note: 'Sample note', href: '#/learn/sample/example' }] },
       { t: 'p', text: '[Example](https://example.test/guide?x=1&y=2)' },
       { t: 'p', text: 23, dose: { text: 'Sample dose.' } },
       { t: 'p', text: TEMPLATE },
       { t: 'p', text: '[Example](https://a.test)' },
+      { t: 'h', text: 'Sample heading' },
+      { t: 'list', items: ['A sample item.'] },
+      { t: 'steps', items: ['A simple step.', { title: 'Step title', text: 'Step detail.' }] },
+      { t: 'callout', kind: 'note', title: 'Sample callout', text: 'Callout text.', items: ['Callout item.'] },
+      { t: 'dl', items: [{ term: 'Sample term', def: 'Sample definition.' }] },
+      { t: 'script', title: 'Sample script', lines: ['A sample line.'] },
+      { t: 'compare', cols: [{ title: 'First', items: ['First item.'] }, { title: 'Second', items: ['Second item.'] }] },
+      { t: 'check', id: 'sample-check', title: 'Sample checklist', items: ['Sample check.'] },
+      { t: 'drugs', ids: ['propofol'], title: 'Sample dose table' },
+      { t: 'figure', id: 'airway-tests', caption: 'Sample caption' },
     ],
   }],
 };
@@ -147,6 +159,62 @@ test('dry run verifies a valid edit without writing or running checks', () => {
   const result = run({ src: src + '0/items.0', oldText: 'A sample key point.', newText: 'Revised key point.', dryRun: true });
   assert.deepEqual(result, { status: 0, body: { ok: true, src: src + '0/items.0', dryRun: true, changed: true, checks: [] } });
   assertUnchanged();
+});
+
+const addresses = html => [...html.matchAll(/data-src="([^"]+)" data-f="([^"]+)"/g)]
+  .map(([, source, field]) => [source, field]);
+
+test('rendered Learn prose addresses survive the apply-edit dry run', async () => {
+  const sample = await loadModule();
+  const topic = sample.topics[0];
+  const html = renderBlocks(topic.blocks, { module: sample.id, topic: topic.id });
+  const actual = addresses(html);
+  const feedback = {};
+  const form = {
+    dataset: { q: '0' },
+    querySelectorAll: selector => selector === 'input:checked' ? [{ value: '0' }] : [],
+    querySelector: selector => selector === '.qtext' ? { dataset: { src: src + '4' } } : feedback,
+  };
+  markQuiz(form, topic.blocks[4].items[0]);
+  actual.push(...addresses(feedback.innerHTML));
+
+  const expectedFields = [
+    ['items.0'], ['text'], ['caption', 'head.0', 'head.1', 'rows.0.0', 'rows.0.1', 'rows.1.0', 'rows.1.1', 'rows.2.0', 'rows.2.1'],
+    ['title'], ['items.0.q', 'items.0.options.0', 'items.0.options.1', 'items.0.explain'],
+    ['title', 'items.0.text', 'items.0.note'], ['text'], [], ['text'], ['text'], ['text'], ['items.0'],
+    ['items.0', 'items.1.title', 'items.1.text'], ['title', 'text', 'items.0'], ['items.0.term', 'items.0.def'],
+    ['title', 'lines.0'], ['cols.0.title', 'cols.0.items.0', 'cols.1.title', 'cols.1.items.0'],
+    ['title', 'items.0'], ['title'], ['caption'],
+  ];
+  const expected = expectedFields.flatMap((fields, i) => fields.map(field => src + i + '/' + field));
+  expected.push(src + '3.blocks.0/text', src + '3.blocks.1/text');
+  assert.deepEqual(actual.map(([source, field]) => source + '/' + field).sort(), expected.sort());
+  assert.equal(readEditText([sample], src + '6', 'text'), '[Example](https://example.test/guide?x=1&y=2)');
+  assert.equal(readEditText([sample], src + '7', 'text'), undefined);
+
+  for (const [source, field] of actual) {
+    const oldText = readEditText([sample], source, field);
+    const fullSrc = source + '/' + field;
+    const result = run({ src: fullSrc, oldText, newText: 'Revised sample prose.', dryRun: true });
+    assert.deepEqual(result, { status: 0, body: { ok: true, src: fullSrc, dryRun: true, changed: true, checks: [] } });
+  }
+  assertUnchanged();
+});
+
+test('addresses rendered across Learn point to strings in their own module and topic', () => {
+  for (const module of MODULES) {
+    for (const topic of module.topics) {
+      const actual = addresses(renderBlocks(topic.blocks, { module: module.id, topic: topic.id }));
+      assert.ok(actual.length > 0, topic.id);
+      for (const [source, field] of actual) {
+        const [key, block] = source.split('#');
+        assert.equal(key, module.id + '/' + topic.id);
+        const stored = [...block.split('.'), ...field.split('.')].reduce((value, part) => value[part], topic.blocks);
+        assert.equal(typeof stored, 'string', source + '/' + field);
+        assert.equal(readEditText(MODULES, source, field), stored);
+      }
+    }
+  }
 });
 
 test('an exact no-op keeps the source and stamp byte-for-byte', () => {
