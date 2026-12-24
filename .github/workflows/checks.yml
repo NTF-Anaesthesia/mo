@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Repo checks and Worker tests
         run: node tools/check.mjs
+      - name: MO guide apply-edit tests
+        run: node mo/guide/test/apply-edit.test.mjs
       - name: Unit tests
         run: |
           for f in qbank/test/bank.test.mjs qbank/test/practice.test.mjs qbank/test/version.test.mjs babymo/test/logic.test.mjs babymo/test/version.test.mjs mo/guide/test/calc.test.mjs mo/guide/test/content.test.mjs mo/guide/test/version.test.mjs; do

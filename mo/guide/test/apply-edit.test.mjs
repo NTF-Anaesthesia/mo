@@ -47,6 +47,7 @@ export default {
       { t: 'p', text: '[Example](https://example.test/guide?x=1&y=2)' },
       { t: 'p', text: 23, dose: { text: 'Sample dose.' } },
       { t: 'p', text: TEMPLATE },
+      { t: 'p', text: '[Example](https://a.test)' },
     ],
   }],
 };
@@ -159,13 +160,32 @@ test('stale text, including whitespace differences, leaves files intact', () => 
   assertError({ src: src + '1/text', oldText: 'Original paragraph. ', newText: 'Updated paragraph.' }, 'stale');
 });
 
-test('rejects angle brackets, control characters and new HTTPS URLs', () => {
-  const invalid = ['<script>alert(1)</script>', '<b>Bold</b>', 'Right > left', 'NUL\0',
+test('allows clinical comparisons with angle brackets', async () => {
+  let oldText = 'Original paragraph.';
+  for (const newText of ['< 5 mL/kg', '> 30 min']) {
+    const result = run({ src: src + '1/text', oldText, newText });
+    assert.equal(result.status, 0, JSON.stringify(result.body));
+    assert.equal((await loadModule()).topics[0].blocks[1].text, newText);
+    oldText = newText;
+  }
+});
+
+test('rejects HTML tags, control characters and new HTTP or HTTPS URLs', () => {
+  const invalid = ['<script>', '<b>bold</b>', 'NUL\0',
     'Tab\t', 'Bare CR\r', 'DEL\x7f', 'C1\x85', '[Example](https://example.test/)',
-    'HTTPS://example.test/', 'Plain https://example.test/'];
+    'HTTPS://example.test/', 'Plain https://example.test/', 'Plain http://example.test/'];
   for (const newText of invalid) {
     assertError({ src: src + '1/text', oldText: 'Original paragraph.', newText }, 'rejected');
   }
+});
+
+test('rejects a new rendered destination after parsing a code span in a link label', () => {
+  assertError({
+    src: src + '9/text',
+    oldText: '[Example](https://a.test)',
+    newText: '[`]`](https://a.test`@evil.test)',
+    dryRun: true,
+  }, 'rejected');
 });
 
 test('allows a retained HTTPS destination and rejects a changed address', () => {

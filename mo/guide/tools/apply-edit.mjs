@@ -1,10 +1,12 @@
 // node mo/guide/tools/apply-edit.mjs [request.json|-]
 import { isUtf8 } from 'node:buffer';
-import { execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { md } from '../js/md.js';
 
 const guide = fileURLToPath(new URL('../', import.meta.url));
 const index = '(?:0|[1-9][0-9]*)';
@@ -112,16 +114,12 @@ function property(object, key) {
     : undefined;
 }
 
-function httpsLinks(text) {
-  // Markdown destinations end at the first closing parenthesis, as in md.js.
-  // Plain URLs are checked as well, including ones embedded in surrounding text.
-  const destinations = new Map();
-  for (const match of text.matchAll(/\[[^\]]+\]\((https:\/\/[^)\s]+)\)/gi)) {
-    const url = match[1];
-    destinations.set(match.index + match[0].length - url.length - 1, url);
-  }
-  return Array.from(text.matchAll(/https:\/\//gi), ({ index: start }) =>
-    destinations.get(start) ?? /^https:\/\/[^\s<>"'`]*/i.exec(text.slice(start))[0]);
+function rawUrls(text) {
+  return text.match(/https?:\/\/[^)\s`]*/gi) ?? [];
+}
+
+function renderedUrls(text) {
+  return Array.from(md(text).matchAll(/<a href="(https?:\/\/[^"]*)"/gi), match => match[1]);
 }
 
 function quote(text, delimiter) {
@@ -131,15 +129,7 @@ function quote(text, delimiter) {
   return delimiter + escaped + delimiter;
 }
 
-function runCheck(script) {
-  try {
-    execFileSync(process.execPath, [path.join(guide, script)], { stdio: 'pipe' });
-  } catch {
-    fail('check_failed', `${script} failed. The edit was rolled back.`);
-  }
-}
-
-function saveEdit(file, original, updated) {
+async function saveEdit(file, original, updated) {
   // The service worker stamp is shared across modules. Serialize writes and use
   // the same filesystem for atomic replacement and rollback.
   const lock = path.join(guide, 'tools', '.apply-edit-lock');
@@ -150,6 +140,25 @@ function saveEdit(file, original, updated) {
     throw error;
   }
   const sw = path.join(guide, 'sw.js');
+  let child;
+  let interrupted = false;
+  function onSignal(signal) {
+    // Keep the lock until the check exits and rollback is complete.
+    interrupted = true;
+    process.exitCode = signal === 'SIGINT' ? 130 : 143;
+    child?.kill();
+  }
+  process.on('SIGINT', onSignal);
+  process.on('SIGTERM', onSignal);
+
+  async function runCheck(script) {
+    child = spawn(process.execPath, [path.join(guide, script)], { stdio: 'ignore' });
+    const [status] = await once(child, 'exit').catch(() => [null]);
+    child = undefined;
+    if (interrupted) fail('interrupted', 'The edit was interrupted and rolled back.');
+    if (status !== 0) fail('check_failed', `${script} failed. The edit was rolled back.`);
+  }
+
   const replace = (target, contents) => {
     const staged = path.join(lock, 'staged');
     fs.writeFileSync(staged, contents, { mode: fs.statSync(target).mode });
@@ -161,15 +170,17 @@ function saveEdit(file, original, updated) {
     const originalStamp = fs.readFileSync(sw);
     if (updated !== original) replace(file, updated);
     try {
-      runCheck('tools/stamp.mjs');
-      runCheck('test/content.test.mjs');
+      await runCheck('tools/stamp.mjs');
+      await runCheck('test/content.test.mjs');
     } catch (error) {
       if (updated !== original) replace(file, original);
       if (!fs.readFileSync(sw).equals(originalStamp)) replace(sw, originalStamp);
       throw error;
     }
   } finally {
-    fs.rmSync(lock, { recursive: true });
+    process.off('SIGINT', onSignal);
+    process.off('SIGTERM', onSignal);
+    fs.rmSync(lock, { recursive: true, force: true });
   }
 }
 
@@ -213,9 +224,16 @@ async function applyEdit(input) {
 
   // Allow line breaks for multiline prose. Reject all other control characters.
   const replacement = newText;
-  const oldLinks = new Set(httpsLinks(current));
-  if (/[<>]|\p{Cc}/u.test(normalise(replacement).replaceAll('\n', '')) || httpsLinks(replacement).some(link => !oldLinks.has(link))) {
-    fail('rejected', 'newText contains angle brackets, control characters or a new HTTPS link.');
+  if (/<\/?[a-zA-Z!]/.test(replacement) || /\p{Cc}/u.test(normalise(replacement).replaceAll('\n', ''))) {
+    fail('rejected', 'newText contains an HTML tag or control character.');
+  }
+
+  // Check URLs in the source and destinations produced by the guide's renderer.
+  const oldRawUrls = new Set(rawUrls(current));
+  const oldRenderedUrls = new Set(renderedUrls(current));
+  if (rawUrls(replacement).some(url => !oldRawUrls.has(url)) ||
+      renderedUrls(replacement).some(url => !oldRenderedUrls.has(url))) {
+    fail('rejected', 'newText contains a new HTTP or HTTPS URL.');
   }
 
   const changed = current !== replacement;
@@ -226,7 +244,7 @@ async function applyEdit(input) {
   parentKeys.reduce(property, expected)[fieldKey] = replacement;
   if (!isDeepStrictEqual(await snapshot(updated), expected)) fail('verification_failed', 'Unexpected module changes.');
 
-  if (!dryRun) saveEdit(file, original, updated);
+  if (!dryRun) await saveEdit(file, original, updated);
   return { ok: true, src, dryRun, changed, checks: dryRun ? [] : ['stamp', 'content'] };
 }
 
@@ -242,10 +260,10 @@ try {
   }
   console.log(JSON.stringify(await applyEdit(input)));
 } catch (error) {
-  const known = ['invalid_input', 'rejected', 'stale', 'verification_failed', 'busy', 'check_failed'].includes(error.code);
+  const known = ['invalid_input', 'rejected', 'stale', 'verification_failed', 'busy', 'check_failed', 'interrupted'].includes(error.code);
   console.error(JSON.stringify({
     ok: false,
     error: known ? { code: error.code, message: error.message } : { code: 'failed', message: 'Could not read, verify or save the edit.' },
   }));
-  process.exitCode = 1;
+  process.exitCode ||= 1;
 }
