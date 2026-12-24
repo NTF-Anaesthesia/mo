@@ -139,7 +139,7 @@ export const TOOLS = {
 
   infusions: {
     title: 'Infusion rates', group: 'dosing',
-    summary: 'Turn a dose (mcg/kg/min, U/h) into mL/h at the standard strength, and back.',
+    summary: 'Turn a dose (mcg/kg/min, units/h) into mL/h at the standard strength, and back.',
     form: p => {
       const opts = INFUSIONS.filter(x => drugById[x.id]).map(x => `<option value="${x.id}">${esc(drugById[x.id].name)}</option>`).join('');
       return `${field(`${p}w`, 'Weight', 'kg', P().weight, 'min="1" max="400" step="0.1"')}<label class="app-field" for="${p}d"><span class="app-field-label">Drug</span><select class="app-input" id="${p}d">${opts}</select></label>
@@ -284,7 +284,7 @@ const ALDRETE = [
 export const INFUSIONS = [
   { id: 'noradrenaline', unit: 'mcg/kg/min', range: [0.01, 0.2] },
   { id: 'adrenaline', unit: 'mcg/kg/min', range: [0.01, 0.2] },
-  { id: 'vasopressin', unit: 'U/h', range: [0.6, 2.4] },
+  { id: 'vasopressin', unit: 'units/h', range: [0.6, 2.4] },
   { id: 'dexmedetomidine', unit: 'mcg/kg/h', range: [0.2, 0.7] },
   { id: 'phenylephrine', unit: 'mcg/min', range: [10, 100], note: 'Phenylephrine infusions are made up by pharmacy or as your consultant asks: check the strength on the syringe.' },
 ];

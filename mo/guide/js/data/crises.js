@@ -26,7 +26,7 @@ export const CRISES = [
       ] },
       { title: 'Shockable: VF or pulseless VT', items: [
         '**Shock** biphasic `150–200 J` initially.',
-        '**Consider ≤`3` stacked shocks** for monitored VF with pads attached.',
+        'The team leader may use ≤`3` stacked shocks for monitored VF with pads attached.',
         '**Resume compressions immediately** `2 min` without pulse check.',
         '**Give adrenaline** `1 mg` IV after shock `3`, then every `3–5 min` (alternate cycles).',
         '**Give amiodarone** `300 mg` IV after shock `3`, `150 mg` after shock `5`.',
@@ -39,7 +39,7 @@ export const CRISES = [
       { title: 'All the time: find the cause', items: [
         '**Check four Hs.** Hypoxia, hypovolaemia (bleeding), hypo/hyperkalaemia & metabolic, hypothermia.',
         '**Check four Ts.** Coronary/pulmonary thrombosis, tension pneumothorax, tamponade, toxins.',
-        '**Consider** anaphylaxis, LAST, high spinal, gas embolism, vagal reflex, malignant hyperthermia, asthmatic air trapping.',
+        'Check for anaphylaxis, LAST, high spinal, gas embolism, vagal reflex, malignant hyperthermia and asthmatic air trapping.',
         '**Verify syringe/infusion drugs and strengths.** Gas for potassium, haemoglobin, glucose, calcium, pH.',
         '**Rotate compressors** every `2 min`.',
       ] },
@@ -119,7 +119,7 @@ export const CRISES = [
       'Never delay adrenaline. Announce dose and strength (three strengths). Never `1 mg` IV with pulse.',
       'Drapes hide rash. Sugammadex cannot treat rocuronium anaphylaxis.',
       'Monitor in high dependency/ICU for recurrence hours later.',
-      'Once stable, consultant may consider hydrocortisone for refractory bronchospasm/asthma or non-sedating oral antihistamine for persistent skin symptoms.',
+      'Once the patient is stable, your consultant may give hydrocortisone for refractory bronchospasm or asthma, or a non-sedating oral antihistamine for persistent skin symptoms.',
     ],
     after: [
       'Time-label clotted serum tryptase. First during treatment, second `1–2 h` from onset (latest `4 h`).',
@@ -164,7 +164,7 @@ export const CRISES = [
       { label: 'Suxamethonium', text: 'After sugammadex give `1.5 mg/kg` IV. Rocuronium ineffective.', drug: 'suxamethonium' },
     ],
     pitfalls: [
-      'Cut promptly with failed oxygenation and falling SpO2. Sugammadex cannot guarantee timely breathing/patency.',
+      'Cut promptly with failed oxygenation and falling SpO2. Sugammadex may fail to restore breathing or airway patency in time.',
       'Landmarks mislead. Default to single vertical incision. Direct transverse stab only for clearly palpable or ultrasound-premarked membrane.',
       'Scalpel standard. Needle techniques fail more often and require high-pressure oxygen.',
       'Maintain laryngeal grip. Retain bougie until tube inserted.',
@@ -198,9 +198,9 @@ export const CRISES = [
       { title: 'Then: find the cause', items: [
         '**Check depth at teeth**, auscultate bilaterally, pass suction catheter. Exclude endobronchial placement, kinking, biting, blockage.',
         '**Exclude** bronchospasm, aspiration, collapse, pneumothorax, pulmonary oedema.',
-        '**Consider** low cardiac output, anaphylaxis, pulmonary/gas embolism.',
+        'Check for low cardiac output, anaphylaxis and pulmonary or gas embolism.',
         '**Check awake patients** for residual paralysis, opioids, sedation, airway obstruction.',
-        '**Avoid recruitment** if BP inadequate or pneumothorax suspected.',
+        'Avoid recruitment if BP is too low or you suspect pneumothorax.',
         '**Recruit with consultant.** Hold slow breath `30–40 cmH2O` several seconds, then PEEP `5–10 cmH2O`.',
       ] },
       { title: 'If not improving', items: [
@@ -213,7 +213,7 @@ export const CRISES = [
     ],
     pitfalls: [
       'Flat post-intubation capnogram? Assume oesophageal placement until disproved despite visualised passage through cords.',
-      'SpO2 may keep falling for `1 min` after correction; falls fast below `90%`.',
+      'SpO2 may keep falling for `1 min` after correction. It falls fast below `90%`.',
       'Oxygen buys time. Treat cause. Hypoxic bradycardia signals late danger.',
     ],
     after: [
@@ -246,11 +246,11 @@ export const CRISES = [
       { title: 'Plan B: supraglottic airway', items: [
         '**Insert second-generation supraglottic airway (SGA)** with drain tube. Maximum `3` attempts, varying size/type.',
         '**Pause with consultant if successful.** Usually wake elective patients.',
-        '**Consider alternatives.** Fibrescope intubation through SGA, rarely continuing with SGA, or surgical airway.',
+        'Discuss options with your consultant: fibrescope intubation through the SGA, rarely continuing with the SGA, or a surgical airway.',
         '**Declare Plan B failure** if SGA ineffective. Open eFONA kit while moving to C.',
       ] },
       { title: 'Plan C: facemask', items: [
-        '**Make one final two-person mask attempt.** Oral/nasal adjuncts, adequate depth, full paralysis, `100%` oxygen.',
+        'Make one final two-person mask attempt. Use oral or nasal adjuncts and `100%` oxygen. Ensure the patient is deep enough and fully paralysed.',
         '**Wake if successful.** Reverse rocuronium fully with sugammadex.',
         '**Declare [CICO](#/crisis/cico)** (cannot intubate or oxygenate) if mask fails and SpO2 falls. Proceed immediately to Plan D.',
       ] },
@@ -366,7 +366,7 @@ export const CRISES = [
     after: [
       'Severe/prolonged? ICU, gas, chest X-ray.',
       'Possible [anaphylaxis](#/crisis/anaphylaxis) warrants tryptase samples.',
-      'Document and consider asthma/COPD treatment review.',
+      'Document the event and discuss a review of asthma or COPD treatment.',
     ],
     related: ['anaphylaxis', 'high-airway-pressure', 'hypoxia'],
   },
@@ -399,7 +399,7 @@ export const CRISES = [
         '**Suspect tension pneumothorax** with hypotension and unilateral chest immobility.',
         '**Request consultant/surgical decompression** by needle/finger in 4th/5th interspace just anterior to mid-axillary line, then chest drain.',
         '**Exchange uncleared blocked tube** with consultant or remove and use facemask/supraglottic airway.',
-        '**Consider** anaphylaxis, aspiration, pulmonary oedema.',
+        'Check for anaphylaxis, aspiration and pulmonary oedema.',
       ] },
     ],
     doses: [
@@ -487,12 +487,12 @@ export const CRISES = [
         '**Ask surgeon** about bleeding, caval compression, pneumoperitoneum, traction.',
         '**Assess** fasting, bowel preparation, blood loss, excess anaesthetic, spinal/epidural block.',
         '**Exclude** arrhythmia, ischaemia, failure, tension pneumothorax, embolism, tamponade, air trapping.',
-        '**Consider** anaphylaxis or sepsis.',
+        'Check for anaphylaxis or sepsis.',
         '**Discuss vasopressin** with consultant if ACE inhibitors or angiotensin receptor blockers blunt ephedrine/phenylephrine response.',
       ] },
       { title: 'If not improving', items: [
         '**Give adrenaline** `10–20 mcg` IV boluses.',
-        '**Consider consultant-led noradrenaline infusion.**',
+        'Your consultant may start a noradrenaline infusion.',
         '**Insert arterial line.** Obtain 12-lead ECG and blood gas (haemoglobin, lactate).',
         '**Start [CPR](#/crisis/cardiac-arrest)** if systolic <`50 mmHg` or pulseless.',
       ] },
@@ -500,9 +500,9 @@ export const CRISES = [
     doses: [
       { label: 'Phenylephrine', text: '`50–100 mcg` IV every `1–2 min` (`0.5–1 mL` of `100 mcg/mL`). Verify pharmacy syringe strength.', drug: 'phenylephrine' },
       { label: 'Ephedrine', text: '`5 mg` IV every `2–5 min` (`1 mL` at `5 mg/mL`, `30 mg` plus `5 mL` saline).', drug: 'ephedrine' },
-      { label: 'Adrenaline', text: '`10–20 mcg` IV (`1–2 mL` of `1:100,000`). Repeat/escalate as needed.', drug: 'adrenaline' },
+      { label: 'Adrenaline', text: '`10–20 mcg` IV (`1–2 mL` of `1:100,000`). Repeat or increase the dose as needed.', drug: 'adrenaline' },
       { label: 'Noradrenaline', text: 'IV `4 mg` in `50 mL` (`80 mcg/mL`). [Infuse](#/tools/infusions) `0.01–0.2 mcg/kg/min`.', drug: 'noradrenaline' },
-      { label: 'Vasopressin', text: 'Consultant-directed IV infusion `0.6–2.4 U/h` (`20 U` in `20 mL`, `1 U/mL`).', drug: 'vasopressin' },
+      { label: 'Vasopressin', text: 'Consultant-directed IV infusion `0.6–2.4 units/h` (`20 units` in `20 mL`, `1 unit/mL`).', drug: 'vasopressin' },
       { label: 'Fluid', text: 'Crystalloid `250–500 mL` IV. Reassess each bolus.' },
     ],
     pitfalls: [
@@ -596,14 +596,14 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Give emergency tray atropine** `0.6 mg` IV every `3–5 min` to `3 mg`.',
-        '**Consider glycopyrrolate** `0.2–0.4 mg` IV if stable (slower onset).',
+        'If the patient is stable, your consultant may give glycopyrrolate `0.2–0.4 mg` IV (slower onset).',
         '**Give ephedrine** `5–10 mg` IV for hypotension.',
         '**Obtain 12-lead ECG** for heart block.',
       ] },
       { title: 'If not improving', items: [
         '**Give adrenaline** `10 mcg` IV boluses. Consultant decides on infusion.',
         '**Pace transcutaneously** with consultant. Apply pads, demand `70/min`. Increase current until each spike produces pulse.',
-        '**Consider** high spinal, hyperkalaemia, infarction, raised intracranial pressure, hypothermia, beta-blocker/calcium channel blocker overdose.',
+        'Check for high spinal, hyperkalaemia, infarction, raised intracranial pressure, hypothermia and overdose of beta-blockers or calcium channel blockers.',
       ] },
     ],
     doses: [
@@ -615,8 +615,8 @@ export const CRISES = [
     ],
     pitfalls: [
       'Vagal slowing usually resolves off traction. If recurrent, give atropine before pulling again.',
-      'Diathermy may inhibit an implanted pacemaker. Ask surgeon to stop; consultant decides on placing a magnet over the pacemaker.',
-      'A magnet over a pacemaker usually gives fixed-rate pacing; over an implanted defibrillator it disables shocks without changing pacing. Apply external defibrillator pads.',
+      'Diathermy may inhibit an implanted pacemaker. Ask the surgeon to stop. Your consultant decides whether to place a magnet over the pacemaker.',
+      'A magnet over a pacemaker usually gives fixed-rate pacing. Over an implanted defibrillator, it disables shocks without changing pacing. Apply external defibrillator pads.',
       'NTFGH magnet in OT control room. Ask nurse in charge.',
     ],
     after: [
@@ -693,7 +693,7 @@ export const CRISES = [
       { title: 'Immediately', items: [
         '**Stop local anaesthetic injection.**',
         '**Open and protect airway.** Give `100%` oxygen. Intubate if necessary.',
-        '**Ventilate adequately.** Hypercapnia and acidosis worsen toxicity.',
+        'Maintain ventilation. Hypercapnia and acidosis worsen toxicity.',
         '**Fetch Intralipid `20%`.** Secure IV access.',
         '**Treat seizures.** Midazolam `2–5 mg` IV or, only if BP stable, propofol `20–50 mg` IV.',
       ] },
@@ -811,7 +811,7 @@ export const CRISES = [
         '**Treat [hyperkalaemia](#/crisis/hyperkalaemia)** with calcium, insulin and glucose.',
         '**Treat arrhythmias** with amiodarone or beta-blocker. Avoid calcium channel blockers (collapse with dantrolene).',
         '**Give fluid** for dark urine (myoglobin). Target output >`2 mL/kg/h`.',
-        '**Continue dantrolene** to `10 mg/kg`. If ineffective, reconsider diagnosis. Exceed only with consultant approval.',
+        '**Continue dantrolene** to `10 mg/kg`. Review the diagnosis if treatment fails. Exceed this dose only with consultant approval.',
       ] },
     ],
     doses: [
@@ -865,7 +865,7 @@ export const CRISES = [
       { title: 'If not improving', items: [
         '**Repeat calcium** if ECG remains abnormal after `5–10 min`.',
         '**Request consultant referral** for dialysis.',
-        '**Treat arrest** with rapid `10 mL` calcium chloride `10%` IV, insulin, glucose and bicarbonate. Consultant may consider dialysis during CPR.',
+        'Treat arrest with rapid `10 mL` calcium chloride `10%` IV, insulin, glucose and bicarbonate. Your consultant may arrange dialysis during CPR.',
       ] },
     ],
     doses: [
@@ -879,7 +879,7 @@ export const CRISES = [
     pitfalls: [
       'Calcium protects for `30–60 min` without lowering potassium. Calcium chloride burns if extravasated. Use large/central vein.',
       'Calcium and bicarbonate precipitate together. Flush between or separate lines.',
-      'High-alert insulin. Use insulin syringe and vial. Write “units” fully. Second checker essential.',
+      'Insulin is high alert. Use an insulin syringe and vial. Write “units” in full and have a second person check the dose.',
       '`10 units` equals only `0.1 mL`.',
       'Hypoglycaemia risk. Check glucose before insulin then every `30–60 min` for ≥`6 h`.',
       '**No suxamethonium** in hyperkalaemia or after burns, crush injury, immobility or neuromuscular disease. Consultant intubates with rocuronium.',
@@ -912,14 +912,14 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Treat apnoea immediately.** Ventilate, give naloxone `400 mcg` IV.',
-        '**Titrate naloxone** if breathing slowly. `40 mcg` IV every `2 min` until rousable with adequate ventilation.',
+        'If the patient is breathing slowly, titrate naloxone `40 mcg` IV every `2 min` until they rouse and ventilate effectively.',
         '**Give naloxone** `400 mcg` IM without IV access.',
         '**Exclude** residual paralysis, hypoglycaemia, stroke, hypercapnia, sepsis and benzodiazepines.',
       ] },
       { title: 'If not improving', items: [
         '**Reassess diagnosis** if unresponsive after `400 mcg` total. Continue ventilation.',
         '**Repeat boluses** for recurrent sedation. Start infusion. Arrange high dependency.',
-        '**Consider flumazenil** for benzodiazepines only with consultant approval.',
+        'For benzodiazepines, give flumazenil only if your consultant approves.',
       ] },
     ],
     doses: [
@@ -968,7 +968,7 @@ export const CRISES = [
       ] },
       { title: 'If not improving', items: [
         '**Give glucagon** `1 mg` IM without IV access.',
-        '**Investigate recurrence.** Consider sulphonylurea, long-acting insulin, liver failure, adrenal insufficiency, sepsis.',
+        'Investigate recurrence. Check for sulphonylurea, long-acting insulin, liver failure, adrenal insufficiency and sepsis.',
         '**Recheck glucose** every `15–30 min` until stable.',
       ] },
     ],

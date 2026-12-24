@@ -37,7 +37,7 @@ export default {
           "id": "maintenance-settle-check",
           "title": "After induction",
           "items": [
-            "Check that alarms are on with appropriate limits.",
+            "Check that alarms are on and set the limits for the patient.",
             "Set NIBP to cycle every `3–5 min`.",
             "Check IV flow and keep the cannula site visible or inspect it.",
             "Tape the eyes and pad the arms and pressure points.",
@@ -123,7 +123,7 @@ export default {
             {
               "t": "list",
               "items": [
-                "A BIS of `40–60` or SedLine reading of `25–50` on **frontal EEG** suggests adequate depth.",
+                "On frontal EEG, a BIS of `40–60` or SedLine reading of `25–50` suggests the patient is sufficiently anaesthetised.",
                 "A **BIS** above `60` may indicate light anaesthesia. Sustained readings below `40` suggest excessive anaesthesia and a risk of hypotension.",
                 "**Interpret the trend clinically.** Ketamine and muscle activity raise readings. N2O has little effect."
               ]
@@ -318,7 +318,7 @@ export default {
             "Adult **maintenance** requirements are closer to `25–30 mL/kg` daily (`75–90 mL/h` at `70 kg`).",
             "**Clear fluids** up to `2 h` pre-op leave little deficit. Avoid full replacement.",
             "For **modest blood loss**, start at about `1:1.5` (`1.5 mL` balanced crystalloid per `1 mL` lost) and reassess.",
-            "Consider a **further bolus** of about `250 mL` for hypotension with tachycardia, ongoing bleeding or oliguria with other signs of hypovolaemia. Reassess afterwards.",
+            "Your consultant may give a further bolus of about `250 mL` for hypotension with tachycardia, ongoing bleeding or oliguria with other signs of hypovolaemia. Reassess afterwards.",
             "Aim for **urine output** of `0.5 mL/kg/h` if catheterised. Stress hormones can cause oliguria, so avoid fluid for oliguria alone."
           ]
         },
@@ -335,7 +335,7 @@ export default {
           "kind": "warn",
           "title": "Which blood volume should I use?",
           "items": [
-            "The handbook’s **adult** values (`60 mL/kg` for men, `50 mL/kg` for women) give a lower ABL than the calculator and texts (`70 mL/kg` and `65 mL/kg` respectively).",
+            "The handbook gives lower adult ABL estimates: `60 mL/kg` for men and `50 mL/kg` for women. The calculator and texts use `70 mL/kg` and `65 mL/kg`, respectively.",
             "Follow the patient and blood loss. ABL is a guide."
           ]
         },
@@ -955,7 +955,7 @@ export default {
                 "Only if the case lasts more than `4 h`"
               ],
               "answer": 1,
-              "explain": "Inflation stops cefazolin reaching the leg. Complete the dose first for adequate levels at incision."
+              "explain": "Inflation stops cefazolin reaching the leg. Complete the dose first so cefazolin reaches the leg before incision."
             },
             {
               "q": "You gave cefazolin `2 g` at `08:45` for a `09:00` laparotomy. At `12:45` another hour remains. What is due?",
@@ -993,7 +993,7 @@ export default {
           "items": [
             "SpO2 continues to fall or fails to recover on `100%` O2.",
             "You cannot ventilate the patient or the capnogram disappears.",
-            "Airway pressure rises abruptly or the patient develops wheeze, a rash or hypotension. Consider anaphylaxis."
+            "Airway pressure rises abruptly or the patient develops wheeze, a rash or hypotension. Suspect anaphylaxis."
           ]
         },
         {
@@ -1009,7 +1009,7 @@ export default {
           "rows": [
             [
               "[Desaturation](#/crisis/hypoxia)",
-              "Check **DOPES** (displacement, obstruction, pneumothorax, equipment failure, stacked breaths). For severe stacking, disconnect briefly for full exhalation, reconnect and ventilate more slowly. Consider collapse and aspiration."
+              "Check **DOPES** (displacement, obstruction, pneumothorax, equipment failure, stacked breaths). For severe stacking, disconnect briefly for full exhalation, reconnect and ventilate more slowly. Check for collapse and aspiration."
             ],
             [
               "[High airway pressure](#/crisis/high-airway-pressure)",
@@ -1025,7 +1025,7 @@ export default {
             ],
             [
               "Wheeze and hypotension",
-              "Consider [anaphylaxis](#/crisis/anaphylaxis) even without a visible rash."
+              "Suspect [anaphylaxis](#/crisis/anaphylaxis) even without a visible rash."
             ]
           ],
           "rowHead": true
@@ -1052,7 +1052,7 @@ export default {
           "items": [
             "For **hypotension**, call your consultant. Check the pulse, cuff or arterial trace, rhythm and blood loss. Reduce excessive anaesthesia as directed.",
             "Follow the agreed plan. If HR is normal or high, give phenylephrine `50–100 mcg` IV. If bradycardic, give ephedrine `5 mg` IV. For hypovolaemia, give `250 mL` balanced crystalloid and reassess.",
-            "Escalate immediately if the patient deteriorates or fails to respond to `2–3` doses. Look for bleeding or anaphylaxis."
+            "Call for help immediately if the patient deteriorates or fails to respond to `2–3` doses. Look for bleeding or anaphylaxis."
           ]
         },
         {
@@ -1206,7 +1206,7 @@ export default {
           "title": "Call your consultant and wait",
           "items": [
             "If your consultant is away, maintain anaesthesia, monitoring and O2. Do not give reversal or turn off the anaesthetic.",
-            "Serious airway problems can occur during emergence and in PACU. Highlight any difficult airway or loose teeth."
+            "Serious airway problems can occur during emergence and in PACU. Flag any difficult airway or loose teeth during handover."
           ]
         },
         {
@@ -1241,7 +1241,7 @@ export default {
             "For awake removal, watch for breathing, swallowing and eye opening. Wait for the patient to obey “Open your eyes.”",
             "Untape the ETT. Give or allow a deep breath, then fully deflate the cuff and remove the ETT at peak inspiration.",
             "Exhalation or coughing helps clear the cords. For an LMA, ask your consultant whether to deflate the cuff before removal.",
-            "Seal the O2 mask immediately. Check bag movement, capnography and stable SpO2. If inadequate, apply jaw thrust and chin lift and alert the team.",
+            "Seal the O2 mask immediately. Check bag movement, capnography and stable SpO2. If ventilation is poor or SpO2 falls, apply jaw thrust and chin lift and alert the team.",
             "Support the head and lead transfer (“Ready, steady, slide”). Follow your consultant’s advice on head-up or lateral positioning. Watch breathing throughout.",
             "Continue O2 and portable SpO2, ECG and BP monitoring. Continue capnography if the airway device is still in situ. [Hand over](#/learn/maintenance/handover) in PACU."
           ]
@@ -1273,7 +1273,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "For **delayed emergence**, call your consultant, maintain the airway and ventilate. Check drug doses, pumps, end-tidal agent concentration and quantitative TOFR. Check CO2, temperature, glucose and blood gas including sodium. Look for asymmetry of the pupils or limb movements and escalate focal signs immediately."
+          "text": "For **delayed emergence**, call your consultant, maintain the airway and ventilate. Check drug doses, pumps, end-tidal agent concentration and quantitative TOFR. Check CO2, temperature, glucose and blood gas including sodium. Look for asymmetry of the pupils or limb movements. Call for help immediately if you find focal signs."
         },
         {
           "t": "callout",
@@ -1384,7 +1384,7 @@ export default {
             ],
             [
               "Watch for",
-              "Anticipated problems and plans for pain, PONV, O2 and escalation"
+              "Anticipated problems, plans for pain, PONV and O2, and when to call for help"
             ],
             [
               "Destination",
@@ -1420,7 +1420,7 @@ export default {
             "Give the **pump settings** for PCA, epidural or insulin infusions.",
             "State which **antibiotic** was given, when and when to repeat it.",
             "After **sugammadex**, advise extra protection for `7 days` with hormonal contraception.",
-            "Highlight the **latest results** for haemoglobin, glucose or K.",
+            "Mention the latest results for haemoglobin, glucose or K.",
             "Include **instructions** for the patient’s own CPAP for OSA, glucose monitoring, positioning and drains.",
             "Specify **whom to call** and how to reach them."
           ]
@@ -1448,7 +1448,7 @@ export default {
                 "Check the agent or TIVA settings, other infusions and lines together.",
                 "Give the times of opioids, the last muscle relaxant, antibiotic and antiemetics, including when to repeat the antibiotic.",
                 "Update your colleague on fluids, blood loss and any blood products given.",
-                "Highlight problems so far and the plan for analgesia, emergence and postoperative disposition.",
+                "Mention problems so far and the plan for analgesia, emergence and postoperative disposition.",
                 "Explain whom to call and where to find the consultant."
               ]
             },

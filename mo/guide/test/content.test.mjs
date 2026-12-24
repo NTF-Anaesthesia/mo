@@ -161,7 +161,7 @@ for (const m of MODULES) {
 }
 
 // ---------------------------------------------------------------- drugs
-const DOSE_UNITS = ['mg/kg', 'mcg/kg', 'mL/kg', 'U/kg', 'mmol/kg', 'g/kg', 'J/kg', 'mcg/kg/min', 'mcg/kg/h', 'mg/kg/h', 'mcg/min', 'mg/h', 'U/h', 'U/min', 'mL/kg/h'];
+const DOSE_UNITS = ['mg/kg', 'mcg/kg', 'mL/kg', 'U/kg', 'mmol/kg', 'g/kg', 'J/kg', 'mcg/kg/min', 'mcg/kg/h', 'mg/kg/h', 'mcg/min', 'mg/h', 'U/h', 'U/min', 'units/h', 'units/min', 'mL/kg/h'];
 for (const d of DRUGS) {
   const w = `drug ${d.id}`;
   uniq('drug', d.id, w);
@@ -170,7 +170,7 @@ for (const d of DRUGS) {
   if (!DRUG_GROUPS[d.group]) err(w, `group "${d.group}"`);
   if (d.label && !LABELS[d.label]) err(w, `label "${d.label}"`);
   if (!['handbook', 'beyond'].includes(d.source)) err(w, `source "${d.source}"`);
-  for (const k of ['conc', 'infusionConc']) if (d[k] && (!(d[k].value > 0) || !/^(mg|mcg|g|U|mmol)\/mL$/.test(d[k].unit))) err(w, `${k} ${JSON.stringify(d[k])}`);
+  for (const k of ['conc', 'infusionConc']) if (d[k] && (!(d[k].value > 0) || !/^(mg|mcg|g|U|unit|mmol)\/mL$/.test(d[k].unit))) err(w, `${k} ${JSON.stringify(d[k])}`);
   if (!d.doses?.length) err(w, 'no doses');
   (d.doses || []).forEach((x, i) => {
     const wd = `${w} dose ${i}`;

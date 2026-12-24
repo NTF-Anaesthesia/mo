@@ -71,7 +71,7 @@ export default {
             'Record baseline HR and BP. Start IV fluids, usually via an `18 G` or larger cannula.',
             '**Agree with your consultant** on the BP target (often within `20%` of baseline) and which drugs to prepare and give. We usually draw up phenylephrine.',
             '**Locate ephedrine and atropine** on the emergency drug tray.',
-            '**Prepare the spinal pack**, cap, mask, sterile gown and gloves, a `25–27 G` pencil-point needle, filter needle, `1%` lignocaine for skin infiltration and the spinal drug.',
+            'Prepare the spinal pack, cap, mask, sterile gown and gloves. Set out a `25–27 G` pencil-point needle, a filter needle, `1%` lignocaine for skin infiltration and the spinal drug.',
             'Support the patient sitting with feet on a stool, shoulders relaxed and lower back flexed. If lateral, align hips and shoulders with knees towards the chest. Maintain strict asepsis.',
           ],
         },
@@ -118,7 +118,7 @@ export default {
             'The patient usually lies flat. Heavy bupivacaine sinks in CSF, so a head-down tilt can raise the block. Tilt head down only on your consultant’s instructions.',
             '**Cycle NIBP** every `2–3 min` for `20 min`, then every `3–5 min`. Watch the pulse, colour and speech. Treat any fall in BP or HR immediately.',
             '**Test sensation to cold** with ice or spray up both legs at `5 min`, `10 min` and `20 min`. Repeat before incision.',
-            'Compare with the arm and document the level on each side. Your consultant will confirm that the block is adequate for surgery.',
+            'Compare with the arm and document the level on each side. Your consultant will confirm the block covers the surgery.',
             '**Dermatome landmarks** are the perineum (`S2–S4`), umbilicus (`T10`) and nipples (`T4`). Spread to the hands or arms (`C6–T1`) suggests a high spinal. Call immediately.',
             '**Heat redistributes to the legs.** For longer cases, use forced-air warming, warmed fluids and a temperature probe.',
           ],
@@ -268,7 +268,7 @@ export default {
           kind: 'warn',
           title: 'Shoulder surgery',
           items: [
-            'An interscalene block almost always weakens the ipsilateral diaphragm. Highlight severe lung disease when planning the block.',
+            'An interscalene block almost always weakens the ipsilateral diaphragm. Flag severe lung disease when planning the block.',
           ],
         },
         {
@@ -476,15 +476,15 @@ export default {
                   'Moderate (conscious sedation)',
                   'Purposeful response to voice or a light touch',
                   'Needs no help',
-                  'Adequate',
+                  'Maintained',
                 ],
                 [
                   'Deep',
                   'Purposeful response only to repeated or painful stimulation',
                   'May need help',
-                  'May be inadequate',
+                  'May be impaired',
                 ],
-                ['GA', 'Unrousable even to pain', 'Often needs support', 'Often inadequate'],
+                ['GA', 'Unrousable even to pain', 'Often needs support', 'Often impaired'],
               ],
               caption:
                 'Withdrawal from pain is a reflex. BP is usually maintained with light sedation but may fall with deeper sedation, particularly in the elderly.',
@@ -541,7 +541,7 @@ export default {
         },
         {
           t: 'p',
-          text: '**Start small and wait for peak effect.** Allow `1 min` for ketamine, `90 s` for alfentanil, `1–2 min` for propofol, `3–5 min` for midazolam or fentanyl and `10–20 min` for dexmedetomidine.',
+          text: 'Start small and wait for peak effect. Allow `1 min` for ketamine, `90 s` for alfentanil and `1–2 min` for propofol. Allow `3–5 min` for midazolam or fentanyl and `10–20 min` for dexmedetomidine.',
         },
         {
           t: 'list',
@@ -549,7 +549,7 @@ export default {
             '**Talk to the patient** every few minutes. The response is your best guide to depth of sedation.',
             '**Follow the waveform and RR.** Nasal prongs can underestimate EtCO2. Supplemental O2 may maintain SpO2 for minutes after apnoea.',
             'Chart the observations, doses and times. Reassess before giving more.',
-            '**If the patient is restless**, check SpO2 and capnography first for hypoxia or hypercapnia. Consider a full bladder or drug-induced disinhibition.',
+            'If the patient is restless, check SpO2 and capnography first for hypoxia or hypercapnia. Check for a full bladder or drug-induced disinhibition.',
             '**For pain or movement**, ask for more LA within the [maximum dose](#/tools/la-max). Avoid deeper sedation. If symptoms persist, tell your consultant.',
           ],
         },
@@ -564,7 +564,7 @@ export default {
           kind: 'warn',
           title: 'Fire risk',
           items: [
-            'O2 trapped under facial drapes increases fire risk with diathermy. Use the lowest adequate flow and alert the surgeon.',
+            'O2 trapped under facial drapes increases fire risk with diathermy. Use the lowest flow that maintains oxygenation and alert the surgeon.',
           ],
         },
         {
@@ -710,7 +710,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Highlight problems to your consultant before the patient arrives. Discuss treating the cough, changing technique or postponing surgery.',
+          text: 'Inform your consultant of problems before the patient arrives. Discuss treating the cough, changing technique or postponing surgery.',
         },
         {
           t: 'callout',

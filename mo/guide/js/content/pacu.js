@@ -16,7 +16,7 @@ export default {
             "**Be physically present in PACU** from 8.30 am to 5.30 pm.",
             "**See the patient immediately** whenever a nurse calls. Never prescribe over the phone without seeing the patient.",
             "**Before giving any drug**, check allergies, notes and the anaesthetic chart to avoid duplicate doses.",
-            "**Escalate persistent or severe problems.** A senior decides on HD or ICU admission."
+            "Call the primary anaesthetist for persistent or severe problems. A senior decides on HD or ICU admission."
           ]
         },
         {
@@ -65,7 +65,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "At 5.30 pm, hand over all remaining patients to the on-call team. Highlight any events, concerns and outstanding tasks."
+          "text": "At 5.30 pm, hand over all remaining patients to the on-call team. Mention any events, concerns and outstanding tasks."
         },
         {
           "t": "h",
@@ -158,7 +158,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Stay in PACU and complete the discharge note even for HD. Consider ward VitalScout monitoring for patients with OSA on opioids."
+          "text": "Stay in PACU and complete the discharge note even for HD. Your senior may arrange ward VitalScout monitoring for patients with OSA on opioids."
         },
         {
           "t": "h",
@@ -170,7 +170,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Before discharge home, confirm orientation, steady gait, a dry wound, adequate oral analgesia and minimal nausea. Check voiding after spinal anaesthesia or hernia, anal or urological surgery."
+          "text": "Before discharge home, confirm the patient is oriented, walks steadily and has a dry wound. Check that oral analgesics control pain and nausea is minimal. Check voiding after spinal anaesthesia or hernia, anal or urological surgery."
         },
         {
           "t": "list",
@@ -190,7 +190,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Arrange adult supervision for `24 h`. Advise patients to seek help for soaked dressings, uncontrolled pain, persistent vomiting, urinary retention or fever, and to call an ambulance for chest pain or dyspnoea."
+          "text": "Arrange adult supervision for `24 h`. Advise patients to seek help for soaked dressings, uncontrolled pain, persistent vomiting, urinary retention or fever. Tell them to call an ambulance for chest pain or dyspnoea."
         },
         {
           "t": "quiz",
@@ -297,7 +297,7 @@ export default {
               "text": "If drowsy and vomiting, turn the patient lateral, suction and give O2. Call immediately for a threatened airway."
             },
             "Check BP and SpO2. Sudden nausea may indicate hypotension, especially after a spinal.",
-            "Consider pain, opioids, anxiety, swallowed blood after nasal, oral or pharyngeal surgery and gastric insufflation during mask ventilation.",
+            "Check for pain, opioids, anxiety, swallowed blood after nasal, oral or pharyngeal surgery and gastric insufflation during mask ventilation.",
             {
               "title": "Review the anaesthetic chart.",
               "text": "Check which antiemetics were given and when."
@@ -454,13 +454,13 @@ export default {
           "t": "list",
           "items": [
             "For **obstruction** (snoring, paradoxical chest movement), apply jaw thrust and chin lift. Sit the patient up and use an oral airway if tolerated.",
-            "Consider a **nasal airway** unless the patient had nasal or skull base surgery. For OSA, use the patient’s own CPAP machine.",
+            "Ask your consultant about a nasal airway unless the patient had nasal or skull base surgery. For OSA, use the patient’s own CPAP machine.",
             "For **opioid excess** (bradypnoea, pinpoint pupils), call for help, stop opioids, rouse the patient, open the airway and give O2. Bag-mask ventilate immediately for apnoea or very slow breathing.",
-            "For **bradypnoea**, titrate naloxone `40 mcg` IV every `2 min` until rousable and ventilating adequately. For **apnoea**, ventilate and give `400 mcg` IV immediately. Watch for recurrent sedation.",
+            "For **bradypnoea**, titrate naloxone `40 mcg` IV every `2 min` until the patient rouses and ventilates effectively. For **apnoea**, ventilate and give `400 mcg` IV immediately. Watch for recurrent sedation.",
             "With **residual NMB**, patients may be awake but frightened with shallow jerky breaths, poor grip or weak head lift. Sit them up, give O2, reassure and bag-mask ventilate if needed.",
             "Check TOFR with [quantitative monitoring](#/learn/maintenance/nmb-reversal). The primary anaesthetist decides on further reversal.",
             "For **atelectasis**, sit the patient up and encourage deep breathing and coughing.",
-            "**Call for help** for laryngospasm, stridor (noisy inspiration), bronchospasm (wheeze), aspiration, pulmonary oedema, embolism or pneumothorax. Consider pneumothorax after central line insertion or a block near the pleura."
+            "Call for help for laryngospasm, stridor (noisy inspiration), bronchospasm (wheeze), aspiration, pulmonary oedema, embolism or pneumothorax. Suspect pneumothorax after central line insertion or a block near the pleura."
           ]
         },
         {
@@ -595,7 +595,7 @@ export default {
                 "Observe as this is normal after anaesthesia"
               ],
               "answer": 1,
-              "explain": "Assume postoperative hypotension with tachycardia is due to bleeding until proven otherwise. Resuscitate and escalate."
+              "explain": "Assume postoperative hypotension with tachycardia is due to bleeding until proven otherwise. Resuscitate and call for help."
             }
           ]
         }
@@ -625,7 +625,7 @@ export default {
           "title": "Pain at an unexpected site, out of proportion or worsening despite opioids",
           "items": [
             "Examine before redosing. Inform the primary anaesthetist and surgeon.",
-            "Consider bleeding, a tight cast, compartment syndrome, bladder distension, a leak or perforation. Consider AMI with chest pain."
+            "Check for bleeding, a tight cast, compartment syndrome, bladder distension, a leak or perforation. Suspect AMI with chest pain."
           ]
         },
         {
@@ -650,7 +650,7 @@ export default {
             "Coagulopathy, thrombocytopenia or surgery where bleeding would be disastrous. Check with the surgeon.",
             "Asthma exacerbated by aspirin or other NSAIDs. Most patients with asthma tolerate NSAIDs, so ask about previous use.",
             "Third trimester of pregnancy.",
-            "Previous NSAID reaction, or sulphonamide allergy if considering parecoxib.",
+            "Previous NSAID reaction, or sulphonamide allergy if parecoxib is planned.",
             "Also avoid COX-2 inhibitors such as parecoxib after CABG or in IHD, stroke or heart failure."
           ]
         },
@@ -788,7 +788,7 @@ export default {
           "kind": "stop",
           "title": "Call now, even between rounds",
           "items": [
-            "Escalate reduced responsiveness, bradypnoea, persistent hypotension, new back pain, leg weakness or a rising block immediately.",
+            "Call for help immediately for reduced responsiveness, bradypnoea, persistent hypotension, new back pain, leg weakness or a rising block.",
             "Weak hands, dyspnoea or difficulty speaking suggest a [high block](#/crisis/high-spinal). Perioral tingling, metallic taste, tinnitus, confusion, seizures or arrhythmia suggest [LAST](#/crisis/last)."
           ]
         },
@@ -801,7 +801,7 @@ export default {
             "Describe the technique (PCA, epidural, nerve catheter, single-shot block or intrathecal morphine).",
             "Give each pump’s drug, concentration, rate and next syringe change.",
             "Give the planned catheter removal time and anticoagulant timings.",
-            "Highlight problems such as a patchy block, hypotension, sedation or nausea and how you managed them.",
+            "Note problems such as a patchy block, hypotension, sedation or nausea and how you managed them.",
             "Flag outstanding referrals and patients needing review.",
             "Identify patients ready to convert to oral analgesia."
           ]
@@ -869,7 +869,7 @@ export default {
                 "“If you press too soon, the pump won’t give another dose.”",
                 "“Press before moving, coughing or having physiotherapy if you expect it to hurt.”",
                 "“Only you should press, never your family or nurses. If you’re too drowsy to press, you don’t need more.”",
-                "“Tell the nurse if you feel nauseated, itchy, giddy or drowsy so we can help. The drug can slow your breathing, so we’ll give you oxygen and check on you regularly.”",
+                "“Tell the nurse if you feel nauseated, itchy, giddy or drowsy so we can help. The drug can slow your breathing, so we’ll give you oxygen and keep checking your breathing.”",
                 "“You may still have some pain. We want you comfortable enough to breathe deeply, cough and move.”"
               ]
             }
@@ -913,7 +913,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Nurses record pain, sedation, RR and SpO2 regularly, often hourly at first. SpO2 falls late and supplemental O2 can mask rising CO2."
+          "text": "Nurses repeat checks of pain, sedation, RR and SpO2, often hourly at first. SpO2 falls late and supplemental O2 can mask rising CO2."
         },
         {
           "t": "table",
@@ -978,7 +978,7 @@ export default {
               "items": [
                 "**Examine the patient** for bleeding, a tight cast, bladder distension or compartment syndrome. Alert the surgeons if pain is disproportionate.",
                 "**Check** connections, IV cannula patency and remaining drug. Compare settings with the prescription.",
-                "**Compare attempts with doses delivered.** Many attempts with few doses suggest uncontrolled pain, an inadequate bolus or misunderstanding of the lockout.",
+                "Compare attempts with doses delivered. Many attempts with few doses suggest uncontrolled pain, a bolus that is too small or misunderstanding of the lockout.",
                 "**Few attempts** may reflect fear, nausea or misunderstanding. Explain PCA again.",
                 "Add **regular paracetamol and an NSAID** if safe and not already prescribed.",
                 "Discuss a **loading dose**, larger bolus or another technique with the APS consultant. Never adjust settings yourself."
@@ -1038,7 +1038,7 @@ export default {
           "kind": "warn",
           "title": "Oversedation in opioid-tolerant patients",
           "items": [
-            "For **respiratory depression**, titrate naloxone `20–40 mcg` IV until ventilation is adequate. Large doses may precipitate withdrawal, severe pain, vomiting and agitation.",
+            "For **respiratory depression**, titrate naloxone `20–40 mcg` IV until the patient ventilates effectively. Large doses may precipitate withdrawal, severe pain, vomiting and agitation.",
             "For **apnoea**, call for help, ventilate and give the standard emergency naloxone dose. Buprenorphine may require much higher doses."
           ]
         },
@@ -1072,7 +1072,7 @@ export default {
               "explain": "Pressing for the patient risks overdose."
             },
             {
-              "q": "Does maintenance methadone provide adequate surgical analgesia?",
+              "q": "Does maintenance methadone cover surgical pain?",
               "options": [
                 "Yes",
                 "Plan additional analgesia",
@@ -1131,10 +1131,10 @@ export default {
             {
               "t": "list",
               "items": [
-                "`0` — lifts the straight leg off the bed.",
-                "`1` — bends the knee but cannot lift the straight leg.",
-                "`2` — moves the ankle but cannot bend the knee.",
-                "`3` — cannot move the leg or foot."
+                "`0`: lifts the straight leg off the bed.",
+                "`1`: bends the knee but cannot lift the straight leg.",
+                "`2`: moves the ankle but cannot bend the knee.",
+                "`3`: cannot move the leg or foot."
               ]
             }
           ]
@@ -1180,7 +1180,7 @@ export default {
           "kind": "stop",
           "title": "Call your senior or the APS consultant now",
           "items": [
-            "After a **spinal or epidural**, suspect [haematoma or abscess](../../spinal/#cx-red-flags) with new or severe back pain, spreading or recurrent weakness or numbness, or bowel or bladder dysfunction.",
+            "After a spinal or epidural, suspect [haematoma or abscess](../../spinal/#cx-red-flags) with new or severe back pain. Other warning signs include spreading or recurrent weakness or numbness, or bowel or bladder dysfunction.",
             "Suspect **LAST** with perioral tingling, metallic taste, tinnitus, confusion, twitching, seizures, bradycardia or arrhythmia. Stop the infusion and call for help.",
             "**LAST** usually presents within minutes, but may occur up to about an hour after a large-volume block or at any time during an infusion.",
             "After **intrathecal morphine**, report drowsiness or bradypnoea even hours later.",
@@ -1286,7 +1286,7 @@ export default {
           "kind": "warn",
           "title": "Early consultant review for severe symptoms",
           "items": [
-            "Consider a patch for severe symptoms, bedbound patients, no improvement after `24–48 h`, diplopia or hearing loss.",
+            "Discuss a patch with your consultant if symptoms are severe, the patient is bedbound, or there is no improvement after `24–48 h`. Also discuss it if there is diplopia or hearing loss.",
             "Only the consultant decides on and performs the blood patch."
           ]
         },

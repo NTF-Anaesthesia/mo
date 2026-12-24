@@ -103,13 +103,13 @@ export function convertAmount(value, from, to) {
   return null;
 }
 
-/** mL that holds `amount` of `unit` at concentration conc = { value, unit: 'mg/mL' | 'mcg/mL' | 'U/mL' | 'mmol/mL' }. */
+/** mL that holds `amount` of `unit` at concentration conc = { value, unit: 'mg/mL' | 'mcg/mL' | 'unit/mL' | 'U/mL' | 'mmol/mL' }. */
 export function volumeFor(amount, unit, conc) {
   if (!conc || !Number.isFinite(amount) || !(conc.value > 0)) return null;
   const [cu, per] = String(conc.unit).split('/');
   if (per !== 'mL') return null;
   if (MASS[unit] && MASS[cu]) return (amount * MASS[unit]) / (conc.value * MASS[cu]);
-  if (unit === cu) return amount / conc.value;
+  if (unit === cu || (unit === 'U' && cu === 'unit') || (unit === 'unit' && cu === 'U')) return amount / conc.value;
   return null;
 }
 
@@ -118,7 +118,7 @@ export function volumeFor(amount, unit, conc) {
 const INF = {
   'mcg/kg/min': ['mcg', true, true], 'mcg/kg/h': ['mcg', true, false], 'mg/kg/h': ['mg', true, false],
   'mcg/min': ['mcg', false, true], 'mg/h': ['mg', false, false], 'U/h': ['U', false, false], 'U/min': ['U', false, true],
-  'mL/kg/h': ['mL', true, false],
+  'units/h': ['unit', false, false], 'units/min': ['unit', false, true], 'mL/kg/h': ['mL', true, false],
 };
 
 /** mL/h for a dose rate. conc as in volumeFor. */
