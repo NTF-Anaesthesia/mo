@@ -167,11 +167,11 @@ export const FIGURES = {
     svg: syringeLabels,
   },
   'circle-system': {
-    caption: 'Fresh gas joins the circle, goes to the patient through the inspiratory valve and comes back through the expiratory valve. The absorber takes out the CO2 so the gas can go round again.',
+    caption: 'Fresh gas joins the circle, goes to the patient through the inspiratory valve and comes back through the expiratory valve. The Bag/Vent switch selects either the ventilator bellows or the reservoir bag and APL valve; the absorber removes CO2 so gas can recirculate.',
     src: 'img/circle-system.webp',
-    alt: 'Schematic of an anaesthetic machine and circle breathing system: fresh gas flows from oxygen and air pipelines through flowmeters and a vaporiser into the circle between the CO2 absorber and the inspiratory one-way valve, down the inspiratory limb to the Y-piece and patient, and back up the expiratory limb through the expiratory one-way valve, past the reservoir bag, APL valve and scavenging, and through the soda lime CO2 absorber.',
-    width: 864,
-    height: 1152,
+    alt: 'Schematic of an anaesthetic machine and circle breathing system: fresh gas flows from oxygen and air pipelines through flowmeters and a vaporiser into the circle between the CO2 absorber and the inspiratory valve. Compact side-by-side inspiratory and expiratory one-way dome valves connect to the inspiratory and expiratory corrugated limbs, Y-piece and patient. Exhaled gas returns through the expiratory valve to the CO2 absorber and a Bag/Vent selector switch that routes either to the ascending ventilator bellows or to the reservoir bag and APL valve with scavenging.',
+    width: 1024,
+    height: 1024,
   },
   tof: {
     caption: 'Train-of-four (TOF): the twitches fade, then disappear, as the block deepens. Aim for a measured TOF ratio of at least 0.9 before waking and extubation.',
@@ -182,10 +182,10 @@ export const FIGURES = {
     svg: capnography,
   },
   lma: {
-    caption: 'A supraglottic airway in place: the cuff sits over the larynx with its bowl facing the laryngeal opening, and its tip rests in the top of the oesophagus.',
+    caption: 'A supraglottic airway in place: the cuff sits over the larynx with its bowl facing the laryngeal opening, and its tip rests in the upper oesophageal sphincter.',
     src: 'img/lma.webp',
-    alt: 'Sagittal cross-section of an adult head and neck with a supraglottic airway in place: the curved airway tube passes over the tongue and past the soft palate, the cuff sits in the hypopharynx with its bowl facing the laryngeal opening and vocal cords, its distal tip rests in the upper oesophagus, and airflow passes from the bowl down into the trachea.',
-    width: 1024,
-    height: 1024,
+    alt: 'Sagittal cross-section of a supine adult head and neck with a laryngeal mask airway in place: the 15 mm connector and pilot balloon exit the mouth, the curved airway tube tracks along the hard and soft palate behind the tongue, the inflated elliptical cuff seals around the laryngeal inlet below the upright epiglottis, its distal tip wedges into the upper oesophageal sphincter sealing off the collapsed oesophagus, and airflow passes from the bowl into the trachea.',
+    width: 990,
+    height: 665,
   },
 };
