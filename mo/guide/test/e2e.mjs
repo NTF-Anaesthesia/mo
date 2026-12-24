@@ -805,6 +805,7 @@ try {
   });
 
   await step('Edit mode opens the raw Learn field and requires edit access after reload', async () => {
+    await freshPage();
     const hash = '#/learn/start/duties';
     const src = 'start/duties#9';
     const block = MODULES.find(m => m.id === 'start').topics.find(t => t.id === 'duties').blocks[9];
