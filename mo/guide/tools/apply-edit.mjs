@@ -255,11 +255,11 @@ function formatBlocks(blocks, literal, originalBlocks, source) {
   return array(blocks, /^ */.exec(line)[0].length);
 }
 
-async function applyTopicEdit({ src, oldText, newText, dryRun = false, allowDropInteractive = false }) {
+async function applyTopicEdit({ src, oldText, newText, dryRun = false }) {
   const match = typeof src === 'string' && topicPattern.exec(src);
   if (!match || match[0] !== src || typeof oldText !== 'string' || typeof newText !== 'string' ||
-      typeof dryRun !== 'boolean' || typeof allowDropInteractive !== 'boolean') {
-    fail('invalid_input', 'Expected {mode: "topic", src: "module/topic", oldText, newText, dryRun?, allowDropInteractive?}.');
+      typeof dryRun !== 'boolean') {
+    fail('invalid_input', 'Expected {mode: "topic", src: "module/topic", oldText, newText, dryRun?}.');
   }
 
   const { file, original, root, before, topicIndex } = await loadTopic(match[1], match[2]);
@@ -273,7 +273,7 @@ async function applyTopicEdit({ src, oldText, newText, dryRun = false, allowDrop
 
   if (newText.length > maxTopicText) fail('rejected', `newText is longer than ${maxTopicText} characters.`);
   if (hasMarkupOrControls(newText)) fail('rejected', 'newText contains an HTML tag or control character.');
-  const newBlocks = markdownToBlocks(newText, blocks, { allowDropInteractive });
+  const newBlocks = markdownToBlocks(newText, blocks);
 
   // Backslash escapes can hide a tag or address in the Markdown, so check the resulting strings as well.
   const oldStrings = [current, ...proseStrings(blocks)];

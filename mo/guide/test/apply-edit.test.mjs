@@ -537,8 +537,7 @@ test('topic mode keeps quizzes and checklists unless told to drop them', async (
     const input = await topicEdit(md => md.replace(new RegExp(`^:::embed mo-block-${index} .*\\n:::\\n\\n`, 'm'), ''));
     assertError(input, 'rejected');
     assert.match(run(input).body.error.message, /Keep existing quiz\/checklist blocks/);
-    const allowed = run({ ...input, allowDropInteractive: true, dryRun: true });
-    assert.equal(allowed.status, 0, JSON.stringify(allowed.body));
+    assertError({ ...input, allowDropInteractive: true, dryRun: true }, 'rejected');
   }
   // other locked cards may go
   const result = run(await topicEdit(md => md.replace(/^:::embed mo-block-5 .*\n:::\n\n/m, '')));
@@ -549,7 +548,7 @@ test('topic mode rolls back when content checks fail, and refuses bad requests',
   assertError(await topicEdit(md => md + '\n\nUnpaired **'), 'check_failed');
   assert.ok(!fs.existsSync(path.join(guide, 'tools', '.apply-edit-lock')));
   const input = await topicEdit(md => md + '\n\nMore.');
-  for (const bad of [{ src: topicSrc + '#1/text' }, { src: '../sample/example' }, { mode: 'page' }, { newText: 1 }, { allowDropInteractive: 'yes' }]) {
+  for (const bad of [{ src: topicSrc + '#1/text' }, { src: '../sample/example' }, { mode: 'page' }, { newText: 1 }]) {
     assertError({ ...input, ...bad }, 'invalid_input');
   }
   assertError({ ...input, src: 'sample/missing' }, 'rejected');

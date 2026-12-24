@@ -29,8 +29,7 @@ topic in the guides wiki's `:::` Markdown, made by `blocksToMarkdown` in `guide/
   but their contents cannot be changed there. The path is the block's place in the topic before the edit.
 - A card that holds other cards has a longer fence (`::::details`), as the wiki requires.
 - A `Table: …` line above a table is its caption. A table keeps the row headings of the original it most resembles.
-- Removing a quiz or checklist is refused, because ticks and answers are saved on phones under its `id`. If it really
-  should go, set `"allowDropInteractive": true`.
+- Removing a quiz or checklist is refused by automated topic edits, because ticks and answers are saved on phones under its `id`.
 
 ## Purpose
 
