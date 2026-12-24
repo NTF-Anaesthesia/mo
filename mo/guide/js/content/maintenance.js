@@ -335,7 +335,7 @@ export default {
           "kind": "warn",
           "title": "Which blood volume should I use?",
           "items": [
-            "The handbook gives lower adult ABL estimates: `60 mL/kg` for men and `50 mL/kg` for women. The calculator and texts use `70 mL/kg` and `65 mL/kg`, respectively.",
+            "The handbook uses adult blood volumes of `60 mL/kg` for men and `50 mL/kg` for women. These give a lower ABL than the `70 mL/kg` and `65 mL/kg` used by the calculator and texts.",
             "Follow the patient and blood loss. ABL is a guide."
           ]
         },

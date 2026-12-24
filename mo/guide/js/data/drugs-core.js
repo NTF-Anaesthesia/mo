@@ -671,7 +671,7 @@ export const DRUGS_CORE = [
     prep: 'Use it neat. Draw the boluses into `50 mL` syringes. Run the infusion through a giving set or pump.',
     conc: { value: 200, unit: 'mg/mL' },
     doses: [
-      { label: 'Whole regimen', text: 'Give a bolus of `1.5 mL/kg` over `1 min` and start the infusion at `15 mL/kg/h`. If circulation is still poor after `5 min`, repeat the bolus and double the infusion to `30 mL/kg/h`. Give up to 2 more boluses, `5 min` apart. Carry on until stable, to no more than `12 mL/kg` in all.' },
+      { label: 'Whole regimen', text: 'Give a bolus of `1.5 mL/kg` over `1 min` and start the infusion at `15 mL/kg/h`. If circulation is still poor after `5 min`, repeat the bolus up to twice, `5 min` apart, and double the infusion to `30 mL/kg/h`. Carry on until stable, to no more than `12 mL/kg` in all.' },
       { label: 'Bolus', per: [1.5], unit: 'mL/kg', weight: 'TBW', note: 'Over `1 min`. Can be repeated twice.' },
       { label: 'Infusion', per: [15, 30], unit: 'mL/kg/h', weight: 'TBW', infusion: true, note: 'Start at `15 mL/kg/h`. Double to `30 mL/kg/h` if still unstable after `5 min`.' },
       { label: 'Maximum in total', per: [12], unit: 'mL/kg', weight: 'TBW' },
