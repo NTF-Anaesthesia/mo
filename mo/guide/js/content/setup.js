@@ -376,7 +376,7 @@ export default {
                 'Replace absorbent',
               ],
               answer: 1,
-              explain: 'Consider a sudden fall in pulmonary blood flow. A major circuit leak can also cause an abrupt fall in EtCO2.',
+              explain: 'Suspect a sudden fall in pulmonary blood flow. A major circuit leak can also cause an abrupt fall in EtCO2.',
             },
           ],
         },
@@ -683,7 +683,7 @@ export default {
               q: 'Which statements about BIS are correct?',
               options: [
                 '`40–60` is the usual target range during GA',
-                'Ketamine may increase BIS despite adequate anaesthetic depth',
+                'Ketamine may increase BIS even when the patient is sufficiently anaesthetised',
                 'A BIS of `45` guarantees the patient cannot be aware',
                 'Apply the sensor only after induction',
               ],

@@ -42,7 +42,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'At pre-clerking, highlight any need for ventilation, vasopressors or close monitoring. Your senior decides on HD or ICU and books early as beds take time to arrange.',
+          text: 'At pre-clerking, flag any need for ventilation, vasopressors or close monitoring. Your senior decides on HD or ICU and books early as beds take time to arrange.',
         },
         {
           t: 'h',
@@ -114,7 +114,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'With uncontrolled haemorrhage or ischaemic bowel, surgery itself may be essential for resuscitation.',
+          text: 'With uncontrolled haemorrhage or ischaemic bowel, resuscitation may require surgery.',
         },
         {
           t: 'h',
@@ -180,7 +180,7 @@ export default {
         {
           t: 'key',
           items: [
-            '**Stabilise the patient first.** Secure the airway, ensure adequate ventilation and check lines and infusions while help and equipment are at hand.',
+            'Stabilise the patient first. Secure the airway, confirm the patient is ventilating and check lines and infusions while help and equipment are at hand.',
             '**In your first few months**, check with your consultant before every transfer. Unstable or ventilated patients need an experienced escort.',
             '**Allow for delays.** Calculate O2 requirements before transferring to radiology, HD or ICU.',
           ],
@@ -256,7 +256,7 @@ export default {
             '**Disconnect the ventilator** and hand-ventilate using a self-inflating bag with `100%` O2.',
             '**Check the O2 cylinder.** Is it open and is there gas left?',
             '**Check the ETT** for kinking or obstruction, confirm the capnogram and suction the ETT.',
-            '**Check for bilateral chest rise** and consider pneumothorax.',
+            'Check for bilateral chest rise and signs of pneumothorax.',
             '**Check the pulse, BP and EtCO2.** A fall in cardiac output can lower SpO2.',
           ],
         },
@@ -332,9 +332,9 @@ export default {
         {
           t: 'list',
           items: [
-            '**STOP-BANG scores** of `0–2` indicate low risk, `3–4` intermediate risk and `5–8` high risk. Highlight intermediate or high scores to your consultant.',
+            'STOP-BANG scores of `0–2` indicate low risk, `3–4` intermediate risk and `5–8` high risk. Inform your consultant of intermediate or high scores.',
             '**For known OSA**, check severity on the sleep study, CPAP pressure and actual nightly use.',
-            '**Highlight SpO2 `< 94%` on room air or serum bicarbonate `> 27 mmol/L`** as these may suggest obesity hypoventilation.',
+            'Flag SpO2 `< 94%` on room air or serum bicarbonate `> 27 mmol/L`. Either may suggest obesity hypoventilation.',
             '**Look for** right heart strain, poorly controlled hypertension and AF.',
             '**Manage suspected OSA as confirmed OSA.** Your consultant decides whether to delay for testing, usually only if there are complications.',
           ],
@@ -522,7 +522,7 @@ export default {
             {
               t: 'list',
               items: [
-                '**Check neck movement**, loose teeth and dentures at premed. Highlight dental risks to your consultant.',
+                'Check neck movement, loose teeth and dentures at premed. Inform your consultant of dental risks.',
                 '**Protect fragile skin and stiff joints.** Tape can tear skin. Pad pressure areas, lift the patient without dragging and position gently. Start warming straight away.',
               ],
             },
@@ -534,7 +534,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Highlight a CVA within `3 months` as [ASA `4`](#/learn/preop/investigations-asa). Risk remains raised for up to `9 months`. Your consultant decides timing. Maintain usual BP. Agree on [antiplatelets and anticoagulants](#/learn/preop/medicines) with the surgeon and neurologist.',
+          text: 'Record a CVA within `3 months` as [ASA `4`](#/learn/preop/investigations-asa). Risk remains raised for up to `9 months`. Your consultant decides timing. Maintain usual BP. Agree on [antiplatelets and anticoagulants](#/learn/preop/medicines) with the surgeon and neurologist.',
         },
         {
           t: 'list',
@@ -551,7 +551,7 @@ export default {
           t: 'list',
           items: [
             'List the patient early and ask them to bring Madopar to OT. Give morning levodopa with water and the next dose on time in PACU.',
-            '**If swallowing will be impaired for some time**, inform your consultant and consider a rotigotine patch or NGT.',
+            'If swallowing will be impaired for some time, inform your consultant, who may choose a rotigotine patch or NGT.',
             '**Never give metoclopramide or haloperidol.** Avoid prochlorperazine and droperidol as well. Dopamine blockade worsens Parkinson’s disease.',
             '**Use dexamethasone, domperidone or ondansetron.** Avoid ondansetron with apomorphine.',
             '**If on selegiline or rasagiline**, avoid pethidine and use tramadol cautiously because of the risk of serotonin syndrome.',
@@ -643,9 +643,9 @@ export default {
         {
           t: 'key',
           items: [
-            'Ask if the patient can climb `2` flights of stairs without stopping. Highlight poor effort tolerance or a [cardiac risk score](#/tools/rcri) of `1` or more.',
+            'Ask if the patient can climb `2` flights of stairs without stopping. Flag poor effort tolerance or a [cardiac risk score](#/tools/rcri) of `1` or more.',
             '**Alert your consultant** to AMI within `6 months`, unstable angina, severe AS, severe MS or uncompensated CHF.',
-            'Highlight current wheeze, recent respiratory infection or exacerbation. Continue all inhalers and ask the patient to bring their reliever.',
+            'Flag current wheeze, recent respiratory infection or exacerbation. Continue all inhalers and ask the patient to bring their reliever.',
           ],
         },
         {
@@ -659,7 +659,7 @@ export default {
             'Report stent date and indication. Avoid elective surgery within `30 days`. Aim for at least `3–6 months` after elective stenting for stable angina or `12 months` after ACS. Involve cardiology if sooner.',
             'Dyspnoea at rest, crepitations or new oedema suggest decompensated CHF. Optimise before elective surgery. Induce slowly, avoid fluid overload and prepare a vasopressor.',
             'Ask about an echo for a new murmur or unexplained dyspnoea. In AS, maintain sinus rhythm, avoid tachycardia and treat hypotension early. BP can drop abruptly after a spinal.',
-            'In AF, continue rate control and highlight a resting HR above `100 beats/min`. If on warfarin, check INR on the day of surgery.',
+            'In AF, continue rate control and flag a resting HR above `100 beats/min`. If on warfarin, check INR on the day of surgery.',
           ],
         },
         {
@@ -730,9 +730,9 @@ export default {
           t: 'list',
           items: [
             'Fever, sputum, wheeze or abnormal chest findings often delay elective surgery. Encourage smoking cessation even the night before surgery.',
-            '**In asthma**, check nocturnal symptoms, reliever use and [steroid cover](#/learn/preop/medicines). Ensure adequate depth before airway instrumentation. Avoid NSAIDs including parecoxib if there’s been a previous respiratory reaction.',
+            'In asthma, check nocturnal symptoms, reliever use and [steroid cover](#/learn/preop/medicines). Check anaesthetic depth before instrumenting the airway. Avoid NSAIDs including parecoxib if there’s been a previous respiratory reaction.',
             '**In COPD**, check baseline SpO2, home O2 and CO2 retention. Allow a long expiratory time (I:E `1:3` or longer). Avoid nitrous oxide with bullae. Target SpO2 `88–92%` in PACU for known CO2 retainers.',
-            '**If airway pressures rise with wheeze or a silent chest**, call for help, bag with `100%` O2 and check the ETT and circuit. Consider anaphylaxis.',
+            'If airway pressures rise with wheeze or a silent chest, call for help, bag with `100%` O2 and check the ETT and circuit. Suspect anaphylaxis.',
           ],
         },
         {
@@ -780,7 +780,7 @@ export default {
           items: [
             'Check DM control, last doses and features of delayed gastric emptying. Poor control favours [RSI](#/learn/induction/rsi).',
             'Ensure dialysis is done the day before elective surgery and check K on the day of surgery.',
-            'Highlight new or worsening AKI or decompensated cirrhosis. Your senior decides when elective surgery can proceed.',
+            'Inform your senior of new or worsening AKI or decompensated cirrhosis. Your senior decides when elective surgery can proceed.',
           ],
         },
         {
@@ -791,7 +791,7 @@ export default {
           t: 'list',
           items: [
             '**Confirm the type of DM** and the last dose of each DM medication. Ask about home readings, frequency of hypoglycaemia and awareness of symptoms.',
-            '**Highlight HbA1c above about `8.5%`** as this suggests poor control. Your consultant decides whether to proceed.',
+            'Flag HbA1c above about `8.5%` as this suggests poor control. Your consultant decides whether to proceed.',
             '**Screen for silent IHD**, renal disease, foot ulcers and neuropathy.',
             '**Suspect autonomic neuropathy** if there’s postural giddiness, early satiety or vomiting of undigested food hours after a meal. Anticipate hypotension on induction and silent myocardial ischaemia.',
             '**Check the prayer sign.** If joint stiffness prevents the palms from meeting flat, anticipate difficult laryngoscopy.',
@@ -821,7 +821,7 @@ export default {
           kind: 'warn',
           title: 'GLP-1 drugs and tirzepatide',
           items: [
-            '**Highlight weekly, daily or oral preparations early**, e.g. semaglutide, dulaglutide, liraglutide and tirzepatide. The stomach may still contain food despite withholding treatment or absent symptoms.',
+            'Flag weekly, daily or oral preparations early, such as semaglutide, dulaglutide, liraglutide and tirzepatide. The stomach may still contain food despite withholding treatment or absent symptoms.',
             '**Your consultant decides whether to withhold or continue.** Discuss clear fluids for `24 h`, gastric ultrasound, RA or full-stomach precautions.',
           ],
         },
@@ -949,7 +949,7 @@ export default {
           items: [
             '**Document the reaction** for each suspected allergy. Distinguish side effects from immediate and delayed allergic reactions.',
             '**Ask all patients** about previous surgery, anaesthetic problems and any reactions to anaesthesia in the family.',
-            '**Highlight severe reactions**, unexplained events or a worrying family history to your consultant.',
+            'Inform your consultant of severe reactions, unexplained events or a worrying family history.',
             'If you suspect a personal or family history of malignant hyperthermia (MH), avoid volatiles and suxamethonium.',
           ],
         },
@@ -986,7 +986,7 @@ export default {
               items: [
                 '**Antibiotics** are the commonest trigger in many countries. Give them slowly under monitoring and watch for anaphylaxis.',
                 '**Muscle relaxants** such as rocuronium and suxamethonium are common triggers.',
-                '**Check for chlorhexidine** in skin prep, catheter gel, coated central lines and mouthwash. Highlight the allergy at sign-in. Use povidone-iodine and chlorhexidine-free equipment.',
+                'Check for chlorhexidine in skin prep, catheter gel, coated central lines and mouthwash. Mention the allergy at sign-in. Use povidone-iodine and chlorhexidine-free equipment.',
                 '**Patent blue dye** used in breast surgery can cause a reaction `15–30 min` later.',
                 '**Latex allergy** is now rare with latex-free equipment. Risk is higher with spina bifida, repeated surgery or allergy to bananas, kiwi or avocado.',
                 '**Arrange a latex-safe OT** for patients with latex allergy. List them first if possible.',
@@ -1025,7 +1025,7 @@ export default {
             '**Muscle hypermetabolism raises EtCO2** despite increased ventilation. Look for tachycardia, rigidity or masseter spasm.',
             '**Later signs** include fever, hyperkalaemia and acidosis.',
             '**Safe options** include propofol TIVA, opioids, rocuronium, atracurium, LA and nitrous oxide.',
-            '**List the patient first.** Remove vaporisers, change the circuit and CO2 absorbent and flush with high-flow O2 according to the machine instructions or fit charcoal filters.',
+            'List the patient first. Remove vaporisers and change the circuit and CO2 absorbent. Flush with high-flow O2 according to the machine instructions or fit charcoal filters.',
           ],
         },
         {
@@ -1074,7 +1074,7 @@ export default {
               q: 'A patient labelled morphine-allergic describes vomiting after her last operation. How would you classify this?',
               options: [
                 'A true allergy requiring avoidance of all opioids',
-                'A side effect to document. Consider morphine with antiemetics or another opioid.',
+                'Document this side effect. Your consultant may choose morphine with antiemetics or another opioid.',
                 'Anaphylaxis',
                 'A reason to postpone',
               ],

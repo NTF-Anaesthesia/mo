@@ -15,7 +15,7 @@ export default {
           t: 'key',
           items: [
             '**Before EOT handover**, check the machine and prepare the emergency drugs.',
-            '**Check the e-board** (emergency list) regularly and after each case. Pre-clerk new cases before sending for them.',
+            'Check the e-board (emergency list) throughout the list and after each case. Pre-clerk new cases before sending for them.',
             '**If you find anything amiss**, inform your OT consultant and the OTC (OT coordinator) early.',
             '**Never start, reorder or cancel cases on your own.**',
           ],
@@ -55,7 +55,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'See patients in the ward before sending for OT. They may be sicker, less optimised or inadequately fasted. Add these checks to your usual premed.',
+          text: 'See patients in the ward before sending for OT. They may be sicker, less optimised or may not have met fasting requirements. Add these checks to your usual premed.',
         },
         {
           t: 'list',
@@ -272,7 +272,7 @@ export default {
           items: [
             '**Identify the patient** and give the ward, operation and urgency.',
             '**Confirm pre-clerking**, consent and fasting status. Go through the results and availability of blood products.',
-            '**Highlight concerns raised** and the specialist’s decisions. Include pending results, decisions and HD or ICU bed requests.',
+            'Record the concerns raised and the specialist’s decisions. Include pending results, decisions and HD or ICU bed requests.',
           ],
         },
         {

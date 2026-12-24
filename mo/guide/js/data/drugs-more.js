@@ -19,13 +19,13 @@ export const DRUGS_MORE = [
     onset: 'Within 1 min IV', duration: '2–5 min after a bolus',
     notes: [
       'Ratio strengths: 1:1000 = `1 mg/mL`, 1:10,000 = `100 mcg/mL`, 1:100,000 = `10 mcg/mL`. Check with the [strength converter](#/tools/convert).',
-      'Beta effects (faster, stronger heartbeat; bronchodilatation) lead at low doses; alpha vasoconstriction adds in at higher doses.',
+      'Beta effects dominate at low doses: faster, stronger heartbeat and bronchodilatation. Alpha vasoconstriction adds in at higher doses.',
       'The first drug for anaphylaxis: it raises the blood pressure, opens the airways and stops mast cells releasing more histamine.',
       'Run the infusion through its own line, ideally central. Work out the rate with the [infusion calculator](#/tools/infusions).',
       'Raises blood glucose and lactate, which can muddy the picture in sepsis.',
     ],
     cautions: [
-      'Three strengths in use, each ten times the next: label every syringe with its strength and say the dose and strength aloud before you give it.',
+      'Three strengths are in use, each ten times the next. Label every syringe with its strength. Say the dose and strength aloud before giving it.',
       'Never give `1 mg` IV outside cardiac arrest: in a beating heart it causes severe hypertension, arrhythmias, myocardial ischaemia and pulmonary oedema.',
       'Tachycardia, arrhythmias and myocardial ischaemia, especially in coronary artery disease.',
       'An infusion that leaks into the tissues damages the skin: check the cannula site.',
@@ -46,7 +46,7 @@ export const DRUGS_MORE = [
     notes: [
       'Mostly alpha-1: constricts arterioles and raises the blood pressure, with some beta-1 effect. The heart rate often falls a little (reflex).',
       'The first-choice vasopressor for vasodilated or septic shock, and for low blood pressure that needs more than repeated boluses.',
-      'Give it through its own line or lumen and never flush that line: a flush pushes in a bolus of noradrenaline. A central line is best; a good peripheral cannula will do for a short time if you check the site often.',
+      'Give it through its own line or lumen and never flush that line: a flush pushes in a bolus of noradrenaline. A central line is best. A good peripheral cannula will do for a short time if you check the site often.',
       'Have the next syringe ready before this one runs out: the blood pressure falls within minutes of a gap.',
       'Work out the rate with the [infusion calculator](#/tools/infusions).',
     ],
@@ -74,7 +74,7 @@ export const DRUGS_MORE = [
     onset: 'Within 1 min', duration: '5–20 min',
     notes: [
       'Pure alpha-1: constricts arterioles and raises the blood pressure. The heart rate often falls (reflex), so it suits low blood pressure with a normal or fast heart rate.',
-      'From a `10 mg/mL` ampoule, `100 mcg/mL` takes two steps: `1 mL` (`10 mg`) made up to `10 mL` gives `1 mg/mL`; then `1 mL` of that made up to `10 mL` gives `100 mcg/mL`. Or add `10 mg` to a `100 mL` bag of saline (about `100 mcg/mL`) and draw from the bag.',
+      'From a `10 mg/mL` ampoule, `100 mcg/mL` takes two steps: `1 mL` (`10 mg`) made up to `10 mL` gives `1 mg/mL`. Then `1 mL` of that made up to `10 mL` gives `100 mcg/mL`. Or add `10 mg` to a `100 mL` bag of saline (about `100 mcg/mL`) and draw from the bag.',
       'Check the arithmetic: `1 mg` in `100 mL` is only `10 mcg/mL`, a tenth of the bolus strength.',
     ],
     cautions: [
@@ -82,7 +82,7 @@ export const DRUGS_MORE = [
       'Raises afterload, so cardiac output can fall in poor left ventricular function.',
       'A `10 mg/mL` ampoule is a hundred times the bolus strength: never give it undiluted.',
     ],
-    local: 'On the basic E-drug tray: bring it out for every case; in elective lists draw it up only if your consultant asks. Pharmacy pre-diluted syringes are the norm at NTFGH: check the strength on the label.',
+    local: 'On the basic E-drug tray: bring it out for every case. In elective lists draw it up only if your consultant asks. Pharmacy pre-diluted syringes are the norm at NTFGH: check the strength on the label.',
     source: 'handbook',
   },
   {
@@ -96,39 +96,39 @@ export const DRUGS_MORE = [
     ],
     onset: 'About 1 min', duration: '10–20 min',
     notes: [
-      'Raises the heart rate and the blood pressure: a good choice when low blood pressure comes with a slow or normal heart rate, after induction or a spinal.',
+      'Raises heart rate and BP. It suits low BP with a slow or normal heart rate after induction or a spinal.',
       'Works partly by releasing noradrenaline from nerve endings, so each repeat dose works a little less (tachyphylaxis).',
     ],
     cautions: [
       'Tachycardia and arrhythmias: care in ischaemic heart disease and fast atrial fibrillation.',
-      'If `30 mg` in total has not worked, stop and tell your consultant: look for a cause (bleeding, a high spinal, anaphylaxis) and think of another drug.',
+      'If `30 mg` in total has not worked, stop and inform your consultant. Look for bleeding, a high spinal or anaphylaxis. Your consultant may choose another drug.',
       'Severe hypertension in patients taking monoamine oxidase inhibitors (MAOIs).',
     ],
-    local: 'On the basic E-drug tray: bring it out for every case; in elective lists draw it up only if your consultant asks. Dilution: `30 mg` plus `5 mL` saline = `6 mL` at `5 mg/mL`, so `1 mL` = `5 mg`.',
+    local: 'On the basic E-drug tray: bring it out for every case. In elective lists draw it up only if your consultant asks. Dilution: `30 mg` plus `5 mL` saline = `6 mL` at `5 mg/mL`, so `1 mL` = `5 mg`.',
     source: 'handbook',
   },
   {
     id: 'vasopressin', name: 'Vasopressin', aka: ['Argipressin', 'Pitressin'], group: 'vasopressor', label: 'vasopressor',
     cls: 'Vasopressor (V1 receptor agonist)',
-    presentation: '`20 U` in `1 mL` ampoule (check the label)',
-    prep: 'Infusion only: `20 U` made up to `20 mL` with saline',
-    conc: { value: 1, unit: 'U/mL' },
+    presentation: '`20 units` in `1 mL` ampoule (check the label)',
+    prep: 'Infusion only: `20 units` made up to `20 mL` with saline',
+    conc: { value: 1, unit: 'unit/mL' },
     doses: [
-      { label: 'Infusion', per: [0.6, 2.4], unit: 'U/h', infusion: true, note: 'Your consultant decides. The same as `0.01–0.04 U/min`. Run it at a set rate and titrate the noradrenaline instead.' },
+      { label: 'Infusion', per: [0.6, 2.4], unit: 'units/h', infusion: true, note: 'Your consultant decides. The same as `0.01–0.04 units/min`. Run it at a set rate and titrate the noradrenaline instead.' },
     ],
     onset: 'Within minutes', duration: '10–20 min after it stops',
     notes: [
-      'Acts on V1 receptors in vessel walls, not on adrenergic receptors, so it still works in acidosis and in shock where catecholamines have stopped working well.',
+      'Acts on V1 receptors in vessel walls rather than adrenergic receptors. It still works in acidosis and in shock where catecholamines have stopped working well.',
       'Usually added when the noradrenaline dose keeps climbing (septic or vasodilated shock).',
-      'Helps stubborn low blood pressure in patients on angiotensin-converting enzyme (ACE) inhibitors or angiotensin receptor blockers; some consultants give small boluses (`0.5–1 U`) for this. Only when asked.',
+      'Helps stubborn low BP in patients on angiotensin-converting enzyme (ACE) inhibitors or angiotensin receptor blockers. Some consultants give small boluses (`0.5–1 units`) for this. Give only when asked.',
     ],
     cautions: [
-      'Constricts gut, skin, finger and coronary vessels: watch for ischaemia, especially above `2.4 U/h`.',
+      'Constricts gut, skin, finger and coronary vessels: watch for ischaemia, especially above `2.4 units/h`.',
       'Avoid in local anaesthetic toxicity: small doses of adrenaline are used instead (see [LAST](#/crisis/last)).',
       'Not the same drug as desmopressin or terlipressin: read the ampoule.',
       'Low sodium with longer use (water retention).',
     ],
-    local: 'Infusion only at NTFGH: `20 U` in `20 mL` saline (`1 U/mL`), run at `0.6–2.4 U/h` (`0.6–2.4 mL/h`).',
+    local: 'Infusion only at NTFGH: `20 units` in `20 mL` saline (`1 unit/mL`), run at `0.6–2.4 units/h` (`0.6–2.4 mL/h`).',
     source: 'handbook',
   },
 
@@ -145,7 +145,7 @@ export const DRUGS_MORE = [
     ],
     onset: '1–2 min', duration: '10–20 min',
     notes: [
-      'Slows the heart more than it lowers the blood pressure: best for a fast heart rate with high blood pressure, for example at intubation, with surgical stimulation or at emergence.',
+      'Slows the heart more than it lowers BP. It suits a fast heart rate with high BP, such as at intubation, with surgical stimulation or at emergence.',
       'Broken down by esterases in red cells, so it wears off fast and needs no dose change in kidney or liver disease.',
       'Can run as an infusion (`50–300 mcg/kg/min`) when your consultant asks.',
     ],
@@ -188,12 +188,12 @@ export const DRUGS_MORE = [
     prep: '`20 mg` dissolved in `5 mL` saline',
     conc: { value: 4, unit: 'mg/mL' },
     doses: [
-      { label: 'Bolus', text: '`2–4 mg` IV (`0.5–1 mL`); wait 15–20 min before you repeat', note: 'When your consultant asks (in PACU, the primary anaesthetist), after you have treated pain, a full bladder and missed blood pressure tablets.' },
+      { label: 'Bolus', text: '`2–4 mg` IV (`0.5–1 mL`). Wait 15–20 min before you repeat', note: 'When your consultant asks (in PACU, the primary anaesthetist), after you have treated pain, a full bladder and missed blood pressure tablets.' },
     ],
     onset: '5–20 min (peak at 15–30 min)', duration: '2–4 h',
     notes: [
       'Slow to work: give it, wait, then reassess. Stacked doses cause low blood pressure late, often in PACU.',
-      'Reflex tachycardia is common; a beta blocker such as labetalol can blunt it.',
+      'Reflex tachycardia is common. A beta blocker such as labetalol can blunt it.',
       'Used for high blood pressure in PACU.',
     ],
     cautions: [
@@ -212,12 +212,12 @@ export const DRUGS_MORE = [
     prep: 'Infusion: `50 mg` made up to `50 mL` with saline or 5% dextrose',
     conc: { value: 1, unit: 'mg/mL' },
     doses: [
-      { label: 'Sublingual', text: '`400–800 mcg` (1–2 puffs) under the tongue; repeat after 5 min if needed', note: 'Only with a systolic blood pressure over `90 mmHg`, and as your consultant asks.' },
+      { label: 'Sublingual', text: '`400–800 mcg` (1–2 puffs) under the tongue. Repeat after 5 min if needed', note: 'Only with a systolic blood pressure over `90 mmHg`, and as your consultant asks.' },
       { label: 'Infusion', per: [10, 200], unit: 'mcg/min', infusion: true, note: 'Start at `10–20 mcg/min` and go up every 3–5 min, with your consultant.' },
     ],
-    onset: '1–3 min', duration: '20–30 min sublingual; a few minutes after an infusion stops',
+    onset: '1–3 min', duration: '20–30 min sublingual. A few minutes after an infusion stops',
     notes: [
-      'Low doses dilate veins (less preload); higher doses dilate arteries too. Useful for high blood pressure with myocardial ischaemia or pulmonary oedema.',
+      'Low doses dilate veins (less preload). Higher doses dilate arteries too. Useful for high blood pressure with myocardial ischaemia or pulmonary oedema.',
       'Soaks into PVC plastic: use non-PVC (polyethylene) lines and syringes where you can.',
     ],
     cautions: [
@@ -261,7 +261,7 @@ export const DRUGS_MORE = [
     conc: { value: 2, unit: 'mg/mL' },
     doses: [
       { label: 'Nausea and vomiting', text: '`4 mg` or `8 mg` IV, usually near the end of surgery' },
-      { label: 'Rescue in PACU', text: '`4 mg` IV, only if none was given in the past 6 h; otherwise choose a drug from another class' },
+      { label: 'Rescue in PACU', text: 'Give `4 mg` IV only if none was given in the past 6 h. Otherwise choose a drug from another class' },
     ],
     onset: 'Within 30 min', duration: 'Several hours',
     notes: [
@@ -311,7 +311,7 @@ export const DRUGS_MORE = [
     notes: [
       'A low-dose rescue from a different class when ondansetron and dexamethasone have already been given.',
       'At these low doses, sedation and movement side effects are uncommon.',
-      'Larger doses treat agitated delirium; in PACU give them only with your consultant.',
+      'Larger doses treat agitated delirium. In PACU give them only with your consultant.',
     ],
     cautions: [
       'Prolongs the QT interval: avoid in known long QT syndrome, and take care with ondansetron and other QT-prolonging drugs.',
@@ -327,18 +327,18 @@ export const DRUGS_MORE = [
     id: 'paracetamol', name: 'Paracetamol', aka: ['Panadol', 'Perfalgan'], group: 'analgesic',
     cls: 'Simple analgesic and antipyretic',
     presentation: 'IV: `1 g` in `100 mL` (`10 mg/mL`), ready to hang. Oral: `500 mg` tablets',
-    prep: 'IV: ready to use; give over 15 min',
+    prep: 'IV: ready to use. Give over 15 min',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
-      { label: 'IV, 50 kg and over', text: '`1 g` (`100 mL`) every 6 h; max `4 g` a day' },
-      { label: 'IV, under 50 kg', per: [15], unit: 'mg/kg', weight: 'TBW', max: { value: 1000, unit: 'mg' }, note: 'Every 6 h; max `60 mg/kg` a day and no more than `3 g`.' },
+      { label: 'IV, 50 kg and over', text: '`1 g` (`100 mL`) every 6 h, max `4 g` a day' },
+      { label: 'IV, under 50 kg', per: [15], unit: 'mg/kg', weight: 'TBW', max: { value: 1000, unit: 'mg' }, note: 'Every 6 h, max `60 mg/kg` a day and no more than `3 g`.' },
       { label: 'Oral', text: '`1 g` every 4–6 h, no more than 4 doses (`4 g`) a day. Under 50 kg: `15 mg/kg` a dose, max `60 mg/kg` a day' },
       { label: 'Liver risk', text: 'Max `3 g` a day in liver disease, heavy alcohol use, malnutrition or dehydration' },
     ],
     onset: 'IV: 5–10 min (peak about 1 h). Oral: 30–60 min', duration: '4–6 h',
     notes: [
       'Give it to almost every patient unless there is a reason not to: it lowers opioid needs with few side effects.',
-      'Oral paracetamol works nearly as well as IV and costs far less; use IV when the patient cannot swallow or absorb.',
+      'Oral paracetamol works nearly as well as IV and costs far less. Use IV when the patient cannot swallow or absorb.',
       'Before every dose, count all the paracetamol given in the past 24 h, by any route and in combination tablets.',
     ],
     cautions: [
@@ -357,8 +357,8 @@ export const DRUGS_MORE = [
     prep: '`40 mg` dissolved in `2 mL` saline',
     conc: { value: 20, unit: 'mg/mL' },
     doses: [
-      { label: 'Dose', text: '`40 mg` IV (`2 mL`); then `20–40 mg` every 6–12 h if needed, max `80 mg` a day' },
-      { label: 'Over 65 and under 50 kg', text: '`20 mg` IV; max `40 mg` a day' },
+      { label: 'Dose', text: '`40 mg` IV (`2 mL`). Then `20–40 mg` every 6–12 h if needed, max `80 mg` a day' },
+      { label: 'Over 65 and under 50 kg', text: '`20 mg` IV, max `40 mg` a day' },
     ],
     onset: 'About 10 min', duration: '6–12 h',
     notes: [
@@ -382,7 +382,7 @@ export const DRUGS_MORE = [
     id: 'cefazolin', name: 'Cefazolin', aka: ['Cephazolin'], group: 'antibiotic', label: 'other',
     cls: 'First-generation cephalosporin',
     presentation: 'Powder vial (commonly `1 g`: check the label)',
-    prep: 'Dissolve each `1 g` in `10 mL` water for injection (about `100 mg/mL`); give slowly IV over 3–5 min',
+    prep: 'Dissolve each `1 g` in `10 mL` water for injection (about `100 mg/mL`). Give slowly IV over 3–5 min',
     doses: [
       { label: 'Prophylaxis', text: '`2 g` IV, within 60 min before incision' },
       { label: '120 kg or more', text: '`3 g` IV' },
@@ -396,14 +396,14 @@ export const DRUGS_MORE = [
       'Antibiotics are a leading cause of anaphylaxis under anaesthesia: give it slowly and watch the blood pressure, airway pressure and skin.',
       'A penicillin allergy label is usually not a reason to avoid cefazolin (its side chain is different). After anaphylaxis or a severe skin reaction to any beta-lactam, ask your consultant.',
     ],
-    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug; you give it on time and redose in long cases.",
+    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug. You give it on time and redose in long cases.",
     source: 'beyond',
   },
   {
     id: 'amoxicillin-clavulanate', name: 'Amoxicillin-clavulanate', aka: ['Co-amoxiclav', 'Augmentin'], group: 'antibiotic', label: 'other',
     cls: 'Penicillin with a beta-lactamase inhibitor',
     presentation: '`1.2 g` powder vial (`1 g` amoxicillin + `200 mg` clavulanic acid)',
-    prep: 'Dissolve in `20 mL` water for injection; give slowly IV over 3–4 min, or in `100 mL` saline over 30 min',
+    prep: 'Dissolve in `20 mL` water for injection. Give slowly IV over 3–4 min, or in `100 mL` saline over 30 min',
     doses: [
       { label: 'Prophylaxis', text: '`1.2 g` IV, within 60 min before incision' },
       { label: 'Redose', text: 'Every `2 h` during surgery, and after blood loss over `1500 mL`' },
@@ -418,14 +418,14 @@ export const DRUGS_MORE = [
       'Anaphylaxis, as with any antibiotic: give it slowly and watch.',
       'Cholestatic jaundice, rare and mostly after longer courses.',
     ],
-    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug; you give it on time and redose in long cases.",
+    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug. You give it on time and redose in long cases.",
     source: 'beyond',
   },
   {
     id: 'clindamycin', name: 'Clindamycin', aka: ['Dalacin'], group: 'antibiotic', label: 'other',
     cls: 'Lincosamide antibiotic',
     presentation: 'Ampoules of `150 mg/mL` (`300 mg` in `2 mL`, `600 mg` in `4 mL`): check the label',
-    prep: 'Dilute in `50–100 mL` saline (no stronger than `18 mg/mL`); never give it undiluted',
+    prep: 'Dilute in `50–100 mL` saline (no stronger than `18 mg/mL`). Never give it undiluted',
     doses: [
       { label: 'Prophylaxis', text: '`900 mg` IV over at least 30 min, started within 60 min before incision' },
       { label: 'Redose', text: 'Every `6 h` during surgery, and after blood loss over `1500 mL`' },
@@ -439,14 +439,14 @@ export const DRUGS_MORE = [
       'Strengthens neuromuscular block: check the train-of-four before reversal and extubation.',
       'Clostridioides difficile diarrhoea, rarely even after one dose.',
     ],
-    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug; you give it on time and redose in long cases.",
+    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug. You give it on time and redose in long cases.",
     source: 'beyond',
   },
   {
     id: 'metronidazole', name: 'Metronidazole', aka: ['Flagyl'], group: 'antibiotic', label: 'other',
     cls: 'Nitroimidazole antibiotic (anaerobes)',
     presentation: '`500 mg` in `100 mL` bag (`5 mg/mL`)',
-    prep: 'Ready to use; infuse over 20–30 min',
+    prep: 'Ready to use. Infuse over 20–30 min',
     doses: [
       { label: 'Prophylaxis', text: '`500 mg` IV over 20–30 min, within 60 min before incision' },
       { label: 'Redose', text: 'Not usually needed: long half-life (about 8 h)' },
@@ -460,14 +460,14 @@ export const DRUGS_MORE = [
       'Increases the effect of warfarin.',
       'Metallic taste and nausea.',
     ],
-    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug; you give it on time.",
+    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug. You give it on time.",
     source: 'beyond',
   },
   {
     id: 'vancomycin', name: 'Vancomycin', group: 'antibiotic', label: 'other',
     cls: 'Glycopeptide antibiotic',
     presentation: 'Powder vial (`500 mg` or `1 g`: check the label)',
-    prep: 'Dissolve, then dilute to no stronger than `5 mg/mL` (for example `1 g` in `200 mL` saline); infuse no faster than `10 mg/min`',
+    prep: 'Dissolve, then dilute to no stronger than `5 mg/mL` (for example `1 g` in `200 mL` saline). Infuse no faster than `10 mg/min`',
     doses: [
       { label: 'Prophylaxis', per: [15], unit: 'mg/kg', weight: 'TBW', max: { value: 2000, unit: 'mg' }, note: 'Start within 120 min before incision: at no faster than `10 mg/min`, `1 g` takes at least 100 min to run in. Usual maximum single dose `2 g`.' },
       { label: 'Redose', text: 'Not usually needed: long half-life (4–6 h with normal kidneys)' },
@@ -477,11 +477,11 @@ export const DRUGS_MORE = [
       'Weaker than cefazolin against ordinary staphylococci and does not cover gut bacteria, so some protocols give it with another antibiotic.',
     ],
     cautions: [
-      'A fast infusion causes the vancomycin infusion reaction: flushing, itching and a red rash over the upper body, sometimes with hypotension. Slow or pause the infusion and tell your consultant; it is not usually an allergy.',
+      'A fast infusion causes the vancomycin infusion reaction: flushing, itching and a red rash over the upper body, sometimes with hypotension. Slow or pause the infusion and tell your consultant. It is not usually an allergy.',
       'Kidney and hearing damage with high levels over longer courses.',
       'True anaphylaxis is rare but possible.',
     ],
-    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug; vancomycin needs starting early so it has run in before incision.",
+    local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug. Vancomycin needs starting early so it has run in before incision.",
     source: 'beyond',
   },
 
@@ -505,7 +505,7 @@ export const DRUGS_MORE = [
       'Always on a pump, never by gravity. Label the bag, and never add potassium to a bag that is already running (it pools at the bottom and runs in as a bolus).',
       'The ampoules look like saline and water ampoules: read the label every time you draw up a flush or a diluent.',
       'Care in kidney impairment and with drugs that raise potassium (angiotensin-converting enzyme inhibitors, angiotensin receptor blockers, spironolactone).',
-      'Peripheral infusions sting and cause phlebitis; a leak into the tissues damages them.',
+      'Peripheral infusions sting and cause phlebitis. A leak into the tissues damages them.',
     ],
     local: 'Kept in the third drawer of the drug trolley as `10 mmol`. High-alert medicine: never as a bolus.',
     source: 'handbook',
@@ -515,20 +515,20 @@ export const DRUGS_MORE = [
     cls: 'Short-acting soluble insulin (high-alert medicine)',
     presentation: '`100 units/mL` vial',
     prep: 'Infusion: `50 units` made up to `50 mL` with saline. Draw insulin up only from a vial, with an insulin syringe (never from a pen)',
-    conc: { value: 1, unit: 'U/mL' },
+    conc: { value: 1, unit: 'unit/mL' },
     doses: [
       { label: 'Hyperkalaemia', text: '`10 units` IV with `25 g` glucose (`250 mL` of 10%, or `50 mL` of 50% into a large vein) over 15–30 min', note: 'Your consultant decides. If the glucose was under `7 mmol/L` before treatment, follow with a 10% dextrose infusion as your consultant decides.' },
       { label: 'Glucose control', text: 'Variable-rate infusion (`1 unit/mL`) to keep glucose `6–10 mmol/L`: the rate follows the glucose on a scale, with glucose-containing fluid running alongside', note: 'Never start insulin on your own: your consultant decides.' },
     ],
-    onset: 'Within 15 min IV', duration: 'Potassium stays lower for 4–6 h; check glucose for 6 h',
+    onset: 'Within 15 min IV', duration: 'Potassium stays lower for 4–6 h. Check glucose for 6 h',
     notes: [
-      'Moves potassium into cells: plasma potassium falls by about `0.6–1.2 mmol/L` within 30–60 min, but total body potassium is unchanged. Calcium comes first if the ECG is abnormal; then insulin and glucose; then a plan to remove the potassium.',
+      'Insulin moves potassium into cells. Plasma potassium falls by about `0.6–1.2 mmol/L` within 30–60 min, but total body potassium is unchanged. If the ECG is abnormal, give calcium first. Then give insulin and glucose and plan how to remove the potassium.',
       'Under anaesthesia aim for glucose `6–10 mmol/L` (`4–12 mmol/L` is acceptable), and check it at least hourly while an insulin infusion runs.',
       'Patients with type 1 diabetes always need some insulin, even when fasting, or they develop ketoacidosis: never stop it without a plan.',
     ],
     cautions: [
-      'Hypoglycaemia: check glucose before, then every 30–60 min for at least 6 h after insulin and glucose, more often in kidney failure, a low starting glucose or low body weight.',
-      'High-alert medicine: write "units" in full (a "U" can be read as a zero) and have a second person check the dose.',
+      'Check glucose before giving insulin and glucose, then every 30–60 min for at least 6 h to detect hypoglycaemia. Check more often if the patient has kidney failure, a low starting glucose or low body weight.',
+      'Insulin is high alert. Write “units” in full because the abbreviation can be mistaken for zero. Have a second person check the dose.',
       'Tenfold overdoses happen when insulin goes into an ordinary syringe: `10 units` is only `0.1 mL` of the `100 units/mL` vial.',
       'Insulin sticks to plastic: prime the infusion line before you connect it.',
       'Lowers potassium: check it during an insulin infusion.',
@@ -567,15 +567,15 @@ export const DRUGS_MORE = [
     presentation: 'Liquid in a bottle, poured into the sevoflurane vaporiser through its keyed filler',
     doses: [
       { label: '1 MAC', text: '`2–2.2%` end-tidal in a young adult', note: 'About 6% less for each decade over 40, and less again with opioids, benzodiazepines and nitrous oxide. The machine shows the age-adjusted MAC when the age is entered.' },
-      { label: 'Maintenance', text: 'About `1 MAC` end-tidal (age-adjusted), less with opioids, nitrous oxide or a working block', note: 'With a muscle relaxant on board the patient cannot move to warn you: going below about `0.7 MAC` risks awareness, so ask your consultant (or use BIS or SedLine).' },
+      { label: 'Maintenance', text: 'About `1 MAC` end-tidal (age-adjusted), less with opioids, nitrous oxide or a working block', note: 'A patient given a muscle relaxant cannot move to warn you. Going below about `0.7 MAC` risks awareness, so ask your consultant or use BIS or SedLine.' },
       { label: 'Gas induction', text: 'Up to `8%` on the dial in oxygen, with or without nitrous oxide, with your consultant' },
     ],
-    onset: 'Fast (low blood solubility): asleep in 1–2 min on a gas induction', duration: 'Awake within minutes of turning it off; longer after long cases and in the elderly',
+    onset: 'Fast (low blood solubility): asleep in 1–2 min on a gas induction', duration: 'Awake within minutes of turning it off. Longer after long cases and in the elderly',
     notes: [
       'MAC (minimum alveolar concentration) is the end-tidal concentration at which half of patients do not move to a standard surgical stimulus. About `1.5 MAC` (MAC-BAR) blocks the heart rate and blood pressure response to surgery.',
       'Sweet smelling and does not irritate the airway, so it is the agent for gas induction. A bronchodilator, like all the volatiles.',
       'Lowers the blood pressure (vasodilatation) and depresses breathing, both more with depth.',
-      'Forms compound A in the carbon dioxide absorber at low fresh gas flows (the handbook says below `2 L/min`), which harmed kidneys in rats; follow your consultant on the flow.',
+      'At low fresh gas flows, sevoflurane forms compound A in the carbon dioxide absorber (the handbook says below `2 L/min`). Compound A harmed kidneys in rats. Follow your consultant’s flow setting.',
     ],
     cautions: [
       'Triggers malignant hyperthermia (MH), like every volatile: never use it in a patient with a personal or family history of MH.',
@@ -598,7 +598,7 @@ export const DRUGS_MORE = [
       'Turning it up quickly (above about `1 MAC`) can cause a surge in heart rate and blood pressure.',
     ],
     cautions: [
-      'Irritates the airway: coughing, breath-holding, laryngospasm and bronchospasm. Never for gas induction; care in asthma and smokers.',
+      'Irritates the airway: coughing, breath-holding, laryngospasm and bronchospasm. Never for gas induction. Care in asthma and smokers.',
       'Triggers malignant hyperthermia (MH), like every volatile.',
       'Expensive, and the worst greenhouse gas of the volatiles.',
     ],
@@ -618,7 +618,7 @@ export const DRUGS_MORE = [
     notes: [
       'MACs add up: about `50%` nitrous oxide is half a MAC, so about half a MAC less volatile is needed.',
       'Cheap, a good analgesic, and depresses the heart less than the volatiles. It does not trigger malignant hyperthermia.',
-      'At the end of the case, give `100%` oxygen for a few minutes after turning it off: it floods out of the blood into the lungs and dilutes the oxygen there (diffusion hypoxia).',
+      'At the end of the case, give `100%` oxygen for a few minutes after turning it off. The gas floods from the blood into the lungs and dilutes the oxygen there (diffusion hypoxia).',
     ],
     cautions: [
       'Expands closed gas spaces: avoid in pneumothorax, bowel obstruction, air embolism, middle ear surgery and for weeks after eye surgery with a gas bubble. It also raises the pressure in tracheal tube and supraglottic airway cuffs: check the cuff pressure.',
@@ -628,7 +628,7 @@ export const DRUGS_MORE = [
       'Inactivates vitamin B12 with long or repeated exposure: avoid in B12 deficiency.',
       'A greenhouse gas that lasts about 109 years in the atmosphere, and damages the ozone layer.',
     ],
-    local: 'The handbook lists its pros (cheap, less depression of the heart, less volatile needed) and cons (expands gas-filled spaces, raises pulmonary vascular resistance, causes sickness, lowers the inspired oxygen, lasts about 109 years in the atmosphere).',
+    local: 'The handbook lists three benefits: low cost, less cardiac depression and lower volatile requirements. It expands gas-filled spaces, raises pulmonary vascular resistance, causes sickness and lowers inspired oxygen. It lasts about 109 years in the atmosphere.',
     source: 'handbook',
   },
 ];

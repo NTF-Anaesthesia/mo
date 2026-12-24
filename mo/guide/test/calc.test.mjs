@@ -102,8 +102,11 @@ t('infusion: noradrenaline 4 mg/50 mL, 0.1 mcg/kg/min, 70 kg = 5.25 mL/h', () =>
   near(C.infusionRate({ dose: 0.1, unit: 'mcg/kg/min', weight: 70, conc }), 5.25, 1e-9);
   near(C.infusionDose({ rate: 5.25, unit: 'mcg/kg/min', weight: 70, conc }), 0.1, 1e-9);
 });
-t('infusion: vasopressin 1 U/mL, 2.4 U/h = 2.4 mL/h; dexmedetomidine 4 mcg/mL 0.5 mcg/kg/h 80 kg = 10 mL/h', () => {
-  assert.equal(C.infusionRate({ dose: 2.4, unit: 'U/h', conc: { value: 1, unit: 'U/mL' } }), 2.4);
+t('infusion: vasopressin 1 unit/mL, 2.4 units/h = 2.4 mL/h; dexmedetomidine 4 mcg/mL 0.5 mcg/kg/h 80 kg = 10 mL/h', () => {
+  const conc = { value: 1, unit: 'unit/mL' };
+  assert.equal(C.infusionRate({ dose: 2.4, unit: 'units/h', conc }), 2.4);
+  assert.equal(C.infusionDose({ rate: 2.4, unit: 'units/h', conc }), 2.4);
+  assert.equal(C.infusionRate({ dose: 0.04, unit: 'units/min', conc }), 2.4);
   assert.equal(C.infusionRate({ dose: 0.5, unit: 'mcg/kg/h', weight: 80, conc: { value: 4, unit: 'mcg/mL' } }), 10);
   assert.equal(C.infusionRate({ dose: 0.1, unit: 'mcg/kg/min', weight: null, conc: { value: 0.08, unit: 'mg/mL' } }), null);
   assert.equal(C.infusionRate({ dose: 1, unit: 'furlongs', weight: 70, conc: { value: 1, unit: 'mg/mL' } }), null);

@@ -84,7 +84,7 @@ export default {
                 ],
                 [
                   "New or worsening chest pain, recent AMI, decompensated CHF, a new murmur or a fast or irregular pulse",
-                  "Consider cardiology review or echo before surgery"
+                  "Your consultant may request cardiology review or echo before surgery"
                 ],
                 [
                   "Recent URTI, chest infection or exacerbation of asthma or COPD",
@@ -92,7 +92,7 @@ export default {
                 ],
                 [
                   "High STOP-BANG score (likely OSA)",
-                  "Consider sleep studies, CPAP or a monitored bed"
+                  "Your consultant may arrange sleep studies, CPAP or a monitored bed"
                 ]
               ]
             },
@@ -148,7 +148,7 @@ export default {
             "Important results and outstanding investigations",
             "Fasting instructions and times",
             "Drugs, equipment, blood and beds needed",
-            "Problems to highlight"
+            "Problems to discuss"
           ]
         },
         {
@@ -209,7 +209,7 @@ export default {
           "items": [
             "For each condition, ask about severity, control, treatment, investigations and follow-up.",
             "Climbing `2` flights without stopping suggests at least `4 METs`. Ask what limits effort.",
-            "Assess airway findings together. No single test reliably predicts difficulty. Highlight abnormal findings and anticipated difficulty the day before surgery."
+            "Assess airway findings together. No single test reliably predicts difficulty. Inform your consultant of abnormal findings and anticipated difficulty the day before surgery."
           ]
         },
         {
@@ -240,7 +240,7 @@ export default {
             {
               "t": "list",
               "items": [
-                "A history of climbing stairs may mask poor effort tolerance. Consider the Duke Activity Status Index (DASI) if unsure.",
+                "A history of climbing stairs may mask poor effort tolerance. Use the Duke Activity Status Index (DASI) if unsure.",
                 "**Knee pain on stairs?** Effort tolerance remains unclear. Ask about brisk walking, carrying shopping bags and housework."
               ]
             }
@@ -253,13 +253,13 @@ export default {
         {
           "t": "list",
           "items": [
-            "**Cardiac** — Check the pulse and look for murmurs and congestion. Ask about hypertension, IHD, arrhythmias, valve disease, CHF, stents, antiplatelets and anticoagulants. Review the latest scan, device type, indication and last check. Flag poor effort tolerance or overdue checks.",
-            "**Respiratory** — Listen for wheeze and crepitations. Ask about smoking, OSA, inhalers and admissions. Highlight recent URTI, asthma or COPD exacerbations, previous intubation for asthma, home O2, untreated OSA or right heart strain.",
-            "**Gastrointestinal** — Ask about alcohol, cirrhosis, reflux, vomiting and early satiety. Assess [aspiration risk](#/learn/preop/fasting).",
-            "**Renal** — Check creatinine, CrCl, K and last dialysis. Avoid BP cuffs and IV lines on the fistula arm.",
-            "**Endocrine** — Ask about DM type, control, hypoglycaemia and complications. Review thyroid symptoms, TFTs and steroid use.",
-            "**Neurological** — For CVA, epilepsy or Parkinson’s disease, document deficits, medications and adherence. Highlight recent CVA, neuromuscular disease or dysphagia.",
-            "**Others** — Check for possible pregnancy, fasting status, [medications](#/learn/preop/medicines), [allergic reactions and family history](#/learn/patients/allergy-history)."
+            "Check the pulse and look for murmurs and congestion. Ask about hypertension, IHD, arrhythmias, valve disease, CHF, stents, antiplatelets and anticoagulants. Review the latest scan, device type, indication and last check. Flag poor effort tolerance or overdue checks.",
+            "Listen for wheeze and crepitations. Ask about smoking, OSA, inhalers and admissions. Flag recent URTI, asthma or COPD exacerbations, previous intubation for asthma, home O2, untreated OSA or right heart strain.",
+            "Ask about alcohol, cirrhosis, reflux, vomiting and early satiety. Assess [aspiration risk](#/learn/preop/fasting).",
+            "Check creatinine, CrCl, K and last dialysis. Avoid BP cuffs and IV lines on the fistula arm.",
+            "Ask about DM type, control, hypoglycaemia and complications. Review thyroid symptoms, TFTs and steroid use.",
+            "For CVA, epilepsy or Parkinson’s disease, document deficits, medications and adherence. Flag recent CVA, neuromuscular disease or dysphagia.",
+            "Check for possible pregnancy, fasting status, [medications](#/learn/preop/medicines), [allergic reactions and family history](#/learn/patients/allergy-history)."
           ]
         },
         {
@@ -506,7 +506,7 @@ export default {
           "t": "callout",
           "kind": "stop",
           "title": "Coronary stents",
-          "text": "Highlight even written stop orders. Early interruption risks stent thrombosis and AMI. Recent stents require agreement from the surgeon and cardiologist."
+          "text": "Inform your consultant even if there is a written stop order. Early interruption risks stent thrombosis and AMI. Recent stents require agreement from the surgeon and cardiologist."
         },
         {
           "t": "table",
@@ -603,7 +603,7 @@ export default {
           "t": "list",
           "items": [
             "**Surgical stress may exceed cortisol reserves** in primary adrenal insufficiency or after prolonged steroid use (e.g. prednisolone `≥5 mg/day` for over `4 weeks`).",
-            "Continue the usual morning dose. For moderate or major surgery your consultant may add IV [hydrocortisone](#/drugs/hydrocortisone) `100 mg` at induction, then `200 mg` IV over `24 h` or `50 mg` IV every `6 h` until the patient is eating and back on oral steroids."
+            "Continue the usual morning dose. For moderate or major surgery your consultant may add IV [hydrocortisone](#/drugs/hydrocortisone) `100 mg` at induction. The follow-on dose is `200 mg` IV over `24 h` or `50 mg` IV every `6 h`. Continue until the patient is eating and back on oral steroids."
           ]
         },
         {
@@ -733,7 +733,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Tell your consultant about inadequate fasting, significant reflux, an acute abdomen (including appendicitis), bowel obstruction or gastric outlet obstruction. Lower oesophageal sphincter tone falls from mid-pregnancy."
+          "text": "Inform your consultant if the patient has not met fasting requirements. Also report significant reflux, an acute abdomen (including appendicitis), bowel obstruction or gastric outlet obstruction. Lower oesophageal sphincter tone falls from mid-pregnancy."
         },
         {
           "t": "callout",
@@ -751,7 +751,7 @@ export default {
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Inadequate fasting",
+          "title": "Unmet fasting requirements",
           "text": "Tell your consultant before sending for the patient. Elective cases may move later or be postponed. Emergencies that cannot wait usually proceed with RSI."
         },
         {
@@ -891,7 +891,7 @@ export default {
         {
           "t": "table",
           "head": [
-            "Highlight to your consultant",
+            "Findings to discuss with your consultant",
             "Why it matters"
           ],
           "rowHead": true,
@@ -923,7 +923,7 @@ export default {
             ],
             [
               "New ECG changes including ischaemia, new or fast AF or heart block",
-              "Consider cardiology review before surgery"
+              "Your consultant may request cardiology review before surgery"
             ]
           ]
         },
@@ -1015,7 +1015,7 @@ export default {
             {
               "t": "list",
               "items": [
-                "**Clinical Frailty Scale (beyond the handbook)** — Rate function `2 weeks` before illness from `1` (very fit) to `9` (terminally ill).",
+                "The Clinical Frailty Scale goes beyond the handbook. Rate function `2 weeks` before illness from `1` (very fit) to `9` (terminally ill).",
                 "A score of **`≥5` indicates frailty**. Alert your consultant to plan care and counsel about complications, delirium and slower recovery."
               ]
             }
@@ -1075,7 +1075,7 @@ export default {
             "If **capacity is in doubt** (e.g. confusion, dementia or learning disability), your consultant directs the consent process.",
             "For a **language barrier**, use a trained interpreter or fluent staff member. Avoid using relatives to discuss risks.",
             "Inform your consultant if the patient **declines blood products**.",
-            "Highlight **severe anxiety** or requests for guarantees."
+            "Flag severe anxiety or requests for guarantees."
           ]
         },
         {
@@ -1101,7 +1101,7 @@ export default {
           "rows": [
             [
               "GA",
-              "Common — sore throat, minor lip or tongue bruising, PONV, giddiness, headache and confusion in older patients. Uncommon — dental injury requiring treatment. Rare — anaphylaxis and awareness. Very rare — AMI, CVA and death."
+              "Common: sore throat, minor lip or tongue bruising, PONV, giddiness, headache and confusion in older patients. Uncommon: dental injury requiring treatment. Rare: anaphylaxis and awareness. Very rare: AMI, CVA and death."
             ],
             [
               "Spinal or epidural",
@@ -1174,13 +1174,13 @@ export default {
         },
         {
           "t": "p",
-          "text": "Discuss [analgesia](#/learn/pacu/analgesics) suited to the surgery, including PCA where appropriate."
+          "text": "Discuss [analgesia](#/learn/pacu/analgesics) suited to the surgery, including PCA if it fits the plan."
         },
         {
           "t": "list",
           "items": [
             "Options include paracetamol, NSAIDs, tramadol (weak opioid), morphine and oxycodone (strong opioids).",
-            "[Explain how to use PCA](#/learn/pacu/pca-opioids) with fentanyl or morphine. Discuss PNBs or spinal analgesia where appropriate."
+            "[Explain how to use PCA](#/learn/pacu/pca-opioids) with fentanyl or morphine. Discuss PNBs or spinal analgesia if they suit the surgery."
           ]
         },
         {
@@ -1200,7 +1200,7 @@ export default {
               "items": [
                 "**GA with SGA, possible ETT.** Discussed sore throat, PONV, drowsiness and dental injury given the upper incisor crown.",
                 "Discussed rare risks of anaphylaxis and awareness and very rare risks of AMI, CVA and death.",
-                "**Analgesia** — paracetamol, an NSAID and oxycodone as required. I’ve answered the patient’s questions and the patient agrees."
+                "Analgesia: paracetamol, an NSAID and oxycodone as required. I’ve answered the patient’s questions and the patient agrees."
               ]
             }
           ]

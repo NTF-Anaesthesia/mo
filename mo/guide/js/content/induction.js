@@ -48,7 +48,7 @@ export default {
               text: 'Call the patient’s name, gently tap the shoulder or check for loss of the eyelash reflex.',
             },
             'Start [mask ventilation](#/learn/induction/mask-sga) as agreed with your consultant.',
-            'If a muscle relaxant is needed, the handbook advises confirming adequate bagging first. Your consultant may give it immediately as muscle relaxation often improves ventilation. Report any difficulty promptly.',
+            'If a muscle relaxant is needed, the handbook advises confirming that you can ventilate by bag and mask first. Your consultant may give it immediately as muscle relaxation often improves ventilation. Report any difficulty promptly.',
             'Maintain oxygenation throughout NMB and continue anaesthesia with a volatile agent or propofol.',
             'Insert the planned [SGA](#/learn/induction/mask-sga) or [ETT](#/learn/induction/intubation).',
             'Bag by hand. Check for bilateral chest rise, bilateral air entry on auscultation and a sustained capnogram.',
@@ -123,8 +123,8 @@ export default {
           title: 'What to look out for at induction',
           items: [
             'Watch for [hypotension](#/crisis/hypotension), particularly in elderly, frail or unwell patients.',
-            'If bagging is difficult or SpO2 falls, refer to [hypoxia](#/crisis/hypoxia) and consider [laryngospasm](#/crisis/laryngospasm).',
-            'Consider [anaphylaxis](#/crisis/anaphylaxis) after a drug, especially an antibiotic or muscle relaxant.',
+            'If bagging is difficult or SpO2 falls, refer to [hypoxia](#/crisis/hypoxia) and check for [laryngospasm](#/crisis/laryngospasm).',
+            'Suspect [anaphylaxis](#/crisis/anaphylaxis) after a drug, especially an antibiotic or muscle relaxant.',
           ],
         },
         { t: 'scenario', id: 'first-induction' },
@@ -195,7 +195,7 @@ export default {
             },
             {
               term: 'Etomidate',
-              def: 'Consider etomidate in unwell or cardiac patients. It may cause myoclonus, nausea, injection pain and adrenal suppression.',
+              def: 'Your consultant may choose etomidate for unwell or cardiac patients. It may cause myoclonus, nausea, injection pain and adrenal suppression.',
             },
             {
               term: 'Thiopentone',
@@ -288,7 +288,7 @@ export default {
       id: 'mask-sga',
       title: 'Mask ventilation and SGAs',
       level: 'core',
-      summary: 'Obtain a good mask seal, recognise inadequate ventilation and insert an SGA.',
+      summary: 'Obtain a good mask seal, recognise when ventilation is poor and insert an SGA.',
       blocks: [
         {
           t: 'key',
@@ -336,7 +336,7 @@ export default {
                 'The tongue may fall back and obstruct the airway.',
                 'A beard, missing teeth or an NGT can impair the seal.',
                 'Bagging may be difficult in patients with obesity or OSA.',
-                'Consider bronchospasm, opioid-induced chest wall rigidity or gastric distension.',
+                'Check for bronchospasm, opioid-induced chest wall rigidity or gastric distension.',
               ],
             },
           ],
@@ -391,7 +391,7 @@ export default {
           items: [
             {
               term: 'Coughing, gagging, breath-holding',
-              def: 'Suspect light anaesthesia. Stop advancing, maintain oxygenation and alert your consultant to consider deepening anaesthesia.',
+              def: 'Suspect light anaesthesia. Stop advancing, maintain oxygenation and inform your consultant, who may deepen anaesthesia.',
             },
             {
               term: 'High-pitched or absent breath sounds with falling SpO2',
@@ -403,7 +403,7 @@ export default {
             },
             {
               term: 'Difficult ventilation with a sloping capnogram',
-              def: 'Consider a folded tip, displaced epiglottis or bronchospasm. Auscultate the chest. With your consultant, try jaw thrust, withdraw slightly and readvance, or reinsert the SGA.',
+              def: 'Check for a folded tip, displaced epiglottis or bronchospasm. Auscultate the chest. With your consultant, try jaw thrust, withdraw slightly and readvance, or reinsert the SGA.',
             },
             {
               term: 'Gurgling over the stomach',
@@ -439,7 +439,7 @@ export default {
               ],
               answer: 1,
               explain:
-                'Active reflexes suggest light anaesthesia. Stop advancing, maintain oxygenation, watch for laryngospasm and alert your consultant to consider deepening anaesthesia.',
+                'Active reflexes suggest light anaesthesia. Stop advancing, maintain oxygenation and watch for laryngospasm. Inform your consultant, who may deepen anaesthesia.',
             },
           ],
         },
@@ -546,7 +546,7 @@ export default {
           title: 'No sustained capnogram',
           items: [
             'Announce presumed oesophageal intubation and call your consultant. Remove the ETT and bag by mask unless a valid alternative immediately confirms tracheal placement. **If in doubt, take it out.**',
-            'Your consultant may use video laryngoscopy or bronchoscopy while the team checks the circuit and sampling line. If tracheal placement is confirmed, consider complete obstruction or cardiac arrest. Effective compressions usually produce a trace.',
+            'Your consultant may use video laryngoscopy or bronchoscopy while the team checks the circuit and sampling line. If tracheal placement is confirmed, check for complete obstruction or cardiac arrest. Effective compressions usually produce a trace.',
           ],
         },
         {
@@ -635,7 +635,7 @@ export default {
         { t: 'h', text: 'Assess aspiration risk' },
         {
           t: 'p',
-          text: 'Highlight inadequate [fasting](#/learn/preop/fasting), acute abdomen, obstruction, trauma, poorly controlled DM, significant GERD, obesity and pregnancy from mid-term. Report opioids and [drugs that delay gastric emptying](#/learn/preop/medicines) even without symptoms. Your consultant decides on RSI.',
+          text: 'Inform your consultant if the patient has not met [fasting](#/learn/preop/fasting) requirements. Also report acute abdomen, obstruction, trauma, poorly controlled DM, significant GERD, obesity and pregnancy from mid-term. Report opioids and [drugs that delay gastric emptying](#/learn/preop/medicines) even without symptoms. Your consultant decides on RSI.',
         },
         {
           t: 'callout',
@@ -718,7 +718,7 @@ export default {
           id: 'induction-rsi-q',
           items: [
             {
-              q: 'Which patients would you consider for RSI? Select all that apply.',
+              q: 'Which patients have indications for RSI? Select all that apply.',
               options: [
                 'A man with small bowel obstruction who has been vomiting',
                 'A fasted, fit woman for an elective knee arthroscopy',
@@ -727,7 +727,7 @@ export default {
               ],
               answer: [0, 2, 3],
               explain:
-                'Obstruction, inadequate fasting and acute abdomen are handbook indications. The fit, fasted elective patient has no added risk.',
+                'Obstruction, unmet fasting requirements and acute abdomen are handbook indications. The fit, fasted elective patient has no added risk.',
             },
             {
               q: 'SpO2 falls before intubation. What takes priority?',
@@ -773,7 +773,7 @@ export default {
         {
           t: 'key',
           items: [
-            'Highlight predicted difficulty before induction. Screening may miss a difficult airway.',
+            'Inform your consultant of predicted difficulty before induction. Screening may miss a difficult airway.',
             'Call for help early and keep track of attempts, elapsed time and SpO2.',
             'Anyone can declare “cannot intubate, cannot oxygenate” (CICO).',
           ],
@@ -783,7 +783,7 @@ export default {
           t: 'list',
           items: [
             '**The day before**, alert your consultant to limited mouth opening, restricted neck movement, previous difficulty, neck tumours or radiotherapy.',
-            'Consider a **second anaesthetist**, a surgeon on standby or awake flexible scope or video intubation with topical LA and light sedation.',
+            'Plan with your consultant. Options include a second anaesthetist, a surgeon on standby, or awake flexible scope or video intubation with topical LA and light sedation.',
             '**After a difficult airway**, your consultant informs the patient and [records an alert](#/learn/induction/intubation) in the notes and a letter for the patient.',
           ],
         },
@@ -793,7 +793,7 @@ export default {
           items: [
             '**A · Intubation.** Prepare for video laryngoscopy. Limit attempts to `3` plus `1` by the most experienced operator. On failure, declare [failed intubation](#/crisis/failed-intubation) and bring the emergency front of neck access kit.',
             '**B · SGA.** Use a second-generation SGA for up to `3` attempts. If oxygenation returns, pause. For elective cases, the usual plan is to wake the patient. If the SGA fails to restore oxygenation, announce failure and open the kit.',
-            '**C · Mask ventilation.** Assist with one final optimised two-person attempt using adjuncts, adequate depth and full muscle relaxation. If successful, wake the patient. Otherwise declare [CICO](#/crisis/cico).',
+            '**C · Mask ventilation.** Assist with one final optimised two-person attempt. Use adjuncts and ensure the patient is deep enough and fully relaxed. If successful, wake the patient. Otherwise declare [CICO](#/crisis/cico).',
             '**D · Emergency front of neck access.** The most skilled operator acts immediately. Pass equipment and continue O2 from above.',
           ],
         },

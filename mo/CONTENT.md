@@ -116,7 +116,7 @@ Each topic is one screen on a phone: aim for 300–900 words. Start every topic 
 
 `per` is `[min, max]` or `[single]`. Units: `mg/kg`, `mcg/kg`, `mL/kg`, `U/kg`, `mmol/kg`, `g/kg`, `J/kg` (a bolus: the app
 works out the amount and, with `conc`, the mL), or with `infusion: true`: `mcg/kg/min`, `mcg/kg/h`, `mg/kg/h`, `mcg/min`,
-`mg/h`, `U/h`, `U/min`, `mL/kg/h` (the app works out mL/h). Anything else (fixed doses, TCI targets in ng/mL or
+`mg/h`, `units/h`, `units/min`, `mL/kg/h` (the app works out mL/h). Use `unit/mL` for vasopressin and insulin concentrations. Anything else (fixed doses, TCI targets in ng/mL or
 mcg/mL, percentages) goes in `text`. `weight` is `TBW` (total), `IBW` (ideal), `LBW` (lean), `LBW30` (lean when BMI is
 30 or more, otherwise total) or `ABW` (adjusted); the app uses the patient's height to work out IBW/LBW/ABW and falls
 back to total weight with a warning if no height is set.

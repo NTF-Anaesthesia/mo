@@ -10,19 +10,19 @@ export const DRUGS_CORE = [
   {
     id: 'propofol', name: 'Propofol', aka: ['Diprivan', 'Fresofol'], group: 'induction', label: 'induction',
     cls: 'Intravenous anaesthetic',
-    presentation: '1% emulsion (`10 mg/mL`): `200 mg` in `20 mL` ampoule; `500 mg` in `50 mL` vial for infusions. A 2% (`20 mg/mL`) form exists: check the label.',
+    presentation: 'The 1% emulsion (`10 mg/mL`) comes as `200 mg` in a `20 mL` ampoule or `500 mg` in a `50 mL` vial for infusions. A 2% (`20 mg/mL`) form exists, so check the label.',
     prep: 'Draw up neat. For TIVA, fill a `50 mL` syringe.',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
-      { label: 'Induction', per: [1, 2], unit: 'mg/kg', weight: 'TBW', note: 'Give it slowly and watch the effect. Less (often `0.5–1 mg/kg`) for the elderly, frail or shocked; more for the young and anxious.' },
-      { label: 'TIVA (TCI pump)', text: 'Effect-site target `3–6 mcg/mL` to induce (start at `2–4 mcg/mL` in the elderly or frail), then about `2.5–4 mcg/mL` to maintain, adjusted to keep the BIS at `40–60` (SedLine patient state index `25–50`).', note: "Schnider or Eleveld model, with the patient's real age, sex, weight and height entered. Your consultant chooses the model and the target." },
+      { label: 'Induction', per: [1, 2], unit: 'mg/kg', weight: 'TBW', note: 'Give it slowly and watch the effect. Less (often `0.5–1 mg/kg`) for the elderly, frail or shocked. More for the young and anxious.' },
+      { label: 'TIVA (TCI pump)', text: 'Induce at an effect-site target of `3–6 mcg/mL` (start at `2–4 mcg/mL` in elderly or frail patients). Maintain at about `2.5–4 mcg/mL`. Adjust to keep BIS at `40–60` or SedLine patient state index at `25–50`.', note: "Schnider or Eleveld model, with the patient's real age, sex, weight and height entered. Your consultant chooses the model and the target." },
       { label: 'RSI', per: [1, 2], unit: 'mg/kg', weight: 'TBW', note: 'Worked out beforehand and given straight after the opioid, then the muscle relaxant at once. Cut the dose, or ask about ketamine or etomidate, if the patient is shocked.' },
-      { label: 'Sedation', text: 'Boluses of `10–20 mg` (`1–2 mL`), a minute or more apart; or a TCI effect-site target of `0.5–1.5 mcg/mL`.', note: 'Ask your senior the sedation plan before drawing up.' },
+      { label: 'Sedation', text: 'Give boluses of `10–20 mg` (`1–2 mL`), a minute or more apart, or use a TCI effect-site target of `0.5–1.5 mcg/mL`.', note: 'Ask your senior the sedation plan before drawing up.' },
       { label: 'Manual infusion', per: [4, 10], unit: 'mg/kg/h', weight: 'TBW', infusion: true, note: 'Without a TCI pump: after a `1 mg/kg` bolus, about `10`, then `8`, then `6 mg/kg/h` for 10 minutes each, then adjust. Most TIVA here runs on TCI pumps. Your consultant decides.' },
     ],
     onset: '30–45 s (one arm-to-brain time)', duration: '5–10 min after a single dose',
     notes: [
-      'Total intravenous anaesthesia (TIVA) runs propofol, usually with remifentanil, on a target-controlled infusion (TCI) pump: you set the concentration you want, and the pump works out the rate.',
+      'Total intravenous anaesthesia (TIVA) runs propofol, usually with remifentanil, on a target-controlled infusion (TCI) pump. You set the concentration and the pump calculates the rate.',
       'Pain on injection: use a large vein, or give `20–40 mg` of [lignocaine](#/drugs/lignocaine) IV first.',
       'The least postoperative nausea and vomiting (PONV) of the induction agents.',
       'Obesity: base the induction dose on lean body weight, and infusions on total or adjusted weight. Enter the real weight and height into a TCI pump, and ask your consultant which model to use when the BMI is very high.',
@@ -35,24 +35,24 @@ export const DRUGS_CORE = [
       'Long high-dose infusions (over `4 mg/kg/h` for more than `48 h`) can cause propofol infusion syndrome: mostly an intensive care problem.',
       'Egg allergy is not a reason to avoid it.',
     ],
-    local: 'Top drawer of the drug trolley; the `50 mL` syringes for TIVA are in the fourth drawer. The TCI pumps are the Fresenius Kabi Agilia and the B. Braun Space plus, and propofol runs on the Schnider or Eleveld model (ask your senior which). EEG monitoring (bispectral index, BIS, or SedLine) is strongly recommended whenever TIVA maintains the anaesthetic.',
+    local: 'Top drawer of the drug trolley. The `50 mL` syringes for TIVA are in the fourth drawer. The TCI pumps are the Fresenius Kabi Agilia and the B. Braun Space plus, and propofol runs on the Schnider or Eleveld model (ask your senior which). EEG monitoring (bispectral index, BIS, or SedLine) is strongly recommended whenever TIVA maintains the anaesthetic.',
     source: 'handbook',
   },
   {
     id: 'ketamine', name: 'Ketamine', aka: ['Ketalar'], group: 'induction', label: 'induction',
     cls: 'Intravenous anaesthetic (dissociative)',
     presentation: 'Vials of `10 mg/mL`, `50 mg/mL` or `100 mg/mL`: check the label every time.',
-    prep: 'Make `10 mg/mL`: `100 mg` made up to `10 mL` with saline (from a `50 mg/mL` vial, `2 mL` ketamine and `8 mL` saline; from a `100 mg/mL` vial, `1 mL` and `9 mL`). A `10 mg/mL` vial is drawn up neat.',
+    prep: 'Make `10 mg/mL` by making `100 mg` up to `10 mL` with saline. From a `50 mg/mL` vial, mix `2 mL` ketamine and `8 mL` saline. From a `100 mg/mL` vial, mix `1 mL` ketamine and `9 mL` saline. Draw up a `10 mg/mL` vial neat.',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
       { label: 'Induction', per: [0.5, 2], unit: 'mg/kg', weight: 'TBW', note: 'The lower end if the patient is shocked. Slower to work than propofol: wait for it.' },
-      { label: 'Analgesia or sedation', per: [0.1, 0.3], unit: 'mg/kg', weight: 'TBW', note: 'A small dose at induction or during surgery cuts opioid use (useful in opioid-tolerant patients); for sedation often with midazolam or propofol. Ask your senior the plan first.' },
+      { label: 'Analgesia or sedation', per: [0.1, 0.3], unit: 'mg/kg', weight: 'TBW', note: 'A small dose at induction or during surgery cuts opioid use, which helps in opioid-tolerant patients. For sedation, it is often given with midazolam or propofol. Ask your senior for the plan first.' },
       { label: 'RSI', per: [1, 2], unit: 'mg/kg', weight: 'TBW', note: 'A common choice in shock or severe asthma. Use `0.5–1 mg/kg` if the patient is very unstable.' },
     ],
     onset: '30–60 s IV', duration: '10–15 min after an induction dose',
     notes: [
       'Dissociative anaesthesia: the eyes may stay open with nystagmus, and the patient may move. Breathing and airway reflexes are kept better than with other agents, but not well enough to protect the airway.',
-      'Usually keeps blood pressure and heart rate up by releasing catecholamines; in prolonged shock, when these are used up, it depresses the heart directly.',
+      'Usually keeps blood pressure and heart rate up by releasing catecholamines. In prolonged shock, when these are used up, it depresses the heart directly.',
       'A bronchodilator: useful in asthma.',
       'A strong analgesic at doses too small to cause sleep (it blocks NMDA receptors).',
       'Emergence reactions (vivid dreams, agitation) are fewer with midazolam `1–2 mg` and a quiet wake-up.',
@@ -80,7 +80,7 @@ export const DRUGS_CORE = [
     onset: '30–60 s', duration: '5–10 min',
     notes: [
       'The most cardiovascularly stable induction agent.',
-      'Involuntary muscle jerks (myoclonus) at induction are common; an opioid or midazolam first reduces them.',
+      'Involuntary muscle jerks (myoclonus) at induction are common. An opioid or midazolam first reduces them.',
       'More nausea and vomiting afterwards than propofol.',
       'It does not blunt the response to laryngoscopy: without an opioid, expect hypertension and tachycardia at intubation.',
       'Obesity: base the dose on lean body weight.',
@@ -120,21 +120,21 @@ export const DRUGS_CORE = [
   {
     id: 'midazolam', name: 'Midazolam', aka: ['Dormicum', 'Hypnovel'], group: 'induction', label: 'benzo',
     cls: 'Benzodiazepine',
-    presentation: '`5 mg` in `5 mL` (`1 mg/mL`), `10 mg` in `5 mL` (`2 mg/mL`) or `5 mg` in `1 mL` (`5 mg/mL`) ampoules: check the label.',
+    presentation: 'Ampoules come as `5 mg` in `5 mL` (`1 mg/mL`), `10 mg` in `5 mL` (`2 mg/mL`) or `5 mg` in `1 mL` (`5 mg/mL`). Check the label.',
     prep: 'Draw up neat at `1 mg/mL`. From a stronger ampoule, dilute to `1 mg/mL` with saline.',
     conc: { value: 1, unit: 'mg/mL' },
     doses: [
       { label: 'Sedation or co-induction', text: '`1–2 mg` to start (`0.5–1 mg` in the elderly), then `0.5–1 mg` every `3–5 min` as needed. Most adults need `2–5 mg` in all.', note: 'Ask your senior the sedation plan before drawing up.' },
-      { label: 'Hypnotic dose', per: [0.05, 0.15], unit: 'mg/kg', weight: 'TBW', note: 'The department range: a dose that puts the patient to sleep, not a sedation dose. The top end puts most adults to sleep, slowly (over `2–3 min`) and for a long time, so it is rarely used alone to induce: give it in small steps, with your consultant.' },
-      { label: 'Seizure', text: '`2–5 mg` IV, repeated after `5 min` if needed; `10 mg` IM or buccal if there is no IV access.' },
+      { label: 'Hypnotic dose', per: [0.05, 0.15], unit: 'mg/kg', weight: 'TBW', note: 'The department range is for a hypnotic dose, not sedation. The top end puts most adults to sleep over `2–3 min` and lasts a long time. It is rarely used alone to induce. Give it in small steps with your consultant.' },
+      { label: 'Seizure', text: '`2–5 mg` IV, repeated after `5 min` if needed. `10 mg` IM or buccal if there is no IV access.' },
     ],
     onset: '1–3 min IV (peak `3–5 min`)', duration: '30–60 min (longer in the elderly, the obese, and in liver or kidney failure)',
     notes: [
-      'Calms, sedates and causes amnesia; it gives no pain relief.',
+      'Calms, sedates and causes amnesia. It gives no pain relief.',
       'With opioids the effect on breathing multiplies: give oxygen and watch the saturation and breathing.',
       'Reverse it with [flumazenil](#/drugs/flumazenil) if needed, but support the airway first.',
       'The elderly can become confused or agitated instead of calm, and it adds to postoperative delirium.',
-      'Obesity: a single dose on total body weight; repeated doses or infusions on ideal body weight.',
+      'Obesity: a single dose on total body weight. Repeated doses or infusions on ideal body weight.',
     ],
     cautions: [
       'Elderly, frail, obstructive sleep apnoea and lung disease: smaller doses, more time between them.',
@@ -153,10 +153,10 @@ export const DRUGS_CORE = [
       { label: 'Loading dose', per: [0.5, 1], unit: 'mcg/kg', weight: 'TBW', note: 'Over `20 min` by pump (rate in mL/h = the volume × 3). Many give less, or skip it, to avoid a slow heart rate and swings in blood pressure.' },
       { label: 'Maintenance', per: [0.2, 0.7], unit: 'mcg/kg/h', weight: 'TBW', infusion: true, note: 'Adjust to the depth of sedation you want.' },
     ],
-    onset: '5–10 min; full effect after the loading dose', duration: 'Wears off over `1–2 h` after stopping (longer after long infusions)',
+    onset: '5–10 min. Full effect after the loading dose', duration: 'Wears off over `1–2 h` after stopping (longer after long infusions)',
     notes: [
       'Sedation the patient can be woken from, with little effect on breathing: useful during regional anaesthesia, for awake fibreoptic intubation, and for agitated patients.',
-      'Analgesic and opioid-sparing; reduces agitation and delirium on waking.',
+      'Analgesic and opioid-sparing. Reduces agitation and delirium on waking.',
       'Slow to start: begin it well before you need it.',
     ],
     cautions: [
@@ -171,7 +171,7 @@ export const DRUGS_CORE = [
   {
     id: 'fentanyl', name: 'Fentanyl', aka: ['Sublimaze'], group: 'opioid', label: 'opioid',
     cls: 'Opioid (short-acting)',
-    presentation: '`100 mcg` in `2 mL` (`50 mcg/mL`) ampoule; `500 mcg` in `10 mL` ampoules exist: check the label.',
+    presentation: '`100 mcg` in a `2 mL` ampoule (`50 mcg/mL`). `500 mcg` in `10 mL` ampoules are also available, so check the label.',
     prep: 'Draw up neat',
     conc: { value: 50, unit: 'mcg/mL' },
     doses: [
@@ -183,7 +183,7 @@ export const DRUGS_CORE = [
     ],
     onset: '1–2 min (peak `3–5 min`)', duration: '30–60 min after a single dose',
     notes: [
-      'About 100 times as potent as morphine; little histamine release and a steady blood pressure.',
+      'About 100 times as potent as morphine. Little histamine release and a steady blood pressure.',
       'Large fast doses can make the chest wall rigid and the patient hard to ventilate: give it slowly.',
       'Lasts longer after big doses or infusions, as it builds up in fat.',
       'Kidney failure: preferred over morphine (no active metabolites).',
@@ -194,7 +194,7 @@ export const DRUGS_CORE = [
       'Slows the heart rate.',
       'Controlled drug: record what you give and what you discard.',
     ],
-    local: 'Patient-controlled analgesia (PCA) here uses fentanyl or morphine. At the premed visit explain how to use it and its side effects: nausea and vomiting, giddiness, itch, drowsiness, slow breathing and the need for oxygen.',
+    local: 'Patient-controlled analgesia (PCA) here uses fentanyl or morphine. At premed, explain how to use it. Explain the need for oxygen and the side effects: nausea and vomiting, giddiness, itch, drowsiness and slow breathing.',
     source: 'handbook',
   },
   {
@@ -208,12 +208,12 @@ export const DRUGS_CORE = [
       { label: 'PACU titration', text: '`1–2 mg` (`1–2 mL`) every `5–10 min` until comfortable (`0.5–1 mg` in the elderly). Stop if the patient is drowsy or breathing fewer than `10` times a minute.', note: 'Read the anaesthetic chart first: how much opioid has already been given, and when.' },
       { label: 'PCA', text: 'A common setting: bolus `1 mg`, lockout `5 min`, no background infusion.', note: 'The acute pain service (APS) or your consultant sets it.' },
     ],
-    onset: '5 min; peak at `15–20 min`', duration: '3–4 h',
+    onset: '5 min. Peak at `15–20 min`', duration: '3–4 h',
     notes: [
       'The peak effect comes late: wait between doses, or they stack up and over-sedate the patient.',
       'Releases histamine: itch, a red flare along the vein, and a fall in blood pressure.',
       'Nausea and vomiting, slow gastric emptying and urinary retention are common.',
-      'Intrathecal morphine (`100–150 mcg`, preservative-free, given with the spinal) relieves pain for up to `24 h`, but breathing can slow many hours later: these patients need breathing and sedation checks on the ward.',
+      'Preservative-free intrathecal morphine (`100–150 mcg` with the spinal) relieves pain for up to `24 h`. Breathing can slow many hours later, so check breathing and sedation on the ward.',
       'Obesity: base the dose on ideal body weight, then titrate.',
     ],
     cautions: [
@@ -226,7 +226,7 @@ export const DRUGS_CORE = [
   {
     id: 'oxycodone', name: 'Oxycodone', aka: ['OxyNorm', 'OxyContin'], group: 'opioid', label: 'opioid',
     cls: 'Opioid (long-acting)',
-    presentation: 'Injection `10 mg` in `1 mL`; immediate-release capsules `5 mg` and `10 mg`; slow-release tablets. Check the label.',
+    presentation: 'Injection `10 mg` in `1 mL`. Immediate-release capsules `5 mg` and `10 mg`. Slow-release tablets. Check the label.',
     prep: 'IV: `10 mg` made up to `10 mL` with saline',
     conc: { value: 1, unit: 'mg/mL' },
     doses: [
@@ -234,14 +234,14 @@ export const DRUGS_CORE = [
       { label: 'PACU titration', text: '`1–2 mg` IV every `5–10 min` until comfortable, watching sedation and breathing, as for morphine.' },
       { label: 'By mouth', text: 'Immediate-release `5–10 mg` every `4–6 h` as needed (`2.5–5 mg` in the elderly).' },
     ],
-    onset: 'IV `2–5 min`; by mouth `20–30 min`', duration: '3–4 h IV; `4–6 h` by mouth',
+    onset: 'IV `2–5 min`. By mouth `20–30 min`', duration: '3–4 h IV, `4–6 h` by mouth',
     notes: [
-      'Most of an oral dose is absorbed, so it bridges well from IV to oral pain relief: roughly `2 mg` by mouth equals `1 mg` IV.',
+      'Most of an oral dose is absorbed, so it bridges well from IV to oral pain relief. Roughly `2 mg` by mouth equals `1 mg` IV.',
       'Obesity: base the dose on ideal body weight, then titrate.',
     ],
     cautions: [
       'Slow-release tablets are not for acute pain in a patient who does not usually take opioids: the dose cannot be titrated and sedation comes late.',
-      'Kidney and liver impairment: it lasts longer; use less.',
+      'Kidney and liver impairment: it lasts longer. Use less.',
       'The same side effects as morphine: nausea, constipation, itch, sedation and slow breathing.',
     ],
     source: 'handbook',
@@ -250,7 +250,7 @@ export const DRUGS_CORE = [
     id: 'remifentanil', name: 'Remifentanil', aka: ['Ultiva', 'remi'], group: 'opioid', label: 'opioid',
     cls: 'Opioid (ultra-short-acting)',
     presentation: '`1 mg`, `2 mg` or `5 mg` of powder in a vial: check the label.',
-    prep: 'Dissolve, then make up to `50 mL` with saline. How much goes in varies (`1 mg` in `50 mL` is `20 mcg/mL`; `2 mg` is `40 mcg/mL`): ask your consultant, write the strength on the syringe and enter it in the pump.',
+    prep: 'Dissolve the drug and make up to `50 mL` with saline. Ask your consultant how much to use. `1 mg` in `50 mL` gives `20 mcg/mL` and `2 mg` gives `40 mcg/mL`. Write the strength on the syringe and enter it in the pump.',
     doses: [
       { label: 'TIVA (TCI pump)', text: 'Effect-site target `0.5–6 ng/mL` (Minto or Eleveld model): typically `3–6 ng/mL` for laryngoscopy and strong stimulation, and `1–4 ng/mL` for lighter stimulation.', note: 'Your consultant chooses the model and the target.' },
     ],
@@ -258,7 +258,7 @@ export const DRUGS_CORE = [
     notes: [
       'Broken down by enzymes in blood and tissues (esterases), so it does not build up.',
       'Give a longer-acting opioid (morphine or oxycodone) `20–30 min` before the end, or the patient wakes in pain.',
-      'After stopping, flush or remove the line it ran through: remifentanil left in the cannula can stop the patient breathing in recovery when someone flushes it.',
+      'After stopping, flush or remove the line it ran through. Remifentanil left in the cannula can stop the patient breathing in recovery when someone flushes it.',
       'Large doses can leave the patient more sensitive to pain afterwards (hyperalgesia).',
       'Obesity: base the dose on lean body weight.',
     ],
@@ -295,12 +295,12 @@ export const DRUGS_CORE = [
   {
     id: 'tramadol', name: 'Tramadol', aka: ['Tramal'], group: 'opioid', label: 'opioid',
     cls: 'Weak opioid',
-    presentation: '`100 mg` in `2 mL` ampoule; `50 mg` capsules.',
+    presentation: '`100 mg` in `2 mL` ampoule, `50 mg` capsules.',
     prep: 'IV: inject slowly over `2–3 min`, or add to `100 mL` saline over `15–30 min`.',
     doses: [
-      { label: 'IV or by mouth', text: '`50–100 mg` every `4–6 h`; no more than `400 mg` a day (`300 mg` over 75 years old).' },
+      { label: 'IV or by mouth', text: '`50–100 mg` every `4–6 h`. No more than `400 mg` a day (`300 mg` over 75 years old).' },
     ],
-    onset: 'IV `10–20 min`; by mouth `30–60 min`', duration: '4–6 h',
+    onset: 'IV `10–20 min`. By mouth `30–60 min`', duration: '4–6 h',
     notes: [
       'Works two ways: a weak opioid, and it raises serotonin and noradrenaline levels in the spinal cord. It slows breathing less than strong opioids.',
       'Nausea, vomiting and giddiness are common, especially after a fast IV dose.',
@@ -310,7 +310,7 @@ export const DRUGS_CORE = [
       'Serotonin syndrome with antidepressants (SSRIs, SNRIs, tricyclics, MAOIs) and other serotonergic drugs.',
       'Kidney or liver impairment and the elderly: lower doses, longer gaps (it can confuse the elderly).',
     ],
-    local: 'At the premed visit, explain the pain relief options step by step: simple analgesia (paracetamol, anti-inflammatories), then a weak opioid (tramadol), then strong opioids (morphine, oxycodone) or patient-controlled analgesia.',
+    local: 'At premed, explain the pain relief options in order. Start with simple analgesia (paracetamol, anti-inflammatories), then a weak opioid (tramadol). Next explain strong opioids (morphine, oxycodone) or patient-controlled analgesia.',
     source: 'handbook',
   },
   {
@@ -320,7 +320,7 @@ export const DRUGS_CORE = [
     prep: 'Dilute, e.g. `50 mg` to `10 mL` with saline (`5 mg/mL`), so small doses are easy to give.',
     conc: { value: 5, unit: 'mg/mL' },
     doses: [
-      { label: 'Shivering after anaesthesia', text: '`12.5–25 mg` IV, once; repeat once if needed.' },
+      { label: 'Shivering after anaesthesia', text: '`12.5–25 mg` IV, once. Repeat once if needed.' },
       { label: 'Pain', text: '`25–50 mg` IV every `3–4 h`.', note: 'Rarely the first choice now.' },
     ],
     onset: 'IV `2–5 min`', duration: '2–3 h',
@@ -330,7 +330,7 @@ export const DRUGS_CORE = [
     ],
     cautions: [
       'Never with monoamine oxidase inhibitors (MAOIs) or linezolid: a severe, sometimes fatal, reaction.',
-      'Its metabolite norpethidine causes seizures; it builds up in kidney failure and with repeated doses.',
+      'Its metabolite norpethidine causes seizures. It builds up in kidney failure and with repeated doses.',
     ],
     source: 'beyond',
   },
@@ -339,22 +339,22 @@ export const DRUGS_CORE = [
   {
     id: 'suxamethonium', name: 'Suxamethonium', aka: ['Scoline', 'sux', 'Anectine'], group: 'nmb', label: 'nmb',
     cls: 'Depolarising muscle relaxant',
-    presentation: '`100 mg` in `2 mL` (`50 mg/mL`) ampoule; stored in the fridge.',
+    presentation: '`100 mg` in `2 mL` (`50 mg/mL`) ampoule. Stored in the fridge.',
     prep: 'Draw up neat',
     conc: { value: 50, unit: 'mg/mL' },
     doses: [
       { label: 'RSI', per: [1, 1.5], unit: 'mg/kg', weight: 'TBW', note: 'The department RSI dose, on total body weight (in obesity too). The dose table allows up to `2 mg/kg`.' },
-      { label: 'Laryngospasm', per: [0.25, 0.5], unit: 'mg/kg', weight: 'TBW', note: 'A small dose (`0.25–0.5 mg/kg`, handbook `0.1–0.5 mg/kg`) breaks the spasm; a full intubating dose (`1–1.5 mg/kg`) if you need to intubate. Be ready to ventilate and to give atropine. No IV access: `4 mg/kg` IM (no more than `150 mg`). The full drill: [laryngospasm](#/crisis/laryngospasm).' },
+      { label: 'Laryngospasm', per: [0.25, 0.5], unit: 'mg/kg', weight: 'TBW', note: 'A small dose (`0.25–0.5 mg/kg`, handbook `0.1–0.5 mg/kg`) breaks the spasm. Use a full intubating dose (`1–1.5 mg/kg`) if you need to intubate. Be ready to ventilate and to give atropine. With no IV access, give `4 mg/kg` IM (no more than `150 mg`). See [laryngospasm](#/crisis/laryngospasm).' },
     ],
     onset: '30–60 s (after the fasciculations)', duration: '5–10 min',
     notes: [
       'The fastest onset and offset of any muscle relaxant, and there is no reversal: you wait for it to wear off.',
-      'Fine muscle twitching (fasciculations) shows it is working; aching muscles are common the next day.',
+      'Fine muscle twitching (fasciculations) shows it is working. Aching muscles are common the next day.',
       'A few people have little plasma cholinesterase and stay paralysed for hours (suxamethonium apnoea): keep them asleep and ventilated until they recover.',
       'A second dose can slow the heart sharply: have [atropine](#/drugs/atropine) ready.',
     ],
     cautions: [
-      'Raises potassium by about `0.5 mmol/L`, and dangerously so from a day or two after burns, crush injury, spinal cord injury or other denervation, and after long immobility. Avoid when potassium is already high.',
+      'Raises potassium by about `0.5 mmol/L`. The rise can be dangerous from a day or two after burns, crush injury, spinal cord injury or other denervation, and after long immobility. Avoid when potassium is already high.',
       'Never in malignant hyperthermia (MH), a family history of it, or muscular dystrophies (risk of a high-potassium cardiac arrest).',
       'Raises intraocular and intracranial pressure a little.',
       'A common cause of anaphylaxis during anaesthesia.',
@@ -364,17 +364,17 @@ export const DRUGS_CORE = [
   {
     id: 'rocuronium', name: 'Rocuronium', aka: ['Esmeron', 'roc'], group: 'nmb', label: 'nmb',
     cls: 'Non-depolarising muscle relaxant (aminosteroid)',
-    presentation: '`50 mg` in `5 mL` (`10 mg/mL`) vial; stored in the fridge.',
+    presentation: '`50 mg` in `5 mL` (`10 mg/mL`) vial. Stored in the fridge.',
     prep: 'Draw up neat',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
-      { label: 'Intubation', per: [0.6, 1.2], unit: 'mg/kg', weight: 'IBW', note: '`0.6 mg/kg` for a routine intubation (good conditions in about `2 min`); towards `1.2 mg/kg` for a faster onset. The department induction sequence checks facemask ventilation first, though modern difficult airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation: follow your consultant\'s plan.' },
-      { label: 'RSI', per: [1, 1.2], unit: 'mg/kg', weight: 'IBW', note: 'On ideal body weight, which is close to real weight unless the patient is obese. Using lean body weight in a non-obese adult gives a smaller, slower dose (about `0.65–0.8 mg/kg` of real weight); in obesity your consultant decides between ideal and lean weight. Have [sugammadex](#/drugs/sugammadex) `16 mg/kg` worked out and ready.' },
+      { label: 'Intubation', per: [0.6, 1.2], unit: 'mg/kg', weight: 'IBW', note: 'Use `0.6 mg/kg` for routine intubation (good conditions in about `2 min`) or closer to `1.2 mg/kg` for faster onset. The department sequence checks facemask ventilation first. Modern difficult airway guidance advises against delaying neuromuscular block because relaxation usually improves mask ventilation. Follow your consultant’s plan.' },
+      { label: 'RSI', per: [1, 1.2], unit: 'mg/kg', weight: 'IBW', note: 'Use ideal body weight, which is close to actual weight unless the patient is obese. In a non-obese adult, lean body weight gives a smaller, slower dose (about `0.65–0.8 mg/kg` of actual weight). In obesity, your consultant decides between ideal and lean weight. Have [sugammadex](#/drugs/sugammadex) `16 mg/kg` worked out and ready.' },
       { label: 'Top-up', per: [0.1, 0.2], unit: 'mg/kg', weight: 'IBW', note: 'Guided by the train-of-four (TOF) count, and only after checking with your consultant.' },
     ],
-    onset: '60 s at `1.2 mg/kg`; about `90–120 s` at `0.6 mg/kg`', duration: '30–40 min at `0.6 mg/kg`; `60 min` or more at `1.2 mg/kg`',
+    onset: '60 s at `1.2 mg/kg`. About `90–120 s` at `0.6 mg/kg`', duration: '30–40 min at `0.6 mg/kg`, `60 min` or more at `1.2 mg/kg`',
     notes: [
-      'Reversal: [sugammadex](#/drugs/sugammadex) at any depth (the dose depends on the depth), or [neostigmine](#/drugs/neostigmine) once the TOF count is 4 and ideally the TOF ratio is `0.4` or more.',
+      'For reversal, use [sugammadex](#/drugs/sugammadex) at any depth, with the dose based on the depth. Use [neostigmine](#/drugs/neostigmine) once the TOF count is 4 and ideally the TOF ratio is `0.4` or more.',
       'This card uses ideal body weight for every dose, which matters most in obesity: set height and sex in the patient panel.',
       'Stings if injected before the patient is asleep.',
       'Lasts longer in the elderly and in liver disease.',
@@ -390,7 +390,7 @@ export const DRUGS_CORE = [
   {
     id: 'atracurium', name: 'Atracurium', aka: ['Tracrium'], group: 'nmb', label: 'nmb',
     cls: 'Non-depolarising muscle relaxant (benzylisoquinolinium)',
-    presentation: '`50 mg` in `5 mL` (`10 mg/mL`) ampoule; stored in the fridge.',
+    presentation: '`50 mg` in `5 mL` (`10 mg/mL`) ampoule. Stored in the fridge.',
     prep: 'Draw up neat',
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
@@ -421,19 +421,19 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 2.5, unit: 'mg/mL' },
     doses: [
-      { label: 'Reversal', per: [0.05], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'Maximum `5 mg`; the usual department dose for an average adult is `2.5 mg`, always with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Give it only once the train-of-four (TOF) count is 4 (ideally a quantitative TOF ratio of `0.4` or more), and only when your consultant says so.' },
+      { label: 'Reversal', per: [0.05], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'The maximum is `5 mg`, and the usual department dose for an average adult is `2.5 mg`. Always give it with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Wait for a train-of-four (TOF) count of 4, ideally with a quantitative TOF ratio of `0.4` or more. Give it only when your consultant says so.' },
     ],
-    onset: '1–2 min; peak at `7–10 min`', duration: '45–60 min',
+    onset: '1–2 min. Peak at `7–10 min`', duration: '45–60 min',
     notes: [
       'Stops the breakdown of acetylcholine, so more reaches the muscle. Acetylcholine also acts on the heart, gut, glands and airways: salivation, sweating, bowel activity, small pupils, bronchospasm and bradycardia. The anticholinergic given with it blocks these.',
-      'Below a TOF count of 4 it is slow and unreliable, and fade cannot be judged reliably by eye or touch. At a shallow block (TOF ratio under `0.4`), [sugammadex](#/drugs/sugammadex) is preferred after rocuronium; a bigger neostigmine dose adds side effects, not strength.',
+      'Below a TOF count of 4 it is slow and unreliable, and fade cannot be judged reliably by eye or touch. At a shallow block (TOF ratio under `0.4`), [sugammadex](#/drugs/sugammadex) is preferred after rocuronium. A bigger neostigmine dose adds side effects, not strength.',
       'Confirm a quantitative TOF ratio above `0.9` before waking and extubation.',
     ],
     cautions: [
       'Bradycardia, heart block and asthma: always give the anticholinergic with it.',
       'Given when recovery is already complete, it can cause some weakness.',
     ],
-    local: 'Top drawer of the drug trolley, with the other reversal agents. In your first month you do not reverse, wake or extubate a patient on your own: if surgery finishes and your consultant is not with you, call, then wait.',
+    local: 'Top drawer of the drug trolley, with the other reversal agents. In your first month, do not reverse, wake or extubate a patient on your own. If surgery finishes and your consultant is away, call and wait.',
     source: 'handbook',
   },
   {
@@ -472,7 +472,7 @@ export const DRUGS_CORE = [
     onset: 'TOF ratio `0.9` in about `2 min` (moderate block), `3 min` (deep block), `1.5 min` after `16 mg/kg`', duration: 'Does not wear off: the rocuronium stays bound. Too small a dose can let the block come back.',
     notes: [
       'Wraps up rocuronium (and vecuronium) so it cannot act. No effect on atracurium or suxamethonium.',
-      'Needs no anticholinergic; few side effects.',
+      'Needs no anticholinergic. Few side effects.',
       'Women on hormonal contraception: a dose counts as a missed pill, so advise extra protection for `7 days`.',
       'Paralysing again within `24 h` needs a bigger dose of rocuronium or a different relaxant: ask your consultant.',
       'Obesity: total body weight (some use ideal weight plus 40% in severe obesity: ask your consultant).',
@@ -482,7 +482,7 @@ export const DRUGS_CORE = [
       'Severe kidney failure (creatinine clearance under `30 mL/min`): not recommended.',
       'Still check that the TOF ratio is over `0.9` before extubation.',
     ],
-    local: 'In your first month you do not reverse, wake or extubate a patient on your own: if surgery finishes and your consultant is not with you, call, then wait.',
+    local: 'In your first month, do not reverse, wake or extubate a patient on your own. If surgery finishes and your consultant is away, call and wait.',
     source: 'handbook',
   },
   {
@@ -492,14 +492,14 @@ export const DRUGS_CORE = [
     prep: 'Dilute `400 mcg` to `10 mL` with saline',
     conc: { value: 40, unit: 'mcg/mL' },
     doses: [
-      { label: 'Too much opioid', text: '`40 mcg` (`1 mL` of the diluted syringe) IV every `2 min` until the patient breathes adequately and rouses.' },
+      { label: 'Too much opioid', text: '`40 mcg` (`1 mL` of the diluted syringe) IV every `2 min` until the patient rouses and ventilates effectively.' },
       { label: 'Not breathing', text: 'Ventilate first. `400 mcg` IV (or IM if there is no IV access), repeated every `2–3 min` as needed.' },
       { label: 'Itch from a spinal opioid', text: '`20–40 mcg` IV (`0.5–1 mL` of the diluted syringe).' },
       { label: 'Infusion', text: 'If sedation keeps coming back: two-thirds of the dose that woke the patient, every hour, by infusion.', note: 'Ask your consultant.' },
     ],
-    onset: '1–2 min IV; `3–5 min` IM', duration: '30–60 min: shorter than most opioids, so sedation can come back',
+    onset: '1–2 min IV, `3–5 min` IM', duration: '30–60 min: shorter than most opioids, so sedation can come back',
     notes: [
-      'Reverses the slow breathing and sedation, but also the pain relief: give small doses and stop when breathing is adequate.',
+      'Reverses slow breathing, sedation and pain relief. Give small doses and stop when the patient ventilates effectively.',
       'Watch the patient for at least `2 h` after the last dose (longer after morphine, oxycodone, slow-release or intrathecal opioids).',
       'Reverses opioids only: think of other causes too (benzodiazepines, leftover muscle relaxant, carbon dioxide build-up, low glucose).',
     ],
@@ -516,7 +516,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 100, unit: 'mcg/mL' },
     doses: [
-      { label: 'Reversal', text: '`200 mcg` IV over `15 s`, then `100 mcg` every minute as needed. Most need `300–600 mcg`; no more than `1 mg`.', note: 'Only with your consultant. Support the airway and breathing first.' },
+      { label: 'Reversal', text: '`200 mcg` IV over `15 s`, then `100 mcg` every minute as needed. Most need `300–600 mcg`. No more than `1 mg`.', note: 'Only with your consultant. Support the airway and breathing first.' },
     ],
     onset: '1–2 min', duration: '45–90 min: shorter than midazolam, so sedation can come back',
     notes: [
@@ -533,7 +533,7 @@ export const DRUGS_CORE = [
   // ---------------------------------------------------------------- local anaesthetics
   {
     id: 'lignocaine', name: 'Lignocaine', aka: ['lidocaine', 'Xylocaine'], group: 'la', label: 'la',
-    cls: 'Local anaesthetic (amide); antiarrhythmic',
+    cls: 'Local anaesthetic (amide). Antiarrhythmic',
     presentation: '1% (`10 mg/mL`) and 2% (`20 mg/mL`) ampoules, plain or with adrenaline: check the label.',
     prep: 'Draw up neat. The volumes worked out here are for 1%.',
     conc: { value: 10, unit: 'mg/mL' },
@@ -543,9 +543,9 @@ export const DRUGS_CORE = [
       { label: 'Before propofol', text: '`20–40 mg` IV (`2–4 mL` of 1%) just before or with propofol, to ease the pain on injection.' },
       { label: 'IV, to blunt coughing and the pressor response', per: [1, 1.5], unit: 'mg/kg', weight: 'TBW', note: '`2–3 min` before laryngoscopy or extubation. It counts towards the maximum.' },
     ],
-    onset: '2–5 min (fast)', duration: '1–2 h plain; longer with adrenaline',
+    onset: '2–5 min (fast)', duration: '1–2 h plain. Longer with adrenaline',
     notes: [
-      '1% means `10 mg/mL`; 2% means `20 mg/mL`. The [strength converter](#/tools/convert) shows the sums.',
+      '1% means `10 mg/mL`. 2% means `20 mg/mL`. The [strength converter](#/tools/convert) shows the sums.',
       'Adrenaline in the solution slows absorption: less bleeding, a longer block and a higher maximum dose.',
       'Also an antiarrhythmic (class Ib) for ventricular arrhythmias.',
       'Local anaesthetic systemic toxicity (LAST) starts with tingling lips, tinnitus, a metallic taste and confusion, then seizures and cardiac arrest. The antidote is [lipid emulsion](#/drugs/intralipid).',
@@ -568,9 +568,9 @@ export const DRUGS_CORE = [
       { label: 'Maximum', per: [2], unit: 'mg/kg', weight: 'LBW30', max: { value: 150, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
       { label: 'Wound infiltration', text: "Usually 0.25%, within the maximum, counting every other local anaesthetic given (the surgeon's too)." },
     ],
-    onset: '10–20 min (slower than lignocaine)', duration: '4–8 h; longer in nerve blocks',
+    onset: '10–20 min (slower than lignocaine)', duration: '4–8 h. Longer in nerve blocks',
     notes: [
-      '0.5% means `5 mg/mL`; 0.25% means `2.5 mg/mL`.',
+      '0.5% means `5 mg/mL`. 0.25% means `2.5 mg/mL`.',
       'The most cardiotoxic local anaesthetic: arrhythmias and cardiac arrest that are hard to treat. Know where the [lipid emulsion](#/drugs/intralipid) is.',
       'For spinal anaesthesia use the heavy form: [bupivacaine heavy](#/drugs/bupivacaine-heavy).',
     ],
@@ -587,11 +587,11 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat through a filter needle with a no-touch technique. Never dilute it.',
     conc: { value: 5, unit: 'mg/mL' },
     doses: [
-      { label: 'Spinal', text: '`10–15 mg` (`2–3 mL`) for most lower-body surgery; less for a saddle block or in the elderly.', note: 'Your consultant decides the dose.' },
+      { label: 'Spinal', text: '`10–15 mg` (`2–3 mL`) for most lower-body surgery. Less for a saddle block or in the elderly.', note: 'Your consultant decides the dose.' },
     ],
-    onset: '5–10 min; the level settles over `20–30 min`', duration: '2–3 h of surgical block',
+    onset: '5–10 min. The level settles over `20–30 min`', duration: '2–3 h of surgical block',
     notes: [
-      'Heavier than spinal fluid (hyperbaric), so it sinks: posture after injection controls the spread. Sitting up for a few minutes keeps it low (a saddle block); lying flat lets it spread up to the curve of the mid-thoracic spine.',
+      'Heavier than spinal fluid (hyperbaric), so it sinks: posture after injection controls the spread. Sitting up for a few minutes keeps it low (a saddle block). Lying flat lets it spread up to the curve of the mid-thoracic spine.',
       'Technique, troubleshooting and ultrasound: [spinal anaesthesia](../../spinal/).',
     ],
     cautions: [
@@ -611,7 +611,7 @@ export const DRUGS_CORE = [
       { label: 'Maximum', per: [3], unit: 'mg/kg', weight: 'LBW30', max: { value: 200, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
       { label: 'Nerve and wound catheters', text: 'Usually 0.2% by infusion, at a rate set by the acute pain service (APS).' },
     ],
-    onset: '10–25 min', duration: '4–8 h; longer in nerve blocks',
+    onset: '10–25 min', duration: '4–8 h. Longer in nerve blocks',
     notes: [
       'Less cardiotoxic than bupivacaine, and at low strengths it blocks sensation more than movement.',
       'Common for nerve blocks and catheter infusions.',
@@ -629,7 +629,7 @@ export const DRUGS_CORE = [
     doses: [
       { label: 'Maximum', per: [2], unit: 'mg/kg', weight: 'LBW30', max: { value: 150, unit: 'mg' }, note: 'Worked out on total weight (lean body weight if BMI is 30 or more), matching the [maximum dose calculator](#/tools/la-max).' },
     ],
-    onset: '10–20 min', duration: '4–8 h; longer in nerve blocks',
+    onset: '10–20 min', duration: '4–8 h. Longer in nerve blocks',
     notes: [
       'One mirror-image form (the S-enantiomer) of bupivacaine: similar strength and length of block, less cardiotoxic.',
     ],
@@ -654,7 +654,7 @@ export const DRUGS_CORE = [
     notes: [
       'Blocks the vagus nerve: a faster heart rate, a dry mouth and bigger pupils.',
       'Faster than glycopyrrolate, so it is the one for an urgent bradycardia.',
-      'Small doses (under `0.5 mg`) can occasionally slow the heart briefly before it speeds up: if the heart rate falls further or does not recover after `0.3 mg`, give the full `0.6 mg` at once.',
+      'Small doses (under `0.5 mg`) can briefly slow the heart before it speeds up. If the heart rate falls further or does not recover after `0.3 mg`, give the full `0.6 mg` at once.',
       'Crosses into the brain: it can confuse the elderly (central anticholinergic syndrome).',
     ],
     cautions: [
@@ -668,17 +668,17 @@ export const DRUGS_CORE = [
     id: 'intralipid', name: 'Intralipid 20%', aka: ['lipid emulsion', 'lipid rescue'], group: 'emergency', label: 'other',
     cls: 'Antidote for local anaesthetic systemic toxicity (LAST)',
     presentation: '20% lipid emulsion in `100 mL`, `250 mL` or `500 mL` bags or bottles',
-    prep: 'Use it neat. Draw the boluses into `50 mL` syringes; run the infusion through a giving set or pump.',
+    prep: 'Use it neat. Draw the boluses into `50 mL` syringes. Run the infusion through a giving set or pump.',
     conc: { value: 200, unit: 'mg/mL' },
     doses: [
-      { label: 'Whole regimen', text: 'Bolus `1.5 mL/kg` over `1 min` and start the infusion at `15 mL/kg/h`. After `5 min`, if the circulation is still poor: repeat the bolus (up to 2 more, `5 min` apart) and double the infusion to `30 mL/kg/h`. Carry on until stable, to no more than `12 mL/kg` in all.' },
-      { label: 'Bolus', per: [1.5], unit: 'mL/kg', weight: 'TBW', note: 'Over `1 min`; can be repeated twice.' },
-      { label: 'Infusion', per: [15, 30], unit: 'mL/kg/h', weight: 'TBW', infusion: true, note: 'Start at `15 mL/kg/h`; double to `30 mL/kg/h` if still unstable after `5 min`.' },
+      { label: 'Whole regimen', text: 'Give a bolus of `1.5 mL/kg` over `1 min` and start the infusion at `15 mL/kg/h`. If circulation is still poor after `5 min`, repeat the bolus up to twice, `5 min` apart, and double the infusion to `30 mL/kg/h`. Carry on until stable, to no more than `12 mL/kg` in all.' },
+      { label: 'Bolus', per: [1.5], unit: 'mL/kg', weight: 'TBW', note: 'Over `1 min`. Can be repeated twice.' },
+      { label: 'Infusion', per: [15, 30], unit: 'mL/kg/h', weight: 'TBW', infusion: true, note: 'Start at `15 mL/kg/h`. Double to `30 mL/kg/h` if still unstable after `5 min`.' },
       { label: 'Maximum in total', per: [12], unit: 'mL/kg', weight: 'TBW' },
     ],
     notes: [
       'It soaks up the local anaesthetic away from the heart and brain, and helps the heart muscle work.',
-      'In LAST also (the [local anaesthetic toxicity](#/crisis/last) card): stop the local anaesthetic, call for help, secure the airway with `100%` oxygen, treat seizures with a benzodiazepine, and start CPR (cardiopulmonary resuscitation) if there is no pulse. CPR may need to go on for over an hour.',
+      'For LAST, stop the local anaesthetic and call for help. Secure the airway and give `100%` oxygen. Treat seizures with a benzodiazepine. If there is no pulse, start CPR (cardiopulmonary resuscitation), which may need to continue for over an hour. See [local anaesthetic toxicity](#/crisis/last).',
       'In a cardiac arrest from LAST, use smaller adrenaline doses (`1 mcg/kg` or less).',
       'Propofol is not a substitute: too little lipid, and it depresses the heart.',
       'Know where the lipid is kept in every area where local anaesthetic is given.',
@@ -716,7 +716,7 @@ export const DRUGS_CORE = [
   {
     id: 'salbutamol', name: 'Salbutamol', aka: ['Ventolin', 'albuterol'], group: 'emergency', label: 'other',
     cls: 'Bronchodilator (beta-2 agonist)',
-    presentation: 'Inhaler `100 mcg` a puff; nebules `2.5 mg` and `5 mg`; IV `500 mcg` in `1 mL` ampoule: check the label.',
+    presentation: 'Inhaler `100 mcg` a puff. Nebules `2.5 mg` and `5 mg`. IV `500 mcg` in `1 mL` ampoule: check the label.',
     prep: 'Inhaler: through an in-line adaptor in the breathing circuit. IV: dilute `500 mcg` to `10 mL` with saline (`50 mcg/mL`).',
     doses: [
       { label: 'Intubated patient', text: '`6–10 puffs` into the inspiratory limb (much of it sticks to the tube), repeated as needed.' },
@@ -731,20 +731,20 @@ export const DRUGS_CORE = [
       'Before treating bronchospasm in an intubated patient, rule out a kinked or blocked tube, a tube in one bronchus, and a pneumothorax.',
     ],
     cautions: [
-      'Tachycardia, arrhythmias, tremor and low potassium; lactic acidosis with IV infusions.',
+      'Tachycardia, arrhythmias, tremor and low potassium. Lactic acidosis with IV infusions.',
     ],
     local: 'Salbutamol is in the third drawer of the drug trolley.',
     source: 'handbook',
   },
   {
     id: 'magnesium', name: 'Magnesium sulphate', aka: ['magnesium', 'MgSO4'], group: 'emergency', label: 'other',
-    cls: 'Electrolyte; bronchodilator and antiarrhythmic',
+    cls: 'Electrolyte. Bronchodilator and antiarrhythmic',
     presentation: '50%: `2.5 g` (about `10 mmol`) in `5 mL`. Other strengths exist: check the label.',
     prep: 'Never give 50% neat IV: dilute it, e.g. `2 g` in `100 mL` saline.',
     doses: [
       { label: 'Severe bronchospasm', text: '`2 g` IV over `20 min`.', note: 'Your consultant decides.' },
       { label: 'Torsades de pointes', text: '`2 g` IV over `10 min` (faster if there is no pulse).', note: 'Call for help.' },
-      { label: 'Analgesia adjunct', per: [30, 50], unit: 'mg/kg', weight: 'IBW', note: 'When your consultant asks. Over `15 min`; reduces opioid use. On ideal body weight (magnesium stays in body water, not fat). It strengthens muscle relaxants, so watch the train-of-four.' },
+      { label: 'Analgesia adjunct', per: [30, 50], unit: 'mg/kg', weight: 'IBW', note: 'When your consultant asks. Over `15 min`. Reduces opioid use. On ideal body weight (magnesium stays in body water, not fat). It strengthens muscle relaxants, so watch the train-of-four.' },
     ],
     onset: 'Immediate IV',
     notes: [
@@ -765,9 +765,9 @@ export const DRUGS_CORE = [
     prep: 'Dissolve in `2 mL` water for injection',
     conc: { value: 50, unit: 'mg/mL' },
     doses: [
-      { label: 'Steroid cover', text: '`100 mg` IV at induction. After major surgery, `200 mg` a day (by infusion, or `50 mg` every `6 h`) until eating and drinking, then double the usual dose for `48 h`.', note: 'For patients on long-term steroids or with adrenal insufficiency; ask your consultant for minor surgery.' },
+      { label: 'Steroid cover', text: 'Give `100 mg` IV at induction. After major surgery, give `200 mg` a day by infusion or `50 mg` every `6 h` until the patient is eating and drinking. Then double the usual dose for `48 h`.', note: 'For patients on long-term steroids or with adrenal insufficiency. Ask your consultant for minor surgery.' },
       { label: 'Adrenal crisis', text: '`100 mg` IV now, then `200 mg` over `24 h` (by infusion, or `50 mg` every `6 h`), with IV fluids.' },
-      { label: 'Anaphylaxis (refractory bronchospasm)', text: 'No longer routine in acute anaphylaxis. Your consultant may consider `200 mg` IV for refractory bronchospasm or known severe asthma.', note: 'Never delay adrenaline.' },
+      { label: 'Anaphylaxis (refractory bronchospasm)', text: 'No longer routine in acute anaphylaxis. Your consultant may give `200 mg` IV for refractory bronchospasm or known severe asthma.', note: 'Never delay adrenaline.' },
       { label: 'Severe asthma', text: '`100 mg` IV every `6 h`.' },
     ],
     onset: 'Hours (the anti-inflammatory effect)', duration: '8–12 h',
@@ -784,20 +784,20 @@ export const DRUGS_CORE = [
   {
     id: 'amiodarone', name: 'Amiodarone', aka: ['Cordarone'], group: 'emergency', label: 'other',
     cls: 'Antiarrhythmic',
-    presentation: '`150 mg` in `3 mL` ampoule; prefilled `300 mg` in `10 mL` syringes exist: check the label.',
+    presentation: '`150 mg` in `3 mL` ampoule. Prefilled `300 mg` in `10 mL` syringes exist: check the label.',
     prep: 'In cardiac arrest: `300 mg` as a bolus (neat, or made up to `20 mL` with 5% glucose). Otherwise dilute in 5% glucose only (not saline), e.g. `300 mg` in `250 mL`, through a large or central vein.',
     doses: [
-      { label: 'Cardiac arrest (VF or pulseless VT)', text: '`300 mg` IV after the third shock; `150 mg` after the fifth.' },
+      { label: 'Cardiac arrest (VF or pulseless VT)', text: '`300 mg` IV after the third shock. `150 mg` after the fifth.' },
       { label: 'Fast arrhythmia with a pulse', text: '`300 mg` IV over `10–60 min` (over `10–20 min` after failed shocks), then `900 mg` over `24 h`.', note: 'Your consultant decides. An unstable patient (shock, fainting, chest pain, heart failure) needs synchronised cardioversion first.' },
     ],
     notes: [
-      'VF is ventricular fibrillation; VT is ventricular tachycardia.',
+      'VF is ventricular fibrillation. VT is ventricular tachycardia.',
       'Slows the heart and conduction: used for VF and VT, and for rate or rhythm control of atrial fibrillation.',
     ],
     cautions: [
       'Low blood pressure and bradycardia, especially if given fast.',
       'Inflames small veins: use a large or central vein for infusions.',
-      'Prolongs the QT interval; many interactions (warfarin, digoxin).',
+      'Prolongs the QT interval. Many interactions (warfarin, digoxin).',
     ],
     source: 'beyond',
   },
@@ -820,7 +820,7 @@ export const DRUGS_CORE = [
       'Asthma: it can cause bronchospasm.',
       'Never in atrial fibrillation with pre-excitation (Wolff–Parkinson–White): it can cause VF.',
       'Heart block or sick sinus syndrome without a pacemaker.',
-      'Theophylline and caffeine blunt it; dipyridamole and carbamazepine strengthen it.',
+      'Theophylline and caffeine blunt it. Dipyridamole and carbamazepine strengthen it.',
     ],
     source: 'beyond',
   },
@@ -831,7 +831,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 100, unit: 'mg/mL' },
     doses: [
-      { label: 'High potassium with ECG changes', text: '`10 mL` of 10% IV over `5–10 min`; repeat if the ECG does not improve.' },
+      { label: 'High potassium with ECG changes', text: '`10 mL` of 10% IV over `5–10 min`. Repeat if the ECG does not improve.' },
       { label: 'Cardiac arrest from high potassium or low calcium', text: '`10 mL` of 10% as a fast IV bolus.' },
       { label: 'Low calcium in massive transfusion', text: '`5–10 mL` of 10% IV, guided by the ionised calcium.' },
     ],
@@ -842,7 +842,7 @@ export const DRUGS_CORE = [
       'Also for calcium channel blocker overdose and magnesium toxicity.',
     ],
     cautions: [
-      'Very irritant: use a large or central vein; if it leaks into the tissues it causes necrosis.',
+      'Very irritant: use a large or central vein. If it leaks into the tissues it causes necrosis.',
       'Precipitates with sodium bicarbonate: flush between them.',
       'Take care in digoxin toxicity.',
     ],
@@ -855,12 +855,12 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 100, unit: 'mg/mL' },
     doses: [
-      { label: 'High potassium with ECG changes', text: '`30 mL` of 10% IV over `5–10 min`; repeat if the ECG does not improve.' },
+      { label: 'High potassium with ECG changes', text: '`30 mL` of 10% IV over `5–10 min`. Repeat if the ECG does not improve.' },
       { label: 'Low calcium or magnesium toxicity', text: '`10–20 mL` of 10% IV over `10 min`.' },
     ],
     onset: 'Immediate', duration: '30–60 min',
     notes: [
-      'Less irritant than [calcium chloride](#/drugs/calcium-chloride), so it is the one for a peripheral cannula, but it has a third of the calcium: `30 mL` of gluconate is about `10 mL` of chloride.',
+      'Use it for a peripheral cannula because it is less irritant than [calcium chloride](#/drugs/calcium-chloride). It has a third of the calcium. `30 mL` of gluconate is about `10 mL` of chloride.',
     ],
     cautions: [
       'Precipitates with sodium bicarbonate (and ceftriaxone): flush between them.',
@@ -871,15 +871,15 @@ export const DRUGS_CORE = [
   {
     id: 'dextrose', name: 'Glucose (dextrose)', aka: ['dextrose', 'D10', 'D50'], group: 'emergency', label: 'other',
     cls: 'Sugar solution',
-    presentation: '10% (`100 mg/mL`), 20% (`200 mg/mL`) and 50% (`500 mg/mL`) solutions; 5% bags for fluids and infusions.',
+    presentation: '10% (`100 mg/mL`), 20% (`200 mg/mL`) and 50% (`500 mg/mL`) solutions. 5% bags for fluids and infusions.',
     prep: 'Prefer 10% (from the bag by drip, pump or `50 mL` syringe) or 20% if stocked. Use 50% only if 10% and 20% are unavailable, into a large free-running vein, and flush well afterwards.',
     doses: [
-      { label: 'Low glucose (under 4 mmol/L)', text: '`15–20 g` IV: `150–200 mL` of 10% (or `75–100 mL` of 20%) over `15 min`; if neither is available, `30–40 mL` of 50% into a large vein. Recheck the glucose after `10–15 min`.' },
+      { label: 'Low glucose (under 4 mmol/L)', text: '`15–20 g` IV: `150–200 mL` of 10% (or `75–100 mL` of 20%) over `15 min`. If neither is available, `30–40 mL` of 50% into a large vein. Recheck the glucose after `10–15 min`.' },
       { label: 'High potassium (with insulin)', text: '`25 g` glucose (`250 mL` of 10%, or `50 mL` of 50% into a large vein) with soluble insulin `10 units`, over `15–30 min`. Check the glucose hourly for `6 h`: low glucose afterwards is common.' },
     ],
     onset: 'Minutes',
     notes: [
-      'Under anaesthesia the signs of low glucose (sweating, confusion, a fast heart rate) are hidden or look like light anaesthesia: check the glucose in anyone on insulin or sulphonylureas, and after a long fast.',
+      'Under anaesthesia, signs of low glucose (sweating, confusion, a fast heart rate) can be hidden or look like light anaesthesia. Check glucose in anyone on insulin or sulphonylureas, and after a long fast.',
       '5% glucose becomes free water once the sugar is used: it is not a resuscitation fluid.',
     ],
     cautions: [

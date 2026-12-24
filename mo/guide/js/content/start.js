@@ -24,7 +24,7 @@ export default {
           "title": "Emergence in your first month",
           "items": [
             "**Never extubate or end the case alone.** Call your consultant. Maintain anaesthesia, oxygenation and monitoring while you wait.",
-            "Get consultant permission before starting or ending anaesthesia or doing airway procedures, blocks or lines alone. Highlight difficult airways and loose teeth."
+            "Get consultant permission before starting or ending anaesthesia or doing airway procedures, blocks or lines alone. Inform your consultant of difficult airways and loose teeth."
           ]
         },
         {
@@ -64,7 +64,7 @@ export default {
                 ],
                 [
                   "Time out before the incision",
-                  "Introduce the team. Confirm patient, procedure and side aloud. Was the antibiotic given within `60 min`? Highlight anaesthetic concerns."
+                  "Introduce the team. Confirm patient, procedure and side aloud. Was the antibiotic given within `60 min`? Mention anaesthetic concerns."
                 ],
                 [
                   "Sign out before leaving OT",
@@ -209,14 +209,14 @@ export default {
       "id": "duties",
       "title": "MO duties",
       "level": "core",
-      "summary": "Know your duties, who supervises you and when to escalate.",
+      "summary": "Know your duties, who supervises you and when to call for help.",
       "blocks": [
         {
           "t": "key",
           "items": [
             "Confirm who’s supervising you and taking over.",
-            "In EOT, keep the e-board (emergency case list) open and check it regularly.",
-            "Highlight problems early to your consultant and the OTC (OT coordinator)."
+            "In EOT, keep the e-board (emergency case list) open and check it throughout the list.",
+            "Inform your consultant and the OTC (OT coordinator) of problems early."
           ]
         },
         {
@@ -246,9 +246,9 @@ export default {
         {
           "t": "list",
           "items": [
-            "Take every handover from the primary anaesthetic team. Know [when to escalate](#/learn/start/calling-for-help).",
+            "Take every handover from the primary anaesthetic team. Know [when to call for help](#/learn/start/calling-for-help).",
             "Stay in PACU from 8.30 am until handover to the on-call team at 5.30 pm. Inform the OTC and APN before urgent breaks.",
-            "Treat simple pain and PONV. Escalate persistent or severe problems to the primary anaesthetist.",
+            "Treat simple pain and PONV. Call the primary anaesthetist for persistent or severe problems.",
             "Discharge stable patients who don’t qualify for nurse-led discharge."
           ]
         },
@@ -301,7 +301,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "Tell the consultant you’re working with before you leave to relieve another OT. Check regularly if consultants working alone need help or a break."
+            "Tell the consultant you’re working with before you leave to relieve another OT. Keep checking if consultants working alone need help or a break."
           ]
         },
         {
@@ -320,9 +320,9 @@ export default {
           "kind": "stop",
           "title": "When to check with your consultant",
           "items": [
-            "**PEC** — Discuss referrals and cancellations with the consultant first. Call if absent.",
-            "**PACU** — Involve a senior in HD or ICU decisions.",
-            "**APS** — Follow the consultant’s plan for top-ups and changes to epidurals and infusions.",
+            "In PEC, discuss referrals and cancellations with the consultant first. Call if absent.",
+            "In PACU, involve a senior in HD or ICU decisions.",
+            "In APS, follow the consultant’s plan for top-ups and changes to epidurals and infusions.",
             "**Before removing epidural or nerve block catheters**, check the last and next anticoagulant doses against [these intervals](../../spinal/#tq-anticoag). If unsafe or unsure, leave the catheter in and ask."
           ]
         },
@@ -408,11 +408,11 @@ export default {
           "t": "script",
           "title": "ISBAR on the phone",
           "lines": [
-            "**Identify** — Hi, I’m the MO in OT 6.",
-            "**Situation** — I’m worried about her BP. It’s still `70/40 mmHg`.",
-            "**Background** — She’s `78`, on ramipril and here for a hip hemiarthroplasty. We induced her `5 min` ago with propofol and fentanyl.",
-            "**Assessment** — Her HR is `55 beats/min` in sinus rhythm and SpO2 is `99%`. I’ve reduced the sevoflurane and started a fluid bolus.",
-            "**Request** — Could you come now, please? Given her low HR, shall I give ephedrine `5 mg` IV?"
+            "Identify: Hi, I’m the MO in OT 6.",
+            "Situation: I’m worried about her BP. It’s still `70/40 mmHg`.",
+            "Background: She’s `78`, on ramipril and here for a hip hemiarthroplasty. We induced her `5 min` ago with propofol and fentanyl.",
+            "Assessment: Her HR is `55 beats/min` in sinus rhythm and SpO2 is `99%`. I’ve reduced the sevoflurane and started a fluid bolus.",
+            "Request: Could you come now, please? Given her low HR, shall I give ephedrine `5 mg` IV?"
           ]
         },
         {
@@ -431,9 +431,9 @@ export default {
           "t": "script",
           "title": "Closing the loop",
           "lines": [
-            "**Consultant** — Give ephedrine `5 mg` IV.",
-            "**You** — Ephedrine `5 mg` IV. That’s `1 mL`.",
-            "**You, after giving it** — I’ve given ephedrine `5 mg` IV."
+            "Consultant: Give ephedrine `5 mg` IV.",
+            "You: Ephedrine `5 mg` IV. That’s `1 mL`.",
+            "You, after giving it: I’ve given ephedrine `5 mg` IV."
           ]
         },
         {
@@ -472,7 +472,7 @@ export default {
             "Check ABC and review the vital signs.",
             "Check for allergies and relevant comorbidities.",
             "**Before giving any drug**, check the anaesthetic chart for intraoperative problems, drugs and doses already given.",
-            "Highlight any concerns to the primary anaesthetist or OTC.",
+            "Inform the primary anaesthetist or OTC of any concerns.",
             "If the patient may need HD or ICU care, call a senior. Never decide on your own."
           ]
         },
@@ -504,7 +504,7 @@ export default {
                 1,
                 2
               ],
-              "explain": "Manage simple pain and nausea. Escalate severe or persistent problems to the primary anaesthetist and HD or ICU decisions to seniors. Drowsiness with bradypnoea needs immediate help. Stimulate the patient, open the airway, give O2 and assist inadequate ventilation by bag and mask. See [opioid overdose](#/crisis/opioid-overdose)."
+              "explain": "Manage simple pain and nausea. Call the primary anaesthetist for severe or persistent problems. Involve a senior in HD or ICU decisions. Drowsiness with bradypnoea needs immediate help. Stimulate the patient, open the airway and give O2. If the patient cannot ventilate effectively, assist by bag and mask. See [opioid overdose](#/crisis/opioid-overdose)."
             }
           ]
         }
@@ -641,7 +641,7 @@ export default {
           "kind": "warn",
           "title": "Work out the concentration yourself",
           "items": [
-            "**Handbook misprint** — Phenylephrine `1 mg` in `100 mL` gives `10 mcg/mL`. The printed `100 mcg/mL` is incorrect.",
+            "Handbook misprint: Phenylephrine `1 mg` in `100 mL` gives `10 mcg/mL`. The printed `100 mcg/mL` is incorrect.",
             "Add `5 mL` saline to **ephedrine** `30 mg` in `1 mL` for `6 mL` at `5 mg/mL`. Give `1 mL` for `5 mg`.",
             "**If the figures differ tenfold, stop and recheck.**",
             "For **[phenylephrine](#/drugs/phenylephrine) boluses** at `100 mcg/mL`, dilute `1 mg` to `10 mL` or `10 mg` to `100 mL`. Check pharmacy syringe labels."
@@ -655,7 +655,7 @@ export default {
           "t": "list",
           "items": [
             "Dilute **potassium chloride** (`10 mmol`, third drawer) and give it via a pump. A bolus can cause cardiac arrest.",
-            "For **insulin**, say and write “units” as “U” resembles zero. Use an insulin syringe, have someone check the dose and use a pump for infusions.",
+            "For insulin, say and write “units” in full. The abbreviation can be mistaken for zero. Use an insulin syringe, have someone check the dose and use a pump for infusions.",
             "Give **vasopressors and antihypertensives** (second drawer, “uppers and downers”) in small diluted boluses. Watch the response.",
             "**Adrenaline** comes as `1 mg` in `1 mL` (`1:1,000`). For IV boluses, dilute to `100 mcg/mL` (`1:10,000`) or `10 mcg/mL` (`1:100,000`).",
             "**Give adrenaline `1 mg` IV only in cardiac arrest.** With a pulse, this dose risks severe hypertension, arrhythmias and myocardial ischaemia.",
