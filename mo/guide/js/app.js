@@ -40,6 +40,9 @@ const blockText = b => {
   if (Array.isArray(b)) return b.map(blockText).join(' ');
   return [b.text, b.title, b.caption, b.term, b.def, b.items, b.lines, b.head, b.rows, b.cols, b.blocks].map(blockText).join(' ');
 };
+// Shown only in Edit mode (style.css), which setupEditMode turns on for editors alone.
+const topicEditLink = (m, t) => `<a class="app-btn app-btn--outline app-btn--compact topic-edit" target="_blank" rel="noopener" href="${esc('https://guides.anantf.com/edit-mo'
+  + `?mode=topic&page=${encodeURIComponent(t.title)}&src=${encodeURIComponent(topicKey(m.id, t.id))}`)}">Edit topic &amp; cards</a>`;
 const words = t => Math.max(1, Math.round(plain(blockText(t.blocks)).trim().split(/\s+/).filter(Boolean).length / 200));
 
 // ---------------------------------------------------------------- shell: app core's top bar, tab bar, toasts and sheets
@@ -196,7 +199,7 @@ function onePage(module) {
     const heading = module ? 'h2' : 'h3';
     return `<article class="onepage-topic" data-op-id="${articleId(m, t)}" tabindex="-1">
       <header class="onepage-topic-head"><${heading} class="app-h2">${esc(t.title)}</${heading}>
-        <p class="rowmeta">${levelBadge(t.level)} ${words(t)} min read</p></header>
+        <p class="rowmeta">${levelBadge(t.level)} ${words(t)} min read</p>${topicEditLink(m, t)}</header>
       <div class="topic">${renderBlocks(t.blocks, { module: m.id, topic: t.id, topicTitle: t.title, noToc: true, heading: module ? 'h3' : 'h4' })}</div>
       <button type="button" class="app-btn app-btn--outline app-btn--compact onepage-mark" data-mark-read="${key}" aria-pressed="${read}">${readLabel(read)}</button>
     </article>`;
@@ -263,7 +266,7 @@ function topicScreen(m, t) {
   const list = allTopics(), i = list.findIndex(x => x.m === m && x.t === t);
   const prev = list[i - 1], next = list[i + 1];
   const key = topicKey(m.id, t.id), read = isRead(key);
-  return `${title(t.title, `${levelBadge(t.level)} ${words(t)} min read`)}
+  return `${title(t.title, `${levelBadge(t.level)} ${words(t)} min read`)}${topicEditLink(m, t)}
   ${hasDoses(t) ? patientPanel() : ''}
   <div class="topic">${renderBlocks(t.blocks, { module: m.id, topic: t.id })}</div>
   <div class="app-btn-stack"><button type="button" class="app-btn app-btn--block ${read ? 'app-btn--outline' : 'app-btn--primary'}" id="markread" aria-pressed="${read}">${read ? 'Read ✓ (tap to undo)' : 'Mark as read'}</button></div>

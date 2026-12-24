@@ -266,7 +266,9 @@ pre.built{white-space:pre-wrap;font-family:var(--app-mono);font-size:var(--app-t
 .mo .ui-bar .ui-bar-end:has(.mo-edit-toggle){flex:0 0 auto}
 .mo .ui-bar .mo-edit-toggle{min-width:44px;color:var(--app-wine);font-size:var(--app-t-footnote)}
 .mo .ui-bar .mo-edit-toggle[aria-pressed="true"]{background:var(--app-blush);border-radius:var(--app-r-sm)}
+.mo .topic-edit{display:none}
 @media screen{
+  [data-edit-mode="1"] .mo .topic-edit{display:inline-flex;margin-bottom:var(--app-s3)}
   [data-edit-mode="1"] .topic [data-src][data-f]{outline:1px dashed var(--app-line-strong);outline-offset:2px;cursor:pointer}
 }
 /* long screen names must not squeeze the back button onto two lines: the back label shortens, the (hidden until scrolled) title is capped */

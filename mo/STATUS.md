@@ -9,6 +9,7 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 24 Dec 2026. Added whole-topic editing. In Edit mode, “Edit topic & cards” opens the topic in the edit guide, and `apply-edit.mjs` applies the result with `"mode": "topic"`.
 - 24 Dec 2026. Added an Edit mode for signed-in guide editors. Selecting Learn prose opens its source field in the edit guide.
 - 24 Dec 2026. Added a command-line tool and tests for editing one Learn prose literal by its source address.
 - 23 Dec 2026. Revised the nine Learn modules in the handbook’s clinical voice. Clarified OT relief, clinical cover, SGA insertion and PACU discharge checks.

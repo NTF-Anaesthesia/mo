@@ -7,12 +7,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { md } from '../js/md.js';
+import { blocksToMarkdown, markdownToBlocks, proseStrings } from '../js/topic-md.js';
 
 const guide = fileURLToPath(new URL('../', import.meta.url));
 const index = '(?:0|[1-9][0-9]*)';
 const srcPattern = new RegExp(
   `^([a-z0-9-]+)/([a-z0-9-]+)#(${index}(?:\\.blocks\\.${index})*)/([a-zA-Z]+(?:\\.(?:[a-zA-Z]+|${index}))*)$`,
 );
+
+const topicPattern = /^([a-z0-9-]+)\/([a-z0-9-]+)$/;
+const maxTopicText = 64000;
 
 // The prose fields displayed by render.js, grouped by block type.
 const item = `items\\.${index}`;
@@ -69,14 +73,14 @@ function literalTree(source) {
       if (next.text !== ',') break;
       take(',');
     }
-    take(end);
+    return take(end).end;
   }
 
   function value() {
     const node = take();
     if (node.text === '{') {
       node.children = new Map();
-      members('}', () => {
+      node.close = members('}', () => {
         const keyToken = take();
         // Guide keys are identifiers, optionally quoted. No computed or escaped keys.
         const key = keyToken.word ?? /^(['"])([\w$]+)\1$/.exec(keyToken.text)?.[2];
@@ -88,7 +92,7 @@ function literalTree(source) {
       });
     } else if (node.text === '[') {
       node.children = new Map();
-      members(']', () => node.children.set(String(node.children.size), value()));
+      node.close = members(']', () => node.children.set(String(node.children.size), value()));
     } else if (!node.string && !node.number && !['true', 'false', 'null'].includes(node.text)) {
       fail('rejected', 'Content module must use plain object, array and scalar literals.');
     }
@@ -184,15 +188,8 @@ async function saveEdit(file, original, updated) {
   }
 }
 
-async function applyEdit(input) {
-  const { src, oldText, newText, dryRun = false } = input ?? {};
-  const match = typeof src === 'string' && srcPattern.exec(src);
-  if (!match || match[0] !== src || typeof oldText !== 'string' || typeof newText !== 'string' ||
-      typeof dryRun !== 'boolean') {
-    fail('invalid_input', 'Expected {src: "module/topic#0/field", oldText, newText, dryRun?}.');
-  }
-
-  const [, moduleId, topicId, blockPath, field] = match;
+// Read one module and find the topic. literalTree rejects executable syntax before the import.
+async function loadTopic(moduleId, topicId) {
   const file = path.join(guide, 'js', 'content', moduleId + '.js');
   if (!fs.lstatSync(file, { throwIfNoEntry: false })?.isFile()) fail('rejected', 'Content module not found.');
   const bytes = fs.readFileSync(file);
@@ -205,6 +202,118 @@ async function applyEdit(input) {
   if (before.id !== moduleId || topicIndex < 0 || topics.findLastIndex(topic => topic?.id === topicId) !== topicIndex) {
     fail('rejected', 'No unique matching module and topic.');
   }
+  return { file, original, root, before, topicIndex };
+}
+
+function hasMarkupOrControls(text) {
+  // Line breaks are allowed. All other control characters are not.
+  return /<\/?[a-zA-Z!]/.test(text) || /\p{Cc}/u.test(normalise(text).replaceAll('\n', ''));
+}
+
+// Write a blocks array in the module's own style. A block that did not change keeps its source text.
+function formatBlocks(blocks, literal, originalBlocks, source) {
+  const eol = source.includes('\r\n') ? '\r\n' : '\n';
+  const column = start => {
+    const line = source.slice(source.lastIndexOf('\n', start - 1) + 1, start);
+    return /^ *$/.test(line) ? line.length : -1;
+  };
+  const kept = [];
+  (function collect(list, node) {
+    list.forEach((value, i) => {
+      const child = node.children.get(String(i));
+      kept.push({ value, column: column(child.start), text: source.slice(child.start, child.close) });
+      if (value?.t === 'details' && Array.isArray(value.blocks)) collect(value.blocks, child.children.get('blocks'));
+    });
+  })(originalBlocks, literal);
+
+  const json = /^\s*"t":/m.test(source.slice(literal.start, literal.close));
+  const string = text => json || (text.includes("'") && !text.includes('"')) ? JSON.stringify(text) : quote(text, "'");
+  const wrap = (open, lines, close, indent) => open + eol +
+    lines.map((line, i) => ' '.repeat(indent + 2) + line + (json && i === lines.length - 1 ? '' : ',') + eol).join('') +
+    ' '.repeat(indent) + close;
+
+  function format(value, indent, used = 0) {
+    if (typeof value === 'string') return string(value);
+    if (!value || typeof value !== 'object') return JSON.stringify(value);
+    if (Array.isArray(value)) {
+      if (!value.length) return '[]';
+      const flat = !json && value.every(x => !x || typeof x !== 'object') && `[${value.map(x => format(x)).join(', ')}]`;
+      if (flat && indent + used + flat.length < 120) return flat;
+      return wrap('[', value.map(x => format(x, indent + 2)), ']', indent);
+    }
+    return wrap('{', Object.entries(value).map(([key, x]) => {
+      const name = json || !/^[a-zA-Z_$][\w$]*$/.test(key) ? JSON.stringify(key) : key;
+      return `${name}: ${key === 'blocks' && value.t === 'details' ? array(x, indent + 2) : format(x, indent + 2, name.length + 2)}`;
+    }), '}', indent);
+  }
+  function array(list, indent) {
+    return wrap('[', list.map(b =>
+      kept.find(k => k.column === indent + 2 && isDeepStrictEqual(k.value, b))?.text ?? format(b, indent + 2)), ']', indent);
+  }
+
+  const line = source.slice(source.lastIndexOf('\n', literal.start - 1) + 1, literal.start);
+  return array(blocks, /^ */.exec(line)[0].length);
+}
+
+async function applyTopicEdit({ src, oldText, newText, dryRun = false, allowDropInteractive = false }) {
+  const match = typeof src === 'string' && topicPattern.exec(src);
+  if (!match || match[0] !== src || typeof oldText !== 'string' || typeof newText !== 'string' ||
+      typeof dryRun !== 'boolean' || typeof allowDropInteractive !== 'boolean') {
+    fail('invalid_input', 'Expected {mode: "topic", src: "module/topic", oldText, newText, dryRun?, allowDropInteractive?}.');
+  }
+
+  const { file, original, root, before, topicIndex } = await loadTopic(match[1], match[2]);
+  const blocks = before.topics[topicIndex].blocks;
+  const literal = ['topics', String(topicIndex), 'blocks'].reduce((node, key) => node?.children?.get(key), root);
+  if (!Array.isArray(blocks) || literal?.text !== '[') fail('rejected', 'Topic blocks must be an array literal.');
+
+  const current = blocksToMarkdown(blocks);
+  const comparable = text => normalise(text).split('\n').map(line => line.trimEnd()).join('\n').trimEnd();
+  if (comparable(current) !== comparable(oldText)) fail('stale', 'Topic no longer matches oldText.');
+
+  if (newText.length > maxTopicText) fail('rejected', `newText is longer than ${maxTopicText} characters.`);
+  if (hasMarkupOrControls(newText)) fail('rejected', 'newText contains an HTML tag or control character.');
+  const newBlocks = markdownToBlocks(newText, blocks, { allowDropInteractive });
+
+  // Backslash escapes can hide a tag or address in the Markdown, so check the resulting strings as well.
+  const oldStrings = [current, ...proseStrings(blocks)];
+  const newStrings = proseStrings(newBlocks);
+  if (newStrings.some(text => hasMarkupOrControls(text) && !oldStrings.includes(text))) {
+    fail('rejected', 'newText contains an HTML tag or control character.');
+  }
+  for (const urls of [rawUrls, renderedUrls]) {
+    const known = new Set(oldStrings.flatMap(urls));
+    if ([newText, ...newStrings].flatMap(urls).some(url => !known.has(url))) {
+      fail('rejected', 'newText contains a new HTTP or HTTPS URL.');
+    }
+  }
+
+  const changed = !isDeepStrictEqual(newBlocks, blocks);
+  const updated = changed
+    ? original.slice(0, literal.start) + formatBlocks(newBlocks, literal, blocks, original) + original.slice(literal.close)
+    : original;
+  literalTree(updated);
+  const expected = structuredClone(before);
+  expected.topics[topicIndex].blocks = newBlocks;
+  if (!isDeepStrictEqual(await snapshot(updated), expected)) fail('verification_failed', 'Unexpected module changes.');
+
+  if (!dryRun) await saveEdit(file, original, updated);
+  return { ok: true, mode: 'topic', src, dryRun, changed, checks: dryRun ? [] : ['stamp', 'content'] };
+}
+
+async function applyEdit(input) {
+  const { mode = 'field' } = input ?? {};
+  if (mode === 'topic') return applyTopicEdit(input);
+  if (mode !== 'field') fail('invalid_input', 'mode must be "field" or "topic".');
+  const { src, oldText, newText, dryRun = false } = input ?? {};
+  const match = typeof src === 'string' && srcPattern.exec(src);
+  if (!match || match[0] !== src || typeof oldText !== 'string' || typeof newText !== 'string' ||
+      typeof dryRun !== 'boolean') {
+    fail('invalid_input', 'Expected {src: "module/topic#0/field", oldText, newText, dryRun?}.');
+  }
+
+  const [, moduleId, topicId, blockPath, field] = match;
+  const { file, original, root, before, topicIndex } = await loadTopic(moduleId, topicId);
 
   const blockKeys = ['topics', String(topicIndex), 'blocks', ...blockPath.split('.')];
   let block = before;
@@ -222,9 +331,8 @@ async function applyEdit(input) {
   if (typeof current !== 'string' || !literal?.string) fail('rejected', 'Target must be a string literal.');
   if (normalise(current) !== normalise(oldText)) fail('stale', 'Target no longer matches oldText.');
 
-  // Allow line breaks for multiline prose. Reject all other control characters.
   const replacement = newText;
-  if (/<\/?[a-zA-Z!]/.test(replacement) || /\p{Cc}/u.test(normalise(replacement).replaceAll('\n', ''))) {
+  if (hasMarkupOrControls(replacement)) {
     fail('rejected', 'newText contains an HTML tag or control character.');
   }
 
