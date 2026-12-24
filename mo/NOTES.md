@@ -22,6 +22,17 @@ The command also reads JSON from stdin. Supply `src`, `oldText`, and `newText`. 
 Set `"dryRun": true` to verify the replacement in memory. An applied edit stamps the service worker and runs
 the content checks. A check failure rolls back both files. The command returns JSON, with a nonzero exit status on failure.
 
+To edit a whole topic, add `"mode": "topic"` and use `<module>/<topic>` as `src`. `oldText` and `newText` are then the
+topic in the guides wiki's `:::` Markdown, made by `blocksToMarkdown` in `guide/js/topic-md.js`.
+
+- Quizzes, checklists, drug cards and other special blocks appear as `:::embed mo-block-<path>-<hash8>` cards. They can be
+  moved, but their contents cannot be changed there. The path is the block's place in the topic before the edit, and the
+  hash is of its contents, so an edit is `stale` if any locked block has changed or moved since.
+- A card that holds other cards has a longer fence (`::::details`), as the wiki requires.
+- A `Table: …` line above a table is its caption. A table keeps the row headings of the original it most resembles.
+- Removing any locked card is refused. Remove one in the module itself, bearing in mind that ticks and answers are saved
+  on phones under the `id` of a quiz or checklist.
+
 ## Purpose
 
 A practical learning web app for new anaesthesia medical officers ("baby MOs") at NTFGH. It covers the department's MO
@@ -81,7 +92,7 @@ progress kept on the phone. It sits beside the Baby MO test (`../babymo/`), whic
 
 - `js/app.js` screens and routes on app core's shell (router, bar, tab bar, sheet, toasts, Settings); `js/ui.js` kit markup helpers (titles, grouped rows); `js/render.js` content blocks; `js/drugs-ui.js` drug cards and the patient panel;
   `js/tools.js` calculators and builders; `js/practice.js` scenarios, flashcards, check yourself, drawer game;
-  `js/search.js`; `js/store.js` progress and patient; `js/md.js` inline markup; `js/figures.js` drawings;
+  `js/search.js`; `js/store.js` progress and patient; `js/md.js` inline markup; `js/topic-md.js` topic blocks to and from Markdown; `js/figures.js` drawings;
   `js/calc.js` every sum (pure, tested).
 - Data: `js/content/index.js` (module order, groups), `js/content/<module>.js`, `js/data/drugs.js` (groups) with
   `drugs-core.js` and `drugs-more.js`, `crises.js`, `scenarios.js`, `cards.js`.

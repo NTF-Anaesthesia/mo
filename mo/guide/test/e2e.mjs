@@ -812,14 +812,23 @@ try {
     const button = page.getByRole('button', { name: 'Edit', exact: true });
     const link = S(`[data-src="${src}"][data-f="text"] a`).first();
     const editMode = () => page.locator('html').getAttribute('data-edit-mode');
+    const topicEdit = S('.topic-edit').first();
     try {
       canEdit = true;
       await go(hash);
       await button.waitFor();
       assert.equal(await button.getAttribute('aria-pressed'), 'false');
       assert.equal(await editMode(), null);
+      assert.equal(await topicEdit.isVisible(), false);
 
       await button.click();
+      assert.equal(await topicEdit.isVisible(), true);
+      const topicUrl = new URL(await topicEdit.getAttribute('href'));
+      assert.equal(topicUrl.origin + topicUrl.pathname, 'https://guides.anantf.com/edit-mo');
+      const topicTitle = MODULES.find(m => m.id === 'start').topics.find(t => t.id === 'duties').title;
+      assert.deepEqual(Object.fromEntries(topicUrl.searchParams), { mode: 'topic', page: topicTitle, src: 'start/duties' });
+      await axe('edit mode');
+      await shot('edit-mode');
       assert.equal(await button.getAttribute('aria-pressed'), 'true');
       assert.equal(await editMode(), '1');
       await page.reload();
@@ -839,6 +848,7 @@ try {
       await page.waitForSelector('body[data-ready]');
       assert.equal(await button.count(), 0);
       assert.equal(await editMode(), null);
+      assert.equal(await topicEdit.isVisible(), false);
 
       canEdit = true;
       await page.reload();

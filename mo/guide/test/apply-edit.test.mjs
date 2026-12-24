@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, beforeEach, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MODULES } from '../js/content/index.js';
 import { markQuiz, readEditText, renderBlocks } from '../js/render.js';
+import { blocksToMarkdown, markdownToBlocks } from '../js/topic-md.js';
 
 const repo = fileURLToPath(new URL('../../..', import.meta.url));
 const scratch = process.env.STEPRUN_SCRATCH || repo;
@@ -299,4 +301,285 @@ test('rejects an expression where prose must be a literal', () => {
   assert.equal(result.body.error.code, 'rejected');
   assert.equal(fs.readFileSync(moduleFile, 'utf8'), computed);
   assert.equal(fs.readFileSync(sw, 'utf8'), originalStamp);
+});
+
+// ---------------------------------------------------------------- whole topics (mode: "topic")
+const PROSE = ['h', 'p', 'list', 'key', 'callout', 'steps', 'details', 'table'];
+const everyBlock = blocks => blocks.flatMap(b => [b, ...(b.t === 'details' ? everyBlock(b.blocks) : [])]);
+const embeds = md => md.match(/^:{3,}embed /gm)?.length ?? 0;
+const roundTrip = blocks => markdownToBlocks(blocksToMarkdown(blocks), blocks);
+const parse = (md, blocks = [{ t: 'p', text: 'Start.' }]) => markdownToBlocks(md, blocks);
+
+test('every real topic round-trips, with only the special blocks locked', () => {
+  const topics = MODULES.flatMap(m => m.topics.map(t => [m.id + '/' + t.id, t.blocks]));
+  assert.ok(topics.length > 0);
+  for (const [name, blocks] of topics) {
+    const md = blocksToMarkdown(blocks);
+    // stringify also compares the order of the keys, which keeps the source diffs small
+    assert.equal(JSON.stringify(markdownToBlocks(md, blocks)), JSON.stringify(blocks), name);
+    assert.equal(embeds(md), everyBlock(blocks).filter(b => !PROSE.includes(b.t)).length, name + ' locks a prose block');
+    assert.ok(md.length < 64000, name);
+  }
+});
+
+test('every real prose block survives without the original to copy from', () => {
+  // Only what Markdown cannot say is left out of the comparison: row headings.
+  const bare = b => b.t === 'details' ? { ...b, blocks: b.blocks.map(bare) } : (({ rowHead, ...rest }) => rest)(b);
+  const seen = {};
+  for (const b of MODULES.flatMap(m => m.topics.flatMap(t => everyBlock(t.blocks)))) {
+    if (!PROSE.includes(b.t) || (b.t === 'details' && b.blocks.some(x => !PROSE.includes(x.t)))) continue;
+    seen[b.t] = (seen[b.t] ?? 0) + 1;
+    assert.deepEqual(parse(blocksToMarkdown([b])), [bare(b)]);
+  }
+  assert.deepEqual(Object.keys(seen).sort(), [...PROSE].sort());
+});
+
+test('all round-tripped modules pass the content checks', () => {
+  const files = MODULES.map(m => path.join(guide, 'js', 'content', m.id + '.js'));
+  const sources = files.map(f => fs.readFileSync(f));
+  try {
+    MODULES.forEach((m, i) => {
+      const topics = m.topics.map(t => ({ ...t, blocks: roundTrip(t.blocks) }));
+      fs.writeFileSync(files[i], 'export default ' + JSON.stringify({ ...m, topics }) + ';\n');
+    });
+    assert.match(check('test/content.test.mjs'), /^ok +content/);
+  } finally {
+    files.forEach((f, i) => fs.writeFileSync(f, sources[i]));
+  }
+});
+
+test('every real topic takes an edit through the command', async () => {
+  const queue = MODULES.flatMap(m => m.topics.map(t => [m.id + '/' + t.id, blocksToMarkdown(t.blocks)]));
+  const next = async () => {
+    for (let job; (job = queue.shift());) {
+      const [topic, oldText] = job;
+      const child = spawn(process.execPath, [cli]);
+      child.stdin.end(JSON.stringify({ mode: 'topic', src: topic, oldText, newText: oldText + '\n\nA made-up last line.', dryRun: true }));
+      let output = '';
+      for (const stream of [child.stdout, child.stderr]) stream.on('data', data => { output += data; });
+      const [status] = await once(child, 'close');
+      assert.equal(status, 0, topic + output);
+      assert.equal(JSON.parse(output).changed, true, topic);
+    }
+  };
+  await Promise.all([next(), next(), next(), next()]);
+});
+
+test('an edit to a real module adds its lines and leaves every other line alone', () => {
+  for (const [id, line] of [['induction', "text: 'A made-up last line.',"], ['preop', '"text": "A made-up last line."']]) {
+    const file = path.join(guide, 'js', 'content', id + '.js');
+    const source = fs.readFileSync(file, 'utf8');
+    try {
+      const topic = MODULES.find(m => m.id === id).topics[0];
+      const oldText = blocksToMarkdown(topic.blocks);
+      const result = run({ mode: 'topic', src: id + '/' + topic.id, oldText, newText: oldText + '\n\nA made-up last line.' });
+      assert.equal(result.status, 0, JSON.stringify(result.body));
+      const lines = fs.readFileSync(file, 'utf8').split('\n'), before = source.split('\n');
+      const at = lines.findIndex(l => l.trim() === line);
+      assert.ok(at > 0, id);
+      lines.splice(at - 2, 4);
+      // JSON-style modules also gain a comma after the block before
+      assert.equal(lines.map(l => l.replace(/,$/, '')).join('\n'), before.map(l => l.replace(/,$/, '')).join('\n'));
+    } finally {
+      fs.writeFileSync(file, source);
+    }
+  }
+});
+
+test('text that looks like Markdown is escaped and comes back', () => {
+  const blocks = [
+    { t: 'p', text: '# not a heading\n- not a list\n2. not a list\n::: not a card\n> 30 min' },
+    { t: 'p', text: 'A \\* star, a \\ slash, `a \\* value` and 5 * 3_2.' },
+    { t: 'h', text: '1. Heading' },
+    { t: 'list', items: ['- dash', '1) number', 'two\nlines'] },
+    { t: 'list', items: ['another list'] },
+    { t: 'list', items: ['one', 'two'], ordered: true },
+    { t: 'table', caption: 'A | B', head: ['a|b', ''], rows: [['`x|y`', '\\|'], ['', 'z']] },
+    { t: 'table', rows: [['no', 'heading']], rowHead: true },
+    { t: 'steps', items: ['Plain.', '**Bold** start.', { title: 'Title', text: 'Text.' }, { title: 'Only a title' }, '**Looks** — titled'] },
+    { t: 'details', title: 'Outer', blocks: [{ t: 'details', title: 'Inner', blocks: [{ t: 'callout', kind: 'tip', text: 'Deep.' }, { t: 'drug', id: 'propofol' }] }] },
+  ];
+  const md = blocksToMarkdown(blocks);
+  assert.equal(embeds(md), 1);
+  assert.match(md, /^:{5}details Outer$/m);
+  assert.match(md, /^:::embed mo-block-9-0-1-[0-9a-f]{8} Drug: Propofol$/m);
+  assert.deepEqual(markdownToBlocks(md, blocks), blocks);
+});
+
+test('prose that Markdown cannot hold exactly is locked, not changed', () => {
+  const blocks = [
+    { t: 'p', text: 'Two\n\nparagraphs' }, { t: 'p', text: ' spaces ' }, { t: 'p', text: 23 }, { t: 'p', text: 'x', extra: 1 },
+    { t: 'p', text: 'Table: not a caption' }, { t: 'table', head: ['a'], rows: [['b']] },
+    { t: 'mystery', value: [1] }, { t: 'callout', kind: 'odd', text: 'x' },
+  ];
+  assert.equal(embeds(blocksToMarkdown(blocks)), 7);
+  assert.deepEqual(roundTrip(blocks), blocks);
+});
+
+test('step titles, cards and headings are read in the forms the visual editor writes', () => {
+  assert.deepEqual(parse(':::steps\n1. **One** — first\n1. **Two**: second\n2. Plain\n:::'),
+    [{ t: 'steps', items: [{ title: 'One', text: 'first' }, { title: 'Two', text: 'second' }, 'Plain'] }]);
+  assert.deepEqual(parse(':::card My title\nSome text.\n\n* One\n\n* Two\n:::\n\n:::card\nText\n:::'),
+    [{ t: 'callout', kind: 'note', title: 'My title', text: 'Some text.', items: ['One', 'Two'] }, { t: 'callout', kind: 'note', text: 'Text' }]);
+  assert.deepEqual(parse('### Three\n#### Four ##\r\nText'), [{ t: 'h', text: 'Three' }, { t: 'h', text: 'Four' }, { t: 'p', text: 'Text' }]);
+  // cards inside a folded section, with equal fences
+  assert.deepEqual(parse(':::details More\n:::callout tip\nHi\n:::\n:::'),
+    [{ t: 'details', title: 'More', blocks: [{ t: 'callout', kind: 'tip', text: 'Hi' }] }]);
+});
+
+test('a table keeps its row headings when its words change', () => {
+  const table = { t: 'table', head: ['Key', 'Result'], rows: [['A', 'Yes'], ['B', 'No']], rowHead: true };
+  const md = blocksToMarkdown([table]).replace('Result', 'Outcome').replace('| No |', '| Maybe |');
+  assert.deepEqual(markdownToBlocks(md, [table]), [{ ...table, head: ['Key', 'Outcome'], rows: [['A', 'Yes'], ['B', 'Maybe']] }]);
+});
+
+test('content that would be lost or misplaced is refused with a reason', () => {
+  const refused = [
+    ['', /at least one block/], [':::callout tip\nOpen', /closing :::/], ['Text\n\n:::', /no card to close/],
+    [':::callout tip\n:::', /empty/], [':::callout odd Title\nText\n:::', /Unknown card kind/], [':::video x\n:::', /Unknown card type/],
+    [':::callout tip\nOne\n\nTwo\n:::', /one paragraph/], [':::callout tip\n1. One\n:::', /bullet list/],
+    [':::callout key My title\n- One\n:::', /fixed title/], [':::callout key\nText\n:::', /one bullet list/],
+    [':::steps Title\n1. One\n:::', /no title/], [':::steps\n- One\n:::', /numbered list/],
+    ['- One\n  - Two', /inside lists/], ['- One\n\n  Two', /one paragraph/], ['- ', /empty item/], ['Text\n---', /not supported/],
+    ['```\ncode\n```', /not supported/], ['| a | b |\n| --- | --- |\n| 1 | 2 | 3 |', /more cells/],
+    ['| a | b |\n| --- | --- |\n| 1 | 2 |\nText', /blank line/], [':::details More\n:::callout key\n- One\n:::\n:::', /cannot go inside/],
+  ];
+  for (const [md, reason] of refused) assert.throws(() => parse(md), reason, md);
+  assert.throws(() => markdownToBlocks('Text', [{ t: 'key', items: ['One'] }]), /first/);
+});
+
+const topicSrc = 'sample/example';
+const topicMd = async () => blocksToMarkdown((await loadModule()).topics[0].blocks);
+const topicEdit = async change => {
+  const oldText = await topicMd();
+  const newText = change(oldText);
+  assert.notEqual(newText, oldText, 'the change must match something');
+  return { mode: 'topic', src: topicSrc, oldText, newText };
+};
+/** Moves the text of one block to the end of the topic. */
+const toEnd = (md, block) => md.replace(block + '\n\n', '') + '\n\n' + block;
+
+test('applies card edits to one topic and stamps valid content', async () => {
+  const expected = await loadModule();
+  const quizCard = /^:::embed mo-block-4-.*\n:::/m;
+  const input = await topicEdit(md => {
+    const quiz = quizCard.exec(md)[0];
+    return toEnd(md, quiz) // reorder a locked card past everything else
+      .replace('Original paragraph.', ':::card Wrapped\nOriginal paragraph.\n:::') // wrap
+      .replace(':::callout note Sample callout', ':::callout stop Sample callout') // change the kind
+      .replace('\n\n- Callout item.\n:::', '\n:::\n\nCallout item.') // pull an item out
+      .replace('## Sample heading\n\n', ''); // delete
+  });
+  const result = run(input, true);
+  assert.equal(result.status, 0, JSON.stringify(result.body));
+  assert.deepEqual(result.body, { ok: true, mode: 'topic', src: topicSrc, dryRun: false, changed: true, checks: ['stamp', 'content'] });
+
+  const blocks = expected.topics[0].blocks;
+  const find = t => blocks.findIndex(b => b.t === t);
+  blocks[1] = { t: 'callout', kind: 'note', title: 'Wrapped', text: 'Original paragraph.' };
+  blocks.push(...blocks.splice(find('quiz'), 1));
+  blocks.splice(find('h'), 1);
+  const callout = blocks.findIndex(b => b.title === 'Sample callout');
+  blocks.splice(callout, 1, { t: 'callout', kind: 'stop', title: 'Sample callout', text: 'Callout text.' }, { t: 'p', text: 'Callout item.' });
+  assert.deepEqual(await loadModule(), expected);
+
+  const source = fs.readFileSync(moduleFile, 'utf8');
+  const start = original.indexOf('blocks: ['), tail = '\r\n    ],\r\n  }],\r\n};\r\n';
+  assert.equal(source.slice(0, start), original.slice(0, start));
+  assert.ok(source.endsWith(tail) && original.endsWith(tail));
+  assert.ok(!/[^\r]\n/.test(source.replace('`Template line.\nSecond', '')), 'line endings are kept');
+  // untouched blocks keep their source, here a table in the module's own layout
+  assert.ok(source.includes(original.split('\r\n').find(l => l.includes("t: 'table'"))));
+  assert.match(check('test/version.test.mjs'), /VERSION ok/);
+  assert.ok(!fs.existsSync(path.join(guide, 'tools', '.apply-edit-lock')));
+});
+
+test('edits a card inside a folded section', async () => {
+  const expected = await loadModule();
+  expected.topics[0].blocks[3].blocks[0] = { t: 'callout', kind: 'tip', text: 'It\'s "nested" now.' };
+  const result = run(await topicEdit(md => md.replace('Another paragraph.', ':::callout tip\nIt\'s "nested" now.\n:::')));
+  assert.equal(result.status, 0, JSON.stringify(result.body));
+  assert.deepEqual(await loadModule(), expected);
+});
+
+test('a topic no-op ignores line endings and trailing space, and keeps the source', async () => {
+  const oldText = (await topicMd()).replaceAll('\n', ' \r\n') + '\r\n\r\n';
+  const result = run({ mode: 'topic', src: topicSrc, oldText, newText: oldText });
+  assert.equal(result.status, 0, JSON.stringify(result.body));
+  assert.equal(result.body.changed, false);
+  assertUnchanged();
+});
+
+test('a stale topic is refused', async () => {
+  const input = await topicEdit(md => md + '\n\nMore.');
+  assertError({ ...input, oldText: input.oldText.replace('Original', 'Older') }, 'stale');
+});
+
+const quiz = (id, answer) => ({ t: 'quiz', id, items: [{ q: 'Which option?', options: ['First', 'Second'], answer }] });
+
+test('a locked id changes with the content of its block, not with the order of its keys', () => {
+  const id = block => /^:::embed (\S+)/.exec(blocksToMarkdown([block]))[1];
+  const { t, id: name, items } = quiz('one', 0);
+  assert.match(id(quiz('one', 0)), /^mo-block-0-[0-9a-f]{8}$/);
+  assert.equal(id({ items, id: name, t }), id(quiz('one', 0)));
+  const others = [quiz('one', 1), quiz('two', 0), { ...quiz('one', 0), extra: null }, { t: 'drug', id: 'a' }, { t: 'drug', id: '\u0161' }];
+  assert.equal(new Set([quiz('one', 0), ...others].map(id)).size, others.length + 1);
+});
+
+test('a topic is stale once its locked blocks swap or change, even when their labels do not', () => {
+  const source = blocks => 'export default ' + JSON.stringify({ id: 'sample', topics: [{ id: 'example', blocks }] }) + ';\n';
+  const intro = { t: 'p', text: 'Intro.' };
+  const opened = [intro, quiz('one', 0), quiz('two', 0)];
+  const oldText = blocksToMarkdown(opened);
+  const input = { mode: 'topic', src: 'sample/example', oldText, newText: oldText + '\n\nMore.', dryRun: true };
+  for (const [blocks, code] of [
+    [opened, undefined], [[intro, opened[2], opened[1]], 'stale'], [[intro, quiz('one', 1), opened[2]], 'stale'],
+  ]) {
+    fs.writeFileSync(moduleFile, source(blocks));
+    const labels = md => md.replace(/-[0-9a-f]{8} /g, ' ');
+    assert.equal(labels(blocksToMarkdown(blocks)), labels(oldText));
+    assert.equal(run(input).body.error?.code, code);
+  }
+});
+
+test('topic mode rejects HTML, control characters, long text and new addresses, escaped or not', async () => {
+  const added = ['<b>bold</b>', 'Hidden <\\/b>', 'NUL\0', 'https://new.test/', 'https\\://new.test/', '[x](http://new.test/)',
+    '[`]`](https://example.test/guide?x=1&y=2`@evil.test)', 'x'.repeat(64000)];
+  for (const text of added) assertError(await topicEdit(md => md + '\n\n' + text), 'rejected');
+  // an address already in the topic may move
+  const result = run(await topicEdit(md => toEnd(md, '[Example](https://a.test)')));
+  assert.equal(result.status, 0, JSON.stringify(result.body));
+});
+
+test('topic mode rejects forged and repeated locked cards', async () => {
+  const [, hash] = /^:::embed mo-block-5-(\S+)/m.exec(await topicMd());
+  for (const id of ['mo-block-99', 'mo-block-4', 'mo-block-5-00000000', `mo-block-0-${hash}`, `mo-block-05-${hash}`, `mo-block-5-${hash}0`, 'quiz']) {
+    assertError(await topicEdit(md => md + `\n\n:::embed ${id} Quiz\n:::`), 'rejected');
+  }
+  assertError(await topicEdit(md => md + `\n\n:::embed mo-block-5-${hash} Links\n:::`), 'rejected');
+  assertError(await topicEdit(md => md.replace(/^(:::embed mo-block-4-.*)$/m, '$1\nExtra text')), 'rejected');
+});
+
+test('topic mode keeps every locked block, whatever the request says', async () => {
+  const ids = [...(await topicMd()).matchAll(/^:::embed (\S+)/gm)].map(m => m[1]);
+  assert.ok(ids.length > 5);
+  for (const id of ids) {
+    const input = await topicEdit(md => md.replace(new RegExp(`(?:^|\\n\\n):::embed ${id} .*\\n:::`), ''));
+    assertError(input, 'rejected');
+    assert.match(run(input).body.error.message, /Keep existing locked blocks/);
+    assertError({ ...input, allowDropInteractive: true, dryRun: true }, 'rejected');
+  }
+  for (const t of ['tool', 'drug', 'crisis', 'scenario']) {
+    assert.throws(() => markdownToBlocks('Text', [{ t: 'p', text: 'Text' }, { t, id: 'sample' }]), /Keep existing locked blocks/, t);
+  }
+});
+
+test('topic mode rolls back when content checks fail, and refuses bad requests', async () => {
+  assertError(await topicEdit(md => md + '\n\nUnpaired **'), 'check_failed');
+  assert.ok(!fs.existsSync(path.join(guide, 'tools', '.apply-edit-lock')));
+  const input = await topicEdit(md => md + '\n\nMore.');
+  for (const bad of [{ src: topicSrc + '#1/text' }, { src: '../sample/example' }, { mode: 'page' }, { newText: 1 }]) {
+    assertError({ ...input, ...bad }, 'invalid_input');
+  }
+  assertError({ ...input, src: 'sample/missing' }, 'rejected');
 });
