@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { HTML_TAG } from '../js/content-rules.js';
 import { md } from '../js/md.js';
 import { blocksToMarkdown, markdownToBlocks, proseStrings } from '../js/topic-md.js';
 
@@ -133,6 +134,16 @@ function quote(text, delimiter) {
   return delimiter + escaped + delimiter;
 }
 
+// Why a check failed, in at most 300 characters: its first FAIL lines, or else the line that names the error.
+function failureReason(output) {
+  const lines = output.replaceAll(guide, '').replace(/\x1b\[[\d;]*m/g, '').split('\n')
+    .map(line => line.replace(/[\s\p{Cc}]+/gu, ' ').trim()).filter(Boolean);
+  const failed = lines.filter(line => line.startsWith('FAIL ')).map(line => line.slice(5));
+  const reason = failed.length ? failed.join('; ') : lines.find(line => /^\w*Error\b/.test(line)) ?? lines[0] ?? '';
+  const chars = Array.from(reason);
+  return chars.length > 300 ? chars.slice(0, 299).join('') + '…' : reason;
+}
+
 async function saveEdit(file, original, updated) {
   // The service worker stamp is shared across modules. Serialize writes and use
   // the same filesystem for atomic replacement and rollback.
@@ -156,11 +167,16 @@ async function saveEdit(file, original, updated) {
   process.on('SIGTERM', onSignal);
 
   async function runCheck(script) {
-    child = spawn(process.execPath, [path.join(guide, script)], { stdio: 'ignore' });
-    const [status] = await once(child, 'exit').catch(() => [null]);
+    child = spawn(process.execPath, [path.join(guide, script)], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const output = { stdout: '', stderr: '' };
+    for (const name of ['stdout', 'stderr']) child[name].setEncoding('utf8').on('data', data => { output[name] += data; });
+    const [status] = await once(child, 'close').catch(() => [null]);
     child = undefined;
     if (interrupted) fail('interrupted', 'The edit was interrupted and rolled back.');
-    if (status !== 0) fail('check_failed', `${script} failed. The edit was rolled back.`);
+    if (status !== 0) {
+      const reason = failureReason(output.stderr + '\n' + output.stdout);
+      fail('check_failed', `${script} failed. The edit was rolled back.${reason && ' ' + reason}`);
+    }
   }
 
   const replace = (target, contents) => {
@@ -207,7 +223,7 @@ async function loadTopic(moduleId, topicId) {
 
 function hasMarkupOrControls(text) {
   // Line breaks are allowed. All other control characters are not.
-  return /<\/?[a-zA-Z!]/.test(text) || /\p{Cc}/u.test(normalise(text).replaceAll('\n', ''));
+  return HTML_TAG.test(text) || /\p{Cc}/u.test(normalise(text).replaceAll('\n', ''));
 }
 
 // Write a blocks array in the module's own style. A block that did not change keeps its source text.

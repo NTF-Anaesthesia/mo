@@ -1,4 +1,5 @@
-// The small inline markup the content uses (CONTENT.md, "Inline text"): **bold**, `value`, [words](href).
+// The small inline markup the content uses (CONTENT.md, "Inline text"): **bold**, `value`, [words](href),
+// and a line break where the text has one.
 // Text is escaped first, so content can never inject HTML.
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,7 +30,7 @@ export function md(text) {
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   // short values never break across lines; long ones may wrap so they can't push the page wider than a phone
   s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<span class="v${codes[i].length <= 18 ? ' nw' : ''}">${codes[i]}</span>`);
-  return s;
+  return s.replace(/\r?\n/g, '<br>');
 }
 
 /** Plain text of inline markup (for search and reading time). */
