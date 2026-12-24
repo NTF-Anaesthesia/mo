@@ -145,7 +145,7 @@ ${capPanel(184, 400, 'Curare cleft', 'M 6 76 L 14 76 C 17 76 18 46 23 44 L 42 42
 
 export const FIGURES = {
   mallampati: {
-    caption: 'Mallampati classes I–IV: what you see with the patient sitting up, mouth wide open and tongue out. Class III and IV predict a harder laryngoscopy.',
+    caption: 'Mallampati classes I–IV: estimates tongue size relative to oral space. Class III and IV predict a harder laryngoscopy, though Mallampati alone misses many difficult airways—always combine it with mouth opening, TMD and neck movement.',
     src: 'img/mallampati.webp',
     alt: 'Mallampati classes I to IV showing four open mouths with the tongue out: Class I shows the soft palate, uvula, fauces and pillars; Class II hides the pillars; Class III shows only the soft palate and base of the uvula; Class IV shows only the hard palate.',
     width: 864,
