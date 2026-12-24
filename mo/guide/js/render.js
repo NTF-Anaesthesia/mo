@@ -3,6 +3,7 @@
 import { md, esc, safeHref } from './md.js';
 import { getChecks, setCheck, clearChecks, setQuiz, getQuiz } from './store.js';
 import { FIGURES } from './figures.js';
+import { drugTable } from './drugs-ui.js';
 
 const KEEP_CHECKS = new Set(['start-first-week', 'start-first-week-do', 'start-comp-preop', 'start-comp-intraop', 'start-comp-postop', 'good-learning-month1']);
 
@@ -10,18 +11,37 @@ const CALLOUT = { stop: 'Stop', warn: 'Caution', local: 'At NTFGH', tip: 'Tip', 
 let uid = 0;
 const nid = p => `${p}-${++uid}`;
 
+function sourceAttrs(src, field, value) {
+  return src && typeof value === 'string' ? ` data-src="${esc(src)}" data-f="${field}"` : '';
+}
+
+export function readEditText(modules, src, field) {
+  const [key, path] = src.split('#');
+  const [moduleId, topicId] = key.split('/');
+  const topic = modules.find(m => m.id === moduleId)?.topics.find(t => t.id === topicId);
+  if (!topic || !path) return;
+  let value = topic.blocks;
+  for (const part of [...path.split('.'), ...field.split('.')]) {
+    if (!value || typeof value !== 'object' || !Object.hasOwn(value, part)) return;
+    value = value[part];
+  }
+  return typeof value === 'string' ? value : undefined;
+}
+
 export function renderBlocks(blocks = [], ctx = {}) {
   // Suppress the navigation independently of heading IDs and nested scripts.
   const sections = !ctx.nested && ctx.topic;
   const toc = [];
   const heading = ctx.heading || 'h2';
-  const parts = blocks.map(b => {
+  const prefix = ctx.nested ? ctx.blockPrefix : ctx.module && ctx.topic && `${ctx.module}/${ctx.topic}#`;
+  const parts = blocks.map((b, i) => {
+    const src = prefix && prefix + i;
     if (sections && b.t === 'h') {
       const id = nid('sec');
       if (!ctx.noToc) toc.push({ id, text: b.text });
-      return `<${heading} class="sub" id="${id}">${md(b.text)}</${heading}>`;
+      return `<${heading} class="sub" id="${id}"${sourceAttrs(src, 'text', b.text)}>${md(b.text)}</${heading}>`;
     }
-    return block(b, ctx);
+    return block(b, ctx, src);
   });
   if (toc.length >= 3) {
     const nav = `<nav class="toc-pills" aria-label="In this topic">${toc.map(s => `<button type="button" class="toc-pill" data-jump="${s.id}">${md(s.text)}</button>`).join('')}</nav>`;
@@ -31,38 +51,44 @@ export function renderBlocks(blocks = [], ctx = {}) {
   return parts.join('');
 }
 
-function items(list, tag = 'ul', cls = '') {
-  return `<${tag}${cls ? ` class="${cls}"` : ''}>${(list || []).map(t => `<li>${md(t)}</li>`).join('')}</${tag}>`;
+function items(list, attrs, tag = 'ul', cls = '', field = 'items') {
+  return `<${tag}${cls ? ` class="${cls}"` : ''}>${(list || []).map((t, i) => `<li${attrs(`${field}.${i}`, t)}>${md(t)}</li>`).join('')}</${tag}>`;
 }
 
-function block(b, ctx) {
+function block(b, ctx, src) {
+  const attrs = (field, value) => sourceAttrs(src, field, value);
   const heading = ctx.heading || 'h2';
   const sub = ctx.heading || 'h3';
   switch (b.t) {
     case 'key':
-      return `<div class="keypts"><${heading} class="kicker">Key points</${heading}>${items(b.items)}</div>`;
-    case 'p': return `<p>${md(b.text)}</p>`;
-    case 'h': return `<${heading} class="sub">${md(b.text)}</${heading}>`;
-    case 'list': return items(b.items, b.ordered ? 'ol' : 'ul', 'list');
+      return `<div class="keypts"><${heading} class="kicker">Key points</${heading}>${items(b.items, attrs)}</div>`;
+    case 'p': return `<p${attrs('text', b.text)}>${md(b.text)}</p>`;
+    case 'h': return `<${heading} class="sub"${attrs('text', b.text)}>${md(b.text)}</${heading}>`;
+    case 'list': return items(b.items, attrs, b.ordered ? 'ol' : 'ul', 'list');
     case 'steps':
-      return `<ol class="steps">${(b.items || []).map(s => typeof s === 'string' ? `<li>${md(s)}</li>` : `<li><strong>${md(s.title)}</strong>${s.text ? ` ${md(s.text)}` : ''}</li>`).join('')}</ol>`;
-    case 'table': return table(b);
+      return `<ol class="steps">${(b.items || []).map((s, i) => {
+        const field = `items.${i}`;
+        return typeof s === 'string'
+          ? `<li${attrs(field, s)}>${md(s)}</li>`
+          : `<li><strong${attrs(field + '.title', s.title)}>${md(s.title)}</strong>${s.text ? ` <span${attrs(field + '.text', s.text)}>${md(s.text)}</span>` : ''}</li>`;
+      }).join('')}</ol>`;
+    case 'table': return table(b, src);
     case 'callout': {
       const k = CALLOUT[b.kind] ? b.kind : 'note';
-      return `<div class="callout ${k}" role="note"><p class="callout-t">${b.title ? md(b.title) : CALLOUT[k]}</p>${b.text ? `<p>${md(b.text)}</p>` : ''}${b.items ? items(b.items) : ''}</div>`;
+      return `<div class="callout ${k}" role="note"><p class="callout-t"${attrs('title', b.title)}>${b.title ? md(b.title) : CALLOUT[k]}</p>${b.text ? `<p${attrs('text', b.text)}>${md(b.text)}</p>` : ''}${b.items ? items(b.items, attrs) : ''}</div>`;
     }
-    case 'dl': return `<dl class="dl">${(b.items || []).map(i => `<dt>${md(i.term)}</dt><dd>${md(i.def)}</dd>`).join('')}</dl>`;
+    case 'dl': return `<dl class="dl">${(b.items || []).map((item, i) => `<dt${attrs(`items.${i}.term`, item.term)}>${md(item.term)}</dt><dd${attrs(`items.${i}.def`, item.def)}>${md(item.def)}</dd>`).join('')}</dl>`;
     case 'script': {
-      const fig = `<figure class="script">${ctx.nested ? `<figcaption>${md(b.title || 'Say')}</figcaption>` : ''}${(b.lines || []).map(l => `<p>${md(l)}</p>`).join('')}</figure>`;
+      const fig = `<figure class="script">${ctx.nested ? `<figcaption${attrs('title', b.title)}>${md(b.title || 'Say')}</figcaption>` : ''}${(b.lines || []).map((l, i) => `<p${attrs(`lines.${i}`, l)}>${md(l)}</p>`).join('')}</figure>`;
       if (ctx.nested) return fig;
-      return `<details class="more script-more"><summary><span class="more-label"><span class="script-kicker">What to say</span><span>${md(b.title || 'Script')}</span></span></summary><div class="more-body">${fig}</div></details>`;
+      return `<details class="more script-more"><summary><span class="more-label"><span class="script-kicker">What to say</span><span${attrs('title', b.title)}>${md(b.title || 'Script')}</span></span></summary><div class="more-body">${fig}</div></details>`;
     }
     case 'compare':
-      return `<div class="compare c${(b.cols || []).length}">${(b.cols || []).map(c => `<div><${sub}>${md(c.title)}</${sub}>${items(c.items)}</div>`).join('')}</div>`;
-    case 'check': return check(b);
-    case 'quiz': return quiz(b);
+      return `<div class="compare c${(b.cols || []).length}">${(b.cols || []).map((c, i) => `<div><${sub}${attrs(`cols.${i}.title`, c.title)}>${md(c.title)}</${sub}>${items(c.items, attrs, 'ul', '', `cols.${i}.items`)}</div>`).join('')}</div>`;
+    case 'check': return check(b, attrs);
+    case 'quiz': return quiz(b, src);
     case 'drug': return `<div class="embed drug-embed" data-heading="${sub}" data-drug="${esc(b.id)}"></div>`;
-    case 'drugs': return `<div class="embed drugtable" data-heading="${sub}" data-drugs="${esc((b.ids || []).join(' '))}" data-title="${esc(b.title || '')}"></div>`;
+    case 'drugs': return `<div class="embed drugtable">${drugTable(b.ids || [], b.title, sub, undefined, attrs('title', b.title))}</div>`;
     case 'tool': return `<div class="embed tool-embed" data-heading="${sub}" data-tool="${esc(b.id)}"></div>`;
     case 'crisis': return `<div class="embed crisis-link" data-crisis="${esc(b.id)}"></div>`;
     case 'scenario': return `<div class="embed scen-link" data-scenario="${esc(b.id)}"></div>`;
@@ -70,7 +96,7 @@ function block(b, ctx) {
       const f = FIGURES[b.id];
       if (!f) return '';
       const credit = f.credit ? `<span class="fig-credit">${esc(f.credit)}</span>` : '';
-      const cap = `<figcaption>${md(b.caption || f.caption || '')}${credit}</figcaption>`;
+      const cap = `<figcaption>${b.caption ? `<span${attrs('caption', b.caption)}>${md(b.caption)}</span>` : md(f.caption || '')}${credit}</figcaption>`;
       if (f.src) {
         const dims = f.width && f.height ? ` width="${f.width}" height="${f.height}"` : '';
         return `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}"${dims} loading="lazy" decoding="async">${cap}</figure>`;
@@ -83,11 +109,11 @@ function block(b, ctx) {
       return `<figure class="fig">${svg}${cap}</figure>`;
     }
     case 'details':
-      return `<details class="more"><summary><span class="more-label">${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true })}</div></details>`;
+      return `<details class="more"><summary><span class="more-label"${attrs('title', b.title)}>${md(b.title || 'More')}</span></summary><div class="more-body">${renderBlocks(b.blocks, { ...ctx, nested: true, blockPrefix: src && src + '.blocks.' })}</div></details>`;
     case 'links':
-      return `<nav class="links" aria-label="${esc(b.title || 'Related')}${ctx.topicTitle ? ' – ' + esc(ctx.topicTitle) : ''}"><${heading} class="kicker">${esc(b.title || 'Related')}</${heading}><ul class="pill-links">${(b.items || []).map(l => {
+      return `<nav class="links" aria-label="${esc(b.title || 'Related')}${ctx.topicTitle ? ' – ' + esc(ctx.topicTitle) : ''}"><${heading} class="kicker"${attrs('title', b.title)}>${esc(b.title || 'Related')}</${heading}><ul class="pill-links">${(b.items || []).map((l, i) => {
         const ok = safeHref(l.href);
-        const inner = `${md(l.text)}${l.note ? ` <span class="muted">· ${md(l.note)}</span>` : ''}`;
+        const inner = `<span${attrs(`items.${i}.text`, l.text)}>${md(l.text)}</span>${l.note ? ` <span class="muted">· <span${attrs(`items.${i}.note`, l.note)}>${md(l.note)}</span></span>` : ''}`;
         if (!ok) return `<li><span class="pill-link">${inner}</span></li>`;
         const ext = /^https:/i.test(ok);
         return `<li><a class="pill-link" href="${esc(ok)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a></li>`;
@@ -96,28 +122,32 @@ function block(b, ctx) {
   }
 }
 
-export function table(b) {
-  const cap = b.caption ? `<caption>${md(b.caption)}</caption>` : '';
-  const head = b.head ? `<thead><tr>${b.head.map(h => `<th scope="col">${md(h)}</th>`).join('')}</tr></thead>` : '';
-  const rows = (b.rows || []).map(r => `<tr>${r.map((c, i) => i === 0 && b.rowHead ? `<th scope="row">${md(c)}</th>` : `<td>${md(c)}</td>`).join('')}</tr>`).join('');
+export function table(b, src) {
+  const attrs = (field, value) => sourceAttrs(src, field, value);
+  const cap = b.caption ? `<caption${attrs('caption', b.caption)}>${md(b.caption)}</caption>` : '';
+  const head = b.head ? `<thead><tr>${b.head.map((h, i) => `<th scope="col"${attrs(`head.${i}`, h)}>${md(h)}</th>`).join('')}</tr></thead>` : '';
+  const rows = (b.rows || []).map((r, row) => `<tr>${r.map((c, col) => {
+    const cell = attrs(`rows.${row}.${col}`, c);
+    return col === 0 && b.rowHead ? `<th scope="row"${cell}>${md(c)}</th>` : `<td${cell}>${md(c)}</td>`;
+  }).join('')}</tr>`).join('');
   const label = b.caption ? ` aria-label="${esc(b.caption.replace(/[*`[\]]/g, ''))}"` : '';
   return `<div class="tablewrap" role="${label ? 'region' : 'group'}" tabindex="0"${label || ' aria-label="Table"'}><table>${cap}${head}<tbody>${rows}</tbody></table></div>`;
 }
 
-function check(b) {
+function check(b, attrs) {
   const done = new Set(getChecks(b.id));
   const n = (b.items || []).length;
   const reset = !KEEP_CHECKS.has(b.id);
   const foot = reset
     ? `<div class="check-foot"><p class="check-count" aria-live="polite">${done.size} of ${n} done</p><button type="button" class="app-btn app-btn--outline app-btn--compact check-clear"${done.size ? '' : ' hidden'}>Clear ticks</button></div>`
     : `<p class="check-count" aria-live="polite">${done.size} of ${n} done</p>`;
-  return `<fieldset class="check" data-check="${esc(b.id)}"><legend>${md(b.title || 'Checklist')}</legend><ul class="app-list">${(b.items || []).map((t, i) => {
+  return `<fieldset class="check" data-check="${esc(b.id)}"><legend${attrs('title', b.title)}>${md(b.title || 'Checklist')}</legend><ul class="app-list">${(b.items || []).map((t, i) => {
     const id = nid('check');
-    return `<li><label class="app-row" for="${esc(id)}"><input type="checkbox" id="${esc(id)}" data-i="${i}"${done.has(i) ? ' checked' : ''}><span class="app-row-body"><span class="app-row-title">${md(t)}</span></span></label></li>`;
+    return `<li><label class="app-row" for="${esc(id)}"><input type="checkbox" id="${esc(id)}" data-i="${i}"${done.has(i) ? ' checked' : ''}><span class="app-row-body"><span class="app-row-title"${attrs(`items.${i}`, t)}>${md(t)}</span></span></label></li>`;
   }).join('')}</ul>${foot}</fieldset>`;
 }
 
-function quiz(b) {
+function quiz(b, src) {
   const list = b.items || [];
   let done = 0, right = 0;
   list.forEach((_, i) => {
@@ -125,14 +155,15 @@ function quiz(b) {
     if (p) { done++; if (p.ok) right++; }
   });
   const meta = done ? `${right}/${list.length} right` : `${list.length} question${list.length === 1 ? '' : 's'}`;
-  return `<details class="more quiz-more" data-quiz-wrap="${esc(b.id)}"><summary><span class="more-label">Check yourself</span><span class="more-meta">${esc(meta)}</span></summary><div class="more-body"><section class="quiz" data-quiz="${esc(b.id)}">${list.map((q, i) => quizItem(b.id, q, i)).join('')}</section></div></details>`;
+  return `<details class="more quiz-more" data-quiz-wrap="${esc(b.id)}"><summary><span class="more-label">Check yourself</span><span class="more-meta">${esc(meta)}</span></summary><div class="more-body"><section class="quiz" data-quiz="${esc(b.id)}">${list.map((q, i) => quizItem(b.id, q, i, src)).join('')}</section></div></details>`;
 }
 
-export function quizItem(qid, q, i) {
+export function quizItem(qid, q, i, src) {
+  const attrs = (field, value) => sourceAttrs(src, `items.${i}.${field}`, value);
   const multi = Array.isArray(q.answer);
   const name = `${qid}-${i}`;
   const prev = getQuiz(`${qid}:${i}`);
-  return `<form class="qitem" data-q="${i}" data-quizid="${esc(qid)}" novalidate><fieldset><legend><span class="qn">${i + 1}</span> ${md(q.q)}${multi ? ' <span class="app-muted">(choose all that apply)</span>' : ''}</legend><div class="app-choices">${q.options.map((o, j) => `<label class="app-choice"><input type="${multi ? 'checkbox' : 'radio'}" name="${esc(name)}" value="${j}"><span class="app-choice-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span class="app-choice-text">${md(o)}</span><span class="app-choice-tag"></span></label>`).join('')}</div></fieldset><div class="qrow"><button type="submit" class="app-btn app-btn--outline app-btn--compact">Check answer</button>${prev ? `<span class="app-muted app-small">Last time: ${prev.ok ? 'right' : 'not quite'}</span>` : ''}</div><div class="qfb" role="status" aria-live="polite"></div></form>`;
+  return `<form class="qitem" data-q="${i}" data-quizid="${esc(qid)}" novalidate><fieldset><legend><span class="qn">${i + 1}</span> <span class="qtext"${attrs('q', q.q)}>${md(q.q)}</span>${multi ? ' <span class="app-muted">(choose all that apply)</span>' : ''}</legend><div class="app-choices">${q.options.map((o, j) => `<label class="app-choice"><input type="${multi ? 'checkbox' : 'radio'}" name="${esc(name)}" value="${j}"><span class="app-choice-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span class="app-choice-text"${attrs(`options.${j}`, o)}>${md(o)}</span><span class="app-choice-tag"></span></label>`).join('')}</div></fieldset><div class="qrow"><button type="submit" class="app-btn app-btn--outline app-btn--compact">Check answer</button>${prev ? `<span class="app-muted app-small">Last time: ${prev.ok ? 'right' : 'not quite'}</span>` : ''}</div><div class="qfb" role="status" aria-live="polite"></div></form>`;
 }
 
 /** Clear stale grading on a check-yourself question when the user changes their answer. */
@@ -161,7 +192,9 @@ export function markQuiz(form, q) {
     l.querySelector('.app-choice-tag').textContent = got && right ? 'Correct' : got ? 'Your answer' : right ? 'Answer' : '';
   });
   fb.className = 'qfb ' + (ok ? 'ok' : 'no');
-  fb.innerHTML = `<p><strong>${ok ? 'Right.' : 'Not quite.'}</strong> ${want.length > 1 ? 'The answers are' : 'The answer is'}: ${want.map(j => md(q.options[j]).replace(/\.$/, '')).join('; ')}.</p>${q.explain ? `<p>${md(q.explain)}</p>` : ''}`;
+  const src = form.querySelector('.qtext')?.dataset.src;
+  const explain = sourceAttrs(src, `items.${form.dataset.q}.explain`, q.explain);
+  fb.innerHTML = `<p><strong>${ok ? 'Right.' : 'Not quite.'}</strong> ${want.length > 1 ? 'The answers are' : 'The answer is'}: ${want.map(j => md(q.options[j]).replace(/\.$/, '')).join('; ')}.</p>${q.explain ? `<p${explain}>${md(q.explain)}</p>` : ''}`;
   return ok;
 }
 
