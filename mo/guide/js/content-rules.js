@@ -17,15 +17,16 @@ const PHONE = /(?<!\d|\d[.,])(?:\+65\s?)?[689]\d{3}\s?\d{4}(?!\d|[.,]\d)/;
 const DOCTOR = /\bDr\.? [A-Z][a-z]+/;
 const ENTITY = /&#(?:x[0-9a-f]+|[0-9]+);/i;
 
-const TAGS = 'a|abbr|b|blockquote|body|br|button|code|div|em|font|form|h[1-6]|head|hr|html|i|input|label|li|link|meta|ol|option|p|pre|s|' +
-  'select|small|span|strong|sub|sup|table|tbody|td|textarea|tfoot|th|thead|title|tr|u|ul|video|audio';
+const TAGS = 'a|abbr|b|blockquote|body|br|button|code|details|dialog|div|em|font|form|h[1-6]|head|hr|html|i|input|label|li|link|meta|ol|option|p|pre|s|' +
+  'select|small|span|strong|sub|summary|sup|table|tbody|td|textarea|tfoot|th|thead|title|tr|u|ul|video|audio';
 /**
  * An HTML tag or comment. "MAP <baseline" and "pH <7.2" are comparisons: a word after "<" is a tag only when it is
- * closed (<b>, <br/>), has an attribute, or is the name of a real tag with a ">" after it. "</", "<!" and the start of
- * a tag that loads something always count.
+ * closed: <b>, <br/>, <details open>, <custom-tag foo>. Only a spaced ">" before a number, after a word that is no real
+ * tag, is still a comparison ("MAP <baseline and HR >100"). "</", "<!" and the start of a tag that loads something
+ * always count.
  */
 export const HTML_TAG = new RegExp('<\\s*[/!]|<\\s*[a-z][\\w:-]*\\s*/?>|<\\s*[a-z][\\w:-]*[\\s/][^<>]*?[\\w:-]=[^<>]*>|' +
-  `<\\s*(?:${TAGS})[\\s/][^<>]*>|<(?:script|style|iframe|img|svg|object|embed)\\b`, 'i');
+  `<\\s*(?:${TAGS})[\\s/][^<>]*>|<[a-z][\\w:-]*\\s[^<>]*(?:[^\\s<>]>|>(?!\\s*=?\\s*\\d))|<(?:script|style|iframe|img|svg|object|embed)\\b`, 'i');
 
 const LINK = /\[([^\]]+)\]\(([^)\s]*)\)/g;
 const HREFS = [

@@ -80,7 +80,8 @@ function emphasis(text) {
     if (mark === '*' && length % 2 === 0) continue; // bold
     const before = masked[at - 1] ?? ' ', after = masked[at + length] ?? ' ';
     const word = /[\p{L}\p{N}]/u;
-    if (/\d/.test(before) && /\d/.test(after)) continue; // a sum
+    // Between digits a mark is a sum (2*3*4), unless it closes a "*" that opened outside a word (*5*10)
+    if (/\d/.test(before) && /\d/.test(after) && !(mark === '*' && open[mark]?.outside)) continue;
     // Inside a word on both sides, a mark is a sum or a name. Otherwise it opens before text and closes after it.
     const outside = !word.test(before) || !word.test(after);
     const opens = /\S/.test(after) && (word.test(after) || !word.test(before));

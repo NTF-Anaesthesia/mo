@@ -243,7 +243,7 @@ test('allows clinical comparisons with angle brackets', async () => {
 });
 
 test('rejects HTML tags, control characters and new HTTP or HTTPS URLs', () => {
-  const invalid = ['<script>', '<b>bold</b>', '<b>', '<img src="x">', '<img src=x', '<br/>', '<x-tag y=1>', '</a>', '<!-- note', '<!DOCTYPE html>', 'NUL\0',
+  const invalid = ['<script>', '<b>bold</b>', '<b>', '<img src="x">', '<img src=x', '<br/>', '<x-tag y=1>', '</a>', '<details open>', '<details open >5', '<img src=x>', '<custom-tag foo>', '<custom-tag foo>5', '<!-- note', '<!DOCTYPE html>', 'NUL\0',
     'Tab\t', 'Bare CR\r', 'DEL\x7f', 'C1\x85', '[Example](https://example.test/)',
     'HTTPS://example.test/', 'Plain https://example.test/', 'Plain http://example.test/'];
   for (const newText of invalid) {
@@ -625,7 +625,7 @@ test('strikethrough, italics and quotes are refused wherever they are', () => {
     x => `:::callout tip\n${x}\n:::`, x => `:::steps\n1. **Title** — ${x}\n:::`, x => `:::details ${x}\nText\n:::`];
   for (const place of places) {
     for (const x of ['~~old dose~~', 'Give ~~5 mg~~ 10 mg', '~~`5 mg`~~', '~5 mg~']) assert.throws(() => parse(place(x)), /Remove strikethrough/, place(x));
-    for (const x of ['*italic*', 'an *italic phrase*, here', '_italic_', '***both***', '**bold *and* more**', 'Fo*od* x', '*`5 mg`*']) {
+    for (const x of ['*italic*', 'an *italic phrase*, here', '_italic_', '***both***', '**bold *and* more**', 'Fo*od* x', '*`5 mg`*', '*5*10', 'Give *5*10 mL']) {
       assert.throws(() => parse(place(x)), /Remove italics/, place(x));
     }
   }
@@ -640,7 +640,7 @@ test('sums, names and marks that are not formatting are kept', () => {
   for (const text of kept) assert.deepEqual(parse(text), [{ t: 'p', text }], text);
   // written with backslashes, or already in the guide, they are plain characters
   assert.deepEqual(parse('\\*a\\* \\~\\~b\\~\\~ \\_c\\_ \\> d'), [{ t: 'p', text: '*a* ~~b~~ _c_ > d' }]);
-  const blocks = ['*a* ~~b~~ _c_ ~d~', '***e***', '> 30 min', ...kept].map(text => ({ t: 'p', text }));
+  const blocks = ['*a* ~~b~~ _c_ ~d~', '***e***', '*5*10', '> 30 min', ...kept].map(text => ({ t: 'p', text }));
   assert.equal(embeds(blocksToMarkdown(blocks)), 0);
   assert.deepEqual(blocks.flatMap(b => parse(blocksToMarkdown([b]))), blocks);
 });
@@ -675,7 +675,8 @@ test('the shared rules catch each kind of mistake and pass clinical text', () =>
   const wrong = [
     ['The color', /colour/], ['5 mL/hr', /\/h not \/hr/], ['5 µg', /mcg/], ['Ask Dr Sample', /personal name/], ['Good 👍', /emoji/], ['Go ↔', /arrow/, 2],
     ['Fo&#x72;**bold**', /garbled character "&#x72;"/], ['A&#160;b', /garbled/], ['`5 mg', /backtick/], ['**bold', /unpaired \*\*/], ['~~5 mg~~', /strikethrough/],
-    ['<b>x</b>', /HTML/], ['< b >', /HTML/], ['<a href=x>', /HTML/],
+    ['<b>x</b>', /HTML/], ['< b >', /HTML/], ['<a href=x>', /HTML/], ['<b>', /HTML/], ['<img src=x>', /HTML/],
+    ['<details open>', /HTML/], ['<details open >5', /HTML/], ['<custom-tag foo>', /HTML/], ['<custom-tag foo >', /HTML/], ['<custom-tag foo>5', /HTML/],
     ['Call 91234567.', /phone number: "91234567"/], ['Call 9123 4567, then wait', /phone/], ['(+65 61234567)', /phone/], ['Tel.91234567', /phone/], ['91234567!', /phone/],
     ['[x](/guides)', /link format not allowed: \/guides/], ['[x](mailto:a@example.test)', /link format/], ['[x](http://example.test)', /link format/], ['[x](#/nowhere/a)', /link format/],
   ];
