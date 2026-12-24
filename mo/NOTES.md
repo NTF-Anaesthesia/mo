@@ -25,11 +25,13 @@ the content checks. A check failure rolls back both files. The command returns J
 To edit a whole topic, add `"mode": "topic"` and use `<module>/<topic>` as `src`. `oldText` and `newText` are then the
 topic in the guides wiki's `:::` Markdown, made by `blocksToMarkdown` in `guide/js/topic-md.js`.
 
-- Quizzes, checklists, drug cards and other special blocks appear as `:::embed mo-block-<path>` cards. They can be moved,
-  but their contents cannot be changed there. The path is the block's place in the topic before the edit.
+- Quizzes, checklists, drug cards and other special blocks appear as `:::embed mo-block-<path>-<hash8>` cards. They can be
+  moved, but their contents cannot be changed there. The path is the block's place in the topic before the edit, and the
+  hash is of its contents, so an edit is `stale` if any locked block has changed or moved since.
 - A card that holds other cards has a longer fence (`::::details`), as the wiki requires.
 - A `Table: …` line above a table is its caption. A table keeps the row headings of the original it most resembles.
-- Removing a quiz or checklist is refused by automated topic edits, because ticks and answers are saved on phones under its `id`.
+- Removing any locked card is refused. Remove one in the module itself, bearing in mind that ticks and answers are saved
+  on phones under the `id` of a quiz or checklist.
 
 ## Purpose
 

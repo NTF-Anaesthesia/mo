@@ -402,7 +402,7 @@ test('text that looks like Markdown is escaped and comes back', () => {
   const md = blocksToMarkdown(blocks);
   assert.equal(embeds(md), 1);
   assert.match(md, /^:{5}details Outer$/m);
-  assert.match(md, /^:::embed mo-block-9-0-1 Drug: Propofol$/m);
+  assert.match(md, /^:::embed mo-block-9-0-1-[0-9a-f]{8} Drug: Propofol$/m);
   assert.deepEqual(markdownToBlocks(md, blocks), blocks);
 });
 
@@ -461,7 +461,7 @@ const toEnd = (md, block) => md.replace(block + '\n\n', '') + '\n\n' + block;
 
 test('applies card edits to one topic and stamps valid content', async () => {
   const expected = await loadModule();
-  const quizCard = /^:::embed mo-block-4 .*\n:::/m;
+  const quizCard = /^:::embed mo-block-4-.*\n:::/m;
   const input = await topicEdit(md => {
     const quiz = quizCard.exec(md)[0];
     return toEnd(md, quiz) // reorder a locked card past everything else
@@ -515,6 +515,33 @@ test('a stale topic is refused', async () => {
   assertError({ ...input, oldText: input.oldText.replace('Original', 'Older') }, 'stale');
 });
 
+const quiz = (id, answer) => ({ t: 'quiz', id, items: [{ q: 'Which option?', options: ['First', 'Second'], answer }] });
+
+test('a locked id changes with the content of its block, not with the order of its keys', () => {
+  const id = block => /^:::embed (\S+)/.exec(blocksToMarkdown([block]))[1];
+  const { t, id: name, items } = quiz('one', 0);
+  assert.match(id(quiz('one', 0)), /^mo-block-0-[0-9a-f]{8}$/);
+  assert.equal(id({ items, id: name, t }), id(quiz('one', 0)));
+  const others = [quiz('one', 1), quiz('two', 0), { ...quiz('one', 0), extra: null }, { t: 'drug', id: 'a' }, { t: 'drug', id: '\u0161' }];
+  assert.equal(new Set([quiz('one', 0), ...others].map(id)).size, others.length + 1);
+});
+
+test('a topic is stale once its locked blocks swap or change, even when their labels do not', () => {
+  const source = blocks => 'export default ' + JSON.stringify({ id: 'sample', topics: [{ id: 'example', blocks }] }) + ';\n';
+  const intro = { t: 'p', text: 'Intro.' };
+  const opened = [intro, quiz('one', 0), quiz('two', 0)];
+  const oldText = blocksToMarkdown(opened);
+  const input = { mode: 'topic', src: 'sample/example', oldText, newText: oldText + '\n\nMore.', dryRun: true };
+  for (const [blocks, code] of [
+    [opened, undefined], [[intro, opened[2], opened[1]], 'stale'], [[intro, quiz('one', 1), opened[2]], 'stale'],
+  ]) {
+    fs.writeFileSync(moduleFile, source(blocks));
+    const labels = md => md.replace(/-[0-9a-f]{8} /g, ' ');
+    assert.equal(labels(blocksToMarkdown(blocks)), labels(oldText));
+    assert.equal(run(input).body.error?.code, code);
+  }
+});
+
 test('topic mode rejects HTML, control characters, long text and new addresses, escaped or not', async () => {
   const added = ['<b>bold</b>', 'Hidden <\\/b>', 'NUL\0', 'https://new.test/', 'https\\://new.test/', '[x](http://new.test/)',
     '[`]`](https://example.test/guide?x=1&y=2`@evil.test)', 'x'.repeat(64000)];
@@ -525,23 +552,26 @@ test('topic mode rejects HTML, control characters, long text and new addresses, 
 });
 
 test('topic mode rejects forged and repeated locked cards', async () => {
-  for (const id of ['mo-block-99', 'mo-block-0', 'mo-block-3-0', 'mo-block-04', 'quiz']) {
+  const [, hash] = /^:::embed mo-block-5-(\S+)/m.exec(await topicMd());
+  for (const id of ['mo-block-99', 'mo-block-4', 'mo-block-5-00000000', `mo-block-0-${hash}`, `mo-block-05-${hash}`, `mo-block-5-${hash}0`, 'quiz']) {
     assertError(await topicEdit(md => md + `\n\n:::embed ${id} Quiz\n:::`), 'rejected');
   }
-  assertError(await topicEdit(md => md + '\n\n:::embed mo-block-5 Links\n:::'), 'rejected');
-  assertError(await topicEdit(md => md.replace(/^(:::embed mo-block-4 .*)$/m, '$1\nExtra text')), 'rejected');
+  assertError(await topicEdit(md => md + `\n\n:::embed mo-block-5-${hash} Links\n:::`), 'rejected');
+  assertError(await topicEdit(md => md.replace(/^(:::embed mo-block-4-.*)$/m, '$1\nExtra text')), 'rejected');
 });
 
-test('topic mode keeps quizzes and checklists unless told to drop them', async () => {
-  for (const index of [4, 17]) {
-    const input = await topicEdit(md => md.replace(new RegExp(`^:::embed mo-block-${index} .*\\n:::\\n\\n`, 'm'), ''));
+test('topic mode keeps every locked block, whatever the request says', async () => {
+  const ids = [...(await topicMd()).matchAll(/^:::embed (\S+)/gm)].map(m => m[1]);
+  assert.ok(ids.length > 5);
+  for (const id of ids) {
+    const input = await topicEdit(md => md.replace(new RegExp(`(?:^|\\n\\n):::embed ${id} .*\\n:::`), ''));
     assertError(input, 'rejected');
-    assert.match(run(input).body.error.message, /Keep existing quiz\/checklist blocks/);
+    assert.match(run(input).body.error.message, /Keep existing locked blocks/);
     assertError({ ...input, allowDropInteractive: true, dryRun: true }, 'rejected');
   }
-  // other locked cards may go
-  const result = run(await topicEdit(md => md.replace(/^:::embed mo-block-5 .*\n:::\n\n/m, '')));
-  assert.equal(result.status, 0, JSON.stringify(result.body));
+  for (const t of ['tool', 'drug', 'crisis', 'scenario']) {
+    assert.throws(() => markdownToBlocks('Text', [{ t: 'p', text: 'Text' }, { t, id: 'sample' }]), /Keep existing locked blocks/, t);
+  }
 });
 
 test('topic mode rolls back when content checks fail, and refuses bad requests', async () => {
