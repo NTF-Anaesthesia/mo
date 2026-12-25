@@ -380,7 +380,7 @@ export default {
           items: [
             '**If IV access is difficult**, get help early or use ultrasound. Protect nerves and pressure areas during long cases.',
             '**Ramp the head and shoulders** until the ear canal is level with the sternal notch. Tilt head up `25–30°`.',
-            '**Preoxygenate** with a tight mask seal and `3 min` of tidal breathing. EtO2 must exceed `80%`. Aim for `≥ 90%`.',
+            '**Preoxygenate** with a tight mask seal and `3 min` of tidal breathing. Aim for an EtO2 of `≥ 90%`.',
             '**Ask your consultant** about CPAP or high-flow nasal O2.',
             '**Expect difficult mask ventilation and intubation.** Use a two-person technique, two-handed grip and oral airway. Review [failed intubation](#/crisis/failed-intubation) beforehand.',
             '**Ventilate at `6–8 mL/kg` IBW** with PEEP, keeping the patient head up if possible.',

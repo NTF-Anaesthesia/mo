@@ -114,7 +114,6 @@ t('infusion: vasopressin 1 unit/mL, 2.4 units/h = 2.4 mL/h; dexmedetomidine 4 mc
 t('4-2-1 rule', () => {
   assert.equal(C.maintenance421(5), 20); assert.equal(C.maintenance421(10), 40); assert.equal(C.maintenance421(15), 50);
   assert.equal(C.maintenance421(20), 60); assert.equal(C.maintenance421(70), 110); assert.equal(C.maintenance421(0), null);
-  assert.equal(C.fastingDeficit(70, 8), 880); assert.equal(C.fastingDeficit(70, -1), null);
 });
 t('allowable blood loss (with Lemmens obesity adjustment and mixed-unit guard)', () => {
   const r = C.abl({ weight: 70, group: 'man', hctStart: 40, hctTarget: 30 });

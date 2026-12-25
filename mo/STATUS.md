@@ -9,6 +9,7 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 25 Dec 2026. Aligned phenylephrine self-dilution, Holliday–Segar maintenance fluids, preoxygenation EtO2, aspirin and clopidogrel holds and adult extubation tidal volume with the approved guide updates.
 - 25 Dec 2026. Moved routine guidance and short accordions into readable text across all 48 Learn topics. Kept emergency callouts, short clinical warnings and reference accordions. Added the original 4th edition MO handbook author credit to About.
 - 24 Dec 2026. Fixed whole-topic editing: garbled characters, crossed-out text, italics, quotes, multi-paragraph cards and bullets in steps. The writing rules moved to `guide/js/content-rules.js`, and a failed check now says why.
 - 24 Dec 2026. Added whole-topic editing. In Edit mode, “Edit topic & cards” opens the topic in the edit guide, and `apply-edit.mjs` applies the result with `"mode": "topic"`.

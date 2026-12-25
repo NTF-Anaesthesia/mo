@@ -616,7 +616,9 @@ try {
     await go('#/tools'); await axe('tools');
     for (const id of Object.keys(TOOLS)) { await go(`#/tools/${id}`); assert.ok(await S('form.tool').count(), id); assert.doesNotMatch(await text('main'), /NaN|undefined|Infinity/, id); await noSideScroll(id); }
     await go('#/tools/fluids');
-    await S('form.tool input[type=number] >> nth=0').first().fill('70');
+    const fluidInputs = S('form.tool input[type=number]');
+    assert.equal(await fluidInputs.count(), 1);
+    await fluidInputs.fill('70');
     assert.match(await text('.tool-out'), /110 mL\/h/);
     await axe('fluids');
     await go('#/tools/la-max');

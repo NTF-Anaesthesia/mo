@@ -524,7 +524,7 @@ export default {
             ],
             [
               "Clopidogrel",
-              "Handbook `7–10 days` (current practice `5–7 days`)"
+              "`7–10 days`"
             ],
             [
               "Prasugrel",

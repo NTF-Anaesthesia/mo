@@ -151,17 +151,10 @@ export function infusionDose({ rate, unit, weight, conc }) {
 }
 
 // ---------------------------------------------------------------- fluids and blood
-/** Hourly maintenance by the 4-2-1 rule (mL/h). */
+/** Hourly maintenance by the Holliday–Segar 4–2–1 rule (mL/h). */
 export function maintenance421(weight) {
   if (!okNum(weight, 0.3, 400)) return null;
   return 4 * Math.min(weight, 10) + 2 * Math.min(Math.max(weight - 10, 0), 10) + 1 * Math.max(weight - 20, 0);
-}
-
-/** Fasting deficit = hourly maintenance × hours fasted (mL). */
-export function fastingDeficit(weight, hours) {
-  const m = maintenance421(weight);
-  if (m == null || !okNum(hours, 0, 72)) return null;
-  return m * hours;
 }
 
 /** Estimated blood volume, mL/kg. */

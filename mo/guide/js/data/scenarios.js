@@ -16,9 +16,9 @@ export const SCENARIOS = [
         text: 'A 45-year-old man, `85 kg`, BMI 31, ASA 2 (treated hypertension, snores, full beard), for a laparoscopic inguinal hernia repair. The agreed plan: fentanyl, propofol, rocuronium and a tracheal tube. Monitors are on and your consultant stands beside you: “Your induction. I’m right here.” You hold the face mask on with one hand. After a minute the end-tidal oxygen (EtO2) reads only `62%`, the reservoir bag barely moves and you can hear a hiss around his beard.',
         vitals: { HR: 84, BP: '148/90', SpO2: 98, RR: 16 },
         choices: [
-          { text: 'Fix the seal first. Reposition the mask, use two hands and sit him up a little. Keep going until EtO2 is over `80%`, ideally `90%` or more.', next: 'b', good: true, feedback: 'Right. A leak lets room air in, so the EtO2 can’t rise. The handbook’s minimum is an EtO2 above `80%`. Aim for `90%` or more, because the oxygen stored in his lungs is what keeps him safe while he isn’t breathing. A beard and a BMI of 31 also warn you that bagging may be hard: worth saying out loud now.' },
+          { text: 'Fix the seal first. Reposition the mask, use two hands and sit him up a little. Keep going until EtO2 reaches `≥ 90%`.', next: 'b', good: true, feedback: 'Right. A leak lets room air in, so the EtO2 can’t rise. Aim for an EtO2 of `≥ 90%` to increase the time before desaturation during apnoea. A beard and a BMI of 31 also warn you that bagging may be hard: worth saying out loud now.' },
           { text: 'Turn the oxygen flow up to `15 L/min` and keep the same grip.', next: 'a', good: false, feedback: 'More flow doesn’t fix a leak: room air is still sucked in around the mask with every breath. Fix the seal (two hands if needed, a little head-up) and watch the EtO2 climb.' },
-          { text: 'Start the induction: `62%` will do because your consultant is here.', next: 'a', good: false, feedback: 'Your consultant shakes their head: “Let’s get the EtO2 up first.” The handbook’s minimum is above `80%`, and you should aim for `90%`. Heavier patients and men with beards are exactly the ones who desaturate fast and are hard to bag.' },
+          { text: 'Start the induction: `62%` will do because your consultant is here.', next: 'a', good: false, feedback: 'Your consultant shakes their head: “Let’s get the EtO2 up first.” Aim for an EtO2 of `≥ 90%`. Heavier patients and men with beards are exactly the ones who desaturate fast and are hard to bag.' },
         ],
       },
       b: {
@@ -89,7 +89,7 @@ export const SCENARIOS = [
       },
     },
     debrief: [
-      'Preoxygenate until the EtO2 is above `80%` (the handbook’s minimum), aiming for `90%` or more. A leak is the usual reason it won’t rise: fix the seal.',
+      'Preoxygenate to an EtO2 of `≥ 90%`. A leak is the usual reason it won’t rise: fix the seal.',
       'Predict a hard mask before you start: beard, obesity, no teeth, age over 55, snoring or sleep apnoea. Tell your consultant.',
       'When bagging is hard, say so out loud early. Then: head tilt and jaw thrust, an oral airway, two hands on the mask with someone else squeezing. Keep the APL valve around `20 cmH2O`.',
       'The department sequence checks mask ventilation before giving the relaxant, then keeps bagging for about 3 minutes while it works (handbook steps 8–9). Modern airway guidance advises not delaying neuromuscular block because relaxation usually improves mask ventilation: follow your consultant’s plan.',
@@ -766,7 +766,7 @@ export const SCENARIOS = [
         text: 'He is on the table with monitors on. How do you preoxygenate and position him?',
         vitals: { HR: 98, BP: '130/78', SpO2: 98, RR: 18, T: 38.1 },
         choices: [
-          { text: 'Raise his head about 20–30°. Use a tight-fitting mask with `100%` oxygen for 3 minutes of normal breathing until EtO2 is above `80%`, the handbook’s minimum. Aim for `90%` or more. The AU nurse presses lightly on the cricoid (`10 N`) while he is awake and firmly (`30 N`) as he goes to sleep.', next: 'd', good: true, feedback: 'Head-up preoxygenation fills the lungs with more oxygen and buys apnoea time. Cricoid pressure goes from light to firm as he loses consciousness.' },
+          { text: 'Raise his head about 20–30°. Use a tight-fitting mask with `100%` oxygen for 3 minutes of normal breathing until EtO2 reaches `≥ 90%`. The AU nurse presses lightly on the cricoid (`10 N`) while he is awake and firmly (`30 N`) as he goes to sleep.', next: 'd', good: true, feedback: 'Head-up preoxygenation fills the lungs with more oxygen and buys apnoea time. Cricoid pressure goes from light to firm as he loses consciousness.' },
           { text: 'Thirty seconds of oxygen: speed matters in an RSI.', next: 'c', good: false, feedback: 'Speed matters after induction, not before. Full preoxygenation buys the time you will need if intubation is difficult.' },
           { text: 'Firm cricoid pressure from the start, while he is awake.', next: 'c', good: false, feedback: '`30 N` on an awake patient hurts and can make him retch. Light pressure while awake, firm as consciousness goes.' },
         ],
@@ -830,7 +830,7 @@ export const SCENARIOS = [
     debrief: [
       'An RSI is for anyone at high aspiration risk: not fasted, acute abdomen, obesity, delayed stomach emptying (trauma, poorly controlled diabetes) or significant reflux (handbook).',
       'Work out suxamethonium `1–1.5 mg/kg` of total body weight or rocuronium `1–1.2 mg/kg`. The handbook says `1 mg/kg` of lean body weight for rocuronium. Use actual weight in non-obese adults. Your consultant decides the weight in obesity. Turn on suction and prepare a bougie, video laryngoscope and supraglottic airway. If using rocuronium, work out sugammadex `16 mg/kg`. It can wake the patient but cannot guarantee airway rescue.',
-      'Preoxygenate head up to an EtO2 over `80%`, the handbook’s minimum. Aim for `90%` or more. Apply light cricoid pressure while awake and firm pressure once asleep. No bagging until the tube is confirmed, unless your consultant decides on gentle mask ventilation.',
+      'Preoxygenate head up to an EtO2 of `≥ 90%`. Apply light cricoid pressure while awake and firm pressure once asleep. No bagging until the tube is confirmed, unless your consultant decides on gentle mask ventilation.',
       'If you can’t see: say so, stop and hand over. One good attempt by the most experienced person beats several poor ones.',
       'Extubate full-stomach patients fully awake, with your consultant. Use the [RSI drug sheet](#/tools/rsi) and read [RSI](#/learn/induction/rsi).',
     ],

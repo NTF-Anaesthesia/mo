@@ -64,7 +64,7 @@ export const DRUGS_MORE = [
     id: 'phenylephrine', name: 'Phenylephrine', group: 'vasopressor', label: 'vasopressor',
     cls: 'Vasopressor (pure alpha-1 agonist)',
     presentation: 'Pharmacy pre-diluted syringe: check the strength on the label. Ampoule and vial strengths vary (`10 mg/mL` is common): check the label',
-    prep: 'Pharmacy syringe: use as labelled. Making it yourself: `1 mg` made up to `10 mL` with saline (or `10 mg` in a `100 mL` bag of saline)',
+    prep: 'Pharmacy syringe: use as labelled. Making it yourself: dilute `10 mg` with normal saline to a total volume of `100 mL` for `100 mcg/mL`',
     conc: { value: 100, unit: 'mcg/mL' },
     infusionPrep: 'No set strength: made up by pharmacy or as your consultant asks. The calculator uses `100 mcg/mL`: check the label and recalculate if it differs',
     doses: [
@@ -74,7 +74,6 @@ export const DRUGS_MORE = [
     onset: 'Within 1 min', duration: '5–20 min',
     notes: [
       'Pure alpha-1: constricts arterioles and raises the blood pressure. The heart rate often falls (reflex), so it suits low blood pressure with a normal or fast heart rate.',
-      'From a `10 mg/mL` ampoule, `100 mcg/mL` takes two steps: `1 mL` (`10 mg`) made up to `10 mL` gives `1 mg/mL`. Then `1 mL` of that made up to `10 mL` gives `100 mcg/mL`. Or add `10 mg` to a `100 mL` bag of saline (about `100 mcg/mL`) and draw from the bag.',
       'Check the arithmetic: `1 mg` in `100 mL` is only `10 mcg/mL`, a tenth of the bolus strength.',
     ],
     cautions: [
