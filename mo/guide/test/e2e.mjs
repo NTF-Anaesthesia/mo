@@ -108,7 +108,7 @@ try {
     assert.equal(await S('.app-card').count(), 1);
     assert.equal(await S('.app-large-sub').count(), 0);
     assert.equal(await S('.app-card .app-kicker').textContent(), 'Your progress');
-    assert.equal(await text('.app-card-title'), '0 of 48 topics read');
+    assert.equal(await text('.app-card-title'), '0 of 46 topics read');
     assert.deepEqual(await S('.app-section-header').allTextContents(), [...Object.values(GROUPS), 'More']);
     assert.equal(await S('a[href="https://guides.anantf.com/new-mo"]').count(), 1);
     assert.equal(await page.locator('.ui-tab').count(), 5);
@@ -137,7 +137,7 @@ try {
       assert.equal(await mark.textContent(), read ? 'Read ✓' : 'Mark as read');
       assert.equal(await y(), before);
       if (whole) {
-        assert.equal(await text('.app-card-title'), `${+read} of 48 topics read`);
+        assert.equal(await text('.app-card-title'), `${+read} of 46 topics read`);
         assert.equal(await S('progress').getAttribute('value'), String(+read));
       }
     }
@@ -189,7 +189,7 @@ try {
     await switchView('1 page', '#/learn?view=all');
     assert.equal(await S('.onepage-mod').count(), 9);
     assert.equal(await S('.onepage-topic .topic :is(h2,h3)').count(), 0);
-    assert.equal(await S('.onepage-topic').count(), 48);
+    assert.equal(await S('.onepage-topic').count(), 46);
     assert.deepEqual(await S('.onepage-topic-head h3').allTextContents(), MODULES.flatMap(m => m.topics.map(t => t.title)));
     assert.equal(await S('.patient-form').count(), 1);
     assert.equal(await S('.toc-pill').count(), 9);
