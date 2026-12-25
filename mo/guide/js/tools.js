@@ -166,15 +166,14 @@ export const TOOLS = {
   },
 
   fluids: {
-    title: 'Maintenance fluids and fasting deficit', group: 'fluids',
-    summary: 'The 4-2-1 rule, and the deficit after fasting.',
-    form: p => `<div class="mo-fields">${field(`${p}w`, 'Weight', 'kg', P().weight, 'min="1" max="400" step="0.1"')}${field(`${p}f`, 'Hours fasted', 'h', '', 'min="0" max="72" step="0.5"')}</div>`,
+    title: 'Maintenance fluids', group: 'fluids',
+    summary: 'Hourly maintenance by the Holliday–Segar 4–2–1 rule.',
+    form: p => `<div class="mo-fields">${field(`${p}w`, 'Weight', 'kg', P().weight, 'min="1" max="400" step="0.1"')}</div>`,
     calc: (h, p) => {
       const w = num(h.querySelector(`#${p}w`).value), m = C.maintenance421(w);
       if (m == null) return '<p class="app-muted">Enter the weight.</p>';
-      const hrs = num(h.querySelector(`#${p}f`).value), def = C.fastingDeficit(w, hrs);
-      return `<dl class="result"><dt>Maintenance</dt><dd><b>${fmt(m)} mL/h</b> <span class="app-muted">(${fmt(m * 24)} mL a day)</span></dd>${def != null ? `<dt>Fasting deficit</dt><dd><b>${fmt(def)} mL</b> <span class="app-muted">${fmt(m)} × ${fmt(hrs)} h</span></dd>` : ''}</dl>
-      <p class="app-muted app-small">4 mL/kg/h for the first 10 kg, 2 for the next 10, 1 for each kg after that. Adults who drank clear fluids until 2 hours before rarely have a real deficit; replace losses and give maintenance, not the whole sum at once.</p>`;
+      return `<dl class="result"><dt>Maintenance</dt><dd><b>${fmt(m)} mL/h</b> <span class="app-muted">(${fmt(m * 24)} mL a day)</span></dd></dl>
+      <p class="app-muted app-small">${md('`4 mL/kg/h` for the first `10 kg`, `2 mL/kg/h` for the next `10 kg` and `1 mL/kg/h` for each kilogram above `20 kg`.')}</p>`;
     },
   },
 

@@ -655,10 +655,9 @@ export default {
         {
           "t": "list",
           "items": [
-            "Handbook misprint: Phenylephrine `1 mg` in `100 mL` gives `10 mcg/mL`. The printed `100 mcg/mL` is incorrect.",
             "Add `5 mL` saline to **ephedrine** `30 mg` in `1 mL` for `6 mL` at `5 mg/mL`. Give `1 mL` for `5 mg`.",
             "**If the figures differ tenfold, stop and recheck.**",
-            "For **[phenylephrine](#/drugs/phenylephrine) boluses** at `100 mcg/mL`, dilute `1 mg` to `10 mL` or `10 mg` to `100 mL`. Check pharmacy syringe labels."
+            "For **[phenylephrine](#/drugs/phenylephrine) boluses** at `100 mcg/mL`, dilute `10 mg` with normal saline to a total volume of `100 mL`. Check pharmacy syringe labels."
           ]
         },
         {
@@ -706,15 +705,15 @@ export default {
           "id": "start-drugs-q",
           "items": [
             {
-              "q": "You dilute `1 mg` of phenylephrine to a total volume of `100 mL` with saline. What strength do you write on the label?",
+              "q": "You dilute `10 mg` of phenylephrine to a total volume of `100 mL` with normal saline. What strength do you write on the label?",
               "options": [
                 "`1 mcg/mL`",
                 "`10 mcg/mL`",
                 "`100 mcg/mL`",
                 "`1 mg/mL`"
               ],
-              "answer": 1,
-              "explain": "`1 mg` equals `1000 mcg`. In `100 mL` that’s `10 mcg/mL`, a tenth of bolus strength (`1 mg` in `10 mL` or `10 mg` in `100 mL`). Copying the handbook’s `100 mcg/mL` misprint gives `10 mcg` per intended `100 mcg`. Calculate independently."
+              "answer": 2,
+              "explain": "`10 mg` equals `10000 mcg`. In a total volume of `100 mL`, that gives `100 mcg/mL`. Calculate the strength before you label the syringe."
             },
             {
               "q": "You need `10 mL` of bupivacaine for wound infiltration and a `10 mL` saline flush. The syringes look identical. What should you do?",

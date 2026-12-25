@@ -29,7 +29,7 @@ const TOOL_KW = {
   rsi: 'rapid sequence induction suxamethonium rocuronium sugammadex propofol ketamine etomidate thiopentone',
   'la-max': 'local anaesthetic lignocaine lidocaine bupivacaine levobupivacaine ropivacaine maximum mixture toxicity',
   infusions: 'noradrenaline adrenaline vasopressin dexmedetomidine phenylephrine ml/h mcg/kg/min pump',
-  fluids: '4-2-1 maintenance fasting deficit crystalloid',
+  fluids: '4-2-1 Holliday Segar maintenance crystalloid',
   abl: 'allowable blood loss haematocrit haemoglobin ebv blood volume',
   convert: 'percent ratio mg/ml mcg/ml dilution',
   stopbang: 'stop-bang osa obstructive sleep apnoea snoring',

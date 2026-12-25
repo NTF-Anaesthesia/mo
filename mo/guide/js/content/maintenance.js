@@ -277,36 +277,8 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Handbook estimates can overstate fluid needs",
-          "blocks": [
-            {
-              "t": "table",
-              "caption": "Handbook fluid estimates",
-              "head": [
-                "Component",
-                "Calculation for `70 kg`"
-              ],
-              "rows": [
-                [
-                  "Maintenance (`4–2–1`)",
-                  "First `10 kg` at `4 mL/kg/h`, next `10 kg` at `2 mL/kg/h`, remainder `1 mL/kg/h`. At `70 kg`, `40 + 20 + 50 = 110 mL/h`"
-                ],
-                [
-                  "Fasting deficit",
-                  "Hours fasted × hourly maintenance (`880 mL` after `8 h` at `70 kg`)"
-                ],
-                [
-                  "Insensible losses",
-                  "`3–15 mL/kg/h` depending on surgery (`210–1050 mL/h` at `70 kg`)"
-                ],
-                [
-                  "Traditional replacement for blood loss",
-                  "Colloid `1:1` or crystalloid `1:3`"
-                ]
-              ]
-            }
-          ]
+          "t": "p",
+          "text": "Use the Holliday–Segar `4–2–1` rule for hourly maintenance. Give `4 mL/kg/h` for the first `10 kg`, `2 mL/kg/h` for the next `10 kg` and `1 mL/kg/h` for each kilogram above `20 kg`. At `70 kg`, that gives `110 mL/h`."
         },
         {
           "t": "tool",
@@ -315,8 +287,6 @@ export default {
         {
           "t": "list",
           "items": [
-            "Adult **maintenance** requirements are closer to `25–30 mL/kg` daily (`75–90 mL/h` at `70 kg`).",
-            "**Clear fluids** up to `2 h` pre-op leave little deficit. Avoid full replacement.",
             "For **modest blood loss**, start at about `1:1.5` (`1.5 mL` balanced crystalloid per `1 mL` lost) and reassess.",
             "Your consultant may give a further bolus of about `250 mL` for hypotension with tachycardia, ongoing bleeding or oliguria with other signs of hypovolaemia. Reassess afterwards.",
             "Aim for **urine output** of `0.5 mL/kg/h` if catheterised. Stress hormones can cause oliguria, so avoid fluid for oliguria alone."
@@ -490,7 +460,7 @@ export default {
               "options": [
                 "Give colloid immediately",
                 "Reassess perfusion and losses",
-                "Replace the entire fasting deficit"
+                "Give fluid for the low urine output alone"
               ],
               "answer": 1,
               "explain": "Stress alone can reduce urine output."
@@ -1235,7 +1205,7 @@ export default {
             "Confirm the plan with your consultant, who must be present during your first month.",
             "Check that the agent is off, O2 is at `100%` and flow is set for washout.",
             "Confirm quantitative TOFR `> 0.9` after reversal or spontaneous recovery.",
-            "Check for regular spontaneous breathing with RR above `10` and below `30` per minute and tidal volumes of `5–8 mL/kg` IBW.",
+            "Check for regular spontaneous breathing with RR above `10` and below `30` per minute and an adult tidal volume of `≥ 200 mL`.",
             "Confirm haemodynamic stability and SpO2 above `98%` on O2, or your consultant’s target if baseline SpO2 is lower.",
             "Have suction on and in hand, with a face mask and oral airway ready.",
             "Ensure the bite block is in, the throat pack is out and the AU nurse is present.",

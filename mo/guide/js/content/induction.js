@@ -36,7 +36,7 @@ export default {
             'Check that the IV line flushes freely without pain or swelling. Attach a three-way extension if needed.',
             'Record baseline SpO2, ECG and BP. Check that the AU nurse is ready and suction is on. Confirm the airway device and have oral and nasal airways on standby.',
             'Raise the head `20–30°` if safe. Preoxygenate with `100%` O2 at `10 L/min` or more. Seal the mask over the nose and mouth. Watch the bag and capnogram during `3 min` of normal breathing or, if rushed, `8` deep breaths in `60 s`.',
-            'Read out the EtO2. Aim for `>80%` as per the handbook, ideally `≥90%`.',
+            'Read out the EtO2. Aim for `≥ 90%`.',
             {
               title: 'Give the IV drugs slowly.',
               text: 'Follow the agreed doses and sequence, usually opioid then induction agent. Watch the patient and monitors.',
@@ -640,7 +640,7 @@ export default {
             'If using rocuronium, calculate the sugammadex dose and have it in OT.',
             'Keep a bougie, smaller ETT, video laryngoscope and SGA handy.',
             'Tilt head up `20–30°`, aiming for `30°` where feasible. Aspirate the NGT if present.',
-            'Preoxygenate to an EtO2 of `90%` or more.',
+            'Preoxygenate to an EtO2 of `≥ 90%`.',
           ],
         },
         { t: 'h', text: 'IV muscle relaxants' },
