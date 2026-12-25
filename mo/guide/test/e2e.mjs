@@ -327,6 +327,21 @@ try {
     await freshPage();
   });
 
+  await step('learn: retired topics open their replacements', async () => {
+    for (const [old, current] of [
+      ['start/calling-for-help', 'start/duties'],
+      ['regional/eye-cases', 'regional/mac-sedation'],
+      ['sedation/eye-cases', 'regional/mac-sedation'],
+      ['cases/eye-ortho-day', 'regional/mac-sedation'],
+    ]) {
+      await go('#/learn/' + old);
+      assert.equal(new URL(page.url()).hash, '#/learn/' + current);
+      const [module, topic] = current.split('/');
+      assert.equal(await text('h1'), MODULES.find(m => m.id === module).topics.find(t => t.id === topic).title);
+    }
+    await freshPage();
+  });
+
   await step('learn: modules and every topic renders', async () => {
     await go('#/learn'); await axe('learn'); await shot('learn');
     assert.equal(await S('a.app-row[href^="#/learn/"]').count(), MODULES.length);

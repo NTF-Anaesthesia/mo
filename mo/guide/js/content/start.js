@@ -254,7 +254,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "Take every handover from the primary anaesthetic team. Know [when to call for help](#/learn/start/calling-for-help).",
+            "Take every handover from the primary anaesthetic team.",
             "Stay in PACU from 8.30 am until handover to the on-call team at 5.30 pm. Inform the OTC and APN before urgent breaks.",
             "Treat simple pain and PONV. Call the primary anaesthetist for persistent or severe problems.",
             "Discharge stable patients who don’t qualify for nurse-led discharge."
@@ -358,165 +358,6 @@ export default {
               ],
               "answer": 1,
               "explain": "Confirm both dose times against the neuraxial intervals."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "calling-for-help",
-      "title": "Calling for help and speaking up",
-      "level": "core",
-      "summary": "Call early and confirm instructions aloud.",
-      "blocks": [
-        {
-          "t": "key",
-          "items": [
-            "If anything unexpected happens, call your consultant first.",
-            "Tell the AU nurse and surgeon what’s happening so they can help.",
-            "Use ISBAR when you call.",
-            "Read back instructions and confirm when you’ve carried them out."
-          ]
-        },
-        {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Call for help now",
-          "items": [
-            "You cannot oxygenate or ventilate the patient.",
-            "There’s no capnography trace after intubation. Assume the ETT is misplaced.",
-            "SpO2 is falling despite `100%` O2.",
-            "You suspect anaphylaxis, LAST, MH or cardiac arrest."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "When else should you call?"
-        },
-        {
-          "t": "list",
-          "items": [
-            "You’re unsure about a plan, dose, reading or request.",
-            "SpO2 falls, BP or HR deviates markedly from baseline, or the capnography trace changes or disappears.",
-            "You notice a new rash, wheeze, raised airway pressures or movement, or the surgeon is concerned about bleeding.",
-            "You’re asked to start anaesthesia, extubate or perform a procedure unsupervised."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "Unexpected change during anaesthesia"
-        },
-        {
-          "t": "list",
-          "items": [
-            "Ask the AU nurse to call for help while you give `100%` O2, ventilate manually and alert the surgeon. Follow the relevant [crisis card](#/crisis)."
-          ]
-        },
-        {
-          "t": "p",
-          "text": "Give your role (MO), OT number and request. Include the route with each drug dose, even for IV drugs."
-        },
-        {
-          "t": "script",
-          "title": "ISBAR on the phone",
-          "lines": [
-            "Identify: Hi, I’m the MO in OT 6.",
-            "Situation: I’m worried about her BP. It’s still `70/40 mmHg`.",
-            "Background: She’s `78`, on ramipril and here for a hip hemiarthroplasty. We induced her `5 min` ago with propofol and fentanyl.",
-            "Assessment: Her HR is `55 beats/min` in sinus rhythm and SpO2 is `99%`. I’ve reduced the sevoflurane and started a fluid bolus.",
-            "Request: Could you come now, please? Given her low HR, shall I give ephedrine `5 mg` IV?"
-          ]
-        },
-        {
-          "t": "scenario",
-          "id": "hypotension-induction"
-        },
-        {
-          "t": "h",
-          "text": "Closed-loop communication"
-        },
-        {
-          "t": "p",
-          "text": "Assign tasks by name and check for acknowledgement. Read back doses and confirm administration to avoid missed or duplicate doses."
-        },
-        {
-          "t": "script",
-          "title": "Closing the loop",
-          "lines": [
-            "Consultant: Give ephedrine `5 mg` IV.",
-            "You: Ephedrine `5 mg` IV. That’s `1 mL`.",
-            "You, after giving it: I’ve given ephedrine `5 mg` IV."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "Speaking up"
-        },
-        {
-          "t": "p",
-          "text": "Mention falling SpO2, allergy risks or missed steps without blame. Start politely and be firmer if ignored."
-        },
-        {
-          "t": "script",
-          "title": "Speaking up using CUS",
-          "lines": [
-            "I’m **concerned** that SpO2 is `89%` and still falling.",
-            "I'm **uncomfortable** carrying on without the consultant here.",
-            "This is **unsafe**. We need to stop and call for help now."
-          ]
-        },
-        {
-          "t": "p",
-          "text": "Ask the surgeon, “Could you pause, please? The HR has dropped to `35 beats/min`.” If there’s no response, call your consultant or the OTC."
-        },
-        {
-          "t": "h",
-          "text": "PACU"
-        },
-        {
-          "t": "p",
-          "text": "Watch for drowsiness, bradypnoea and hypotension."
-        },
-        {
-          "t": "steps",
-          "items": [
-            "**Attend immediately** whenever a PACU nurse raises a concern.",
-            "Check ABC and review the vital signs.",
-            "Check for allergies and relevant comorbidities.",
-            "**Before giving any drug**, check the anaesthetic chart for intraoperative problems, drugs and doses already given.",
-            "Inform the primary anaesthetist or OTC of any concerns.",
-            "If the patient may need HD or ICU care, call a senior. Never decide on your own."
-          ]
-        },
-        {
-          "t": "quiz",
-          "id": "start-help-q",
-          "items": [
-            {
-              "q": "Your consultant says, “Give atropine `0.6 mg`.” Which reply closes the loop?",
-              "options": [
-                "“OK.”",
-                "“Atropine `0.6 mg` IV, that’s `1 mL`.” After giving it, say “Atropine given.”",
-                "Nod and give it",
-                "“Are you sure?”"
-              ],
-              "answer": 1,
-              "explain": "Read back the drug, dose, route and volume for checking. Confirm once given. At `600 mcg/mL`, `0.6 mg` of atropine is `1 mL`."
-            },
-            {
-              "q": "As the PACU MO, which patients should you discuss with the primary anaesthetist or a senior?",
-              "options": [
-                "A patient who may need an HD or ICU bed",
-                "Severe pain that has not settled with the usual treatment",
-                "A drowsy patient with an RR of `7 breaths/min`",
-                "A comfortable, stable patient with a pain score of `2/10` after paracetamol"
-              ],
-              "answer": [
-                0,
-                1,
-                2
-              ],
-              "explain": "Manage simple pain and nausea. Call the primary anaesthetist for severe or persistent problems. Involve a senior in HD or ICU decisions. Drowsiness with bradypnoea needs immediate help. Stimulate the patient, open the airway and give O2. If the patient cannot ventilate effectively, assist by bag and mask. See [opioid overdose](#/crisis/opioid-overdose)."
             }
           ]
         }
@@ -698,7 +539,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "**If you make a drug error.** Treat the patient first and alert your consultant immediately. Record the facts and [report incidents](#/learn/start/good-practice) honestly to prevent recurrence."
+          "text": "**If you make a drug error.** Treat the patient first and alert your consultant immediately. Record the facts and report incidents honestly to prevent recurrence."
         },
         {
           "t": "quiz",
@@ -732,16 +573,16 @@ export default {
     },
     {
       "id": "good-practice",
-      "title": "Documentation, infection control and safe practice",
+      "title": "Documentation and green anaesthesia",
       "level": "core",
-      "summary": "Chart accurately, prevent infection and respond to incidents or fatigue.",
+      "summary": "Document anaesthetic care in Epic and follow the Green Note for reducing and sorting waste.",
       "blocks": [
         {
           "t": "key",
           "items": [
             "Chart drugs as soon as your hands are free, using actual administration times.",
-            "Clean your hands before patient contact or aseptic tasks and after exposure, patient contact or touching the surroundings.",
-            "Report errors and near misses to your consultant immediately."
+            "Use the Epic smartphrases to document assessments, procedures and instructions.",
+            "Follow the Green Note by opening only what you need and sorting waste for recycling."
           ]
         },
         {
@@ -779,85 +620,6 @@ export default {
         },
         {
           "t": "h",
-          "text": "Infection control and sharps"
-        },
-        {
-          "t": "list",
-          "items": [
-            "Use alcohol hand rub. Wash visibly dirty hands. After airway contact, isolate used blades, remove gloves and clean your hands.",
-            "Discard your own sharps immediately at the bedside. Never resheath by hand. Replace bins at the fill line."
-          ]
-        },
-        {
-          "t": "p",
-          "text": "For spinals, epidurals and central lines, scrub up and use a cap, mask, sterile gown, sterile gloves and large sterile drapes. Everyone nearby must wear a mask."
-        },
-        {
-          "t": "p",
-          "text": "Prefer `0.5%` chlorhexidine in alcohol for **spinals and epidurals**. Use `2%` for central lines. Let it dry fully before needle insertion."
-        },
-        {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Chlorhexidine is neurotoxic",
-          "text": "**Keep chlorhexidine away from spinal needles and drugs.** Prep the skin before opening the pack or separate the equipment as your consultant demonstrates."
-        },
-        {
-          "t": "h",
-          "text": "Aerosol-generating procedures in suspected or confirmed airborne or droplet infection"
-        },
-        {
-          "t": "list",
-          "items": [
-            "Mask ventilation, intubation, extubation, open suction, high-flow nasal O2 and bronchoscopy generate aerosols. Limit staff. Everyone must wear a fit-tested N95 respirator, eye protection, gown and gloves. Keep the filter in place and use the most experienced operator."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "Personal protective equipment"
-        },
-        {
-          "t": "p",
-          "text": "Wear gloves for fluid or mucosal contact and eye protection for splashes. For contact precautions, add a gown and clean or discard equipment. Clean hands throughout doffing."
-        },
-        {
-          "t": "h",
-          "text": "Needlestick injury or splash"
-        },
-        {
-          "t": "steps",
-          "items": [
-            "Allow gentle bleeding under running water. Wash with soap without scrubbing or sucking. Flush exposed eyes or mouth copiously.",
-            "Alert your consultant, arrange cover and start the hospital exposure pathway immediately, day or night. A&E can help. Possible HIV exposure needs immediate assessment for prophylaxis. Check hepatitis B immunity. Arrange blood tests for yourself and, with consent, the patient. Report the incident and attend follow-up."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "After an incident"
-        },
-        {
-          "t": "steps",
-          "items": [
-            "Treat the patient first. After a drug error, discuss antidotes and monitor the patient throughout the drug’s action. Keep ampoules, syringes and bags. Isolate and label faulty equipment without resetting or cleaning it.",
-            "Once stable, document facts, times, actions and response. File an incident report that day even without harm.",
-            "Your consultant leads disclosure and apology. Debrief now and review together later."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "Follow-up"
-        },
-        {
-          "t": "list",
-          "items": [
-            "Find missing tooth fragments. Discuss imaging, disclosure and dental review.",
-            "Record any account of awareness verbatim. Alert the anaesthetist and offer follow-up.",
-            "Document airway difficulty, attempts, view, devices and depth. Your consultant provides an alert letter.",
-            "In suspected anaphylaxis, record when drugs were given and tryptase samples taken. Your consultant arranges allergy referral."
-          ]
-        },
-        {
-          "t": "h",
           "text": "Green anaesthesia"
         },
         {
@@ -877,47 +639,9 @@ export default {
           "text": "Separate clean plastic and paper. Put empty IV bags beside recycling for collection, glass ampoules in sharps bins, contaminated items in clinical waste and labels in confidential waste."
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Before you leave OT",
-          "items": [
-            "Before leaving a sedated or anaesthetised patient even briefly, ensure another anaesthetist accepts full handover."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "Struggling to concentrate?"
-        },
-        {
-          "t": "list",
-          "items": [
-            "Alert your senior immediately and request relief. Seek confidential staff support for persistent distress.",
-            "Report drug use concerns urgently to a trusted consultant. For thoughts of self-harm, tell someone today or go to A&E."
-          ]
-        },
-        {
-          "t": "check",
-          "id": "start-postcall",
-          "title": "Before you go home post call",
-          "items": [
-            "Hand over all patients and pre-clerk the remaining EOT cases.",
-            "Eat, drink and discuss outstanding concerns.",
-            "Too drowsy to drive? Nap or take public transport. Prioritise sleep."
-          ]
-        },
-        {
           "t": "quiz",
           "id": "start-practice-q",
           "items": [
-            {
-              "q": "You catch a syringe swap before injection. Should you report it?",
-              "options": [
-                "Yes",
-                "No"
-              ],
-              "answer": 0,
-              "explain": "Tell your consultant immediately and report the near miss the same day."
-            },
             {
               "q": "Where should you place empty IV fluid bags?",
               "options": [

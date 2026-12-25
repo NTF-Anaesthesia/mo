@@ -852,7 +852,7 @@ export default {
             },
             { text: 'Mask ventilation and SGAs', href: '#/learn/induction/mask-sga' },
             { text: 'Airway equipment', href: '#/learn/setup/airway-kit', note: 'the difficult airway trolley' },
-            { text: 'How to call for help and speak up', href: '#/learn/start/calling-for-help' },
+            { text: 'Clinical supervision and duties', href: '#/learn/start/duties' },
             { text: 'Hypoxia crisis card', href: '#/crisis/hypoxia' },
             { text: 'Airway blocks for awake intubation', href: '../../airway.html' },
           ],

@@ -14,7 +14,7 @@ export default {
           t: 'key',
           items: [
             'Be in OT `20–30 min` before the 8.30 am start to set up, see the patient and insert an IV cannula.',
-            'Never use an unchecked machine. Complete the manual checks after the self-test.',
+            'Never use an unchecked machine. At NTFGH we use the GE Aisys CS2. Run its automated machine check (auto-check), then complete the manual checks.',
             'Keep a self-inflating bag and an independent O2 supply in every OT.',
           ],
         },
@@ -30,7 +30,7 @@ export default {
           id: 'setup-machine-list',
           title: 'Full check before each list',
           items: [
-            'Connect to mains, switch on and follow the self-test prompts. Practise with your senior or AU nurse in your first week.',
+            'Connect to mains, switch on and select Full Test in the Checkout menu. Follow the prompts and confirm the auto-check passes. Practise with your senior or AU nurse in your first week.',
             'Tug each hose. Check pipeline pressures are near `4 bar` (`400 kPa`). Open the backup O2 cylinder, check its contents and close it.',
             'Check for smooth flows and O2 readings near `21%` on air and `100%` on O2. Test the hypoxic guard with nitrous oxide.',
             'Check the vaporiser is seated, locked and filled between the marks. Ensure the port is sealed and the dial turns freely. Request desflurane separately.',

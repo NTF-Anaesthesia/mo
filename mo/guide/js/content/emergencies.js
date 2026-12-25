@@ -316,16 +316,8 @@ export default {
               href: '#/learn/start/duties',
             },
             {
-              text: 'How to call for help and speak up',
-              href: '#/learn/start/calling-for-help',
-            },
-            {
               text: 'Your job in PACU',
               href: '#/learn/pacu/pacu-job',
-            },
-            {
-              text: 'Looking after yourself',
-              href: '#/learn/start/good-practice',
             },
           ],
         },

@@ -356,7 +356,7 @@ export default {
             'Use LBW for induction with propofol, fentanyl dosing and LA limits. Check the propofol maintenance model and weight with your consultant.',
             'Use IBW or LBW for rocuronium. For RSI the handbook uses `1 mg/kg` IV based on LBW.',
             'Use TBW for suxamethonium and usually for sugammadex. In severe obesity, ask your consultant whether to use ABW for sugammadex. See [reversal](#/learn/maintenance/nmb-reversal).',
-            'Give cefazolin `2 g` IV or `3 g` if the patient weighs `120 kg` or more.',
+            'Give cefazolin `2 g` IV or `3 g` if the patient weighs more than `120 kg`.',
           ],
         },
         { t: 'h', text: 'Does the patient need RSI?' },
@@ -447,17 +447,17 @@ export default {
     },
     {
       id: 'older-neuro',
-      title: 'Frailty, ageing and neurological disease',
+      title: 'Frailty and delirium',
       level: 'beyond',
-      summary: 'Check baseline function, give medications on time and anticipate weakness in PACU.',
+      summary: 'Assess frailty and baseline cognition, plan anaesthesia and reduce the risk of delirium.',
       blocks: [
         {
           t: 'key',
           items: [
-            'Assess frailty and report baseline cognition, speech, swallowing, weakness and sensation.',
+            'Assess frailty and tell your consultant about the patient’s baseline function and cognition.',
             'If you’re unsure about capacity, discuss with your consultant and the surgeon before taking consent.',
             'Reduce induction and opioid doses, sometimes by half. Give them slowly and maintain BP.',
-            'Continue antiepileptics and give Parkinson’s medications on time, including on the morning of surgery.',
+            'Return glasses and hearing aids early and look for reversible causes of delirium.',
           ],
         },
         {
@@ -502,110 +502,6 @@ export default {
           items: [
             'Check neck movement, loose teeth and dentures at premed. Inform your consultant of dental risks.',
             '**Protect fragile skin and stiff joints.** Tape can tear skin. Pad pressure areas, lift the patient without dragging and position gently. Start warming straight away.',
-          ],
-        },
-        {
-          t: 'h',
-          text: 'Previous CVA or dysphagia',
-        },
-        {
-          t: 'p',
-          text: 'Record a CVA within `3 months` as [ASA `4`](#/learn/preop/investigations-asa). Risk remains raised for up to `9 months`. Your consultant decides timing. Maintain usual BP. Agree on [antiplatelets and anticoagulants](#/learn/preop/medicines) with the surgeon and neurologist.',
-        },
-        {
-          t: 'list',
-          items: [
-            '**Ask about choking** on food or fluids, a wet voice and chest infections.',
-            '**Your consultant may opt for RSI.** Extubate carefully once fully awake. Recover the patient upright and arrange chest physiotherapy.',
-          ],
-        },
-        {
-          t: 'h',
-          text: 'Parkinson’s disease',
-        },
-        {
-          t: 'list',
-          items: [
-            'List the patient early and ask them to bring Madopar to OT. Give morning levodopa with water and the next dose on time in PACU.',
-            'If swallowing will be impaired for some time, inform your consultant, who may choose a rotigotine patch or NGT.',
-            '**Never give metoclopramide or haloperidol.** Avoid prochlorperazine and droperidol as well. Dopamine blockade worsens Parkinson’s disease.',
-            '**Use dexamethasone, domperidone or ondansetron.** Avoid ondansetron with apomorphine.',
-            '**If on selegiline or rasagiline**, avoid pethidine and use tramadol cautiously because of the risk of serotonin syndrome.',
-            '**Anticipate postural and anaesthetic hypotension**, aspiration, postoperative confusion or hallucinations. If the patient has a deep brain stimulator, discuss diathermy with your consultant.',
-          ],
-        },
-        {
-          t: 'h',
-          text: 'Epilepsy',
-        },
-        {
-          t: 'list',
-          items: [
-            '**Ask about seizure type**, frequency, last episode and medications. If fasting will be prolonged, your consultant will plan IV alternatives such as levetiracetam.',
-            '**Seizure triggers** include missed doses, sleep deprivation, hypoglycaemia, hyponatraemia, pethidine, high-dose tramadol and LAST.',
-          ],
-        },
-        {
-          t: 'callout',
-          kind: 'stop',
-          title: 'Seizure in PACU',
-          items: [
-            'Secure the airway, give O2, call for help, time the seizure and check glucose.',
-            'Give a benzodiazepine as directed by your consultant. Any seizure lasting `5 min` requires one.',
-          ],
-        },
-        {
-          t: 'callout',
-          kind: 'stop',
-          title: 'Suxamethonium and denervation',
-          text: 'Suxamethonium can be fatal in patients with paralysis after a CVA or spinal injury. Check [all contraindications and timing](#/learn/maintenance/nmb-reversal) with your consultant.',
-        },
-        {
-          t: 'details',
-          title: 'Neuromuscular disease',
-          blocks: [
-            {
-              t: 'table',
-              head: ['Condition', 'Anaesthetic implications'],
-              rows: [
-                [
-                  'Duchenne or Becker dystrophy',
-                  'Cardiac involvement is common. Suxamethonium and occasionally volatiles can cause rhabdomyolysis, severe hyperkalaemia and cardiac arrest. We usually use TIVA.',
-                ],
-                [
-                  'Myotonic dystrophy',
-                  'Suxamethonium, cold and shivering can trigger spasm. Watch for conduction abnormalities and marked sensitivity to opioids and sedatives.',
-                ],
-                [
-                  'Myasthenia gravis',
-                  'Continue pyridostigmine. Expect resistance to suxamethonium but marked sensitivity to rocuronium and atracurium. Give rocuronium or atracurium in small doses with TOF monitoring.',
-                ],
-                [
-                  'Recovery in myasthenia gravis',
-                  'Sugammadex reverses rocuronium but has no effect on atracurium. Persistent weakness may warrant HD care.',
-                ],
-              ],
-            },
-          ],
-        },
-        {
-          t: 'quiz',
-          id: 'patients-neuro-q',
-          items: [
-            {
-              q: 'Which antiemetic must you avoid in PACU for a patient with Parkinson’s disease?',
-              options: ['Ondansetron', 'Dexamethasone', 'Metoclopramide', 'Domperidone'],
-              answer: 2,
-              explain:
-                'Like haloperidol, prochlorperazine and droperidol, metoclopramide blocks central dopamine receptors and worsens Parkinson’s disease. Dexamethasone is suitable. Avoid ondansetron with apomorphine.',
-            },
-            {
-              q: 'Which drug endangers a boy with Duchenne muscular dystrophy having hernia repair?',
-              options: ['Propofol', 'Rocuronium', 'Suxamethonium', 'Fentanyl'],
-              answer: 2,
-              explain:
-                'Suxamethonium can cause severe hyperkalaemia and cardiac arrest. Your consultant will usually opt for TIVA to avoid triggers.',
-            },
           ],
         },
       ],

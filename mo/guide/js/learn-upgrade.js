@@ -25,7 +25,6 @@ const sources = {
   'regional/spinal-regional': ['regional/ra-role', 'regional/spinal-help', 'cases/urology'],
   'regional/la-safety': ['regional/la-safety', 'regional/block-contraindications'],
   'regional/mac-sedation': ['sedation/mac', 'sedation/sedation-drugs'],
-  'regional/eye-cases': ['sedation/eye-cases', 'cases/eye-ortho-day'],
   'patients/sick-patient': ['emergencies/sick-patient', 'cases/laparotomy'],
   'patients/transfers': ['emergencies/transfers'],
   'patients/obesity-osa': ['patients/obesity', 'patients/osa'],
@@ -37,6 +36,9 @@ const sources = {
 const destinations = new Map([
   ['emergence', 'maintenance'], ['pain-aps', 'pacu'], ['sedation', 'regional'],
   ['cases', 'maintenance'], ['good', 'start'],
+  ['start/calling-for-help', 'start/duties'],
+  ['regional/eye-cases', 'regional/mac-sedation'], ['sedation/eye-cases', 'regional/mac-sedation'],
+  ['cases/eye-ortho-day', 'regional/mac-sedation'],
 ]);
 for (const [key, old] of Object.entries(sources)) {
   for (const from of old) destinations.set(from, key);
