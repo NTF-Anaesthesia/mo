@@ -68,13 +68,13 @@ Each topic is one screen on a phone: aim for 300–900 words. Start every topic 
 
 | `t` | Fields | Use |
 |---|---|---|
-| `key` | `items: [text]` | 3–7 key points, first block of every topic |
+| `key` | `items: [text]` | One block of 3–4 concise key points at the start of every topic |
 | `p` | `text` | a paragraph |
 | `h` | `text` | a subheading inside the topic |
 | `list` | `items: [text]`, `ordered?: true` | bullet or numbered list |
 | `steps` | `items: [text \| {title, text}]` | a procedure done in order (numbered, with a step badge) |
 | `table` | `head: [text]`, `rows: [[text]]`, `caption?`, `rowHead?: true` | small reference table (keep ≤ 4 columns for phones) |
-| `callout` | `kind`, `title?`, `text?`, `items?: [text]` | `stop` (red: never / call for help now), `warn` (amber: caution), `local` (how we do it at NTFGH), `tip` (a pearl), `note` (aside) |
+| `callout` | `kind`, `title?`, `text?`, `items?: [text]` | `stop` for an immediate emergency or never-event. `warn` for a non-obvious clinical trap in one or two sentences, at most one per topic |
 | `dl` | `items: [{term, def}]` | words and what they mean |
 | `script` | `title`, `lines: [text]` | words to say (counselling, handover, closed-loop calls) |
 | `compare` | `cols: [{title, items: [text]}]` | 2–3 columns side by side (pros and cons, A vs B) |
@@ -86,8 +86,12 @@ Each topic is one screen on a phone: aim for 300–900 words. Start every topic 
 | `crisis` | `id` | a link card to a crisis card |
 | `scenario` | `id` | a link card to a practice scenario |
 | `figure` | `id`, `caption` | a drawing from `js/figures.js` (ids in FIGURES below) |
-| `details` | `title`, `blocks: [block]` | a collapsed "more" section (no `key`, `check` or `quiz` inside) |
+| `details` | `title`, `blocks: [block]` | a collapsed section for optional deep-dives, bulky references or drug dose cards (no `key`, `check` or `quiz` inside) |
 | `links` | `title?`, `items: [{text, href, note?}]` | related pages |
+
+Keep routine supervision, workflow, local practice and core clinical guidance visible as headings, paragraphs,
+lists or steps. Use bold lead-ins for short instructions. Keep each distinct emergency visible even when a topic
+needs several red callouts. The legacy `local`, `tip` and `note` kinds are still supported by the editor and renderer.
 
 ## Drugs (`js/data/drugs.js`)
 

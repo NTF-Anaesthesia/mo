@@ -20,9 +20,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "PACU cover",
+          "t": "h",
+          "text": "PACU cover"
+        },
+        {
+          "t": "list",
           "items": [
             "The APN is usually around to teach, assist and relieve you.",
             "For an **urgent break**, first inform the APN and OTC (OT coordinator, the consultant running OT)."
@@ -107,9 +109,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Exclusions from nurse-led discharge",
+          "t": "h",
+          "text": "Exclusions from nurse-led discharge"
+        },
+        {
+          "t": "list",
           "items": [
             "ASA III or IV (except ASA III cataract patients under MAC)",
             "OSA",
@@ -143,9 +147,11 @@ export default {
           "id": "aldrete"
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Reassess before discharge and after any change",
+          "t": "h",
+          "text": "Reassess before discharge and after any change"
+        },
+        {
+          "t": "list",
           "items": [
             "Review the patient again after syncope on sitting up, fresh bleeding or new pain.",
             "**Naloxone** wears off in `30–60 min`, before morphine. Sedation may recur.",
@@ -276,9 +282,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "At NTFGH",
+          "t": "h",
+          "text": "At NTFGH"
+        },
+        {
+          "t": "list",
           "items": [
             "Antiemetics are in the top drawer. Use dexamethasone (`4 mg/mL`) and metoclopramide (`5 mg/mL`) neat. Clarify “dual antiemetics” at handover.",
             "For higher-risk patients, your consultant may add a third agent or use propofol TIVA to avoid volatile agents.",
@@ -347,9 +355,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "tip",
-          "title": "Treat the cause",
+          "t": "h",
+          "text": "Treat the cause"
+        },
+        {
+          "t": "list",
           "items": [
             "Give a fluid bolus for hypovolaemia or hypotension, analgesia for pain and O2 for low SpO2.",
             "Plan ward antiemetics from different classes."
@@ -482,10 +492,16 @@ export default {
         {
           "t": "callout",
           "kind": "stop",
-          "title": "Before diagnosing delirium or emergence agitation",
+          "title": "Possible stroke",
+          "text": "New weakness, facial droop or dysarthria may indicate **stroke**. Inform a senior immediately."
+        },
+        {
+          "t": "p",
+          "text": "**Before diagnosing delirium or emergence agitation.** **Before sedation**, exclude hypoxia, hypercapnia, hypoglycaemia, pain and bladder distension (scan the bladder). Discuss with the primary anaesthetist."
+        },
+        {
+          "t": "list",
           "items": [
-            "New weakness, facial droop or dysarthria may indicate **stroke**. Inform a senior immediately.",
-            "**Before sedation**, exclude hypoxia, hypercapnia, hypoglycaemia, pain and bladder distension (scan the bladder). Discuss with the primary anaesthetist.",
             "Check **glucose** in all patients with DM or delayed emergence.",
             "**Also check** for hypotension, hypothermia, opioids, benzodiazepines, atropine, hyoscine and residual NMB.",
             "After **transurethral resection or hysteroscopy**, absorption of irrigation fluid may cause hyponatraemia. Check sodium on a blood gas and inform a senior."
@@ -620,9 +636,11 @@ export default {
           "text": "Ask about pain location and score (`0–10`) at rest and on movement. Reposition, warm and reassure. Scan for bladder distension."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Pain at an unexpected site, out of proportion or worsening despite opioids",
+          "t": "h",
+          "text": "Pain at an unexpected site, out of proportion or worsening despite opioids"
+        },
+        {
+          "t": "list",
           "items": [
             "Examine before redosing. Inform the primary anaesthetist and surgeon.",
             "Check for bleeding, a tight cast, compartment syndrome, bladder distension, a leak or perforation. Suspect AMI with chest pain."
@@ -641,9 +659,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "When to avoid NSAIDs, including parecoxib",
+          "t": "h",
+          "text": "When to avoid NSAIDs, including parecoxib"
+        },
+        {
+          "t": "list",
           "items": [
             "Renal impairment, dehydration, hypovolaemia or major bleeding, particularly in patients on an ACE inhibitor, ARB or diuretic.",
             "Active peptic ulcer or GI bleeding.",
@@ -750,13 +770,18 @@ export default {
           ]
         },
         {
+          "t": "p",
+          "text": "Never shorten intervals. Watch for accumulation in the elderly and in renal impairment or OSA. Stop and call the primary anaesthetist when you reach the cumulative dose above."
+        },
+        {
+          "t": "p",
+          "text": "Observe for at least `20–30 min` after the last dose."
+        },
+        {
           "t": "callout",
           "kind": "stop",
-          "title": "Stop and call the primary anaesthetist",
-          "items": [
-            "Stop for drowsiness, RR below `10 breaths/min` or the cumulative dose above. Never shorten intervals. Watch for accumulation in the elderly and in renal impairment or OSA.",
-            "Observe for at least `20–30 min` after the last dose. Support ventilation immediately for [opioid overdose](#/crisis/opioid-overdose)."
-          ]
+          "title": "Opioid overdose",
+          "text": "Stop dosing and call the primary anaesthetist for drowsiness or RR below `10 breaths/min`. Support ventilation immediately for [opioid overdose](#/crisis/opioid-overdose)."
         },
         {
           "t": "p",
@@ -771,9 +796,11 @@ export default {
           "text": "APS rounds"
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "At NTFGH",
+          "t": "h",
+          "text": "At NTFGH"
+        },
+        {
+          "t": "list",
           "items": [
             "APS cover runs for a full week. Round with the APS consultant and pain nurses on weekdays. On weekends, round on your own and report to the specialist on duty in OT.",
             "Inform the APS consultant of every referral, including uncontrolled ward pain. Update the list with the pain nurses as patients arrive from OT or leave APS care. Top up prescribed infusions. Only the APS consultant can approve changes to settings or technique."
@@ -850,29 +877,29 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "At NTFGH",
+          "t": "h",
+          "text": "At NTFGH"
+        },
+        {
+          "t": "list",
           "items": [
             "At premed, explain PCA use, nausea, vomiting, giddiness, pruritus, sedation, respiratory depression and O2 requirements."
           ]
         },
         {
-          "t": "details",
-          "title": "How to explain PCA",
-          "blocks": [
-            {
-              "t": "script",
-              "title": "What to say to the patient",
-              "lines": [
-                "“Press once when pain starts. The pump gives a small dose of a strong analgesic through your IV line. It works within minutes.”",
-                "“If you press too soon, the pump won’t give another dose.”",
-                "“Press before moving, coughing or having physiotherapy if you expect it to hurt.”",
-                "“Only you should press, never your family or nurses. If you’re too drowsy to press, you don’t need more.”",
-                "“Tell the nurse if you feel nauseated, itchy, giddy or drowsy so we can help. The drug can slow your breathing, so we’ll give you oxygen and keep checking your breathing.”",
-                "“You may still have some pain. We want you comfortable enough to breathe deeply, cough and move.”"
-              ]
-            }
+          "t": "h",
+          "text": "How to explain PCA"
+        },
+        {
+          "t": "script",
+          "title": "What to say to the patient",
+          "lines": [
+            "“Press once when pain starts. The pump gives a small dose of a strong analgesic through your IV line. It works within minutes.”",
+            "“If you press too soon, the pump won’t give another dose.”",
+            "“Press before moving, coughing or having physiotherapy if you expect it to hurt.”",
+            "“Only you should press, never your family or nurses. If you’re too drowsy to press, you don’t need more.”",
+            "“Tell the nurse if you feel nauseated, itchy, giddy or drowsy so we can help. The drug can slow your breathing, so we’ll give you oxygen and keep checking your breathing.”",
+            "“You may still have some pain. We want you comfortable enough to breathe deeply, cough and move.”"
           ]
         },
         {
@@ -970,20 +997,18 @@ export default {
           "id": "pacu-drowsy"
         },
         {
-          "t": "details",
-          "title": "Pain despite PCA",
-          "blocks": [
-            {
-              "t": "steps",
-              "items": [
-                "**Examine the patient** for bleeding, a tight cast, bladder distension or compartment syndrome. Alert the surgeons if pain is disproportionate.",
-                "**Check** connections, IV cannula patency and remaining drug. Compare settings with the prescription.",
-                "Compare attempts with doses delivered. Many attempts with few doses suggest uncontrolled pain, a bolus that is too small or misunderstanding of the lockout.",
-                "**Few attempts** may reflect fear, nausea or misunderstanding. Explain PCA again.",
-                "Add **regular paracetamol and an NSAID** if safe and not already prescribed.",
-                "Discuss a **loading dose**, larger bolus or another technique with the APS consultant. Never adjust settings yourself."
-              ]
-            }
+          "t": "h",
+          "text": "Pain despite PCA"
+        },
+        {
+          "t": "steps",
+          "items": [
+            "**Examine the patient** for bleeding, a tight cast, bladder distension or compartment syndrome. Alert the surgeons if pain is disproportionate.",
+            "**Check** connections, IV cannula patency and remaining drug. Compare settings with the prescription.",
+            "Compare attempts with doses delivered. Many attempts with few doses suggest uncontrolled pain, a bolus that is too small or misunderstanding of the lockout.",
+            "**Few attempts** may reflect fear, nausea or misunderstanding. Explain PCA again.",
+            "Add **regular paracetamol and an NSAID** if safe and not already prescribed.",
+            "Discuss a **loading dose**, larger bolus or another technique with the APS consultant. Never adjust settings yourself."
           ]
         },
         {
@@ -1034,9 +1059,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Oversedation in opioid-tolerant patients",
+          "t": "h",
+          "text": "Oversedation in opioid-tolerant patients"
+        },
+        {
+          "t": "list",
           "items": [
             "For **respiratory depression**, titrate naloxone `20–40 mcg` IV until the patient ventilates effectively. Large doses may precipitate withdrawal, severe pain, vomiting and agitation.",
             "For **apnoea**, call for help, ventilate and give the standard emergency naloxone dose. Buprenorphine may require much higher doses."
@@ -1113,9 +1140,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "At NTFGH",
+          "t": "h",
+          "text": "At NTFGH"
+        },
+        {
+          "t": "list",
           "items": [
             "On referral, the APS MO and pain nurse review every single-shot PNB or spinal the next day. Check block resolution, analgesia and complications."
           ]
@@ -1178,14 +1207,26 @@ export default {
         {
           "t": "callout",
           "kind": "stop",
-          "title": "Call your senior or the APS consultant now",
+          "title": "Suspected LAST",
+          "text": "Suspect **LAST** with perioral tingling, metallic taste, tinnitus, confusion, twitching, seizures, bradycardia or arrhythmia. Stop the infusion and call for help."
+        },
+        {
+          "t": "p",
+          "text": "**LAST** usually presents within minutes, but may occur up to about an hour after a large-volume block or at any time during an infusion."
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Breathing changes after a block",
+          "text": "Call your senior or the APS consultant now.",
           "items": [
-            "After a spinal or epidural, suspect [haematoma or abscess](../../spinal/#cx-red-flags) with new or severe back pain. Other warning signs include spreading or recurrent weakness or numbness, or bowel or bladder dysfunction.",
-            "Suspect **LAST** with perioral tingling, metallic taste, tinnitus, confusion, twitching, seizures, bradycardia or arrhythmia. Stop the infusion and call for help.",
-            "**LAST** usually presents within minutes, but may occur up to about an hour after a large-volume block or at any time during an infusion.",
             "After **intrathecal morphine**, report drowsiness or bradypnoea even hours later.",
-            "Report **dyspnoea** after a supraclavicular or interscalene block. Hemidiaphragmatic weakness is common, almost universal after an interscalene block, and poorly tolerated in obesity or lung disease."
+            "Report **dyspnoea** after a supraclavicular or interscalene block."
           ]
+        },
+        {
+          "t": "p",
+          "text": "Hemidiaphragmatic weakness is common, almost universal after an interscalene block, and poorly tolerated in obesity or lung disease."
         },
         {
           "t": "crisis",
@@ -1202,9 +1243,10 @@ export default {
         {
           "t": "callout",
           "kind": "stop",
-          "title": "Leg weakness that is new, dense or getting worse",
+          "title": "Suspected haematoma or abscess",
+          "text": "Call your senior or the APS consultant now. After a spinal or epidural, suspect [haematoma or abscess](../../spinal/#cx-red-flags) with new or severe back pain. Other warning signs include spreading or recurrent weakness or numbness, or bowel or bladder dysfunction.",
           "items": [
-            "**Stop the infusion and call the APS consultant now.**",
+            "For leg weakness that is new, dense or getting worse, **stop the infusion and call the APS consultant now.**",
             "Suspect haematoma or abscess, especially with a dilute thoracic epidural. Recheck power and sensation every `30 min`.",
             "For deterioration, back pain or bladder or bowel dysfunction, get your consultant to arrange **urgent MRI and neurosurgical review** immediately.",
             "Otherwise, arrange both urgently if power fails to improve clearly soon after stopping the infusion. Never wait overnight.",
@@ -1225,39 +1267,35 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Checking the catheter",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "Check the level to cold bilaterally, catheter marking at the skin, dressing and infusion. For a patchy block, give analgesia and call APS. Cover disconnected ends with sterile gauze. Never reconnect."
-            },
-            {
-              "t": "p",
-              "text": "For hypotension, call for help and assess block height, bleeding and sepsis. For high block or opioid depression, stop the infusion and support ventilation."
-            }
-          ]
+          "t": "h",
+          "text": "Checking the catheter"
         },
         {
-          "t": "details",
-          "title": "Removing a catheter",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "Agree on analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with APS. Check regimen, last dose and renal function. Use insertion precautions."
-            },
-            {
-              "t": "steps",
-              "items": [
-                "Before removal, wait at least `12 h` after prophylactic **LMWH** or `24 h` after a therapeutic dose. Allow longer if required in renal impairment.",
-                "**Restart LMWH** at least `4 h` after removal and only when safe postoperatively. Avoid therapeutic doses while the catheter is in situ.",
-                "**Stop the infusion** and explain the procedure. Ask the patient to curl up sitting or on their side to open the intervertebral spaces.",
-                "**Clean your hands**, don gloves and remove the dressing. Pull gently and steadily. If there is resistance, stop, increase flexion and retry.",
-                "**If resistance persists**, call your consultant. Forcing the catheter can break it.",
-                "**Show the nurse** the intact marked tip. Report a missing tip to your consultant.",
-                "**Dress the site** and document the time, tip and site. Continue leg checks for `24 h` as removal also risks haematoma."
-              ]
-            }
+          "t": "p",
+          "text": "Check the level to cold bilaterally, catheter marking at the skin, dressing and infusion. For a patchy block, give analgesia and call APS. Cover disconnected ends with sterile gauze. Never reconnect."
+        },
+        {
+          "t": "p",
+          "text": "For hypotension, call for help and assess block height, bleeding and sepsis. For high block or opioid depression, stop the infusion and support ventilation."
+        },
+        {
+          "t": "h",
+          "text": "Removing a catheter"
+        },
+        {
+          "t": "p",
+          "text": "Agree on analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with APS. Check regimen, last dose and renal function. Use insertion precautions."
+        },
+        {
+          "t": "steps",
+          "items": [
+            "Before removal, wait at least `12 h` after prophylactic **LMWH** or `24 h` after a therapeutic dose. Allow longer if required in renal impairment.",
+            "**Restart LMWH** at least `4 h` after removal and only when safe postoperatively. Avoid therapeutic doses while the catheter is in situ.",
+            "**Stop the infusion** and explain the procedure. Ask the patient to curl up sitting or on their side to open the intervertebral spaces.",
+            "**Clean your hands**, don gloves and remove the dressing. Pull gently and steadily. If there is resistance, stop, increase flexion and retry.",
+            "**If resistance persists**, call your consultant. Forcing the catheter can break it.",
+            "**Show the nurse** the intact marked tip. Report a missing tip to your consultant.",
+            "**Dress the site** and document the time, tip and site. Continue leg checks for `24 h` as removal also risks haematoma."
           ]
         },
         {
@@ -1282,9 +1320,11 @@ export default {
           "text": "Offer oral fluids, regular paracetamol, an NSAID if safe and an antiemetic. Advise lying flat for relief and mobilisation as tolerated."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Early consultant review for severe symptoms",
+          "t": "h",
+          "text": "Early consultant review for severe symptoms"
+        },
+        {
+          "t": "list",
           "items": [
             "Discuss a patch with your consultant if symptoms are severe, the patient is bedbound, or there is no improvement after `24–48 h`. Also discuss it if there is diplopia or hearing loss.",
             "Only the consultant decides on and performs the blood patch."

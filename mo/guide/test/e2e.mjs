@@ -529,6 +529,11 @@ try {
       await S('.pager a[rel=next]').first().click(); await page.waitForTimeout(80);
       assert.notEqual(await text('h1'), t0.title);
     }
+    await go('#/learn/start/duties');
+    const elective = S('.toc-pill', { hasText: /^Elective OT$/ });
+    const target = await elective.getAttribute('data-jump');
+    assert.equal(await text(`h2[id="${target}"]`), 'Elective OT');
+    assert.match(await text(`h2[id="${target}"] + ul`), /Follow the daily workflow/);
   });
 
   await step('a checklist tick is kept and bedside checklists can be cleared', async () => {
@@ -747,6 +752,7 @@ try {
     // Wait for the matching snippet, as the previous query can return the same topic.
     await S('#sres a[href="#/learn/preop/medicines"] mark', { hasText: /^(LMWH|enoxaparin)$/i }).first().waitFor();
     await go('#/about'); await axe('about'); assert.match(await text('main'), /Version and updates/);
+    assert.match(await text('main'), /Based on the original 4th edition MO handbook \(2026\) by Dr Rachel Chia\./);
     await go('#/nowhere'); assert.match(await text('h1'), /Not found/);
     await go('#/practice/scenario/nope'); assert.match(await text('h1'), /Not found/);
   });
@@ -807,8 +813,11 @@ try {
   await step('Edit mode opens the raw Learn field and requires edit access after reload', async () => {
     await freshPage();
     const hash = '#/learn/start/duties';
-    const src = 'start/duties#9';
-    const block = MODULES.find(m => m.id === 'start').topics.find(t => t.id === 'duties').blocks[9];
+    const duties = MODULES.find(m => m.id === 'start').topics.find(t => t.id === 'duties');
+    const index = duties.blocks.findIndex(b => b.t === 'p' && b.text.includes('[PEC assessment]'));
+    assert.ok(index >= 0);
+    const src = `start/duties#${index}`;
+    const block = duties.blocks[index];
     const button = page.getByRole('button', { name: 'Edit', exact: true });
     const link = S(`[data-src="${src}"][data-f="text"] a`).first();
     const editMode = () => page.locator('html').getAttribute('data-edit-mode');
@@ -825,8 +834,7 @@ try {
       assert.equal(await topicEdit.isVisible(), true);
       const topicUrl = new URL(await topicEdit.getAttribute('href'));
       assert.equal(topicUrl.origin + topicUrl.pathname, 'https://guides.anantf.com/edit-mo');
-      const topicTitle = MODULES.find(m => m.id === 'start').topics.find(t => t.id === 'duties').title;
-      assert.deepEqual(Object.fromEntries(topicUrl.searchParams), { mode: 'topic', page: topicTitle, src: 'start/duties' });
+      assert.deepEqual(Object.fromEntries(topicUrl.searchParams), { mode: 'topic', page: duties.title, src: 'start/duties' });
       await axe('edit mode');
       await shot('edit-mode');
       assert.equal(await button.getAttribute('aria-pressed'), 'true');

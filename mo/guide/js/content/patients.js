@@ -74,27 +74,21 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'warn',
+          t: 'p',
           text: 'Ketamine and etomidate usually preserve BP better, though BP may still fall if the stress response is exhausted.',
         },
+        { t: 'h', text: 'Why reduce the induction dose?' },
         {
-          t: 'details',
-          title: 'Why reduce the induction dose?',
-          blocks: [
-            {
-              t: 'p',
-              text: 'Hypovolaemia causes vasoconstriction. In sepsis, vasodilatation and capillary leak make BP dependent on tachycardia and the stress response.',
-            },
-            {
-              t: 'p',
-              text: 'Induction blunts these responses, causes vasodilatation and depresses myocardial contractility. Positive pressure ventilation compresses the intrathoracic veins and reduces venous return.',
-            },
-            {
-              t: 'p',
-              text: 'Slow circulation delays drug delivery to the brain but intensifies the effect. Early repeat doses can accumulate.',
-            },
-          ],
+          t: 'p',
+          text: 'Hypovolaemia causes vasoconstriction. In sepsis, vasodilatation and capillary leak make BP dependent on tachycardia and the stress response.',
+        },
+        {
+          t: 'p',
+          text: 'Induction blunts these responses, causes vasodilatation and depresses myocardial contractility. Positive pressure ventilation compresses the intrathoracic veins and reduces venous return.',
+        },
+        {
+          t: 'p',
+          text: 'Slow circulation delays drug delivery to the brain but intensifies the effect. Early repeat doses can accumulate.',
         },
         {
           t: 'details',
@@ -186,8 +180,7 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'local',
+          t: 'p',
           text: 'At NTFGH, complete the PACU discharge note before transfer to HD. The primary anaesthetic MO escorts the patient. The PACU MO stays in PACU.',
         },
         {
@@ -221,19 +214,14 @@ export default {
             '**Take at least twice the expected requirement** in case of lift or scan delays. Bring a spare cylinder if unsure.',
           ],
         },
+        { t: 'h', text: 'Worked example – size E' },
         {
-          t: 'details',
-          title: 'Worked example – size E',
-          blocks: [
-            {
-              t: 'p',
-              text: 'A full size E cylinder holds about `680 L` at `137 bar` (`2000 psi`). At half pressure, you have `680 L × 0.5 = 340 L`.',
-            },
-            {
-              t: 'p',
-              text: 'At `10 L/min` this gives you `340 ÷ 10 = 34 min` before allowing for a reserve.',
-            },
-          ],
+          t: 'p',
+          text: 'A full size E cylinder holds about `680 L` at `137 bar` (`2000 psi`). At half pressure, you have `680 L × 0.5 = 340 L`.',
+        },
+        {
+          t: 'p',
+          text: 'At `10 L/min` this gives you `340 ÷ 10 = 34 min` before allowing for a reserve.',
         },
         {
           t: 'h',
@@ -361,25 +349,19 @@ export default {
             'Arrange extra help and a slide sheet for transfer.',
           ],
         },
+        { t: 'h', text: 'Choosing a dosing weight' },
         {
-          t: 'details',
-          title: 'Choosing a dosing weight',
-          blocks: [
-            {
-              t: 'list',
-              items: [
-                'Use LBW for induction with propofol, fentanyl dosing and LA limits. Check the propofol maintenance model and weight with your consultant.',
-                'Use IBW or LBW for rocuronium. For RSI the handbook uses `1 mg/kg` IV based on LBW.',
-                'Use TBW for suxamethonium and usually for sugammadex. In severe obesity, ask your consultant whether to use ABW for sugammadex. See [reversal](#/learn/maintenance/nmb-reversal).',
-                'Give cefazolin `2 g` IV or `3 g` if the patient weighs `120 kg` or more.',
-              ],
-            },
+          t: 'list',
+          items: [
+            'Use LBW for induction with propofol, fentanyl dosing and LA limits. Check the propofol maintenance model and weight with your consultant.',
+            'Use IBW or LBW for rocuronium. For RSI the handbook uses `1 mg/kg` IV based on LBW.',
+            'Use TBW for suxamethonium and usually for sugammadex. In severe obesity, ask your consultant whether to use ABW for sugammadex. See [reversal](#/learn/maintenance/nmb-reversal).',
+            'Give cefazolin `2 g` IV or `3 g` if the patient weighs `120 kg` or more.',
           ],
         },
+        { t: 'h', text: 'Does the patient need RSI?' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Does the patient need RSI?',
+          t: 'list',
           items: [
             'The handbook lists obesity as an indication. Discuss each case with your consultant and prepare suction and RSI doses regardless.',
             'Reflux, poorly controlled DM, emergency surgery and GLP-1 drugs favour RSI. Semaglutide delays gastric emptying.',
@@ -432,10 +414,9 @@ export default {
             '**VTE risk is high.** Use stockings or calf pumps and encourage early mobilisation. The surgeon plans prophylaxis, which may need weight adjustment.',
           ],
         },
+        { t: 'h', text: 'Discharge' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Discharge',
+          t: 'list',
           items: [
             'At NTFGH, high BMI or OSA excludes nurse-led discharge. The PACU MO assesses and discharges the patient.',
           ],
@@ -511,21 +492,16 @@ export default {
           t: 'scenario',
           id: 'hypotension-induction',
         },
+        { t: 'h', text: 'Preventing delirium and injury' },
         {
-          t: 'details',
-          title: 'Preventing delirium and injury',
-          blocks: [
-            {
-              t: 'p',
-              text: 'Counsel about fluctuating confusion and possible longer-term memory problems. Return glasses and hearing aids, involve the family and encourage sleep, oral fluids and early mobilisation. Check oxygenation, infection, pain, hydration, Na, constipation and bladder distension. Avoid pethidine and unnecessary benzodiazepines.',
-            },
-            {
-              t: 'list',
-              items: [
-                'Check neck movement, loose teeth and dentures at premed. Inform your consultant of dental risks.',
-                '**Protect fragile skin and stiff joints.** Tape can tear skin. Pad pressure areas, lift the patient without dragging and position gently. Start warming straight away.',
-              ],
-            },
+          t: 'p',
+          text: 'Counsel about fluctuating confusion and possible longer-term memory problems. Return glasses and hearing aids, involve the family and encourage sleep, oral fluids and early mobilisation. Check oxygenation, infection, pain, hydration, Na, constipation and bladder distension. Avoid pethidine and unnecessary benzodiazepines.',
+        },
+        {
+          t: 'list',
+          items: [
+            'Check neck movement, loose teeth and dentures at premed. Inform your consultant of dental risks.',
+            '**Protect fragile skin and stiff joints.** Tape can tear skin. Pad pressure areas, lift the patient without dragging and position gently. Start warming straight away.',
           ],
         },
         {
@@ -666,10 +642,9 @@ export default {
           t: 'drug',
           id: 'phenylephrine',
         },
+        { t: 'h', text: 'Antiplatelets and anticoagulants' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Antiplatelets and anticoagulants',
+          t: 'list',
           items: [
             'The surgeon decides [when to stop](#/learn/preop/medicines), with cardiology input for stents. Check the separate intervals for [spinals and deep blocks](../../spinal/#tq-anticoag).',
             'We usually continue aspirin for stents, cardiac disease or previous CVA unless the surgeon requests otherwise.',
@@ -680,10 +655,9 @@ export default {
           t: 'h',
           text: 'Pacemakers and defibrillators',
         },
+        { t: 'h', text: 'Monopolar diathermy' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Monopolar diathermy',
+          t: 'list',
           items: [
             'Interference may inhibit pacing in a pacing-dependent patient or trigger ICD shocks.',
             'A magnet usually fixes the pacing rate of a pacemaker or disables ICD shocks without affecting ICD pacing. Responses vary, so involve the device company if needed.',
@@ -702,26 +676,24 @@ export default {
             'Locate the nearest magnet.',
           ],
         },
+        { t: 'h', text: 'Where the magnets are' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Where the magnets are',
+          t: 'list',
           items: [
             'A&E P1 has 1 magnet with the nurse in charge.',
             'The OT control room has 1 magnet with the nurse in charge.',
             'ICU pods 2 and 3 have 2 magnets in total with the nurse in charge.',
             'The CVL 2 control room has 1 magnet with the technician or sister in charge.',
-            "The device companies' after-hours contacts are on the department intranet.",
+            'The device companies\' after-hours contacts are on the department intranet.',
           ],
         },
         {
           t: 'h',
           text: 'Airways and ventilation',
         },
+        { t: 'h', text: 'Premed' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Premed',
+          t: 'list',
           items: [
             'Ask about severity, triggers, control, treatment including CPAP, recent exacerbations, admissions, ICU stays and previous intubations.',
           ],
@@ -797,29 +769,26 @@ export default {
             '**Check the prayer sign.** If joint stiffness prevents the palms from meeting flat, anticipate difficult laryngoscopy.',
           ],
         },
+        { t: 'h', text: 'DM medications' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'DM medications',
+          t: 'list',
           items: [
             'Follow the NTFGH perioperative DM guideline used in PEC. Do not start insulin on your own.',
             'Never stop basal insulin in type 1 DM. Ask for the patient to be listed first where possible.',
           ],
         },
+        { t: 'h', text: 'SGLT2 inhibitors' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'SGLT2 inhibitors',
+          t: 'list',
           items: [
             'Check [withholding and restart times](#/learn/preop/medicines).',
             '**If the drug wasn’t withheld in time**, inform your consultant immediately. Minor surgery may proceed with ketone monitoring. Major surgery often has to wait.',
             '**Check blood ketones and a blood gas** for nausea, vomiting, abdominal pain, tachypnoea or unexpected illness even if glucose is normal.',
           ],
         },
+        { t: 'h', text: 'GLP-1 drugs and tirzepatide' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'GLP-1 drugs and tirzepatide',
+          t: 'list',
           items: [
             'Flag weekly, daily or oral preparations early, such as semaglutide, dulaglutide, liraglutide and tirzepatide. The stomach may still contain food despite withholding treatment or absent symptoms.',
             '**Your consultant decides whether to withhold or continue.** Discuss clear fluids for `24 h`, gastric ultrasound, RA or full-stomach precautions.',
@@ -871,11 +840,12 @@ export default {
         {
           t: 'callout',
           kind: 'stop',
-          title: 'Potassium',
-          items: [
-            '**If K is above `5.5 mmol/L`**, inform your consultant. Do not give suxamethonium as it raises K by about `0.5 mmol/L`.',
-            '**If K is `≥ 6.0 mmol/L`**, your consultant will usually postpone elective surgery.',
-          ],
+          title: 'Potassium and suxamethonium',
+          text: '**If K is above `5.5 mmol/L`**, inform your consultant. Do not give suxamethonium as it raises K by about `0.5 mmol/L`.',
+        },
+        {
+          t: 'p',
+          text: '**If K is `≥ 6.0 mmol/L`**, your consultant will usually postpone elective surgery.',
         },
         {
           t: 'crisis',
@@ -895,10 +865,9 @@ export default {
             '**Hepatic encephalopathy** can present as confusion and worsen with constipation, infection, bleeding or sedatives. Avoid benzodiazepines and use opioids very cautiously.',
           ],
         },
+        { t: 'h', text: 'Alcohol withdrawal' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Alcohol withdrawal',
+          t: 'list',
           items: [
             '**Ask when the patient last drank.** Expect tremor, sweating and agitation at `6–24 h`, seizures at `12–48 h` and delirium tremens at `2–3 days`.',
             '**Give heavy drinkers thiamine** before or with glucose. Never delay treatment of hypoglycaemia.',
@@ -977,22 +946,17 @@ export default {
             ['Blistering, skin peeling or organ injury', 'Treat as a severe delayed reaction and avoid the entire class.'],
           ],
         },
+        { t: 'h', text: 'Hidden exposures and common triggers' },
         {
-          t: 'details',
-          title: 'Hidden exposures and common triggers',
-          blocks: [
-            {
-              t: 'list',
-              items: [
-                '**Antibiotics** are the commonest trigger in many countries. Give them slowly under monitoring and watch for anaphylaxis.',
-                '**Muscle relaxants** such as rocuronium and suxamethonium are common triggers.',
-                'Check for chlorhexidine in skin prep, catheter gel, coated central lines and mouthwash. Mention the allergy at sign-in. Use povidone-iodine and chlorhexidine-free equipment.',
-                '**Patent blue dye** used in breast surgery can cause a reaction `15–30 min` later.',
-                '**Latex allergy** is now rare with latex-free equipment. Risk is higher with spina bifida, repeated surgery or allergy to bananas, kiwi or avocado.',
-                '**Arrange a latex-safe OT** for patients with latex allergy. List them first if possible.',
-                '**You can give propofol in egg or soya allergy.** Seafood allergy is unrelated to reactions to iodine skin prep or contrast.',
-              ],
-            },
+          t: 'list',
+          items: [
+            '**Antibiotics** are the commonest trigger in many countries. Give them slowly under monitoring and watch for anaphylaxis.',
+            '**Muscle relaxants** such as rocuronium and suxamethonium are common triggers.',
+            'Check for chlorhexidine in skin prep, catheter gel, coated central lines and mouthwash. Mention the allergy at sign-in. Use povidone-iodine and chlorhexidine-free equipment.',
+            '**Patent blue dye** used in breast surgery can cause a reaction `15–30 min` later.',
+            '**Latex allergy** is now rare with latex-free equipment. Risk is higher with spina bifida, repeated surgery or allergy to bananas, kiwi or avocado.',
+            '**Arrange a latex-safe OT** for patients with latex allergy. List them first if possible.',
+            '**You can give propofol in egg or soya allergy.** Seafood allergy is unrelated to reactions to iodine skin prep or contrast.',
           ],
         },
         {
@@ -1028,10 +992,9 @@ export default {
             'List the patient first. Remove vaporisers and change the circuit and CO2 absorbent. Flush with high-flow O2 according to the machine instructions or fit charcoal filters.',
           ],
         },
+        { t: 'h', text: 'MH preparation' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'MH preparation',
+          t: 'list',
           items: [
             'Locate dantrolene (initial dose `2.5 mg/kg` IV) and the [MH crisis card](#/crisis/mh) before the case.',
           ],
@@ -1052,19 +1015,14 @@ export default {
             '**If paralysis persists beyond the expected duration of suxamethonium**, inform your consultant immediately. Maintain anaesthesia and ventilation until full TOF recovery. Arrange testing for the patient and family.',
           ],
         },
+        { t: 'h', text: 'Why paralysis can last hours' },
         {
-          t: 'details',
-          title: 'Why paralysis can last hours',
-          blocks: [
-            {
-              t: 'p',
-              text: 'Plasma cholinesterase (pseudocholinesterase) deficiency can prolong suxamethonium paralysis from `5–10 min` to hours. Mivacurium is similarly affected.',
-            },
-            {
-              t: 'p',
-              text: 'The deficiency may be inherited or associated with pregnancy, liver disease or malnutrition. Ask if any relatives took hours to wake up after a short operation.',
-            },
-          ],
+          t: 'p',
+          text: 'Plasma cholinesterase (pseudocholinesterase) deficiency can prolong suxamethonium paralysis from `5–10 min` to hours. Mivacurium is similarly affected.',
+        },
+        {
+          t: 'p',
+          text: 'The deficiency may be inherited or associated with pregnancy, liver disease or malnutrition. Ask if any relatives took hours to wake up after a short operation.',
         },
         {
           t: 'quiz',

@@ -352,7 +352,7 @@ function searchScreen(q) {
 
 function about() {
   return `${title('About this guide')}
-  <p class="app-text">The Anaesthesia Clinical Handbook is the NTFGH anaesthesia department's practical guide for new medical officers. It covers the department's MO handbook (4th edition, 2026) and goes beyond it: drug doses worked out for your patient, crisis cards, calculators, case scenarios and flashcards.</p>
+  <p class="app-text">The Anaesthesia Clinical Handbook is the NTFGH anaesthesia department's practical guide for new medical officers. Based on the original 4th edition MO handbook (2026) by Dr Rachel Chia. The guide includes patient-specific drug doses, crisis cards, calculators, case scenarios and flashcards.</p>
   <p class="app-text">It is a learning aid. It supports, and never replaces, the consultant you work with. In your first month you never start, end or extubate on your own: if you are unsure, ask, and if something is going wrong, call.</p>
   <p class="app-text">Doses are for adults unless a page says otherwise. Check every drug, dose, dilution and route before you give it.</p>
   <h2 class="app-h2">Using it on your phone</h2><p class="app-text">It works without signal once opened. To keep it on your home screen: on Android, open the browser menu and choose <em>Install app</em>; on iPhone, tap Share, then <em>Add to Home Screen</em>.</p>
