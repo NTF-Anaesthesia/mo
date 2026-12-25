@@ -766,37 +766,28 @@ export default {
           "text": "At NTFGH the antibiotics are in the second drawer of the drug trolley."
         },
         {
+          "t": "list",
+          "items": [
+            "Give a single IV prophylactic dose within `60 min` before incision. Complete it before tourniquet inflation.",
+            "Start vancomycin `1–2 h` before incision to allow for infusion. Infuse over at least `60 min` and no faster than `10 mg/min`. Plan the timing with your consultant if a larger dose needs longer.",
+            "Use vancomycin in place of cefazolin for patients with MRSA colonisation or a history of MRSA infection. Confirm any additional cover needed for the operation with your consultant.",
+            "Plan intraoperative redosing if surgery exceeds `3 h` or two half-lives of the antibiotic. Use the drug-specific interval from the start of the first dose. Redose after blood loss over `1500 mL`, except for gentamicin.",
+            "The table is for adults with normal renal function. Ask your consultant to adjust the regimen in renal impairment."
+          ]
+        },
+        {
           "t": "table",
-          "caption": "Timing and redosing",
-          "head": [
-            "Situation",
-            "What to do"
-          ],
+          "caption": "Adult surgical antibiotic prophylaxis at NTFGH",
+          "head": ["Antibiotic", "IV dose", "Intraoperative redosing"],
+          "rowHead": true,
           "rows": [
-            [
-              "Routine",
-              "Give within `60 min` before incision, usually at or just after induction"
-            ],
-            [
-              "Tourniquet",
-              "Complete the dose before inflation"
-            ],
-            [
-              "Vancomycin",
-              "Start `60–120 min` before incision. Infuse at no more than `10 mg/min` over at least `60 min`, longer for larger doses. Rapid infusion can cause flushing and hypotension"
-            ],
-            [
-              "Long case",
-              "If renal function is normal, repeat cefazolin every `4 h` from the first dose"
-            ],
-            [
-              "Blood loss over `1.5 L`",
-              "Redose cefazolin"
-            ],
-            [
-              "Adult cefazolin",
-              "`2 g` IV, or `3 g` IV if ≥ `120 kg`"
-            ]
+            ["Cefazolin", "`2 g` (`3 g` if weight is `> 120 kg`)", "Every `4 h`"],
+            ["Amoxicillin–clavulanate", "`1.2 g`", "Every `4 h`"],
+            ["Clindamycin", "`600–900 mg`", "Every `4–6 h`"],
+            ["Metronidazole", "`500 mg`", "Every `8–12 h`"],
+            ["Vancomycin", "`15–20 mg/kg`", "Every `8–12 h`"],
+            ["Ceftriaxone", "`2 g`", "Every `12 h`"],
+            ["Gentamicin", "`3–5 mg/kg`", "Do not redose"]
           ]
         },
         {
@@ -804,7 +795,7 @@ export default {
           "items": [
             "Recheck allergies at sign-in and before giving the antibiotic.",
             "Give cefazolin or amoxicillin–clavulanate as a **slow bolus** over `3–5 min`.",
-            "**Never bolus** clindamycin or metronidazole (infuse over `20–60 min`) or vancomycin (see table).",
+            "**Never bolus** clindamycin or metronidazole (infuse over `20–60 min`) or vancomycin.",
             "For the **next `10 min`**, watch for flushing, rash, hypotension, rising airway pressure or wheeze.",
             "**Suspect anaphylaxis early.** BP or airway pressure may change before you see a rash under the drapes."
           ]
@@ -939,7 +930,7 @@ export default {
                 "Wait until blood loss reaches `1.5 L`"
               ],
               "answer": 1,
-              "explain": "Repeat cefazolin every `4 h` from the first dose or after blood loss exceeding `1.5 L` to maintain cover until closure. Document the time."
+              "explain": "In a prolonged operation, repeat cefazolin every `4 h` from the start of the first dose or after blood loss over `1500 mL`. Document when you give it."
             }
           ]
         }

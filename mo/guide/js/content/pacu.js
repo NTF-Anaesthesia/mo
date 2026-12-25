@@ -237,7 +237,7 @@ export default {
           "items": [
             "Use the **Apfel score** to assess PONV risk.",
             "Give **prophylaxis in OT** with at least two drug classes for most adults at risk.",
-            "For **rescue**, choose a different class. Check the cause and precautions in [Parkinson’s disease](#/learn/patients/older-neuro) first.",
+            "For **rescue**, choose a different class. Check the cause and review the cautions below first.",
             "**Protect the airway** immediately if a drowsy patient vomits."
           ]
         },
@@ -350,7 +350,7 @@ export default {
           "title": "Parkinson’s disease or Lewy body dementia",
           "items": [
             "Never give metoclopramide, haloperidol or prochlorperazine. Dopamine blockade can cause severe rigidity and confusion.",
-            "Give Parkinson’s medications on time. Use ondansetron unless the patient takes apomorphine. See [neurological disease](#/learn/patients/older-neuro).",
+            "Give Parkinson’s medications on time. Use ondansetron unless the patient takes apomorphine.",
             "Avoid ondansetron with **apomorphine** as severe hypotension may occur. Ask your senior."
           ]
         },
@@ -863,17 +863,16 @@ export default {
     },
     {
       "id": "pca-opioids",
-      "title": "PCA and opioid-tolerant patients",
+      "title": "PCA",
       "level": "core",
-      "summary": "Check PCA settings, recognise oversedation and cover baseline opioid requirements.",
+      "summary": "Explain PCA, check its settings and recognise oversedation.",
       "blocks": [
         {
           "t": "key",
           "items": [
             "**Only the patient may press the PCA button.** Exclude patients who cannot understand PCA or press independently.",
             "APS or the consultant prescribes the pump settings.",
-            "Watch for patients dozing off mid-sentence. Supplemental O2 can mask hypoventilation.",
-            "Verify regular opioid doses and plan additional perioperative analgesia with APS."
+            "Watch for patients dozing off mid-sentence. Supplemental O2 can mask hypoventilation."
           ]
         },
         {
@@ -1016,75 +1015,6 @@ export default {
           "text": "**Stop PCA** once the patient is eating, drinking and requiring few doses, usually on day `1–3`. Prescribe regular oral analgesia and PRN oral oxycodone first. Avoid late-night changes."
         },
         {
-          "t": "h",
-          "text": "Regular opioid use"
-        },
-        {
-          "t": "p",
-          "text": "Record the dose, route, last dose and patch details. Verify with records or the prescriber. Ask what worked before and refer to APS."
-        },
-        {
-          "t": "table",
-          "head": [
-            "Drug",
-            "Perioperative plan"
-          ],
-          "rowHead": true,
-          "caption": "Regular opioids",
-          "rows": [
-            [
-              "Oral oxycodone, morphine, tramadol",
-              "Continue on the morning of surgery. APS converts to IV if fasting is prolonged."
-            ],
-            [
-              "Fentanyl patch",
-              "Leave in place and hand over. Keep forced-air warmers and heat pads away as heat increases absorption."
-            ],
-            [
-              "Buprenorphine patch/tablet",
-              "Usually continue the dose. Tight binding blunts other opioids. APS favours RA and non-opioids and titrates additional opioids carefully."
-            ],
-            [
-              "Methadone",
-              "Continue the verified daily dose. Methadone is long-acting and QT prolongation can cause arrhythmias. Review the ECG and check for other QT-prolonging drugs, including ondansetron and haloperidol."
-            ]
-          ]
-        },
-        {
-          "t": "list",
-          "items": [
-            "APS may increase the PCA bolus or replace missed oral doses with a background infusion.",
-            "Monitor sedation as usual. Tolerance offers only partial protection and requirements fall as surgical pain settles.",
-            "Suspect **withdrawal** with restlessness, yawning, sweating, rhinorrhoea, piloerection, dilated pupils, tachycardia, diarrhoea or cramps. Check that the usual dose was given."
-          ]
-        },
-        {
-          "t": "h",
-          "text": "Oversedation in opioid-tolerant patients"
-        },
-        {
-          "t": "list",
-          "items": [
-            "For **respiratory depression**, titrate naloxone `20–40 mcg` IV until the patient ventilates effectively. Large doses may precipitate withdrawal, severe pain, vomiting and agitation.",
-            "For **apnoea**, call for help, ventilate and give the standard emergency naloxone dose. Buprenorphine may require much higher doses."
-          ]
-        },
-        {
-          "t": "drug",
-          "id": "naloxone"
-        },
-        {
-          "t": "h",
-          "text": "Going home"
-        },
-        {
-          "t": "list",
-          "items": [
-            "**Taper to baseline** over several days. Set a stop date, write to the usual prescriber and give only a short supply.",
-            "**Never discharge** on slow-release opioids started for acute pain."
-          ]
-        },
-        {
           "t": "quiz",
           "id": "pacu-pca-opioids-review",
           "items": [
@@ -1097,16 +1027,6 @@ export default {
               ],
               "answer": 0,
               "explain": "Pressing for the patient risks overdose."
-            },
-            {
-              "q": "Does maintenance methadone cover surgical pain?",
-              "options": [
-                "Yes",
-                "Plan additional analgesia",
-                "Stop it for surgery"
-              ],
-              "answer": 1,
-              "explain": "Baseline methadone prevents withdrawal. Surgery requires extra analgesia."
             }
           ]
         }

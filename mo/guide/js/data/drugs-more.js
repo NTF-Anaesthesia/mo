@@ -381,15 +381,16 @@ export const DRUGS_MORE = [
     id: 'cefazolin', name: 'Cefazolin', aka: ['Cephazolin'], group: 'antibiotic', label: 'other',
     cls: 'First-generation cephalosporin',
     presentation: 'Powder vial (commonly `1 g`: check the label)',
-    prep: 'Dissolve each `1 g` in `10 mL` water for injection (about `100 mg/mL`). Give slowly IV over 3–5 min',
+    prep: 'Dissolve each `1 g` in `10 mL` water for injection (about `100 mg/mL`). Give slowly IV over `3–5 min`',
     doses: [
-      { label: 'Prophylaxis', text: '`2 g` IV, within 60 min before incision' },
-      { label: '120 kg or more', text: '`3 g` IV' },
-      { label: 'Redose', text: 'Every `4 h` during surgery, and after blood loss over `1500 mL`' },
+      { label: 'Prophylaxis', text: '`2 g` IV, within `60 min` before incision' },
+      { label: 'Over `120 kg`', text: '`3 g` IV' },
+      { label: 'Redose', text: 'Every `4 h` during surgery, and after blood loss over `1500 mL`. Adjust in renal impairment.' },
     ],
     notes: [
       'The usual choice for clean surgery: covers skin bacteria (staphylococci and streptococci).',
       'Give it before the tourniquet goes up.',
+      'Use vancomycin instead for patients with MRSA colonisation or a history of MRSA infection.',
     ],
     cautions: [
       'Antibiotics are a leading cause of anaphylaxis under anaesthesia: give it slowly and watch the blood pressure, airway pressure and skin.',
@@ -402,14 +403,13 @@ export const DRUGS_MORE = [
     id: 'amoxicillin-clavulanate', name: 'Amoxicillin-clavulanate', aka: ['Co-amoxiclav', 'Augmentin'], group: 'antibiotic', label: 'other',
     cls: 'Penicillin with a beta-lactamase inhibitor',
     presentation: '`1.2 g` powder vial (`1 g` amoxicillin + `200 mg` clavulanic acid)',
-    prep: 'Dissolve in `20 mL` water for injection. Give slowly IV over 3–4 min, or in `100 mL` saline over 30 min',
+    prep: 'Dissolve in `20 mL` water for injection. Give slowly IV over `3–4 min`, or in `100 mL` saline over `30 min`',
     doses: [
-      { label: 'Prophylaxis', text: '`1.2 g` IV, within 60 min before incision' },
-      { label: 'Redose', text: 'Every `2 h` during surgery, and after blood loss over `1500 mL`' },
+      { label: 'Prophylaxis', text: '`1.2 g` IV, within `60 min` before incision' },
+      { label: 'Redose', text: 'Every `4 h` during surgery, and after blood loss over `1500 mL`. Adjust in renal impairment.' },
     ],
     notes: [
       'Covers skin and gut bacteria, anaerobes included, so it is often used for bowel, head and neck and contaminated surgery without metronidazole.',
-      'Short half-life (about 1 h), so long operations need redosing.',
       'Make it up in water or saline, not dextrose (it breaks down in dextrose).',
     ],
     cautions: [
@@ -426,8 +426,8 @@ export const DRUGS_MORE = [
     presentation: 'Ampoules of `150 mg/mL` (`300 mg` in `2 mL`, `600 mg` in `4 mL`): check the label',
     prep: 'Dilute in `50–100 mL` saline (no stronger than `18 mg/mL`). Never give it undiluted',
     doses: [
-      { label: 'Prophylaxis', text: '`900 mg` IV over at least 30 min, started within 60 min before incision' },
-      { label: 'Redose', text: 'Every `6 h` during surgery, and after blood loss over `1500 mL`' },
+      { label: 'Prophylaxis', text: '`600–900 mg` IV over at least `30 min`, started within `60 min` before incision' },
+      { label: 'Redose', text: 'Every `4–6 h` during surgery, and after blood loss over `1500 mL`. Adjust in renal impairment.' },
     ],
     notes: [
       'The usual alternative for a patient with a severe beta-lactam allergy.',
@@ -445,17 +445,17 @@ export const DRUGS_MORE = [
     id: 'metronidazole', name: 'Metronidazole', aka: ['Flagyl'], group: 'antibiotic', label: 'other',
     cls: 'Nitroimidazole antibiotic (anaerobes)',
     presentation: '`500 mg` in `100 mL` bag (`5 mg/mL`)',
-    prep: 'Ready to use. Infuse over 20–30 min',
+    prep: 'Ready to use. Infuse over `20–30 min`',
     doses: [
-      { label: 'Prophylaxis', text: '`500 mg` IV over 20–30 min, within 60 min before incision' },
-      { label: 'Redose', text: 'Not usually needed: long half-life (about 8 h)' },
+      { label: 'Prophylaxis', text: '`500 mg` IV over `20–30 min`, within `60 min` before incision' },
+      { label: 'Redose', text: 'Every `8–12 h` during surgery, and after blood loss over `1500 mL`. Adjust in renal impairment.' },
     ],
     notes: [
       'Covers anaerobes: added to cefazolin for bowel, appendix, gynaecological and other contaminated surgery.',
       'Not needed with amoxicillin-clavulanate, which already covers anaerobes.',
     ],
     cautions: [
-      'No alcohol for 48 h afterwards: flushing, vomiting and palpitations (a disulfiram-like reaction).',
+      'No alcohol for `48 h` afterwards: flushing, vomiting and palpitations (a disulfiram-like reaction).',
       'Increases the effect of warfarin.',
       'Metallic taste and nausea.',
     ],
@@ -468,12 +468,12 @@ export const DRUGS_MORE = [
     presentation: 'Powder vial (`500 mg` or `1 g`: check the label)',
     prep: 'Dissolve, then dilute to no stronger than `5 mg/mL` (for example `1 g` in `200 mL` saline). Infuse no faster than `10 mg/min`',
     doses: [
-      { label: 'Prophylaxis', per: [15], unit: 'mg/kg', weight: 'TBW', max: { value: 2000, unit: 'mg' }, note: 'Start within 120 min before incision: at no faster than `10 mg/min`, `1 g` takes at least 100 min to run in. Usual maximum single dose `2 g`.' },
-      { label: 'Redose', text: 'Not usually needed: long half-life (4–6 h with normal kidneys)' },
+      { label: 'Prophylaxis', per: [15, 20], unit: 'mg/kg', weight: 'TBW', max: { value: 2000, unit: 'mg' }, note: 'Start `1–2 h` before incision. Infuse over at least `60 min` and no faster than `10 mg/min`. Discuss timing for larger doses and any dose over the usual maximum of `2 g` with your consultant.' },
+      { label: 'Redose', text: 'Every `8–12 h` during surgery, and after blood loss over `1500 mL`. Adjust in renal impairment.' },
     ],
     notes: [
-      'Used for patients carrying meticillin-resistant Staphylococcus aureus (MRSA) and for a severe beta-lactam allergy.',
-      'Weaker than cefazolin against ordinary staphylococci and does not cover gut bacteria, so some protocols give it with another antibiotic.',
+      'Use in place of cefazolin for patients with MRSA colonisation or a history of MRSA infection. It is also an option for severe beta-lactam allergy.',
+      'Confirm with your consultant if the operation needs additional antibiotic cover.',
     ],
     cautions: [
       'A fast infusion causes the vancomycin infusion reaction: flushing, itching and a red rash over the upper body, sometimes with hypotension. Slow or pause the infusion and tell your consultant. It is not usually an allergy.',
