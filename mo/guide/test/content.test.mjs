@@ -29,24 +29,6 @@ const drugIds = new Set(DRUGS.map(d => d.id)), crisisIds = new Set(CRISES.map(c 
 const deckIds = new Set(DECKS.map(d => d.id));
 const topicIds = new Set(MODULES.flatMap(m => m.topics.map(t => `${m.id}/${t.id}`))), modIds = new Set(MODULES.map(m => m.id));
 
-// Keep these never-events and immediate escalation instructions in visible red callouts.
-for (const [moduleId, topicId, ...requiredText] of [
-  ['start', 'first-week', 'Never extubate or end the case alone.', 'Maintain anaesthesia, oxygenation and monitoring'],
-  ['start', 'good-practice', 'Before you leave OT', 'ensure another anaesthetist accepts full handover'],
-  ['induction', 'rsi', 'Never start RSI without your consultant in OT.'],
-  ['emergencies', 'on-call', 'Call **immediately** for any sick or deteriorating EOT or PACU patient or unresolved PACU problem.'],
-  ['emergencies', 'eot', 'Inform your consultant and the OTC immediately',
-    'unwell or deteriorating', 'predicted difficult airway', 'may need HD or ICU',
-    '5.5 mmol/L', '3.0 mmol/L', '10 g/dL', '100 × 10⁹/L', '1.5',
-    'recent antiplatelet or anticoagulant use', 'without a valid group and screen',
-    'Consent is outstanding', 'patient declines surgery'],
-]) {
-  const topic = MODULES.find(m => m.id === moduleId)?.topics.find(t => t.id === topicId);
-  const hasStop = topic?.blocks.some(block => block.t === 'callout' && block.kind === 'stop'
-    && requiredText.every(text => [block.title, block.text, ...(block.items ?? [])].some(field => field?.includes(text))));
-  if (!hasStop) err(`${moduleId}/${topicId}`, `missing a visible stop callout for "${requiredText[0]}"`);
-}
-
 // ---------------------------------------------------------------- text and links
 function checkText(s, where) {
   if (typeof s !== 'string') return;

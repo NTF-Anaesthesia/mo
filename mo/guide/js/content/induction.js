@@ -613,12 +613,10 @@ export default {
             '**Prioritise oxygenation.** Report falling SpO2 immediately. Agree on any gentle ventilation with your consultant.',
           ],
         },
-        { t: 'callout', kind: 'stop', text: '**Never start RSI without your consultant in OT.**' },
         {
           t: 'callout',
           kind: 'stop',
-          title: 'Regurgitation during RSI',
-          text: 'Tilt head down, suction, call for help and follow the [aspiration](#/crisis/aspiration) card.',
+          text: 'Never start RSI without your consultant in OT. If the patient regurgitates, tilt head down, suction, call for help and follow the [aspiration](#/crisis/aspiration) card.',
         },
         { t: 'h', text: 'Assess aspiration risk' },
         {
