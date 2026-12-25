@@ -13,7 +13,7 @@ const kinds = ['local', 'tip', 'note', 'stop', 'warn'];
 const reviewedEdits = {
   'start/drug-safety': { count: 2, reason: 'Separated syringe handling, the KCl bolus prohibition and the response to accidental paralysis.' },
   'setup/airway-kit': { count: 1, reason: 'Joined the pressure risk and the steps that prevent air entering the line.' },
-  'induction/rsi': { count: 1, reason: 'Moved the supervision rule into prose and kept the immediate response to regurgitation in the red box.' },
+  'induction/rsi': { count: 1, reason: 'Separated the consultant-presence rule and the response to regurgitation into distinct red boxes.' },
   'pacu/analgesics': { count: 2, reason: 'Separated routine intervals, dose limits and observation from the urgent opioid response.' },
   'pacu/regional-pain': { count: 1, reason: 'Separated urgent dyspnoea reporting from the explanation of diaphragmatic weakness.' },
   'regional/spinal-regional': { count: 1, reason: 'Moved skin preparation into prose and kept the neurotoxicity warning in amber.' },

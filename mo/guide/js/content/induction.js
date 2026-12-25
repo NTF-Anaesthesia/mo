@@ -613,7 +613,7 @@ export default {
             '**Prioritise oxygenation.** Report falling SpO2 immediately. Agree on any gentle ventilation with your consultant.',
           ],
         },
-        { t: 'p', text: '**Never start RSI without your consultant in OT.**' },
+        { t: 'callout', kind: 'stop', text: '**Never start RSI without your consultant in OT.**' },
         {
           t: 'callout',
           kind: 'stop',

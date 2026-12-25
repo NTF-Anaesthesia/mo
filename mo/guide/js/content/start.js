@@ -23,9 +23,13 @@ export default {
           "text": "Emergence in your first month"
         },
         {
+          "t": "callout",
+          "kind": "stop",
+          "text": "**Never extubate or end the case alone.** Call your consultant. Maintain anaesthesia, oxygenation and monitoring while you wait."
+        },
+        {
           "t": "list",
           "items": [
-            "**Never extubate or end the case alone.** Call your consultant. Maintain anaesthesia, oxygenation and monitoring while you wait.",
             "Get consultant permission before starting or ending anaesthesia or doing airway procedures, blocks or lines alone. Inform your consultant of difficult airways and loose teeth."
           ]
         },
@@ -874,11 +878,9 @@ export default {
           "text": "Separate clean plastic and paper. Put empty IV bags beside recycling for collection, glass ampoules in sharps bins, contaminated items in clinical waste and labels in confidential waste."
         },
         {
-          "t": "h",
-          "text": "Before you leave OT"
-        },
-        {
-          "t": "list",
+          "t": "callout",
+          "kind": "stop",
+          "title": "Before you leave OT",
           "items": [
             "Before leaving a sedated or anaesthetised patient even briefly, ensure another anaesthetist accepts full handover."
           ]

@@ -70,9 +70,10 @@ export default {
           ],
         },
         { t: 'p', text: 'Use the NTFGH pre-clerking smartphrase in Epic for handover.' },
-        { t: 'h', text: 'Inform your consultant and the OTC immediately' },
         {
-          t: 'list',
+          t: 'callout',
+          kind: 'stop',
+          title: 'Inform your consultant and the OTC immediately',
           items: [
             'The patient is **unwell or deteriorating**, has a predicted difficult airway or may need HD or ICU.',
             '**K** is above `5.5 mmol/L` or below `3.0 mmol/L`.',
@@ -211,7 +212,8 @@ export default {
           text: '**Call the specialist at any hour.** Call **before sending for a patient** and before starting any anaesthetic or procedure.',
         },
         {
-          t: 'p',
+          t: 'callout',
+          kind: 'stop',
           text: 'Call **immediately** for any sick or deteriorating EOT or PACU patient or unresolved PACU problem.',
         },
         { t: 'p', text: 'Call if the patient **may need HD or ICU**, or if you’re unsure what to do.' },
