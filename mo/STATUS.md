@@ -1,6 +1,6 @@
 # MO guide status
 
-Last updated 23 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
+Last updated 25 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
 Pick up from "Not done yet".
 
 ## Open check
@@ -9,6 +9,7 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 25 Dec 2026. Moved routine guidance and short accordions into readable text across all 48 Learn topics. Kept emergency callouts, short clinical warnings and reference accordions. Added the original 4th edition MO handbook author credit to About.
 - 24 Dec 2026. Fixed whole-topic editing: garbled characters, crossed-out text, italics, quotes, multi-paragraph cards and bullets in steps. The writing rules moved to `guide/js/content-rules.js`, and a failed check now says why.
 - 24 Dec 2026. Added whole-topic editing. In Edit mode, “Edit topic & cards” opens the topic in the edit guide, and `apply-edit.mjs` applies the result with `"mode": "topic"`.
 - 24 Dec 2026. Added an Edit mode for signed-in guide editors. Selecting Learn prose opens its source field in the edit guide.

@@ -21,8 +21,7 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'local',
+          t: 'p',
           text: 'Sick patients may arrive in EOT at short notice, so draw up emergency drugs beforehand. In elective OT, set out the vials and draw up only on your consultant’s request.',
         },
         {
@@ -70,15 +69,10 @@ export default {
             '**Plan for postoperative care.** Will the patient need an HD or ICU bed?',
           ],
         },
+        { t: 'p', text: 'Use the NTFGH pre-clerking smartphrase in Epic for handover.' },
+        { t: 'h', text: 'Inform your consultant and the OTC immediately' },
         {
-          t: 'callout',
-          kind: 'local',
-          text: 'Use the NTFGH pre-clerking smartphrase in Epic for handover.',
-        },
-        {
-          t: 'callout',
-          kind: 'stop',
-          title: 'Inform your consultant and the OTC immediately',
+          t: 'list',
           items: [
             'The patient is **unwell or deteriorating**, has a predicted difficult airway or may need HD or ICU.',
             '**K** is above `5.5 mmol/L` or below `3.0 mmol/L`.',
@@ -213,15 +207,14 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'stop',
-          title: 'Call the specialist at any hour',
-          items: [
-            'Call **before sending for a patient** and before starting any anaesthetic or procedure.',
-            'Call **immediately** for any sick or deteriorating EOT or PACU patient or unresolved PACU problem.',
-            'Call if the patient **may need HD or ICU**, or if you’re unsure what to do.',
-          ],
+          t: 'p',
+          text: '**Call the specialist at any hour.** Call **before sending for a patient** and before starting any anaesthetic or procedure.',
         },
+        {
+          t: 'p',
+          text: 'Call **immediately** for any sick or deteriorating EOT or PACU patient or unresolved PACU problem.',
+        },
+        { t: 'p', text: 'Call if the patient **may need HD or ICU**, or if you’re unsure what to do.' },
         {
           t: 'script',
           title: 'Calling the specialist at night',
@@ -276,10 +269,8 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'tip',
-          title: 'Fatigue slows responses',
-          text: 'Eat, drink and take turns with your fellow MO for short breaks. Tell the specialist if you’re too tired to work safely. After a night on call, nap before driving or take a taxi.',
+          t: 'p',
+          text: '**Fatigue slows responses.** Eat, drink and take turns with your fellow MO for short breaks. Tell the specialist if you’re too tired to work safely. After a night on call, nap before driving or take a taxi.',
         },
         {
           t: 'quiz',

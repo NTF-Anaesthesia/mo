@@ -19,18 +19,18 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Monitoring during TIVA",
+          "t": "h",
+          "text": "Monitoring during TIVA"
+        },
+        {
+          "t": "list",
           "items": [
             "At NTFGH we strongly recommend EEG monitoring with BIS or SedLine throughout [TIVA](#/learn/setup/tiva-eeg)."
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "When to call",
-          "text": "If anything seems amiss, **call for help first**. Ask your consultant early if unsure."
+          "t": "p",
+          "text": "**When to call.** If anything seems amiss, **call for help first**. Ask your consultant early if unsure."
         },
         {
           "t": "check",
@@ -75,9 +75,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Throughout the case",
+          "t": "h",
+          "text": "Throughout the case"
+        },
+        {
+          "t": "list",
           "items": [
             "Hand over to your consultant in person before leaving OT, even briefly.",
             "Never silence an alarm without checking the patient and finding the cause.",
@@ -93,9 +95,11 @@ export default {
           "text": "Compare the end-tidal agent with age-adjusted MAC, the concentration preventing movement at incision in half of patients. Watch for rising HR or BP, tearing and sweating, especially during difficult intubation, RSI, shock and emergence."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "If the patient moves or coughs",
+          "t": "h",
+          "text": "If the patient moves or coughs"
+        },
+        {
+          "t": "list",
           "items": [
             "Ask the surgeon to pause and call your consultant.",
             "The usual approach is a small propofol or opioid bolus and an increase in agent concentration. Your consultant decides how much.",
@@ -189,14 +193,11 @@ export default {
           "id": "weights"
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Check with your consultant first",
-          "text": "Recruitment uses sustained high pressure to reopen alveoli. Recruitment, large PEEP changes and mode changes can all drop BP abruptly."
+          "t": "p",
+          "text": "**Check with your consultant first.** Recruitment uses sustained high pressure to reopen alveoli. Recruitment, large PEEP changes and mode changes can all drop BP abruptly."
         },
         {
-          "t": "callout",
-          "kind": "tip",
+          "t": "p",
           "text": "With an SGA, keep peak airway pressure below about `20 cmH2O` to avoid cuff leaks and gastric insufflation."
         },
         {
@@ -209,8 +210,7 @@ export default {
               "caption": "Fresh gas enters the circle system and exhaled gas is reused after CO2 absorption."
             },
             {
-              "t": "callout",
-              "kind": "local",
+              "t": "p",
               "text": "The handbook warns of compound A formation with sevoflurane at flows below `2 L/min`. It caused renal injury in rats."
             },
             {
@@ -331,9 +331,11 @@ export default {
           "text": "**ABL = blood volume × (initial − minimum haematocrit) ÷ initial haematocrit.** Haemoglobin works too. Your consultant sets the minimum."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Which blood volume should I use?",
+          "t": "h",
+          "text": "Which blood volume should I use?"
+        },
+        {
+          "t": "list",
           "items": [
             "The handbook uses adult blood volumes of `60 mL/kg` for men and `50 mL/kg` for women. These give a lower ABL than the `70 mL/kg` and `65 mL/kg` used by the calculator and texts.",
             "Follow the patient and blood loss. ABL is a guide."
@@ -531,9 +533,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "When to avoid suxamethonium",
+          "t": "h",
+          "text": "When to avoid suxamethonium"
+        },
+        {
+          "t": "list",
           "items": [
             "A rise in K can cause **cardiac arrest**. Avoid suxamethonium in hyperkalaemia, prolonged immobility and the injuries below.",
             "Avoid it from `1–2 days` after burns, crush injury or denervation (including spinal cord injury or stroke with paralysis). Avoid it in motor neurone disease and Guillain–Barré syndrome.",
@@ -628,9 +632,11 @@ export default {
           "caption": "Use only neostigmine after atracurium. Sugammadex reverses only rocuronium and vecuronium. The handbook requires a measured TOFR above `0.9` before emergence and extubation."
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Where to find reversal agents",
+          "t": "h",
+          "text": "Where to find reversal agents"
+        },
+        {
+          "t": "list",
           "items": [
             "At NTFGH, reversal agents are in the top drawer of the drug trolley. Locate sugammadex in your first week."
           ]
@@ -657,8 +663,7 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
+          "t": "list",
           "items": [
             "Glycopyrrolate acts more slowly, causes less tachycardia and does not cross the blood–brain barrier.",
             "Atropine acts faster and causes transient tachycardia. Bradycardia may follow as neostigmine peaks.",
@@ -768,8 +773,7 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
+          "t": "list",
           "items": [
             "The Bair Hugger is in the last drawer of the drug trolley with the tourniquet and sevoflurane. Request a Hotline fluid warmer.",
             "Once the airway is secure, insert the temperature probe, gastric tube and bite block as required ([induction step `14`](#/learn/induction/ga-steps))."
@@ -788,8 +792,7 @@ export default {
           "text": "Before incision"
         },
         {
-          "t": "callout",
-          "kind": "local",
+          "t": "p",
           "text": "At NTFGH the antibiotics are in the second drawer of the drug trolley."
         },
         {
@@ -1103,8 +1106,7 @@ export default {
           "text": "Never give a beta-blocker for tachycardia until you know the cause. In a hypotensive patient, tachycardia may be compensating for haemorrhage, anaphylaxis or sepsis."
         },
         {
-          "t": "callout",
-          "kind": "local",
+          "t": "list",
           "items": [
             "In elective OT, put out phenylephrine, ephedrine, atropine and sometimes adrenaline on the emergency drug tray. Draw them up only if your consultant asks.",
             "Read every label. Pharmacy-prepared phenylephrine may differ in concentration from your own dilution."
@@ -1140,12 +1142,22 @@ export default {
           "text": "Procedure-specific risks"
         },
         {
+          "t": "h",
+          "text": "Bone cement implantation syndrome (BCIS)"
+        },
+        {
+          "t": "p",
+          "text": "Ask the surgeon to alert you before cementing a hip or other joint. Acknowledge the warning, increase FiO2 and have a vasopressor ready."
+        },
+        {
+          "t": "p",
+          "text": "Watch for a sudden drop in EtCO2, SpO2 or BP, arrhythmias or loss of consciousness. Tell the team you suspect BCIS, call your consultant and give `100%` O2."
+        },
+        {
           "t": "callout",
           "kind": "stop",
-          "title": "Bone cement implantation syndrome (BCIS)",
+          "title": "Suspected BCIS",
           "items": [
-            "Ask the surgeon to alert you before cementing a hip or other joint. Acknowledge the warning, increase FiO2 and have a vasopressor ready.",
-            "Watch for a sudden drop in EtCO2, SpO2 or BP, arrhythmias or loss of consciousness. Tell the team you suspect BCIS, call your consultant and give `100%` O2.",
             "Support BP with a vasopressor and fluids as directed. If there is no pulse, start [CPR](#/crisis/cardiac-arrest)."
           ]
         },
@@ -1201,9 +1213,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Call your consultant and wait",
+          "t": "h",
+          "text": "Call your consultant and wait"
+        },
+        {
+          "t": "list",
           "items": [
             "If your consultant is away, maintain anaesthesia, monitoring and O2. Do not give reversal or turn off the anaesthetic.",
             "Serious airway problems can occur during emergence and in PACU. Flag any difficult airway or loose teeth during handover."
@@ -1247,9 +1261,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Deep or awake, never in between",
+          "t": "h",
+          "text": "Deep or awake, never in between"
+        },
+        {
+          "t": "list",
           "items": [
             "Breath-holding, coughing, swallowing and purposeless movement suggest **light anaesthesia**. Suction, airway removal or movement may trigger laryngospasm.",
             "Avoid stimulation and continue O2 until the patient is awake. Alert your consultant immediately if the patient becomes apnoeic or SpO2 falls."
@@ -1276,19 +1292,19 @@ export default {
           "text": "For **delayed emergence**, call your consultant, maintain the airway and ventilate. Check drug doses, pumps, end-tidal agent concentration and quantitative TOFR. Check CO2, temperature, glucose and blood gas including sodium. Look for asymmetry of the pupils or limb movements. Call for help immediately if you find focal signs."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Thyroidectomy",
-          "text": "Avoid further muscle relaxant after intubation if monitoring the recurrent laryngeal nerve. Report new hoarseness after extubation. Stridor or neck swelling is an airway emergency. Call for help immediately. Perioral or finger paraesthesia and cramps after total thyroidectomy suggest hypocalcaemia."
+          "t": "p",
+          "text": "**Thyroidectomy.** Avoid further muscle relaxant after intubation if monitoring the recurrent laryngeal nerve. Report new hoarseness after extubation. Stridor or neck swelling is an airway emergency. Call for help immediately. Perioral or finger paraesthesia and cramps after total thyroidectomy suggest hypocalcaemia."
         },
         {
           "t": "p",
           "text": "Snoring suggests soft tissue obstruction. Perform a chin lift and jaw thrust. Call immediately for [wheeze](#/crisis/bronchospasm) or [aspiration](#/crisis/aspiration). Check for residual NMB if respiratory effort is weak. Inform your consultant immediately of any asymmetrical neurological signs."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Naloxone and flumazenil",
+          "t": "h",
+          "text": "Naloxone and flumazenil"
+        },
+        {
+          "t": "list",
           "items": [
             "For **severe bradypnoea**, call for help, open the airway and bag-mask ventilate with O2 first.",
             "Your consultant decides on **reversal in OT**. Rapid naloxone administration can cause severe pain and hypertension. In PACU, see [opioid overdose](#/crisis/opioid-overdose)."
@@ -1426,37 +1442,34 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
+          "t": "list",
           "items": [
             "The PACU MO manages straightforward pain and PONV. Inform the primary anaesthetist if problems persist or are severe.",
             "The primary anaesthetic MO escorts patients to HD. Complete the PACU discharge note even for HD patients."
           ]
         },
         {
-          "t": "details",
-          "title": "Taking over a case in OT",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "Hand over during a quiet period. Never hand over during induction, emergence or a crisis."
-            },
-            {
-              "t": "list",
-              "items": [
-                "Summarise the history, allergies, airway device and any airway difficulty.",
-                "Check the agent or TIVA settings, other infusions and lines together.",
-                "Give the times of opioids, the last muscle relaxant, antibiotic and antiemetics, including when to repeat the antibiotic.",
-                "Update your colleague on fluids, blood loss and any blood products given.",
-                "Mention problems so far and the plan for analgesia, emergence and postoperative disposition.",
-                "Explain whom to call and where to find the consultant."
-              ]
-            },
-            {
-              "t": "p",
-              "text": "Ask the person taking over to repeat the key points. Stay until they say “I have the patient.”"
-            }
+          "t": "h",
+          "text": "Taking over a case in OT"
+        },
+        {
+          "t": "p",
+          "text": "Hand over during a quiet period. Never hand over during induction, emergence or a crisis."
+        },
+        {
+          "t": "list",
+          "items": [
+            "Summarise the history, allergies, airway device and any airway difficulty.",
+            "Check the agent or TIVA settings, other infusions and lines together.",
+            "Give the times of opioids, the last muscle relaxant, antibiotic and antiemetics, including when to repeat the antibiotic.",
+            "Update your colleague on fluids, blood loss and any blood products given.",
+            "Mention problems so far and the plan for analgesia, emergence and postoperative disposition.",
+            "Explain whom to call and where to find the consultant."
           ]
+        },
+        {
+          "t": "p",
+          "text": "Ask the person taking over to repeat the key points. Stay until they say “I have the patient.”"
         },
         {
           "t": "check",

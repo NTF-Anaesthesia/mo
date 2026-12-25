@@ -19,14 +19,12 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'local',
+          t: 'p',
           text: 'Obtain your consultant’s permission for each case. They stay beside you in your first few weeks. Check what to draw up to avoid wastage.',
         },
+        { t: 'h', text: 'Sign in before induction' },
         {
-          t: 'callout',
-          kind: 'note',
-          title: 'Sign in before induction',
+          t: 'list',
           items: [
             'Start the surgical safety checklist with the AU nurse. Confirm identity, operation, side, site marking and consent.',
             'Check the machine, drugs and pulse oximeter function. Review allergies, airway and aspiration risks and expected blood loss.',
@@ -59,10 +57,9 @@ export default {
             'Secure the circuit on the angle board after final positioning.',
           ],
         },
+        { t: 'h', text: 'If EtO2 remains low' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'If EtO2 remains low',
+          t: 'list',
           items: [
             'Poor bag movement or low EtO2 suggests a leak. Check mask size and grip. A beard, missing teeth or an NGT may affect the seal.',
             'Reapply the mask with both hands or ask the patient to help. Inform your consultant.',
@@ -117,10 +114,9 @@ export default {
             '**To the team** “I’ve given the fentanyl. I’m giving propofol now.”',
           ],
         },
+        { t: 'h', text: 'What to look out for at induction' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'What to look out for at induction',
+          t: 'list',
           items: [
             'Watch for [hypotension](#/crisis/hypotension), particularly in elderly, frail or unwell patients.',
             'If bagging is difficult or SpO2 falls, refer to [hypoxia](#/crisis/hypoxia) and check for [laryngospasm](#/crisis/laryngospasm).',
@@ -177,8 +173,7 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'stop',
+          t: 'p',
           text: 'Always get consultant approval. Your consultant must be present for unwell, bleeding or septic patients.',
         },
         { t: 'h', text: 'Choice of induction agent' },
@@ -230,18 +225,16 @@ export default {
             'Watch the BP closely. It is often lowest minutes later, before surgery starts.',
           ],
         },
+        { t: 'h', text: 'If BP falls' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'If BP falls',
+          t: 'list',
           items: [
             'Read out the BP. Ask your consultant about reducing excessive volatile agent or propofol while maintaining anaesthesia.',
           ],
         },
+        { t: 'h', text: 'At NTFGH' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'At NTFGH',
+          t: 'list',
           items: [
             'Give fluids and IV boluses as directed. We usually use [phenylephrine](#/drugs/phenylephrine) for normal or high HR and [ephedrine](#/drugs/ephedrine) for low HR.',
           ],
@@ -325,20 +318,15 @@ export default {
             'If ventilation fails and SpO2 falls, say “I cannot ventilate” and follow the [difficult airway plan](#/learn/induction/difficult-airway).',
           ],
         },
+        { t: 'h', text: 'Why is bagging difficult?' },
         {
-          t: 'details',
-          title: 'Why is bagging difficult?',
-          blocks: [
-            {
-              t: 'list',
-              items: [
-                'Light anaesthesia may cause coughing or laryngospasm.',
-                'The tongue may fall back and obstruct the airway.',
-                'A beard, missing teeth or an NGT can impair the seal.',
-                'Bagging may be difficult in patients with obesity or OSA.',
-                'Check for bronchospasm, opioid-induced chest wall rigidity or gastric distension.',
-              ],
-            },
+          t: 'list',
+          items: [
+            'Light anaesthesia may cause coughing or laryngospasm.',
+            'The tongue may fall back and obstruct the airway.',
+            'A beard, missing teeth or an NGT can impair the seal.',
+            'Bagging may be difficult in patients with obesity or OSA.',
+            'Check for bronchospasm, opioid-induced chest wall rigidity or gastric distension.',
           ],
         },
         {
@@ -381,8 +369,7 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'local',
+          t: 'p',
           text: 'Have your consultant beside you in the first few weeks. After one or two failed attempts, stop, oxygenate by mask and let your consultant take over.',
         },
         { t: 'h', text: 'Problems after SGA insertion' },
@@ -461,8 +448,7 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'local',
+          t: 'list',
           items: [
             'Never intubate alone without prior consultant approval. Initially your consultant stays beside you and may take over anytime.',
             'If the first view is poor, let your consultant decide. Repeated attempts cause bruising and make intubation harder.',
@@ -627,10 +613,12 @@ export default {
             '**Prioritise oxygenation.** Report falling SpO2 immediately. Agree on any gentle ventilation with your consultant.',
           ],
         },
+        { t: 'p', text: '**Never start RSI without your consultant in OT.**' },
         {
           t: 'callout',
           kind: 'stop',
-          text: 'Never start RSI without your consultant in OT. If the patient regurgitates, tilt head down, suction, call for help and follow the [aspiration](#/crisis/aspiration) card.',
+          title: 'Regurgitation during RSI',
+          text: 'Tilt head down, suction, call for help and follow the [aspiration](#/crisis/aspiration) card.',
         },
         { t: 'h', text: 'Assess aspiration risk' },
         {
@@ -679,10 +667,9 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'Which weight to use for rocuronium' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Which weight to use for rocuronium',
+          t: 'list',
           items: [
             'Without obesity, IBW approximates TBW. LBW may be only `65–80%` of TBW, risking underdosing and delayed onset.',
             'In obesity, your consultant chooses IBW or LBW. Confirm the dose and weight used.',
@@ -799,7 +786,7 @@ export default {
         },
         {
           t: 'callout',
-          kind: 'stop',
+          kind: 'warn',
           title: 'Avoid repeated attempts',
           text: 'Repeated laryngoscopy causes bleeding and oedema, risking CICO. Track time and SpO2 and speak up if the team fixates on intubation.',
         },

@@ -18,10 +18,9 @@ export default {
             'Keep a self-inflating bag and an independent O2 supply in every OT.',
           ],
         },
+        { t: 'h', text: 'Before EOT handover' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Before EOT handover',
+          t: 'list',
           items: [
             'In EOT, check the machine and prepare the [E-drugs](#/learn/setup/trolley) before the 8.30 am handover.',
           ],
@@ -55,19 +54,14 @@ export default {
             'Connect the [monitors](#/learn/setup/monitoring), check the trays and switch on any additional equipment.',
           ],
         },
+        { t: 'h', text: 'What else to arrange at premed' },
         {
-          t: 'details',
-          title: 'What else to arrange at premed',
-          blocks: [
-            {
-              t: 'list',
-              items: [
-                'For TIVA, arrange [TCI pumps and EEG monitoring](#/learn/setup/tiva-eeg).',
-                'For RA, prepare the block or spinal trolley and ultrasound.',
-                'Prepare an insertion set and transducer for invasive lines. Arrange a warmer for blood or large volumes of fluid.',
-                'If you anticipate a difficult airway, have the video laryngoscope and difficult airway trolley ready. Confirm any HD or ICU booking.',
-              ],
-            },
+          t: 'list',
+          items: [
+            'For TIVA, arrange [TCI pumps and EEG monitoring](#/learn/setup/tiva-eeg).',
+            'For RA, prepare the block or spinal trolley and ultrasound.',
+            'Prepare an insertion set and transducer for invasive lines. Arrange a warmer for blood or large volumes of fluid.',
+            'If you anticipate a difficult airway, have the video laryngoscope and difficult airway trolley ready. Confirm any HD or ICU booking.',
           ],
         },
         {
@@ -142,10 +136,9 @@ export default {
         },
         { t: 'figure', id: 'drug-drawers', caption: 'NTFGH trolley layout' },
         { t: 'p', text: 'Practise [finding drugs quickly](#/practice/drawers).' },
+        { t: 'h', text: 'At NTFGH' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'At NTFGH',
+          t: 'list',
           items: [
             'In elective OT, set out the E-drug vials. Draw up only when needed or if your consultant asks. In EOT, prepare them before handover. Ask if unsure of the drug or strength.',
           ],
@@ -171,11 +164,12 @@ export default {
           ],
         },
         { t: 'drugs', ids: ['phenylephrine', 'ephedrine', 'atropine', 'adrenaline'], title: 'E-drug doses' },
+        { t: 'h', text: 'If BP or HR falls' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'If BP or HR falls',
-          items: ['If your consultant is away, call first. They decide the drug and dose.'],
+          t: 'list',
+          items: [
+            'If your consultant is away, call first. They decide the drug and dose.',
+          ],
         },
         {
           t: 'check',
@@ -188,12 +182,8 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Drawing up safely',
-          items: [
-            'Discard unlabelled syringes. **Never bolus KCl.** Give only as a slow, dilute infusion prescribed by your consultant.',
-          ],
+          t: 'p',
+          text: '**Drawing up safely.** Discard unlabelled syringes. **Never bolus KCl.** Give only as a slow, dilute infusion prescribed by your consultant.',
         },
         {
           t: 'details',
@@ -218,10 +208,8 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Reduce waste',
-          text: 'Draw up only drugs you expect to use. Open equipment, syringes and tubing as needed. Discard unused preparations after each case. See [recycling](#/learn/start/good-practice).',
+          t: 'p',
+          text: '**Reduce waste.** Draw up only drugs you expect to use. Open equipment, syringes and tubing as needed. Discard unused preparations after each case. See [recycling](#/learn/start/good-practice).',
         },
         {
           t: 'quiz',
@@ -286,10 +274,9 @@ export default {
             'If possible, attach a quantitative nerve stimulator before giving a muscle relaxant. Insert the core temperature probe after induction.',
           ],
         },
+        { t: 'h', text: 'Alarm limits at NTFGH' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Alarm limits at NTFGH',
+          t: 'list',
           items: [
             '**Before induction**, enable audible alarms. Ask your consultant to adjust limits for the patient’s baseline, e.g. SpO2 `92%`.',
             'Keep the **pulse tone** audible so everyone hears the pitch fall with desaturation.',
@@ -420,8 +407,7 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'warn',
+          t: 'p',
           text: 'Oral airways may cause gagging, vomiting or laryngospasm under light anaesthesia. If the patient gags, remove the airway, apply jaw thrust, bag by mask and inform your consultant.',
         },
         { t: 'h', text: 'Choosing an SGA' },
@@ -451,10 +437,8 @@ export default {
           ],
         },
         {
-          t: 'callout',
-          kind: 'tip',
-          title: 'The difficult airway trolley',
-          text: 'In your first week, find out where the difficult airway trolley is kept for your OTs, EOT and PACU. Check the contents of each drawer with your senior.',
+          t: 'p',
+          text: '**The difficult airway trolley.** In your first week, find out where the difficult airway trolley is kept for your OTs, EOT and PACU. Check the contents of each drawer with your senior.',
         },
         { t: 'h', text: 'IV cannula size and flow' },
         {
@@ -488,10 +472,7 @@ export default {
           t: 'callout',
           kind: 'warn',
           title: 'Air in the line',
-          items: [
-            'Small bubbles rarely harm adults but can reach the brain via a cardiac defect.',
-            'Pressure can force air into the patient. Expel all air before pressurising the bag and never let it run dry.',
-          ],
+          text: 'Small bubbles rarely harm adults but can reach the brain via a cardiac defect. Pressure can force air into the patient, so expel all air before pressurising the bag and never let it run dry.',
         },
         { t: 'h', text: 'Warming' },
         {
@@ -534,8 +515,7 @@ export default {
           text: 'Intra-arterial injection can cause vasospasm, thrombosis and loss of a finger or hand. If unsure, trace the line to the patient first.',
         },
         {
-          t: 'callout',
-          kind: 'tip',
+          t: 'p',
           text: 'Relevel after changing table height or tilt. A transducer `10 cm` below the heart overreads by about `7 mmHg`. Above the heart it underreads.',
         },
         {
@@ -595,10 +575,9 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'At NTFGH' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'At NTFGH',
+          t: 'list',
           items: [
             'We use **Agilia** (Fresenius Kabi) and **B. Braun Space plus** pumps.',
             'Ask which **model** your senior prefers. For propofol we use Schnider (Schneider in the handbook) or Eleveld. For remifentanil we use Minto or Eleveld.',
@@ -630,14 +609,18 @@ export default {
         },
         { t: 'drugs', ids: ['propofol', 'remifentanil'], title: 'TIVA drugs' },
         {
+          t: 'p',
+          text: '**Awareness if the propofol infusion stops.** Check for an empty syringe, a disconnection or swelling at the IV site.',
+        },
+        {
+          t: 'p',
+          text: '**After each syringe change**, recheck the pump, line, cannula and infusion. A paralysed patient may regain awareness if the pump stays paused.',
+        },
+        {
           t: 'callout',
           kind: 'stop',
-          title: 'Awareness if the propofol infusion stops',
-          items: [
-            'Check for an empty syringe, a disconnection or swelling at the IV site.',
-            '**After each syringe change**, recheck the pump, line, cannula and infusion. A paralysed patient may regain awareness if the pump stays paused.',
-            'If the **alarm sounds, pump stops or index rises**, alert your consultant and correct the problem immediately.',
-          ],
+          title: 'Interrupted TIVA',
+          text: 'If the **alarm sounds, pump stops or index rises**, alert your consultant and correct the problem immediately.',
         },
         {
           t: 'details',
@@ -653,12 +636,14 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'At the end of the case' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'At the end of the case',
+          t: 'p',
+          text: 'Remifentanil wears off within minutes. Your consultant gives **longer-acting analgesia** before stopping it.',
+        },
+        {
+          t: 'list',
           items: [
-            'Remifentanil wears off within minutes. Your consultant gives **longer-acting analgesia** before stopping it.',
             '**Disconnect the TIVA lines at the cannula hub first.** Never flush through the attached lines.',
             '**Then flush the cannula** with saline under monitoring in OT. Never leave residual drugs to be flushed in PACU or on the ward.',
           ],

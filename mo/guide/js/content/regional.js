@@ -19,10 +19,9 @@ export default {
             'Yawning or nausea after a spinal may indicate hypotension. Check BP immediately.',
           ],
         },
+        { t: 'h', text: 'Before the patient comes to OT' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'Before the patient comes to OT',
+          t: 'list',
           items: [
             'At the premed update, confirm the block, trolley and ultrasound requirements with your consultant. Read the [block guide](../../regional.html) the night before. Prepare the spinal trolley in advance only on request.',
             'Your consultant decides when you’re ready for supervised placement. Keep [sedation](#/learn/regional/mac-sedation) light enough for conversation.',
@@ -32,18 +31,13 @@ export default {
           t: 'p',
           text: '[Discuss the options](#/learn/preop/counselling), including block failure and conversion to GA. Don’t promise a technique. The patient and anaesthetist decide together on the day.',
         },
+        { t: 'h', text: 'Explaining a spinal' },
         {
-          t: 'details',
-          title: 'Explaining a spinal',
-          blocks: [
-            {
-              t: 'script',
-              title: 'Before consent',
-              lines: [
-                '“We inject anaesthetic into the fluid around the nerves in your lower back. Your legs will feel heavy for several hours.”',
-                '“Risks include headache, bleeding, infection and rarely nerve damage. Very rarely, blood or pus can collect and press on the nerves, causing paralysis.”',
-              ],
-            },
+          t: 'script',
+          title: 'Before consent',
+          lines: [
+            '“We inject anaesthetic into the fluid around the nerves in your lower back. Your legs will feel heavy for several hours.”',
+            '“Risks include headache, bleeding, infection and rarely nerve damage. Very rarely, blood or pus can collect and press on the nerves, causing paralysis.”',
           ],
         },
         {
@@ -76,13 +70,18 @@ export default {
           ],
         },
         {
+          t: 'p',
+          text: 'For spinals and epidurals, prefer `0.5%` chlorhexidine in alcohol to the `2%` central line preparation.',
+        },
+        {
+          t: 'p',
+          text: 'Prep the skin before opening the tray or well away from it. Allow the skin to dry completely.',
+        },
+        {
           t: 'callout',
           kind: 'warn',
           title: 'Chlorhexidine damages nerves',
-          items: [
-            'For spinals and epidurals, prefer `0.5%` chlorhexidine in alcohol to the `2%` central line preparation.',
-            'Prep the skin before opening the tray or well away from it. Allow the skin to dry completely. Keep chlorhexidine away from the drug pots and needles.',
-          ],
+          text: 'Keep chlorhexidine away from the drug pots and needles.',
         },
         {
           t: 'callout',
@@ -123,20 +122,18 @@ export default {
             '**Heat redistributes to the legs.** For longer cases, use forced-air warming, warmed fluids and a temperature probe.',
           ],
         },
+        { t: 'h', text: 'TURP' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'TURP',
+          t: 'list',
           items: [
             'Check for a bilateral `T10` block (umbilicus). New confusion, restlessness or nausea suggests irrigation fluid absorption (TURP syndrome). Inform your consultant and surgeon immediately.',
             '**If you suspect TURP syndrome**, ask the surgeon to stop irrigation, secure haemostasis and finish promptly. Give O2 and check Na and Hb on a blood gas immediately.',
             'Restrict IV fluids if overloaded while replacing blood loss. For severe hyponatraemia with seizures or coma, support the airway and give `3%` saline only as directed by your consultant.',
           ],
         },
+        { t: 'h', text: 'TURBT for a lateral wall tumour' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'TURBT for a lateral wall tumour',
+          t: 'list',
           items: [
             'Despite a spinal, diathermy can cause forceful thigh adduction (obturator jerk) and bladder perforation. Discuss an obturator block or GA with full muscle relaxation before resection.',
             'If the leg jerks, ask the surgeon to stop and check for perforation. Call your consultant.',
@@ -181,16 +178,16 @@ export default {
           t: 'crisis',
           id: 'high-spinal',
         },
+        { t: 'h', text: 'Spinal morphine' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Spinal morphine',
-          items: ['Alert the ward to the risk of respiratory depression up to `24 h` after spinal morphine.'],
+          t: 'list',
+          items: [
+            'Alert the ward to the risk of respiratory depression up to `24 h` after spinal morphine.',
+          ],
         },
+        { t: 'h', text: 'After any block' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'After any block',
+          t: 'list',
           items: [
             '**In the Epic procedure note**, record time, block, side, drug, strength, volume, additives, ultrasound or nerve stimulator use, needle and attempts.',
             'Record any pain, paraesthesia or blood on aspiration.',
@@ -263,10 +260,9 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'Shoulder surgery' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Shoulder surgery',
+          t: 'list',
           items: [
             'An interscalene block almost always weakens the ipsilateral diaphragm. Flag severe lung disease when planning the block.',
           ],
@@ -279,28 +275,22 @@ export default {
           t: 'p',
           text: 'A spinal haematoma can cause paralysis within hours. Deep bleeding may be impossible to compress. Check [antiplatelets and anticoagulants](#/learn/preop/medicines). Report indication, dose, last dose date and time, CrCl and restart plan. Never interrupt recent stent treatment without cardiology input.',
         },
+        { t: 'h', text: '[Check anticoagulant intervals](../../spinal/#tq-anticoag) every time' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: '[Check anticoagulant intervals](../../spinal/#tq-anticoag) every time',
+          t: 'list',
           items: [
             'The handbook intervals for surgery may be too short for a spinal or epidural, particularly for DOACs.',
             'Check the timing of needle insertion, catheter removal and the next dose. Ultrasound guidance does not shorten these intervals.',
           ],
         },
+        { t: 'h', text: 'Coagulation and platelet count' },
         {
-          t: 'details',
-          title: 'Coagulation and platelet count',
-          blocks: [
-            {
-              t: 'list',
-              items: [
-                '**Check recent results**, including platelets and INR if the patient is on warfarin, has liver disease or bleeds easily.',
-                '**If the patient is on a heparin infusion**, check the APTT.',
-                '**There’s no universal platelet cut-off.** A stable count above about `75 × 10⁹/L` usually suffices for a spinal without other bleeding risks. Below this, your consultant decides.',
-                '**A normal platelet count** may mask platelet dysfunction due to antiplatelets, renal or liver failure.',
-              ],
-            },
+          t: 'list',
+          items: [
+            '**Check recent results**, including platelets and INR if the patient is on warfarin, has liver disease or bleeds easily.',
+            '**If the patient is on a heparin infusion**, check the APTT.',
+            '**There’s no universal platelet cut-off.** A stable count above about `75 × 10⁹/L` usually suffices for a spinal without other bleeding risks. Below this, your consultant decides.',
+            '**A normal platelet count** may mask platelet dysfunction due to antiplatelets, renal or liver failure.',
           ],
         },
         {
@@ -341,10 +331,9 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'Who is at higher risk of LAST?' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Who is at higher risk of LAST?',
+          t: 'list',
           items: [
             'Take care in elderly, frail, small, thin or pregnant patients and those with poor cardiac function, heart block or liver disease.',
             'The risk is also higher with vascular sites, e.g. intercostal blocks, and large-volume fascial plane blocks.',
@@ -366,11 +355,12 @@ export default {
             'Monitor for at least `30 min` after large doses. Peak levels may be delayed after fascial plane blocks.',
           ],
         },
+        { t: 'h', text: '[First-week checklist](#/learn/start/first-week)' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: '[First-week checklist](#/learn/start/first-week)',
-          items: ['Locate lipid emulsion in every work area beforehand.'],
+          t: 'list',
+          items: [
+            'Locate lipid emulsion in every work area beforehand.',
+          ],
         },
         {
           t: 'callout',
@@ -491,27 +481,24 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'Depth can change quickly' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Depth can change quickly',
+          t: 'list',
           items: [
             'The same dose may leave one patient talking and another apnoeic. Sedation deepens faster in elderly or frail patients and those with OSA.',
             'Watch for deeper sedation during pauses in surgery and restlessness when the surgeon resumes.',
           ],
         },
+        { t: 'h', text: 'At NTFGH' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'At NTFGH',
+          t: 'list',
           items: [
             'Your consultant may use a combination of TCI propofol, dexmedetomidine, ketamine, midazolam, fentanyl or alfentanil. Many patients having cataract surgery need no sedation.',
           ],
         },
+        { t: 'h', text: 'Check the indication before using a dose range' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Check the indication before using a dose range',
+          t: 'list',
           items: [
             'Induction and infusion doses may far exceed sedation requirements. Reduce doses when combining drugs. Opioids potentiate respiratory depression. Elderly, frail or sick patients may need half or less, given slowly.',
             'Take particular care in patients with OSA, obesity, lung disease or liver or renal failure.',
@@ -601,10 +588,9 @@ export default {
             },
           ],
         },
+        { t: 'h', text: 'Watch for recurrent sedation' },
         {
-          t: 'callout',
-          kind: 'warn',
-          title: 'Watch for recurrent sedation',
+          t: 'list',
           items: [
             'Naloxone (`30–60 min`) and flumazenil (`45–90 min`) wear off before many opioids and sedatives.',
             'Usually monitor for at least `2 h` after the last dose. Your consultant decides when the patient can leave PACU.',
@@ -734,10 +720,9 @@ export default {
             'Explain what’s coming. “You’ll see bright lights and feel water on your face.”',
           ],
         },
+        { t: 'h', text: 'Claustrophobia' },
         {
-          t: 'callout',
-          kind: 'tip',
-          title: 'Claustrophobia',
+          t: 'list',
           items: [
             'Reassure the patient throughout and hold their hand. Lift the drape off the nose and mouth, maintain airflow and let them know how much longer the case will take.',
             'If needed, the consultant may choose light [sedation](#/learn/regional/mac-sedation) for the block only.',
@@ -766,10 +751,9 @@ export default {
           title: 'Drugs for bradycardia',
           ids: ['atropine', 'glycopyrrolate'],
         },
+        { t: 'h', text: 'At NTFGH' },
         {
-          t: 'callout',
-          kind: 'local',
-          title: 'At NTFGH',
+          t: 'list',
           items: [
             '**Fast track** allows discharge from PACU before `30 min` after MAC if the primary anaesthetist agrees.',
             'This applies only to stable eye patients who received no medications during the procedure.',

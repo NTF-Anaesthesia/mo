@@ -19,9 +19,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Before clinic and over the weekend",
+          "t": "h",
+          "text": "Before clinic and over the weekend"
+        },
+        {
+          "t": "list",
           "items": [
             "Read the PEC guidelines on Teams before your first clinic. Usually 2 MOs work with 1 consultant. Stay and help if patients are waiting.",
             "On Friday, update Monday’s consultant and flag concerns to the Sunday half-call MO for follow-up."
@@ -42,16 +44,17 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Unsure whether to pass the patient?",
+          "t": "h",
+          "text": "Unsure whether to pass the patient?"
+        },
+        {
+          "t": "list",
           "items": [
             "Discuss this before the patient leaves. Phone the PEC consultant if absent. Early discussion may prevent delays."
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
+          "t": "p",
           "text": "Only the consultant decides. Never refer, postpone or cancel independently or tell the patient the operation is off."
         },
         {
@@ -213,9 +216,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Tell your consultant today",
+          "t": "h",
+          "text": "Tell your consultant today"
+        },
+        {
+          "t": "list",
           "items": [
             "AMI within `6 months`, unstable angina or chest pain at rest",
             "Severe AS or MS, or a new murmur with symptoms",
@@ -234,16 +239,14 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Assessing effort tolerance",
-          "blocks": [
-            {
-              "t": "list",
-              "items": [
-                "A history of climbing stairs may mask poor effort tolerance. Use the Duke Activity Status Index (DASI) if unsure.",
-                "**Knee pain on stairs?** Effort tolerance remains unclear. Ask about brisk walking, carrying shopping bags and housework."
-              ]
-            }
+          "t": "h",
+          "text": "Assessing effort tolerance"
+        },
+        {
+          "t": "list",
+          "items": [
+            "A history of climbing stairs may mask poor effort tolerance. Use the Duke Activity Status Index (DASI) if unsure.",
+            "**Knee pain on stairs?** Effort tolerance remains unclear. Ask about brisk walking, carrying shopping bags and housework."
           ]
         },
         {
@@ -355,8 +358,7 @@ export default {
           "caption": "Mallampati I–IV. Estimates tongue size relative to oral space: less room makes it harder to displace the tongue on direct laryngoscopy. Do not let the patient say “ah” (lifting the soft palate falsely lowers the class), and never rely on Mallampati alone."
         },
         {
-          "t": "callout",
-          "kind": "warn",
+          "t": "p",
           "text": "Review previous charts and airway alert letters. Known or anticipated difficulty may require video laryngoscopy, a flexible scope, awake intubation or extra help."
         },
         {
@@ -498,8 +500,7 @@ export default {
           "text": "Antiplatelets and anticoagulants"
         },
         {
-          "t": "callout",
-          "kind": "local",
+          "t": "p",
           "text": "Balance bleeding against thrombosis. Record the drug, dose, indication, last dose time and who advised stopping."
         },
         {
@@ -564,8 +565,7 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
+          "t": "list",
           "items": [
             "**DOACs** (rivaroxaban, apixaban, edoxaban and especially dabigatran) need longer intervals with renal impairment or high bleeding risk.",
             "**Normal PT or APTT does not exclude residual DOAC activity.**",
@@ -607,17 +607,15 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Traditional medications and supplements",
-          "blocks": [
-            {
-              "t": "list",
-              "items": [
-                "**Ask by name** about TCM, herbs and supplements. Patients may overlook them.",
-                "To reduce **bleeding risk**, we usually stop ginkgo, garlic, ginseng, dong quai and vitamin E about `2 weeks` beforehand.",
-                "**Standard fish oil** carries a much lower risk. Check the surgeon’s preference."
-              ]
-            }
+          "t": "h",
+          "text": "Traditional medications and supplements"
+        },
+        {
+          "t": "list",
+          "items": [
+            "**Ask by name** about TCM, herbs and supplements. Patients may overlook them.",
+            "To reduce **bleeding risk**, we usually stop ginkgo, garlic, ginseng, dong quai and vitamin E about `2 weeks` beforehand.",
+            "**Standard fish oil** carries a much lower risk. Check the surgeon’s preference."
           ]
         },
         {
@@ -712,20 +710,16 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "tip",
-          "title": "If the list changes",
-          "text": "Fasting from midnight can mean `15 h` without water. Update the ward so later patients can drink when permitted."
+          "t": "p",
+          "text": "**If the list changes.** Fasting from midnight can mean `15 h` without water. Update the ward so later patients can drink when permitted."
         },
         {
-          "t": "details",
-          "title": "Why give carbohydrate drinks?",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "In **ERAS**, clear carbohydrate drinks up to the clear fluid cut-off reduce hunger, thirst and the stress response. Usually avoid them in DM unless your consultant advises otherwise."
-            }
-          ]
+          "t": "h",
+          "text": "Why give carbohydrate drinks?"
+        },
+        {
+          "t": "p",
+          "text": "In **ERAS**, clear carbohydrate drinks up to the clear fluid cut-off reduce hunger, thirst and the stress response. Usually avoid them in DM unless your consultant advises otherwise."
         },
         {
           "t": "h",
@@ -749,10 +743,8 @@ export default {
           "text": "Discuss gastric ultrasound, RA or [RSI](#/learn/induction/rsi). Obesity adds risk but alone does not mandate RSI."
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Unmet fasting requirements",
-          "text": "Tell your consultant before sending for the patient. Elective cases may move later or be postponed. Emergencies that cannot wait usually proceed with RSI."
+          "t": "p",
+          "text": "**Unmet fasting requirements.** Tell your consultant before sending for the patient. Elective cases may move later or be postponed. Emergencies that cannot wait usually proceed with RSI."
         },
         {
           "t": "scenario",
@@ -820,13 +812,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
+          "t": "p",
           "text": "**Call your consultant immediately** for K `≥6.0 mmol/L` or any hyperkalaemia with ECG changes."
         },
         {
-          "t": "callout",
-          "kind": "local",
+          "t": "p",
           "text": "Ensure dialysis is done the day before elective surgery. Check post-dialysis K on the morning of surgery."
         },
         {
@@ -1068,9 +1058,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "When to involve your consultant",
+          "t": "h",
+          "text": "When to involve your consultant"
+        },
+        {
+          "t": "list",
           "items": [
             "If **capacity is in doubt** (e.g. confusion, dementia or learning disability), your consultant directs the consent process.",
             "For a **language barrier**, use a trained interpreter or fluent staff member. Avoid using relatives to discuss risks.",
@@ -1163,10 +1155,8 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Recording a preference",
-          "text": "“I’ll document that you’d prefer a spinal. Tomorrow’s anaesthetist will discuss whether it’s suitable for you.”"
+          "t": "p",
+          "text": "To record a preference, you can say: “I’ll document that you’d prefer a spinal. Tomorrow’s anaesthetist will discuss whether it’s suitable for you.”"
         },
         {
           "t": "h",
@@ -1192,17 +1182,15 @@ export default {
           "text": "Record techniques, specific risks, analgesia, questions answered, preferences and agreement. Include any interpreter or family involvement."
         },
         {
-          "t": "details",
-          "title": "Example counselling note",
-          "blocks": [
-            {
-              "t": "list",
-              "items": [
-                "**GA with SGA, possible ETT.** Discussed sore throat, PONV, drowsiness and dental injury given the upper incisor crown.",
-                "Discussed rare risks of anaphylaxis and awareness and very rare risks of AMI, CVA and death.",
-                "Analgesia: paracetamol, an NSAID and oxycodone as required. I’ve answered the patient’s questions and the patient agrees."
-              ]
-            }
+          "t": "h",
+          "text": "Example counselling note"
+        },
+        {
+          "t": "list",
+          "items": [
+            "**GA with SGA, possible ETT.** Discussed sore throat, PONV, drowsiness and dental injury given the upper incisor crown.",
+            "Discussed rare risks of anaphylaxis and awareness and very rare risks of AMI, CVA and death.",
+            "Analgesia: paracetamol, an NSAID and oxycodone as required. I’ve answered the patient’s questions and the patient agrees."
           ]
         },
         {

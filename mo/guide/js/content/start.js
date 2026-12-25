@@ -19,18 +19,22 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Emergence in your first month",
+          "t": "h",
+          "text": "Emergence in your first month"
+        },
+        {
+          "t": "list",
           "items": [
             "**Never extubate or end the case alone.** Call your consultant. Maintain anaesthesia, oxygenation and monitoring while you wait.",
             "Get consultant permission before starting or ending anaesthesia or doing airway procedures, blocks or lines alone. Inform your consultant of difficult airways and loose teeth."
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Before the first case",
+          "t": "h",
+          "text": "Before the first case"
+        },
+        {
+          "t": "list",
           "items": [
             "Read up on tomorrow’s cases, anticipated blood loss, positioning, drugs and relevant crisis cards. Pick one skill to practise.",
             "Reach OT `20–30 min` before the 8.30 am start. [Check the machine](#/learn/setup/machine), suction and equipment. Open Epic and prepare a drug tray."
@@ -75,14 +79,12 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Who can help?",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "The OTC (OT coordinator) handles list problems. AU nurses assist with airways and equipment. OT technicians help with positioning and transfers. Scrub nurses manage instruments and surgical counts. Ask the surgeon about bleeding and finish time."
-            }
-          ]
+          "t": "h",
+          "text": "Who can help?"
+        },
+        {
+          "t": "p",
+          "text": "The OTC (OT coordinator) handles list problems. AU nurses assist with airways and equipment. OT technicians help with positioning and transfers. Scrub nurses manage instruments and surgical counts. Ask the surgeon about bleeding and finish time."
         },
         {
           "t": "scenario",
@@ -220,9 +222,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Elective OT",
+          "t": "h",
+          "text": "Elective OT"
+        },
+        {
+          "t": "list",
           "items": [
             "Follow the [daily workflow](#/learn/start/first-week). Set out phenylephrine, ephedrine, atropine and, if needed, adrenaline vials. **Draw up emergency drugs only if your consultant asks.**",
             "See [tomorrow’s premeds](#/learn/preop/premeds). Discuss drugs, equipment and HD or ICU beds with the consultant. If your list ends before 4 pm, check with the OTC who needs help before you go."
@@ -316,9 +320,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "When to check with your consultant",
+          "t": "h",
+          "text": "When to check with your consultant"
+        },
+        {
+          "t": "list",
           "items": [
             "In PEC, discuss referrals and cancellations with the consultant first. Call if absent.",
             "In PACU, involve a senior in HD or ICU decisions.",
@@ -393,9 +399,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Unexpected change during anaesthesia",
+          "t": "h",
+          "text": "Unexpected change during anaesthesia"
+        },
+        {
+          "t": "list",
           "items": [
             "Ask the AU nurse to call for help while you give `100%` O2, ventilate manually and alert the surgeon. Follow the relevant [crisis card](#/crisis)."
           ]
@@ -609,9 +617,11 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Needles and syringes",
+          "t": "h",
+          "text": "Needles and syringes"
+        },
+        {
+          "t": "list",
           "items": [
             "Use a fresh needle and syringe even for the same patient. Never re-enter a vial or bag with used equipment.",
             "Never carry syringes in your pocket."
@@ -627,19 +637,19 @@ export default {
           "caption": "ISO 26825 colours identify drug classes only. Read the name."
         },
         {
-          "t": "details",
-          "title": "Look-alike names and ampoules",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "Separate dexamethasone from dexmedetomidine. Ondansetron and dexamethasone ampoules look alike. Check each ampoule even if the drawer and label colour look right."
-            }
-          ]
+          "t": "h",
+          "text": "Look-alike names and ampoules"
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Work out the concentration yourself",
+          "t": "p",
+          "text": "Separate dexamethasone from dexmedetomidine. Ondansetron and dexamethasone ampoules look alike. Check each ampoule even if the drawer and label colour look right."
+        },
+        {
+          "t": "h",
+          "text": "Work out the concentration yourself"
+        },
+        {
+          "t": "list",
           "items": [
             "Handbook misprint: Phenylephrine `1 mg` in `100 mL` gives `10 mcg/mL`. The printed `100 mcg/mL` is incorrect.",
             "Add `5 mL` saline to **ephedrine** `30 mg` in `1 mL` for `6 mL` at `5 mg/mL`. Give `1 mL` for `5 mg`.",
@@ -664,19 +674,28 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Avoiding drug errors",
-          "items": [
-            "Discard unlabelled syringes. Never share syringes or give potassium chloride as a bolus.",
-            "Separate muscle relaxants. Give only on consultant instruction once the patient is unconscious. If given to an awake patient, announce the error and call for help to anaesthetise and ventilate immediately."
-          ]
+          "t": "p",
+          "text": "**Avoiding drug errors.** Discard unlabelled syringes. Never share syringes."
         },
         {
           "t": "callout",
-          "kind": "local",
-          "title": "If you make a drug error",
-          "text": "Treat the patient first and alert your consultant immediately. Record the facts and [report incidents](#/learn/start/good-practice) honestly to prevent recurrence."
+          "kind": "stop",
+          "title": "Potassium chloride",
+          "text": "Never give potassium chloride as a bolus."
+        },
+        {
+          "t": "p",
+          "text": "Separate muscle relaxants. Give only on consultant instruction once the patient is unconscious."
+        },
+        {
+          "t": "callout",
+          "kind": "stop",
+          "title": "Muscle relaxant given to an awake patient",
+          "text": "Announce the error and call for help to anaesthetise and ventilate immediately."
+        },
+        {
+          "t": "p",
+          "text": "**If you make a drug error.** Treat the patient first and alert your consultant immediately. Record the facts and [report incidents](#/learn/start/good-practice) honestly to prevent recurrence."
         },
         {
           "t": "quiz",
@@ -723,17 +742,21 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "In a crisis",
+          "t": "h",
+          "text": "In a crisis"
+        },
+        {
+          "t": "list",
           "items": [
             "Treat first. Ask a colleague to note drugs and times on paper. Once stable, chart only what you did or witnessed."
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Epic smartphrases",
+          "t": "h",
+          "text": "Epic smartphrases"
+        },
+        {
+          "t": "list",
           "items": [
             "Use departmental templates for elective and emergency pre-clerking, examination, planning and post-block instructions.",
             "Document block consent, asepsis, side, ultrasound use, needle, drug, concentration, volume, attempts, problems, operator and supervisor. Add PNB or spinal instructions and refer to APS.",
@@ -741,16 +764,14 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "What to chart",
-          "blocks": [
-            {
-              "t": "list",
-              "items": [
-                "Record key events, drugs, doses, routes, infusion concentrations and rates, lines, positioning, protective measures and fluid balance.",
-                "Verify automated observations or chart at least every `5 min`. Mark artefacts. Correct errors with dated, timed late entries. Never overwrite."
-              ]
-            }
+          "t": "h",
+          "text": "What to chart"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Record key events, drugs, doses, routes, infusion concentrations and rates, lines, positioning, protective measures and fluid balance.",
+            "Verify automated observations or chart at least every `5 min`. Mark artefacts. Correct errors with dated, timed late entries. Never overwrite."
           ]
         },
         {
@@ -765,37 +786,43 @@ export default {
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Chlorhexidine is neurotoxic",
-          "items": [
-            "For spinals, epidurals and central lines, scrub up and use a cap, mask, sterile gown, sterile gloves and large sterile drapes. Everyone nearby must wear a mask.",
-            "Prefer `0.5%` chlorhexidine in alcohol for **spinals and epidurals**. Use `2%` for central lines. Let it dry fully before needle insertion.",
-            "**Keep chlorhexidine away from spinal needles and drugs.** Prep the skin before opening the pack or separate the equipment as your consultant demonstrates."
-          ]
+          "t": "p",
+          "text": "For spinals, epidurals and central lines, scrub up and use a cap, mask, sterile gown, sterile gloves and large sterile drapes. Everyone nearby must wear a mask."
+        },
+        {
+          "t": "p",
+          "text": "Prefer `0.5%` chlorhexidine in alcohol for **spinals and epidurals**. Use `2%` for central lines. Let it dry fully before needle insertion."
         },
         {
           "t": "callout",
           "kind": "warn",
-          "title": "Aerosol-generating procedures in suspected or confirmed airborne or droplet infection",
+          "title": "Chlorhexidine is neurotoxic",
+          "text": "**Keep chlorhexidine away from spinal needles and drugs.** Prep the skin before opening the pack or separate the equipment as your consultant demonstrates."
+        },
+        {
+          "t": "h",
+          "text": "Aerosol-generating procedures in suspected or confirmed airborne or droplet infection"
+        },
+        {
+          "t": "list",
           "items": [
             "Mask ventilation, intubation, extubation, open suction, high-flow nasal O2 and bronchoscopy generate aerosols. Limit staff. Everyone must wear a fit-tested N95 respirator, eye protection, gown and gloves. Keep the filter in place and use the most experienced operator."
           ]
         },
         {
-          "t": "details",
-          "title": "Personal protective equipment",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "Wear gloves for fluid or mucosal contact and eye protection for splashes. For contact precautions, add a gown and clean or discard equipment. Clean hands throughout doffing."
-            }
-          ]
+          "t": "h",
+          "text": "Personal protective equipment"
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Needlestick injury or splash",
+          "t": "p",
+          "text": "Wear gloves for fluid or mucosal contact and eye protection for splashes. For contact precautions, add a gown and clean or discard equipment. Clean hands throughout doffing."
+        },
+        {
+          "t": "h",
+          "text": "Needlestick injury or splash"
+        },
+        {
+          "t": "steps",
           "items": [
             "Allow gentle bleeding under running water. Wash with soap without scrubbing or sucking. Flush exposed eyes or mouth copiously.",
             "Alert your consultant, arrange cover and start the hospital exposure pathway immediately, day or night. A&E can help. Possible HIV exposure needs immediate assessment for prophylaxis. Check hepatitis B immunity. Arrange blood tests for yourself and, with consent, the patient. Report the incident and attend follow-up."
@@ -814,24 +841,24 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Follow-up",
-          "blocks": [
-            {
-              "t": "list",
-              "items": [
-                "Find missing tooth fragments. Discuss imaging, disclosure and dental review.",
-                "Record any account of awareness verbatim. Alert the anaesthetist and offer follow-up.",
-                "Document airway difficulty, attempts, view, devices and depth. Your consultant provides an alert letter.",
-                "In suspected anaphylaxis, record when drugs were given and tryptase samples taken. Your consultant arranges allergy referral."
-              ]
-            }
+          "t": "h",
+          "text": "Follow-up"
+        },
+        {
+          "t": "list",
+          "items": [
+            "Find missing tooth fragments. Discuss imaging, disclosure and dental review.",
+            "Record any account of awareness verbatim. Alert the anaesthetist and offer follow-up.",
+            "Document airway difficulty, attempts, view, devices and depth. Your consultant provides an alert letter.",
+            "In suspected anaphylaxis, record when drugs were given and tryptase samples taken. Your consultant arranges allergy referral."
           ]
         },
         {
-          "t": "callout",
-          "kind": "local",
-          "title": "Green anaesthesia",
+          "t": "h",
+          "text": "Green anaesthesia"
+        },
+        {
+          "t": "list",
           "items": [
             "We usually use sevoflurane. Request desflurane if needed as OT doesn’t stock it. Use nitrous oxide only when clearly indicated.",
             "Once stable, reduce flows as directed. Monitor FiO2 and end-tidal agent concentration. Stop gas on disconnection. Switch off unused warmers.",
@@ -839,27 +866,29 @@ export default {
           ]
         },
         {
-          "t": "details",
-          "title": "Sorting waste",
-          "blocks": [
-            {
-              "t": "p",
-              "text": "Separate clean plastic and paper. Put empty IV bags beside recycling for collection, glass ampoules in sharps bins, contaminated items in clinical waste and labels in confidential waste."
-            }
-          ]
+          "t": "h",
+          "text": "Sorting waste"
         },
         {
-          "t": "callout",
-          "kind": "stop",
-          "title": "Before you leave OT",
+          "t": "p",
+          "text": "Separate clean plastic and paper. Put empty IV bags beside recycling for collection, glass ampoules in sharps bins, contaminated items in clinical waste and labels in confidential waste."
+        },
+        {
+          "t": "h",
+          "text": "Before you leave OT"
+        },
+        {
+          "t": "list",
           "items": [
             "Before leaving a sedated or anaesthetised patient even briefly, ensure another anaesthetist accepts full handover."
           ]
         },
         {
-          "t": "callout",
-          "kind": "warn",
-          "title": "Struggling to concentrate?",
+          "t": "h",
+          "text": "Struggling to concentrate?"
+        },
+        {
+          "t": "list",
           "items": [
             "Alert your senior immediately and request relief. Seek confidential staff support for persistent distress.",
             "Report drug use concerns urgently to a trusted consultant. For thoughts of self-harm, tell someone today or go to A&E."
