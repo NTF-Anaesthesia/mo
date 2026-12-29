@@ -504,6 +504,129 @@ try {
     await seed();   // leave the data as the later steps expect
   }
 
+  // ================= Assessments and Morning CBDs (a test version) =================
+  const MO_A = 'mo.alpha@example.com', MO_B = 'mo.beta@example.com', SEN = 'senior.one@example.com', SEN2 = 'senior.two@example.com';
+  const URL_ON = BASE + '?emu=1&portal=1';
+  await step('new sections, switch off: unreachable, nothing new on screen, their code is never loaded', async () => {
+    const ctx = await newCtx(ADMIN), p = await newPage(ctx), loaded = [];
+    p.on('request', r => loaded.push(r.url()));
+    for (const h of ['#/mo', '#/lead', '#/cbd', '#/sign/' + 'a'.repeat(32)]) {
+      await p.goto('about:blank'); await p.goto(URL_EMU + h); await p.locator('#f-name, #score, #resume').first().waitFor();
+      assert.equal(await p.locator('#go-mo, #go-lead').count(), 0, h);
+    }
+    await p.goto(URL_EMU + '#/faculty'); await facultySignIn(p);
+    assert.equal(await p.locator('#go-batch').count(), 0);
+    assert.equal(await p.locator('#tabbar .ui-tab').count(), 4);
+    await tab(p, 'People').click(); await p.locator('#mf').waitFor();
+    assert.doesNotMatch(await text(p, '#mf'), /Assessor/);
+    await p.goto(URL_EMU + '#/faculty/batch'); await p.locator('#f-name, #res-sum, .app-large-title').first().waitFor();
+    assert.equal(await p.locator('#batch-csv, #attention, #rest').count(), 0);
+    assert.deepEqual(loaded.filter(u => /js\/portal\/|ui\/qr\.js/.test(u)), []);
+    await ctx.close();
+  });
+
+  const today = new Date().toISOString().slice(0, 10);
+  await admin(async db => {
+    for (const [e, n] of [[SEN, 'Dr Senior One'], [SEN2, 'Dr Senior Two']]) await setDoc(doc(db, 'members', e), { role: 'assessor', name: n });
+    for (const [e, n] of [[MO_A, 'Dr Alpha'], [MO_B, 'Dr Beta']]) await setDoc(doc(db, 'mos', e), { name: n, batch: 'b1', start: today });
+    await setDoc(doc(db, 'forms', 'f1'), { kind: 'dops', order: 1, title: 'Made-up DOPS', groups: [{ id: 'g', title: 'Made-up group', steps: [{ id: 's1', text: 'Made-up step one' }, { id: 's2', text: 'Made-up step two' }] }], entrustment: { levels: ['one', 'two', 'three'] } });
+    await setDoc(doc(db, 'forms', 'c1'), { kind: 'cbd', order: 1, title: 'Made-up case', story: 'A made-up story.', questions: ['A made-up question?'] });
+  });
+  const portalSignIn = async (p, hash, email) => {
+    await p.goto(URL_ON + hash); await p.locator('#p-anantf').waitFor();
+    await p.evaluate(e => window.__moPortalSignIn(e), email);
+    await p.locator('#p-anantf').waitFor({ state: 'detached' });
+  };
+  const yes = async (p, id, label) => p.locator(`[data-step="${id}"] .app-seg`).filter({ hasText: new RegExp(`^${label}$`) }).click();
+  const signNow = async p => { await p.click('#do-sign'); await p.click('dialog.ui-sheet [data-yes]'); };
+  const fill = async p => { await p.click('#allyes'); await p.locator('[data-entrust] .app-seg').filter({ hasText: 'Level 2' }).click(); };
+  const moP = await newCtx(), senP = await newCtx(), sen2P = await newCtx();
+  let mp, sp, sp2, rid;
+  await step('cloud: an MO signs in (not the passphrase), makes a request and shows the QR code', async () => {
+    mp = page = await newPage(moP);
+    await portalSignIn(mp, '#/mo', MO_A); await mp.locator('#donext').waitFor();
+    assert.match(await text(mp, '#day'), /Dr Alpha · Day [12] of 30/);
+    await mp.goto(URL_ON + '#/mo/form/f1'); await mp.locator('#case').waitFor();
+    await mp.fill('#case [name=procedure]', 'Practice task');
+    await mp.click('#ready'); await mp.locator('#qr svg path').waitFor();
+    rid = (await text(mp, '#url')).split('#/sign/')[1];
+    const r = await getD('requests', rid);
+    assert.equal(r.moEmail, MO_A); assert.equal(r.status, 'open'); assert.equal(r.caseFields.procedure, 'Practice task');
+  });
+  await step('cloud: the MCQ passphrase login on the same phone leaves that sign-in alone', async () => {
+    const other = await newPage(moP);
+    await moStart(other, 'Dr Alpha', await (async () => (await getD('config', 'access')).passphrase)()); await other.locator('#go').waitFor();
+    await other.goto(URL_ON + '#/mo'); await other.locator('#donext').waitFor();
+    await other.close();
+  });
+  await step('cloud: the MO\'s own link says so; a signed-in stranger is not allowed', async () => {
+    await mp.goto(URL_ON + '#/sign/' + rid); await mp.locator('#state').waitFor();
+    assert.equal(await text(mp, 'h1'), 'Your own request'); assert.equal(await mp.locator('#sign').count(), 0);
+    const ctx = await newCtx(), p = await newPage(ctx);
+    await portalSignIn(p, '#/sign/' + rid, STRANGER); await p.locator('#state').waitFor();
+    assert.equal(await text(p, 'h1'), 'Not allowed');
+    await ctx.close();
+  });
+  await step('cloud: two seniors open the same request; nothing is preselected', async () => {
+    sp = page = await newPage(senP); sp2 = await newPage(sen2P);
+    for (const [p, e] of [[sp, SEN], [sp2, SEN2]]) { await portalSignIn(p, '#/sign/' + rid, e); await p.locator('#sign').waitFor(); assert.equal(await p.locator('#sign input:checked').count(), 0); await fill(p); }
+    await yes(sp, 's2', 'No'); await sp.fill('#comment', 'Made-up comment');
+  });
+  await step('cloud: reload and no signal midway keep every answer and sign nothing', async () => {
+    await sp.reload(); await sp.locator('#sign').waitFor();
+    assert.equal(await sp.inputValue('#comment'), 'Made-up comment');
+    assert.equal(await sp.getAttribute('[data-step="s2"] input:checked', 'value'), 'no');
+    await senP.setOffline(true);
+    await signNow(sp);
+    await sp.locator('#savestate.warn').waitFor({ timeout: 45000 });
+    assert.match(await text(sp, '#savestate'), /Not saved/);
+    assert.equal(await sp.inputValue('#comment'), 'Made-up comment');
+    assert.equal(await getD('signoffs', rid), null);
+    await senP.setOffline(false);
+  });
+  await step('cloud: signal back, signed once; the second senior is told it is already signed', async () => {
+    await signNow(sp); await sp.locator('#res-signed').waitFor({ timeout: 45000 });
+    assert.match(await text(sp, '#savestate'), /Signed and saved/);
+    await signNow(sp2); await sp2.locator('#savestate.warn').waitFor();
+    assert.match(await text(sp2, '#savestate'), /already been signed/);
+    const s = await docs('signoffs');
+    assert.equal(s.length, 1); assert.equal(s[0].assessorEmail, SEN); assert.equal(s[0].assessorName, 'Dr Senior One'); assert.equal(s[0].answers.s2, 'no'); assert.equal(s[0].form.title, 'Made-up DOPS');
+    assert.equal((await getD('requests', rid)).status, 'used');
+    await sp.reload(); await sp.locator('#res-signed').waitFor(); assert.match(await text(sp, '#savestate'), /Signed and saved/);
+  });
+  await step('cloud: a correction keeps the earlier version', async () => {
+    await sp.click('#correct'); await sp.locator('#sign').waitFor(); await yes(sp, 's2', 'Yes'); await sp.click('#do-sign');
+    await sp.locator('#res-signed').waitFor();
+    assert.equal((await getD('signoffs', rid)).rev, 2); assert.equal((await getD('signoffs', rid, 'history', '1')).answers.s2, 'no');
+  });
+  await step('cloud: the MO sees the result, even with the form since removed', async () => {
+    await admin(db => setDoc(doc(db, 'forms', 'f1'), { kind: 'dops', order: 1, title: 'EDITED', groups: [] }));
+    await mp.goto(URL_ON + '#/mo/result/' + rid); await mp.locator('#res-signed').waitFor();
+    assert.equal(await text(mp, 'h1'), 'Made-up DOPS'); assert.match(await text(mp, 'main'), /Made-up step two/);
+  });
+  await step('cloud: a senior leads a CBD, marks who came, undoes it and marks it again', async () => {
+    await sp.goto(URL_ON + '#/cbd/c1'); await sp.locator('#lead').waitFor(); await sp.click('#lead'); await sp.locator('#who').waitFor();
+    await sp.locator('#who li').filter({ hasText: 'Dr Alpha' }).locator('input').check();
+    await sp.locator('#who li').filter({ hasText: 'Dr Beta' }).locator('input').check();
+    await sp.click('#done'); await sp.locator('#came').waitFor();
+    assert.equal((await docs('attendance')).length, 2);
+    await sp.click('#undo'); await sp.locator('#who').waitFor(); assert.equal((await docs('attendance')).length, 0);
+    assert.equal(await sp.locator('#who input:checked').count(), 2, 'undo keeps the ticks');
+    await sp.locator('#who li').filter({ hasText: 'Dr Beta' }).locator('input').uncheck(); await sp.click('#done'); await sp.locator('#came').waitFor();
+    assert.deepEqual((await docs('attendance')).map(a => a.moEmail), [MO_A]);
+    assert.equal((await getD('cbdSessions', 'b1__c1')).done, true);
+    await mp.goto(URL_ON + '#/mo'); await mp.locator('#row-cbd').waitFor(); assert.match(await text(mp, '#row-cbd'), /1 of 1 done/);
+  });
+  await step('cloud: the faculty batch page reads with the faculty sign-in; CSV', async () => {
+    const ctx = await newCtx(ADMIN), p = page = await newPage(ctx);
+    await p.goto(URL_ON + '#/faculty'); await facultySignIn(p);
+    await p.click('#go-batch'); await p.locator('#rest, #attention').first().waitFor();
+    assert.match(await text(p, 'main'), /Dr Alpha/); assert.match(await text(p, 'main'), /Dr Beta/);
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#batch-csv')]);
+    const csv = fs.readFileSync(await dl.path(), 'utf8'); assert.ok(csv.startsWith('\uFEFF')); assert.match(csv, /Dr Senior One/);
+    await ctx.close();
+  });
+
   await step('no uncaught page errors', async () => { assert.deepEqual(errors, []); });
   if (consoleErrors.size) console.log('\n(browser console errors seen, for information):\n  ' + [...consoleErrors].join('\n  '));
   console.log('\nAll cloud checks passed.');

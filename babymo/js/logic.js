@@ -161,14 +161,14 @@ export function people(attempts, counts = [], maxAttempts = DEFAULT_SETTINGS.max
 // ---- spreadsheet of results (opens in Excel and Google Sheets) ----
 export function csvCell(v) { const s = str(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 // Spreadsheets treat a cell starting with = + - @ as a formula: a leading apostrophe keeps it as text.
-const safe = v => (/^[=+\-@]/.test(str(v)) ? "'" + str(v) : str(v));
+export const csvSafe = v => (/^[=+\-@]/.test(str(v)) ? "'" + str(v) : str(v));
 export function attemptsToCSV(attempts) {
   const rows = [['name', 'cohort', 'submitted', 'attempt', 'score', 'out of', 'percent', 'result', 'minutes taken']];
   for (const a of attempts) {
     const s = summarise(a);
     rows.push([a.name, a.cohort || '', a.submittedAt ? new Date(a.submittedAt).toISOString().slice(0, 16).replace('T', ' ') : '', a.attemptNo || '', s.score, s.total, s.pct, s.pass ? 'Pass' : 'Not yet', a.durationSec != null ? Math.round(a.durationSec / 6) / 10 : '']);
   }
-  return '﻿' + rows.map(r => r.map(v => csvCell(safe(v))).join(',')).join('\r\n') + '\r\n';
+  return '﻿' + rows.map(r => r.map(v => csvCell(csvSafe(v))).join(',')).join('\r\n') + '\r\n';
 }
 
 export function fmtDate(ms) {

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as L from '../js/logic.js';
 import { resolvePaper, clean } from '../../qbank/js/bank.js';
+import * as P from '../js/portal/logic.js';
+import { sampleData, SAMPLE_FORMS } from '../js/portal/sample.js';
+import { NEW_SECTIONS_ON } from '../js/flags.js';
 
 let n = 0;
 const t = (name, fn) => { try { fn(); n++; } catch (e) { console.error('FAIL', name, '\n', e.message); process.exitCode = 1; } };
@@ -171,5 +174,77 @@ t('facultyPaintAllowed: a faculty screen (it has the faculty tabs) never paints 
   assert.equal(L.facultyPaintAllowed('results', 'editor'), true);
   assert.equal(L.facultyPaintAllowed('results', null), false);    // results fetched before an anantf follow sign-out
   assert.equal(L.facultyPaintAllowed('people', ''), false);
+});
+// ---- Assessments, Morning CBDs, progress and the batch page ----
+const form = {
+  id: 'f', kind: 'dops', title: 'Made-up',
+  groups: [{ id: 'g', title: 'G', steps: [{ id: 's1', text: 'one' }] },
+    { id: 'e', title: 'Where to', either: [{ id: 'a', label: 'A', steps: [{ id: 'a1', text: 'a' }] }, { id: 'b', label: 'B', steps: [{ id: 'b1', text: 'b' }] }] }],
+  ratings: [{ id: 'r', text: 'R' }], entrustment: { levels: ['x', 'y', 'z'] }, score: {}, feedback: ['Area'],
+};
+t('the new sections are off for the live app', () => assert.equal(NEW_SECTIONS_ON, false));
+t('either-or: the choice is required, then only the chosen side', () => {
+  const m = P.emptyMarks();
+  assert.deepEqual(P.missing(form, m).map(x => x.key), ['step:s1', 'choice:e', 'entrust', 'score']);
+  Object.assign(m, { choices: { e: 'b' }, answers: { s1: 'yes', b1: 'na' }, entrust: 1, score: 9 });
+  assert.deepEqual(P.missing(form, m), []);
+});
+t('nothing is preselected; All yes fills only the steps that count', () => {
+  const m = P.emptyMarks();
+  assert.deepEqual([m.answers, m.choices, m.ratings, m.entrust, m.score], [{}, {}, {}, null, null]);
+  assert.deepEqual(P.allYes(form, m).answers, { s1: 'yes' });
+  assert.deepEqual(P.allYes(form, { ...m, choices: { e: 'a' } }).answers, { s1: 'yes', a1: 'yes' });
+});
+t('what is stored: the side not chosen is dropped, ratings are optional, no pass or fail', () => {
+  const c = P.cleanMarks(form, { ...P.emptyMarks(), choices: { e: 'a' }, answers: { s1: 'no', a1: 'yes', b1: 'yes' }, ratings: { r: 3, zz: 1 }, entrust: 3, score: 2, feedback: { 0: ' note ', 5: 'x' }, comment: ' c ' });
+  assert.deepEqual(c, { answers: { s1: 'no', a1: 'yes' }, choices: { e: 'a' }, ratings: { r: 3 }, entrust: 3, score: 2, feedback: { 0: 'note' }, comment: 'c' });
+  assert.ok(!('pass' in c));
+  assert.ok(P.sameMarks(c, { ...c, answers: { a1: 'yes', s1: 'no' } }));
+  assert.ok(!P.sameMarks(c, { ...c, entrust: 2 }));
+});
+t('score bands come from the form; without them the number stands alone', () => {
+  const banded = { score: { bands: [{ label: 'Low', min: 1, max: 2 }, { label: 'High', min: 8, max: 9 }] } };
+  assert.equal(P.scoreText(banded, 9), '9 of 9 (High)');
+  assert.equal(P.scoreText(banded, 5), '5 of 9');           // a number no band covers is not guessed
+  for (const f of [{ score: {} }, {}, { score: { bands: [] } }, { score: { bands: [{ label: 'No limits' }] } }]) for (let n2 = 1; n2 <= 9; n2++) assert.equal(P.scoreText(f, n2), `${n2} of 9`);
+});
+t('a request: 15 minutes, one use, never your own', () => {
+  const now = 1e12, r = { moEmail: 'mo@example.com', status: 'open', createdAt: now - 14 * 60000 };
+  assert.equal(P.requestState(r, 's@example.com', now), 'open');
+  assert.equal(P.requestState(r, 'mo@example.com', now), 'own');
+  assert.equal(P.requestState(r, 's@example.com', now + 60000), 'expired');
+  assert.equal(P.requestState({ ...r, status: 'used' }, 's@example.com', now), 'used');
+  assert.equal(P.requestState({ ...r, status: 'cancelled' }, 's@example.com', now), 'cancelled');
+  const tokens = new Set(Array.from({ length: 200 }, () => P.newToken()));
+  assert.equal(tokens.size, 200); for (const k of tokens) assert.match(k, /^[A-Za-z0-9_-]{32}$/);
+});
+t('day N of 30', () => {
+  const now = new Date(2027, 0, 1, 12);
+  assert.equal(P.dayOf('2027-01-01', now), 1); assert.equal(P.dayOf('2026-12-21', now), 12); assert.equal(P.dayOf('', now), null);
+  assert.equal(P.dayText(12), 'Day 12 of 30'); assert.equal(P.dayText(31), 'Past day 30'); assert.equal(P.dayText(0), 'Not started yet');
+});
+t('the samples: four DOPS, one Mini-CEX, five cases, five fictional MOs with mixed progress', () => {
+  const d = sampleData();
+  assert.deepEqual(['dops', 'minicex', 'cbd'].map(k => SAMPLE_FORMS.filter(f => f.kind === k).length), [4, 1, 5]);
+  assert.equal(SAMPLE_FORMS.find(f => f.kind === 'minicex').feedback.length, 10);
+  assert.equal(d.mos.length, 5);
+  for (const m of d.mos) { assert.match(m.name, /^Dr Sample /); assert.match(m.email, /@example\.com$/); }
+  const done = d.mos.map(m => { const p = P.progress(d.forms, m, Object.values(d.signoffs), Object.values(d.attendance)); return `${p.aDone}/${p.cDone}`; });
+  assert.equal(new Set(done).size, 5);
+});
+t('do next, and needs attention is only about pace', () => {
+  const d = sampleData(), mo = d.mos[1], p = P.progress(d.forms, mo, [], []);
+  assert.equal(P.doNext(p, null).kind, 'assessment'); assert.equal(P.doNext(p, { id: 'r', formId: 'f' }).kind, 'request');
+  assert.equal(P.needsAttention(p, 1), false); assert.equal(P.needsAttention(p, 20), true); assert.equal(P.needsAttention(p, null), false);
+});
+t('batch CSV: BOM, quoting, and no cell can start a formula', () => {
+  const d = sampleData();
+  const mos = [{ ...d.mos[0], name: '=HYPERLINK("x")', batch: '+b', email: '@evil' }];
+  const sig = { formId: 'sample-dops-1', moEmail: '@evil', form: { title: '-title', feedback: ['=area'] }, signedAt: 1, assessorName: '@name', entrust: 1, score: null, feedback: { 0: 'x' }, comment: '=1+1, "two"\nlines' };
+  const csv = P.batchCSV(d.forms, mos, [sig], []);
+  assert.ok(csv.startsWith('\uFEFF'));
+  for (const cell of ["\"'=HYPERLINK(\"\"x\"\")\"", "'+b", "'@evil", "'-title", "'@name", "\"'=1+1, \"\"two\"\"\nlines\"", "'=area: x"]) assert.ok(csv.includes(cell), cell + ' in ' + csv);
+  assert.doesNotMatch(csv.slice(1), /(^|,|\r\n)"?[=+\-@]/);
+  assert.ok(P.batchCSV(d.forms, [d.mos[1]], [], []).includes(d.mos[1].email), 'an MO with nothing still has a row');
 });
 console.log(`logic: ${n} tests ok`);

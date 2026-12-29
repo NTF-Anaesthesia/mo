@@ -9,8 +9,8 @@ department material, so it lives here and not with other apps. It has no
 link to any rostering app.
 
 The department's MCQ test for new MOs (every few months a new group rotates in): the **Baby MO Test**, 20 questions
-(pass 80%, 20 minutes, one answer each, no negative marking) that used to be a Word paper. Later modules
-(not built): CBD discussions, feedback. Keep the portal a set of small modules behind one sign-in.
+(pass 80%, 20 minutes, one answer each, no negative marking) that used to be a Word paper. Assessments and Morning CBDs
+are a second module (test version, below). Keep the portal a set of small modules.
 
 ## Where the questions are
 
@@ -121,11 +121,79 @@ The app stays in its light look when the phone is set to dark (checked with `COL
   `#/ready`, `#/test`, `#/result`, `#/result/<n>`, `#/faculty/results|person|attempt|question|paper|people|settings`).
 - `firestore.rules` (project `ntf-mo-portal`, published by hand: `SETUP.md` step F). Untouched by the bank move.
 
+## Assessments and Morning CBDs (TEST VERSION, not for MOs or seniors yet)
+
+Four DOPS and one Mini-CEX signed by a senior on their own phone, five morning case discussions led by residents, an
+MO progress page and a faculty batch page. No logbook, OSCE stations, reminders or patient details.
+
+**The switch.** `js/flags.js` `NEW_SECTIONS_ON = false`: the live app is unchanged and the new code is not even
+loaded (the offline cache does hold the files). `?demo` turns it on with made-up data (`js/portal/sample.js`), and the
+page then has an MO / Assessor / Faculty switch, so one phone can walk the whole flow. Only the owner turns it on.
+
+**Code.** `js/portal/`: `logic.js` (pure), `screens.js`, `local.js` (demo) and `cloud.js` (Firestore), same
+functions in both backends. The QR code is app core's `ui/qr.js` (import map in `index.html`; not cached for offline
+use: making a request needs a signal anyway).
+
+**Decisions.**
+- Forms and cases are data, never code: Firestore `forms/{id}`, shape at the top of `js/portal/logic.js`. Real wording
+  must never be committed (this repo is public).
+- No pass or fail anywhere. A score's band comes only from the limits in the form; without them the number stands alone.
+- A request's id is 32 random characters, lasts 15 minutes and is used once. The sign-off has the same id and is
+  written in one batch with the request's "used", which the rules insist on. The signer is the sign-in's email.
+- Each sign-off holds a snapshot of the form as shown, so editing or removing a form never changes a past result.
+- The signer may correct for 15 minutes; each earlier version is kept in `signoffs/{id}/history`.
+- What an assessor types is kept on their phone until the server confirms the save.
+- CBDs store who led and who came, nothing else. Any assessor can undo.
+- "Needs attention" on the batch page means behind an even pace (5 assessments and 5 CBDs over 30 days), nothing about
+  quality. Change `needsAttention` in `logic.js` if the faculty want something else.
+- MOs and seniors sign in on a second Firebase app instance, so it never disturbs the MCQ passphrase login or the
+  faculty sign-in. The MCQ's results are under the passphrase name, so the progress page shows only this phone's last
+  one, and the batch page does not show the MCQ.
+
+### Who gets in (firestore.rules)
+
+- MO: `mos/{email}` = `{ name, batch, start: "YYYY-MM-DD" }`, written only by faculty. There is no screen for it yet:
+  add them in the Firebase console (lower-case email; batch is letters, numbers, spaces, `-`, `_`).
+- Assessor: `members/{email}` role `assessor` (an admin adds them under People). Not faculty: no results, people or
+  settings. Admins and editors can do all an assessor does. An editor cannot turn an assessor into faculty.
+- The passphrase session and signed-in strangers get nothing from the new collections.
+- Sign-offs cannot be deleted from the app (console only).
+
+### The sign-in that is still missing (`ntf-id`, not changed here)
+
+MOs and seniors are meant to use the anantf sign-in. Today `worker/ntf.js` asks `ntf-id` for
+`firebaseToken(cookie, 'babymo')`, which answers only people with the Baby MO faculty tag. So in the live app nobody
+else could sign in with anantf (seniors could use the Google button; MOs could not get in). Needed (based on what this
+repo's Worker shows of the contract; `ntf-id`'s own code was not read):
+
+1. In `ntf-id`, `firebaseToken(cookie, app)` accepts a second app, `babymo-portal`, for the same Firebase project
+   (`ntf-mo-portal`): any signed-in anantf person with a verified email, **no tag needed** (the Firestore rules decide
+   what they may see). Find the Firebase user by email, **creating it if there is none**, with `email` set and
+   `emailVerified: true`, and return `{ token }` as now (same errors: `signed-out`, `firebase-unavailable` ...). It must
+   not write or delete `members` rows for this app.
+2. Here, in `worker/ntf.js` and `worker/sites.js`: route `GET /ntf/portal-token`, the same checks as
+   `/ntf/firebase-token`, calling `env.ID.firebaseToken(cookie, 'babymo-portal')`. `js/portal/cloud.js` already asks
+   that address and says "not set up yet" until it answers. anantf.com/babymo/ (GitHub Pages) has no Worker routes:
+   the anantf sign-in works on mo.anantf.com/test/ only.
+3. Check that `ntf-id`'s `FIREBASE_SYNC` of `members` leaves rows with role `assessor` alone.
+
+### Before turning it on (owner)
+
+1. An independent review, and the owner's own try of `?demo`.
+2. The sign-in change above.
+3. Merging to `main` publishes `firestore.rules` (the deploy workflow). The new rules also leave assessors out of
+   `member()`, which guards the existing faculty data.
+4. Load `forms/` (real wording), `mos/` and assessors in the console. Store whole numbers as whole numbers.
+5. Set `NEW_SECTIONS_ON = true`, run `node babymo/tools/stamp.mjs`, and try it on real iPhone and Android phones: scan
+   the QR code with the camera, the share sheet, and reload with no signal during a form.
+
 ## Tests
 
 `node babymo/test/logic.test.mjs`, `node babymo/test/version.test.mjs`, `node babymo/test/e2e.mjs` (demo mode with the
 real bank, phone size, axe on every screen, one-row checks, a desktop pass, and a cold open with no signal after one
 visit; `SHOTS=<dir>` saves screenshots, `COLOR_SCHEME=dark` runs it with the phone set to dark),
+`node babymo/test/portal.e2e.mjs` (the new sections in demo mode at 390px: request, sign,
+result, CBD, batch page, no signal, reload, snapshot, CSV),
 `node babymo/test/pwa.e2e.mjs` (install, offline, the bank files through the worker, safe updates, Settings' Check for
 updates and Get latest),
 `babymo/test/run-rules.sh` (rules, local emulator) and `babymo/test/run-cloud.sh` (the app against the local Auth and
@@ -184,7 +252,8 @@ Built around known problems with installed web apps:
 - Worth doing before the next intake: install on a real iPhone and Android phone and sit
   one test (only tested in phone-sized browsers so far).
 - Live Firebase/Cloudflare changes: ask the owner.
-- Ideas, not agreed: CBD discussions and feedback as further modules; per-MO history across cohorts.
+- 29 Dec 2026: Assessments and Morning CBDs built as a test version, switched off (above). Not reviewed yet.
+- Ideas, not agreed: per-MO history across cohorts.
 
 ## Decisions log
 
