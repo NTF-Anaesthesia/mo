@@ -551,9 +551,9 @@ export function createPortal(ctx) {
     const mine = session?.leaderEmail === who.email;
     const pickKey = `bm-cbd:${who.email}:${chosenBatch}:${id}`, picked = new Set(lsJson(pickKey) || [...came]);
     const parts = P.caseParts(c), partKey = `${who.email}:${id}`;
-    let shown = Math.min(Math.max(shownParts.get(partKey) || 1, 1), parts.length);
+    let shown = Math.min(shownParts.get(partKey) ?? (parts[0]?.before ? 0 : 1), parts.length);
     const question = q => `<li>${nl(q.text)}${q.images.map(m => `<figure class="bm-fig"><img src="${esc(m.src)}" alt="${esc(m.label || 'Picture')}"><figcaption class="app-small app-muted">${esc(m.label || '')}</figcaption></figure>`).join('')}</li>`;
-    const part = (p, i) => `<section class="app-section" data-part="${i}"${i < shown ? '' : ' hidden'}><h2 class="app-section-header" tabindex="-1">${p.before && i ? 'What happens next' : 'Questions'}</h2>
+    const part = (p, i) => `<section class="app-section" data-part="${i}"${i < shown ? '' : ' hidden'}><h2 class="app-section-header" tabindex="-1">${p.before ? 'What happens next' : 'Questions'}</h2>
       <div class="app-card">${p.before ? `<p class="app-text bm-before">${nl(p.before)}</p>` : ''}<ol class="bm-steps" start="${p.first}">${p.questions.map(question).join('')}</ol></div></section>`;
     let controls = '';
     if (lead) {

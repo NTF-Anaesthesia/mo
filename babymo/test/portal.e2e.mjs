@@ -301,6 +301,10 @@ try {
     await check('case-part');
     await S('#lead').click(); await S('#who').waitFor(); assert.equal(await seen(), 2, 'the same place after a save');
     await S('#more').click(); assert.equal(await seen(), 3); assert.equal(await S('#more').isVisible(), false);
+    // a case whose first question already has a "what happens next": only the story shows at first
+    await page.evaluate(() => { const k = 'bm-portal-demo-v1', d = JSON.parse(localStorage.getItem(k)); d.forms.find(f => f.id === 'sample-cbd-3').questions = [{ text: 'First?', before: 'Hidden passage' }]; localStorage.setItem(k, JSON.stringify(d)); });
+    await open('#/cbd/sample-cbd-3'); await S('#more').waitFor(); assert.equal(await seen(), 0);
+    await S('#more').click(); assert.equal(await seen(), 1); assert.match(await text('#questions'), /Hidden passage/); assert.equal(await S('#more').isVisible(), false);
     await open('#/cbd/sample-cbd-2'); await S('#questions').waitFor(); assert.equal(await seen(), 1); assert.equal(await S('#more').isVisible(), false);
     await page.evaluate(() => localStorage.removeItem('bm-portal-demo-v1'));
   });
