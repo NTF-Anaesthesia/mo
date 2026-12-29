@@ -76,6 +76,9 @@ export function cleanMarks(form, marks) {
 const stable = v => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, stable(v[k])])) : v);
 export const sameMarks = (a, b) => ['answers', 'choices', 'ratings', 'entrust', 'score', 'feedback', 'comment'].every(k => JSON.stringify(stable(a?.[k] ?? null)) === JSON.stringify(stable(b?.[k] ?? null)));
 
+/** Is this CBD session still the one a screen showed? null: nobody was leading it. */
+export const sameSession = (a, b) => (a && b ? a.leaderEmail === b.leaderEmail && a.done === b.done && a.updatedAt === b.updatedAt : !a && !b);
+
 /** The band a score falls in, from the limits in the form. '' when the form gives none: never guessed. */
 export function bandOf(form, score) {
   const b = (form?.score?.bands || []).find(x => Number.isFinite(x.min) && Number.isFinite(x.max) && score >= x.min && score <= x.max);

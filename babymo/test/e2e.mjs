@@ -403,7 +403,9 @@ try {
         localStorage.setItem('mo-local-faculty', '1');
         localStorage.setItem('T_SLOW_approveRequest', '800'); localStorage.setItem('T_SLOW_grantAttempt', '800'); localStorage.setItem('T_SLOW_saveSettings', '800');
       });
-      await p.goto(BASE + '?demo#/faculty/results'); await p.reload(); await p.locator('#byperson').waitFor();
+      // a fresh load, never goto + reload: demo mode loads the new sections first, so the app starts after "load", and its
+      // start rewriting the address can end a hash-only goto early; the reload then loads the start page again
+      await p.goto('about:blank'); await p.goto(BASE + '?demo#/faculty/results'); await p.locator('#byperson').waitFor();
       await p.click('#tabbar .ui-tab:has-text("People")'); await p.locator('[data-ap]').waitFor();
       await p.click('[data-ap]'); await p.click('#tabbar .ui-tab:has-text("Results")');
       await on(/^Results/, '#/faculty/results', /Results/);

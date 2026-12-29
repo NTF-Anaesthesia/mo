@@ -58,7 +58,7 @@ const plain = o => JSON.parse(JSON.stringify(o));
 
 // ---- errors ----
 const OWN_CODES = ['permission', 'offline', 'conflict', 'not-found', 'bad-passphrase', 'cancelled', 'limit', 'error',
-  'used', 'expired', 'too-late', 'not-set-up'];   // the last four: the new sections (portal/cloud.js)
+  'used', 'expired', 'too-late', 'not-set-up', 'changed'];   // the last five: the new sections (portal/cloud.js)
 function fail(e, fallback) {
   if (e && OWN_CODES.includes(e.code) && e.isMoPortal) return e;
   const c = String((e && e.code) || '').replace(/^(auth|firestore)\//, '');

@@ -21,7 +21,10 @@ await ctx.route(/^https:\/\/anantf\.com\//, async route => {
   if (rel.endsWith('/')) rel += 'index.html';
   const f = path.join(root, rel);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: 'not found' });
-  await route.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });
+  let body = fs.readFileSync(f);
+  // a slow save: the demo store waits localStorage T_SLOW ms before it signs or corrects
+  if (rel === 'babymo/js/portal/local.js') body = body.toString('utf8').replace(/export async function (sign|correct)\([^)]*\) \{/g, m => m + " await new Promise(r => setTimeout(r, +localStorage.getItem('T_SLOW') || 0));");
+  await route.fulfill({ status: 200, contentType: MIME[f.split('.').pop()] || 'application/octet-stream', body });
 });
 const errors = [];
 const page = await ctx.newPage();
@@ -217,6 +220,69 @@ try {
     assert.match(await text('#savestate'), /Correction not saved yet/);
     await S('#do-sign').click(); await S('#res-signed').waitFor();
     assert.equal((await store()).signoffs[id].comment, 'Added after the first try');
+  });
+  const newForm = async () => {
+    await open('#/mo'); await be('MO'); await open('#/mo/form/sample-dops-2'); await S('#ready').click(); await S('#as-assessor').click(); await S('#sign').waitFor();
+    const id = page.url().split('#/sign/')[1];
+    await S('#allyes').click(); await S('[data-entrust] .app-seg').filter({ hasText: 'Level 1' }).click(); await S('[data-score="4"]').click();
+    return id;
+  };
+  await step('nothing can be typed while a sign-off or a correction is saving', async () => {
+    const id = await newForm();
+    const locked = () => page.evaluate(() => ['#comment', '[data-feedback="0"]', '#allyes'].every(s => !!document.querySelector('.ui-screen.is-top ' + s).closest('[inert]')));
+    await page.evaluate(() => localStorage.setItem('T_SLOW', '1500'));
+    assert.equal(await locked(), false);
+    await S('#do-sign').click(); await confirmSign();
+    assert.match(await text('#savestate'), /Saving/); assert.equal(await locked(), true, 'locked while signing');
+    await S('#res-signed').waitFor();
+    await S('#correct').click(); await S('#comment').fill('Sent correction'); await S('#do-sign').click();
+    assert.equal(await locked(), true, 'locked while correcting');
+    await S('#res-signed').waitFor(); assert.equal((await store()).signoffs[id].comment, 'Sent correction');
+    // a failed save unlocks the form again
+    await S('#correct').click(); await S('#comment').fill('Not sent yet'); await ctx.setOffline(true); await S('#do-sign').click();
+    await S('#savestate.warn').waitFor(); assert.equal(await locked(), false, 'unlocked after a failed save');
+    await ctx.setOffline(false); await S('#stop-fix').click(); await S('#res-signed').waitFor();
+    await page.evaluate(() => localStorage.removeItem('T_SLOW'));
+  });
+  await step('a reload after an earlier save landed keeps the later answers as a correction', async () => {
+    for (const late of [false, true]) {
+      const id = await newForm();
+      await page.evaluate(async id => { const B = await import('/babymo/js/portal/local.js'); const d = JSON.parse(localStorage.getItem('bm-draft:sample.senior@example.com:' + id)); await B.sign(id, d.form, d.marks); }, id);
+      await S('#comment').fill('Typed after it was saved');
+      if (late) await page.evaluate(id => { const d = JSON.parse(localStorage.getItem('bm-portal-demo-v1')); d.signoffs[id].signedAt -= 16 * 60 * 1000; localStorage.setItem('bm-portal-demo-v1', JSON.stringify(d)); }, id);
+      await page.reload(); await S('#sign, #res-signed').first().waitFor();
+      if (late) {   // too late to correct: it says so, and offers no correction
+        assert.match(await text('#savestate'), /not saved.*15 minutes are over/s); assert.equal(await S('#correct').count(), 0);
+        continue;
+      }
+      assert.equal(await S('#comment').inputValue(), 'Typed after it was saved');
+      assert.match(await text('#savestate'), /Correction not saved yet/);
+      await page.reload(); await S('#sign').waitFor(); assert.equal(await S('#comment').inputValue(), 'Typed after it was saved', 'and a second reload');
+      await S('#do-sign').click(); await S('#res-signed').waitFor();
+      assert.equal((await store()).signoffs[id].comment, 'Typed after it was saved');
+    }
+  });
+  await step('a CBD screen opened before someone else\'s change cannot undo it', async () => {
+    const other = next => page.evaluate(async next => {
+      const B = await import('/babymo/js/portal/local.js'), d = JSON.parse(localStorage.getItem('bm-portal-demo-v1'));
+      await new Promise(r => setTimeout(r, 5));   // a later time than the screen's
+      await B.saveCbd('sample-batch', 'sample-cbd-4', next, d.sessions['sample-batch__sample-cbd-4'] || null);
+    }, next);
+    const came = async () => Object.values((await store()).attendance).filter(a => a.caseId === 'sample-cbd-4').map(a => a.moEmail);
+    await page.evaluate(() => localStorage.removeItem('bm-portal-demo-v1'));
+    await open('#/mo'); await be('Assessor'); await open('#/cbd/sample-cbd-4'); await S('#lead').waitFor();
+    await other({ done: true, mos: ['sample.otter@example.com'] });
+    await S('#lead').click(); await S('#came').waitFor();
+    assert.match(await page.locator('.ui-toast').last().innerText(), /Someone else has just changed/);
+    assert.deepEqual(await came(), ['sample.otter@example.com']);
+    assert.equal((await store()).sessions['sample-batch__sample-cbd-4'].done, true);
+    // the toast's Undo is refused too once someone else has changed it
+    await page.evaluate(() => document.querySelector('.ui-toasts')?.replaceChildren());   // the message is over the button
+    await S('#undo').click(); await S('#who').waitFor();
+    await other({ done: true, mos: ['sample.panda@example.com'] });
+    await page.locator('.ui-toast').getByRole('button', { name: 'Undo' }).click();
+    await page.locator('.ui-toast:has-text("Someone else has just changed")').waitFor();
+    assert.deepEqual(await came(), ['sample.panda@example.com']);
   });
   await step('Morning CBDs: five cases; lead, mark who came, mark done, undo', async () => {
     await open('#/lead'); await S('#lead-cbd').click(); await S('#cases li').first().waitFor();

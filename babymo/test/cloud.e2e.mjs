@@ -617,6 +617,38 @@ try {
     assert.equal((await getD('cbdSessions', 'b1__c1')).done, true);
     await mp.goto(URL_ON + '#/mo'); await mp.locator('#row-cbd').waitFor(); assert.match(await text(mp, '#row-cbd'), /1 of 1 done/);
   });
+  await step('cloud: a senior whose screen is out of date cannot erase who came (a big batch, saved in parts)', async () => {
+    const more = Array.from({ length: 10 }, (_, i) => `mo.extra${i}@example.com`);
+    await admin(async db => {
+      for (const e of more) await setDoc(doc(db, 'mos', e), { name: 'Dr Extra ' + e.match(/\d/)[0], batch: 'b1', start: today });
+      await setDoc(doc(db, 'forms', 'c2'), { kind: 'cbd', order: 2, title: 'Second made-up case', story: 'A made-up story.', questions: ['A made-up question?'] });
+    });
+    await sp2.goto(URL_ON + '#/cbd/c2'); await sp2.locator('#lead').waitFor();
+    await sp.goto(URL_ON + '#/cbd/c2'); await sp.locator('#lead').waitFor(); await sp.click('#lead'); await sp.locator('#who').waitFor();
+    for (const box of await sp.locator('#who input').all()) await box.check();
+    await sp.click('#done'); await sp.locator('#came').waitFor();
+    const came = async () => (await docs('attendance')).filter(a => a.caseId === 'c2').length;
+    assert.equal(await came(), 12);
+    await sp2.click('#lead'); await sp2.locator('#came').waitFor();
+    assert.match(await sp2.locator('.ui-toast').last().innerText(), /Someone else has just changed/);
+    assert.equal(await came(), 12);
+    const s = await getD('cbdSessions', 'b1__c2'); assert.equal(s.done, true); assert.equal(s.leaderEmail, SEN);
+  });
+  await step('cloud: a senior added with a blank name signs and leads under their email', async () => {
+    const BLANK = 'senior.blank@example.com', token = 'b'.repeat(32);
+    await admin(async db => {
+      await setDoc(doc(db, 'members', BLANK), { role: 'assessor', name: '' });
+      await setDoc(doc(db, 'forms', 'f2'), { kind: 'dops', order: 2, title: 'Second made-up DOPS', groups: [{ id: 'g', title: 'Made-up group', steps: [{ id: 's1', text: 'Made-up step one' }] }], entrustment: { levels: ['one', 'two', 'three'] } });
+      await setDoc(doc(db, 'requests', token), { moEmail: MO_A, moName: 'Dr Alpha', batch: 'b1', formId: 'f2', caseFields: { procedure: '', asa: '', complexity: '', focus: '' }, status: 'open', createdAt: new Date() });
+    });
+    const ctx = await newCtx(), p = page = await newPage(ctx);
+    await portalSignIn(p, '#/sign/' + token, BLANK); await p.locator('#sign').waitFor(); await fill(p); await signNow(p);
+    await p.locator('#res-signed').waitFor();
+    assert.equal((await getD('signoffs', token)).assessorName, BLANK);
+    await p.goto(URL_ON + '#/cbd/c2'); await p.locator('#undo').click(); await p.locator('#who').waitFor();
+    assert.equal((await getD('cbdSessions', 'b1__c2')).leaderName, BLANK);
+    await ctx.close();
+  });
   await step('cloud: the faculty batch page reads with the faculty sign-in; CSV', async () => {
     const ctx = await newCtx(ADMIN), p = page = await newPage(ctx);
     await p.goto(URL_ON + '#/faculty'); await facultySignIn(p);

@@ -218,6 +218,12 @@ t('a request: 15 minutes, one use, never your own', () => {
   const tokens = new Set(Array.from({ length: 200 }, () => P.newToken()));
   assert.equal(tokens.size, 200); for (const k of tokens) assert.match(k, /^[A-Za-z0-9_-]{32}$/);
 });
+t('a CBD session is the same only while nobody has changed it', () => {
+  const a = { leaderEmail: 'a@example.com', done: false, updatedAt: 1 };
+  assert.equal(P.sameSession(null, undefined), true); assert.equal(P.sameSession(a, { ...a }), true);
+  for (const b of [null, { ...a, done: true }, { ...a, leaderEmail: 'b@example.com' }, { ...a, updatedAt: 2 }]) assert.equal(P.sameSession(a, b), false);
+  assert.equal(P.sameSession(undefined, a), false);
+});
 t('day N of 30', () => {
   const now = new Date(2027, 0, 1, 12);
   assert.equal(P.dayOf('2027-01-01', now), 1); assert.equal(P.dayOf('2026-12-21', now), 12); assert.equal(P.dayOf('', now), null);

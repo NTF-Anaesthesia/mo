@@ -31,6 +31,7 @@ export function createPortal(ctx) {
     cancelled: 'The MO cancelled this request.',
     own: 'This is your own request. A senior signs it on their phone.',
     'too-late': 'The 15 minutes for corrections are over.',
+    changed: 'Someone else has just changed this case. Look again before you do anything.',
   })[e?.code] || 'Something went wrong. Try again.';
 
   const h1 = t => `<h1 class="app-large-title">${esc(t)}</h1>`;
@@ -310,9 +311,14 @@ export function createPortal(ctx) {
     if (!who.assessor) return void message(v, head, 'Not allowed', 'Only a senior (assessor) can sign. Ask the faculty to add you.');
     if (signoff) {
       if (signoff.assessorEmail !== who.email) return void message(v, head, 'Already signed', 'This request has already been signed. It works only once.');
+      // typed after the save that arrived: while the 15 minutes last it carries on as a correction, never dropped
+      const unsent = !!kept && !P.sameMarks(signoff, P.cleanMarks(signoff.form, kept.marks));
+      if ((fix || unsent) && P.correctable(signoff, who.email)) {
+        if (!fix && lsSet(draftKey(rid, who.email, true), JSON.stringify(kept))) lsDel(draftKey(rid, who.email, false));
+        return signForm(v, head, { rid, who, req, form: signoff.form, start: kept?.marks || signoff, fix: true });
+      }
       lsDel(draftKey(rid, who.email, false));
-      if (fix && P.correctable(signoff, who.email)) return signForm(v, head, { rid, who, req, form: signoff.form, start: kept?.marks || signoff, fix });
-      return savedScreen(v, head, rid, who, signoff, !!kept && !P.sameMarks(signoff, P.cleanMarks(signoff.form, kept.marks)));
+      return savedScreen(v, head, rid, who, signoff, unsent);
     }
     const state = P.requestState(req, who.email);
     if (state !== 'open') {
@@ -356,12 +362,12 @@ export function createPortal(ctx) {
     if (!paint(v, { ...head, title: form.title, body: `${demoBar(v)}<p class="app-kicker" style="margin-top:8px">${esc(req.moName)}</p>${h1(form.title)}
       <p class="app-large-sub">${[c.procedure && 'Procedure: ' + c.procedure, c.asa && 'ASA ' + c.asa, c.complexity && 'Complexity ' + c.complexity].filter(Boolean).map(esc).join(' · ') || 'No case details entered'}${c.focus ? `<br>Focus for learning: ${esc(c.focus)}` : ''}</p>
       <p class="app-small app-muted">${fix ? 'You are correcting a signed form. The earlier version is kept.' : `Signing as ${esc(who.name || who.email)} (${esc(who.email)}).`}</p>
-      ${usable ? '<div class="app-panel" id="earlier">You typed answers for this MO and form a short while ago, and they were not saved. <button type="button" class="app-btn app-btn--secondary app-btn--compact" id="use-earlier">Use those answers</button></div>' : ''}
-      <div class="app-btn-stack"><button type="button" class="app-btn app-btn--secondary app-btn--block" id="allyes">All yes</button></div>
+      ${usable ? '<div class="app-panel bm-lock" id="earlier">You typed answers for this MO and form a short while ago, and they were not saved. <button type="button" class="app-btn app-btn--secondary app-btn--compact" id="use-earlier">Use those answers</button></div>' : ''}
+      <div class="app-btn-stack bm-lock"><button type="button" class="app-btn app-btn--secondary app-btn--block" id="allyes">All yes</button></div>
       <form id="sign" novalidate>${groups}${ratings}${entrust}${score}${feedback}
       <section class="app-section"><h2 class="app-section-header">Comment (optional)</h2><div class="app-card"><textarea class="app-input" id="comment" rows="3" maxlength="2000" aria-label="Comment">${esc(marks.comment)}</textarea>${noPatients}</div></section></form>
       <div class="app-panel" id="savestate" role="status"></div>
-      ${fix ? '<div class="app-btn-stack"><button type="button" class="app-btn app-btn--outline app-btn--block" id="stop-fix">Stop correcting</button></div>' : ''}`,
+      ${fix ? '<div class="app-btn-stack bm-lock"><button type="button" class="app-btn app-btn--outline app-btn--block" id="stop-fix">Stop correcting</button></div>' : ''}`,
       toolbar: `<button type="button" class="app-btn app-btn--primary" id="do-sign">${fix ? 'Save correction' : 'Sign'}</button>` })) return;
     wireDemo(v);
 
@@ -422,19 +428,23 @@ export function createPortal(ctx) {
     });
 
     let sending = false, unsure = false;
-    const finished = async saved => {
+    // nothing can be typed while a save is on its way: it would not be in it
+    const lock = on => root.querySelectorAll('#sign, .bm-lock').forEach(el => { el.inert = on; });
+    const finished = async (saved, unsent = false) => {
       lsDel(dkey); if (!fix) lsDel(lastKey(who.email, req));
       v.screen.querySelectorAll('textarea').forEach(t => { t.defaultValue = t.value; });   // nothing left unsaved: an update may switch
       ctx.bump();
-      savedScreen(v, head, rid, who, saved);
+      savedScreen(v, head, rid, who, saved, unsent);
       window.scrollTo(0, 0);
     };
-    // What the server holds differs from what was just sent: an earlier try got there first. Their newer answers become
-    // a correction (still on screen, to save), never dropped.
-    const landed = async (saved, sent) => {
-      if (P.sameMarks(saved, sent) || !P.correctable(saved, who.email)) return finished(saved);
-      lsSet(draftKey(rid, who.email, true), JSON.stringify({ marks, req, form, at: Date.now() }));
-      lsDel(dkey);
+    // What the server holds differs from the newest answers on this phone: an earlier try got there first, or they were
+    // typed on this form opened again during the save. They become a correction (still to save), never dropped.
+    const landed = async saved => {
+      const latest = (stored && lsJson(dkey)?.marks) || marks;
+      const same = P.sameMarks(saved, P.cleanMarks(form, latest));
+      if (same || !P.correctable(saved, who.email)) return finished(saved, !same);
+      lsSet(draftKey(rid, who.email, true), JSON.stringify({ marks: latest, req, form, at: Date.now() }));
+      if (!fix) lsDel(dkey);
       toast('An earlier try had already saved. Your later changes are not in it yet: save the correction.', { ms: 10000 });
       ctx.bump(); again(v);
     };
@@ -456,12 +466,12 @@ export function createPortal(ctx) {
       const btn = ev.currentTarget;
       if (!fix && !await confirmSheet({ title: 'Sign this assessment?', body: `<p>You sign as <b>${esc(who.name || who.email)}</b> (${esc(who.email)}) for ${esc(req.moName)}.</p>`, ok: 'Sign' })) return;
       await busy(btn, async () => {
-        sending = true; say('<b>Saving…</b> Keep this page open.');
+        sending = true; lock(true); say('<b>Saving…</b> Keep this page open.');
         try {
           const clean = P.cleanMarks(form, marks);
-          await landed(fix ? await B.correct(rid, clean) : await B.sign(rid, form, clean), clean);
+          await landed(fix ? await B.correct(rid, clean) : await B.sign(rid, form, clean));
         } catch (e) { failed(e); }
-        sending = false;
+        sending = false; lock(false);
       });
     });
     // back on line after a failed save: the write may have reached the server after all
@@ -469,7 +479,7 @@ export function createPortal(ctx) {
       if (!unsure || v.signal.aborted || sending) return;
       try {
         const s = await B.getSignoff(rid);
-        if (s && s.assessorEmail === who.email && (!fix || P.sameMarks(s, P.cleanMarks(form, marks)))) await landed(s, P.cleanMarks(form, marks));
+        if (s && s.assessorEmail === who.email && (!fix || P.sameMarks(s, P.cleanMarks(form, marks)))) await landed(s);
       } catch { /* still no signal */ }
     };
     window.addEventListener('online', check);
@@ -554,13 +564,14 @@ export function createPortal(ctx) {
     v.$('#who')?.addEventListener('change', () => lsSet(pickKey, JSON.stringify(ticked())));
     const before = session ? { done: session.done, mos: [...came] } : null;
     const batchId = chosenBatch;
+    // every write says which session the screen showed; it is refused if someone else has changed it since
     const set = (btn, next, msg, undo) => btn?.addEventListener('click', ev => busy(ev.currentTarget, async () => {
       const value = next();
       if (value?.done && !value.mos.length) return toast('Tap who came first.');
       try {
-        await B.saveCbd(batchId, id, value);
+        const saved = await B.saveCbd(batchId, id, value, session);
         ctx.bump(); again(v);
-        toast(msg, undo ? { action: { label: 'Undo', fn: async () => { try { await B.saveCbd(batchId, id, before); ctx.bump(); again(v); toast('Undone.'); } catch (e) { toast(errText(e)); } } } } : {});
+        toast(msg, undo ? { action: { label: 'Undo', fn: async () => { try { await B.saveCbd(batchId, id, before, saved); ctx.bump(); again(v); toast('Undone.'); } catch (e) { toast(errText(e)); } } } } : {});
       } catch (e) { toast(errText(e)); again(v); }
     }));
     set(v.$('#lead'), () => ({ done: false, mos: [] }), 'You are leading this one.', true);

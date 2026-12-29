@@ -61,7 +61,8 @@ export async function me() {
     const get = async path => { const s = await F.getDoc(F.doc(db, path, email)); return s.exists() ? s.data() : null; };
     const [member, mo] = await Promise.all([get('members'), get('mos')]);
     const assessor = ['admin', 'editor', 'assessor'].includes(member?.role);
-    cached = { email, name: (assessor && member.name) || mo?.name || u.displayName || email, assessor, mo: mo ? { email, ...mo } : null };
+    // a senior signs as their members name or, when that is blank, their email: the rules accept nothing else
+    cached = { email, name: assessor ? member.name || email : mo?.name || u.displayName || email, assessor, mo: mo ? { email, ...mo } : null };
     return cached;
   });
 }
@@ -105,6 +106,7 @@ async function one(path, id) {
   });
 }
 export const getRequest = rid => one('requests', rid);
+const getSession = id => one('cbdSessions', id);
 export const getSignoff = rid => one('signoffs', rid);
 
 // ---- requests ----
@@ -174,7 +176,7 @@ export async function cbdState(batchId) {
   });
 }
 const CHUNK = 8;   // a batched write may only look up 20 documents in the rules
-export async function saveCbd(batchId, caseId, next) {
+export async function saveCbd(batchId, caseId, next, seen) {
   return guard(async () => {
     const { db, F } = await portal();
     const who = await me(), email = emailNow();
@@ -186,11 +188,16 @@ export async function saveCbd(batchId, caseId, next) {
     ];
     const session = F.doc(db, 'cbdSessions', `${batchId}__${caseId}`);
     ops.push(next ? b => b.set(session, { batch: batchId, caseId, leaderEmail: email, leaderName: who.name, done: !!next.done, updatedAt: F.serverTimestamp() }) : b => b.delete(session));
+    // each part is written only while the session is still the one the screen showed, so a screen opened before someone
+    // else's change cannot undo it
     for (let i = 0; i < ops.length; i += CHUNK) {   // "done" is written last, so it never shows before the names are in
-      const b = F.writeBatch(db);
-      ops.slice(i, i + CHUNK).forEach(f => f(b));
-      await withTimeout(b.commit());
+      await withTimeout(F.runTransaction(db, async t => {
+        const now = await t.get(session);
+        if (!P.sameSession(seen, now.exists() ? withId(now) : null)) throw own('changed');
+        ops.slice(i, i + CHUNK).forEach(f => f(t));
+      }));
     }
+    return next ? getSession(session.id).catch(() => undefined) : null;   // unread: an Undo is then refused, not guessed
   });
 }
 

@@ -109,10 +109,12 @@ export async function cbdState(batch) {
   const d = load();
   return clone({ sessions: Object.values(d.sessions).filter(s => s.batch === batch), attendance: Object.values(d.attendance).filter(a => a.batch === batch) });
 }
-/** mos: who came (kept only when done). null session: nobody is leading it and it isn't done. */
-export async function saveCbd(batch, caseId, next) {
+/** mos: who came (kept only when done). null session: nobody is leading it and it isn't done. seen: the session the
+ *  screen showed; refused ('changed') if it is no longer that. Returns the session as written. */
+export async function saveCbd(batch, caseId, next, seen) {
   signal();
   const i = asAssessor(), d = load(), key = `${batch}__${caseId}`;
+  if (!P.sameSession(seen, d.sessions[key])) throw fail('changed');
   for (const [k, a] of Object.entries(d.attendance)) if (a.batch === batch && a.caseId === caseId) delete d.attendance[k];
   if (!next) delete d.sessions[key];
   else {
@@ -123,6 +125,7 @@ export async function saveCbd(batch, caseId, next) {
     }
   }
   save(d);
+  return clone(d.sessions[key] || null);
 }
 
 // ---- faculty (the demo's faculty sign-in, checked by the app's gate) ----
