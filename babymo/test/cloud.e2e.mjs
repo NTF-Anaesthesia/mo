@@ -617,14 +617,16 @@ try {
     assert.equal((await getD('cbdSessions', 'b1__c1')).done, true);
     await mp.goto(URL_ON + '#/mo'); await mp.locator('#row-cbd').waitFor(); assert.match(await text(mp, '#row-cbd'), /1 of 1 done/);
   });
+  // waits for this case's own button: while a case loads, the one before it is still the top screen
+  const openCase = async (p, id, title) => { await p.goto(URL_ON + '#/cbd/' + id); await p.locator(`.ui-screen.is-top:has-text("${title}") #lead`).waitFor(); };
   await step('cloud: a senior whose screen is out of date cannot erase who came (a big batch, saved in parts)', async () => {
     const more = Array.from({ length: 10 }, (_, i) => `mo.extra${i}@example.com`);
     await admin(async db => {
       for (const e of more) await setDoc(doc(db, 'mos', e), { name: 'Dr Extra ' + e.match(/\d/)[0], batch: 'b1', start: today });
       await setDoc(doc(db, 'forms', 'c2'), { kind: 'cbd', order: 2, title: 'Second made-up case', story: 'A made-up story.', questions: ['A made-up question?'] });
     });
-    await sp2.goto(URL_ON + '#/cbd/c2'); await sp2.locator('#lead').waitFor();
-    await sp.goto(URL_ON + '#/cbd/c2'); await sp.locator('#lead').waitFor(); await sp.click('#lead'); await sp.locator('#who').waitFor();
+    await openCase(sp2, 'c2', 'Second made-up case');
+    await openCase(sp, 'c2', 'Second made-up case'); await sp.click('#lead'); await sp.locator('#who').waitFor();
     for (const box of await sp.locator('#who input').all()) await box.check();
     await sp.click('#done'); await sp.locator('#came').waitFor();
     const came = async () => (await docs('attendance')).filter(a => a.caseId === 'c2').length;
@@ -653,8 +655,8 @@ try {
   const clearToasts = p => p.evaluate(() => document.querySelector('.ui-toasts')?.replaceChildren());   // one left from an earlier step would pass for a new one
   await step('cloud: a stale "leading instead" during a save in parts cannot erase who came', async () => {
     await newCase('c3');
-    await sp.goto(URL_ON + '#/cbd/c3'); await sp.locator('#lead').waitFor(); await sp.click('#lead'); await sp.locator('#who').waitFor();
-    await sp2.goto(URL_ON + '#/cbd/c3'); await sp2.locator('#lead').waitFor();
+    await openCase(sp, 'c3', 'Made-up case c3'); await sp.click('#lead'); await sp.locator('#who').waitFor();
+    await openCase(sp2, 'c3', 'Made-up case c3');
     for (const box of await sp.locator('#who input').all()) await box.check();
     let parts = 0;
     const part = await hold(sp, body => body.includes('/attendance/') && ++parts === 2);
@@ -669,13 +671,13 @@ try {
   });
   await step('cloud: an Undo offered after a slow reply cannot undo what someone else did since', async () => {
     await newCase('c4');
-    await sp.goto(URL_ON + '#/cbd/c4'); await sp.locator('#lead').waitFor();
+    await openCase(sp, 'c4', 'Made-up case c4');
     // the last write of "I'm leading": the second of the session's
     let writes = 0;
     const reply = await hold(sp, body => body.includes('/cbdSessions/') && body.includes('updatedAt') && ++writes === 2, { after: true });
     try {
     await clearToasts(sp); await sp.click('#lead'); await reply.held;
-    await sp2.goto(URL_ON + '#/cbd/c4'); await sp2.locator('#lead').waitFor(); await sp2.click('#lead'); await sp2.locator('#who').waitFor();
+    await openCase(sp2, 'c4', 'Made-up case c4'); await sp2.click('#lead'); await sp2.locator('#who').waitFor();
     await sp2.locator('#who li').filter({ hasText: 'Dr Alpha' }).locator('input').check();
     await sp2.click('#done'); await sp2.locator('#came').waitFor();
     } finally { await reply.release(); }
