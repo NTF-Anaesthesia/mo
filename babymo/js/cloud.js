@@ -1,7 +1,8 @@
 // Shared storage for the Baby MO portal: Google sign-in for faculty, a name + passphrase for MOs, Cloud Firestore.
 // Only used when firebase-config.js has a project configured (js/store.js picks this or js/local.js).
 // Access is limited by firestore.rules. Every failure is thrown as an Error with a .code:
-// 'permission', 'offline', 'conflict', 'not-found', 'bad-passphrase', 'cancelled', 'limit' or 'error'.
+// 'permission', 'offline', 'conflict', 'not-found', 'bad-passphrase', 'cancelled', 'limit' or 'error'
+// (the new sections also use 'used', 'expired', 'too-late' and 'not-set-up').
 //
 // Data:
 //   members/{email}                 { role: 'admin' | 'editor', name }
@@ -49,11 +50,15 @@ async function sdk() {
   return fb;
 }
 
+// for the new sections' backend (portal/cloud.js): the same project, SDK and errors, its own app instance and sign-in
+export const shared = { SDK, CONFIG, EMU, sdk: () => ready(), guard: fn => guard(fn), own: (c, m) => own(c, m), withTimeout: (p, ms) => withTimeout(p, ms) };
+
 // Firestore rejects undefined values; a JSON round trip drops them.
 const plain = o => JSON.parse(JSON.stringify(o));
 
 // ---- errors ----
-const OWN_CODES = ['permission', 'offline', 'conflict', 'not-found', 'bad-passphrase', 'cancelled', 'limit', 'error'];
+const OWN_CODES = ['permission', 'offline', 'conflict', 'not-found', 'bad-passphrase', 'cancelled', 'limit', 'error',
+  'used', 'expired', 'too-late', 'not-set-up', 'changed'];   // the last five: the new sections (portal/cloud.js)
 function fail(e, fallback) {
   if (e && OWN_CODES.includes(e.code) && e.isMoPortal) return e;
   const c = String((e && e.code) || '').replace(/^(auth|firestore)\//, '');

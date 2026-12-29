@@ -10,6 +10,7 @@ import { api, mode, isDemo } from './store.js';
 import * as L from './logic.js';
 import { resolvePaper, STATUS_LABEL } from '../../qbank/js/bank.js';
 import * as U from './ui.js';
+import { NEW_SECTIONS_ON } from './flags.js';
 import { createRouter, matchRoute } from '@core/ui/router';
 import { largeTitle } from '@core/ui/large-title';
 import { tabBarRoom } from '@core/ui/tab-bar';
@@ -18,6 +19,11 @@ import { popSheet } from '@core/ui/pop-sheet';
 import { sheetsSettled } from '@core/ui/detent-sheet';
 
 const { esc, nl, icon, chevron } = U;
+// Assessments and Morning CBDs are a test version (flags.js): in demo mode (?demo) only, unless the constant is on.
+// The last clause is TEST ONLY: test/cloud.e2e.mjs runs them against the local emulators (cloud mode on localhost).
+const DEMO_PORTAL = mode === 'local' && isDemo;
+const PORTAL_ON = NEW_SECTIONS_ON || DEMO_PORTAL
+  || (mode === 'cloud' && ['localhost', '127.0.0.1'].includes(location.hostname) && ['emu', 'portal'].every(k => new URLSearchParams(location.search).has(k)));
 const PAPER_URL = new URL('../../qbank/papers/babymo.json', import.meta.url);
 const BANK_URL = new URL('../../qbank/bank/questions.json', import.meta.url);
 const QBANK_APP = new URL('../../qbank/', import.meta.url);
@@ -281,6 +287,7 @@ function viewStart(v) {
       <div class="app-btn-stack"><button class="app-btn app-btn--primary app-btn--block" type="submit" id="start-go">Start</button></div>
     </form>`}
     ${last ? section('On this phone', row({ href: '#/result', title: 'Your last result', sub: `${esc(last.name)}: ${ls.score} of ${ls.total}, ${ls.pass ? 'pass' : 'not yet'}`, lead: tile(icon.results) })) : ''}
+    ${portal ? portal.startSection() : ''}
     <p id="install" class="app-small app-muted" hidden></p>
     ${section('Faculty', row({ href: '#/faculty/results', id: 'faculty-link', title: 'Faculty sign in', sub: 'Results, the paper and the faculty list', lead: tile(icon.person) }))}
     ${U.versionLine()}`,
@@ -686,6 +693,7 @@ async function viewResults(v, by) {
   }
   if (!paint(v, { ...head,
     body: `${pills({ outbox: false })}<div class="bm-title-row"><h1 class="app-large-title">Results</h1>${cohorts.length ? `<select id="cohort" class="bm-cohort" aria-label="Cohort">${['', ...cohorts].map(c => `<option value="${esc(c)}"${S.cohort === c ? ' selected' : ''}>${c ? esc(c) : 'All cohorts'}</option>`).join('')}</select>` : ''}</div>
+    ${portal ? portal.resultsSection() : ''}
     ${U.seg('by-' + v.place, 'Show results', [['person', 'By person'], ['question', 'By question'], ['topic', 'By topic']], tab)}
     <p class="app-small app-muted" id="res-sum" style="padding:0 4px">${plural(rows.length, 'sitting')}${rows.length ? ` · ${passN} passed (${Math.round(passN / rows.length * 100)}%)` : ''}</p>
     ${body}
@@ -801,6 +809,8 @@ async function viewPaperQuestion(v, id) {
 }
 
 // ---- People ----
+const ROLES = [['editor', 'Faculty'], ['admin', 'Admin'], ...(PORTAL_ON ? [['assessor', 'Assessor']] : [])];
+const roleName = role => ({ admin: 'Admin', assessor: 'Assessor' })[role] || 'Faculty';
 async function viewPeople(v) {
   const head = { title: 'People', tabs: 'people' }, top = `${pills({ outbox: false })}<h1 class="app-large-title">People</h1>`;
   if (v.how !== 'refresh') paint(v, { ...head, body: top + U.skeleton(4) });
@@ -810,13 +820,13 @@ async function viewPeople(v) {
   const reqRow = r => `<li><div class="app-row bm-wrap"><span class="app-row-body"><span class="app-row-title">${esc(r.name)}</span><span class="app-row-sub">${esc(r.email)} · asked ${esc(L.fmtDate(r.requestedAt))}</span></span>
     <div class="app-btn-row"><button type="button" class="app-btn app-btn--outline app-btn--compact" data-dec="${esc(r.email)}">Decline</button><button type="button" class="app-btn app-btn--primary app-btn--compact" data-ap="${esc(r.email)}">Approve</button></div></div></li>`;
   const memRow = (m, i) => `<li><div class="app-row bm-wrap"><span class="app-row-body"><span class="app-row-title">${esc(m.name || m.email)}</span><span class="app-row-sub">${esc(m.email)}${m.email === S.user.email ? ' · you' : ''}</span></span>
-    ${admin && m.email !== S.user.email ? `<div class="bm-member-tools">${U.seg(`role${i}-${k}`, 'Role for ' + (m.name || m.email), [['editor', 'Faculty'], ['admin', 'Admin']], m.role, { attrs: ` data-member="${esc(m.email)}"` })}<button type="button" class="app-btn app-btn--plain app-btn--compact" data-rm="${esc(m.email)}">Remove</button></div>` : `<span class="app-row-value">${m.role === 'admin' ? 'Admin' : 'Faculty'}</span>`}</div></li>`;
+    ${admin && m.email !== S.user.email ? `<div class="bm-member-tools">${U.seg(`role${i}-${k}`, 'Role for ' + (m.name || m.email), ROLES, m.role, { attrs: ` data-member="${esc(m.email)}"` })}<button type="button" class="app-btn app-btn--plain app-btn--compact" data-rm="${esc(m.email)}">Remove</button></div>` : `<span class="app-row-value">${roleName(m.role)}</span>`}</div></li>`;
   if (!paint(v, { ...head,
     body: `${top}<p class="app-large-sub">Faculty see every result. Anyone with a Google account can ask for access from the Faculty sign-in page; any faculty member can approve.</p>
     ${reqs.length ? section(`Waiting for approval (${reqs.length})`, reqs.map(reqRow).join(''), { id: 'reqs' }) : `<section class="app-section"><h2 class="app-section-header">Waiting for approval</h2><p class="app-small app-muted" style="padding:0 16px">Nobody is waiting.</p></section>`}
     ${section(`Faculty (${members.length})`, members.map(memRow).join(''), { id: 'mem', footer: 'Faculty can approve new faculty. Only admins can make someone an admin, remove a person, or change the settings and passphrase. Someone given Baby MO faculty on the anantf People page (id.anantf.com/people) keeps that tag after a Remove here: take it off there too.' })}
     ${admin ? `<section class="app-section"><h2 class="app-section-header">Add someone yourself</h2><form id="mf" class="app-card" novalidate><label class="app-field"><span class="app-field-label">Google email</span><input class="app-input" id="m-email" type="email" required placeholder="name@example.com" autocomplete="off"></label><label class="app-field"><span class="app-field-label">Name</span><input class="app-input" id="m-name" placeholder="Dr Tan" autocomplete="off"></label>
-      ${U.seg('m-role-' + k, 'Role', [['editor', 'Faculty'], ['admin', 'Admin']], 'editor')}<p id="mf-err" class="app-field-error" role="alert" hidden></p><button class="app-btn app-btn--secondary app-btn--block" type="submit">Add</button></form></section>` : ''}`,
+      ${U.seg('m-role-' + k, 'Role', ROLES, 'editor')}<p id="mf-err" class="app-field-error" role="alert" hidden></p><button class="app-btn app-btn--secondary app-btn--block" type="submit">Add</button></form></section>` : ''}`,
   })) return;   // stale: no handlers wired onto a newer screen
   const { $, $$ } = v;
   const redo = () => again(v);   // drawn again only if they are still on People
@@ -830,8 +840,8 @@ async function viewPeople(v) {
   }));
   $$('[data-member]').forEach(fs => fs.addEventListener('change', async ev => {
     const m = members.find(x => x.email === fs.dataset.member), to = ev.target.value;
-    if (to === 'editor' && !await confirmSheet({ title: 'Remove admin rights?', body: `<p>${esc(m.email)} will stay faculty but can no longer change settings, the passphrase or the faculty list.</p>`, ok: 'Make faculty' })) return redo();
-    try { await api.saveMember(m.email, { role: to, name: m.name || '' }); toast(to === 'admin' ? 'Now an admin.' : 'Now faculty.'); } catch (e) { toast(errText(e)); }
+    if (to === 'editor' && m.role === 'admin' && !await confirmSheet({ title: 'Remove admin rights?', body: `<p>${esc(m.email)} will stay faculty but can no longer change settings, the passphrase or the faculty list.</p>`, ok: 'Make faculty' })) return redo();
+    try { await api.saveMember(m.email, { role: to, name: m.name || '' }); toast(to === 'admin' ? 'Now an admin.' : to === 'assessor' ? 'Now an assessor.' : 'Now faculty.'); } catch (e) { toast(errText(e)); }
     redo();
   }));
   $$('[data-rm]').forEach(b => b.addEventListener('click', async () => {
@@ -1007,6 +1017,16 @@ const SCREENS = {
   '/faculty/settings': { faculty: true, tab: 'settings', short: () => 'Settings', view: v => viewSettings(v) },
 };
 function attemptKeyOf(id) { const a = S.attempts.find(x => x.id === id); return a ? L.attemptKey(a.cohort, a.name) : ''; }
+// the new sections' screens (js/portal/), loaded only when they are on
+let portal = null;
+if (PORTAL_ON) {
+  try {
+    const [{ createPortal }, backend] = await Promise.all([import('./portal/screens.js'), import(mode === 'cloud' ? './portal/cloud.js' : './portal/local.js')]);
+    portal = createPortal({ backend, demo: DEMO_PORTAL, router: () => router, paint, row, section, tile, U, L, S, toast, confirmSheet, go, later, again, busy, download, pills, bump,
+      facultyDemo: async () => { if (!S.role) { await api.facultySignIn(); S.role = await api.memberRole(S.user.email); } } });
+    Object.assign(SCREENS, portal.routes);
+  } catch (e) { console.error('The new sections did not load', e); }
+}
 const routes = Object.entries(SCREENS).map(([path, r]) => ({ path, ...r }));
 
 // a screen's render: its view, stamped with the data it was drawn from. An async view's promise ends once its real
@@ -1046,7 +1066,7 @@ function onShow(screen, m, how) {
 // A new version waits (sw.js has no skipWaiting on install). The page switches to it only on a top-level screen with no
 // test open, no sheet open and nothing typed; otherwise, when no test is open, a toast offers "Restart". It never
 // reloads during a test, on the Ready or Result screens, or while someone is typing. On the first install nothing reloads.
-const TOP_LEVEL = ['/', '/faculty/results', '/faculty/paper', '/faculty/people', '/faculty/settings'];
+const TOP_LEVEL = ['/', '/faculty/results', '/faculty/paper', '/faculty/people', '/faculty/settings', '/mo', '/lead', '/faculty/batch'];   // the last three: the new sections, when on
 let swReg = null, reloading = false, offered = false, switched = false;
 function safeNow() {
   if (S.attempt?.items || S.dirty || sheetOpen()) return false;

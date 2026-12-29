@@ -133,3 +133,40 @@ ul.bm-ro{list-style:none}
 .bm-settings .ui-settings-part{padding:0}
 .bm-settings .ui-list{margin:0;border:0;border-radius:var(--app-r-lg);overflow:hidden;background:var(--app-surface)}
 @media (hover:hover) and (pointer:fine){.bm-ro .app-choice:not(.is-selected):not(.is-correct):not(.is-incorrect):not(.is-answer):hover{background:var(--app-surface)}}
+
+/* ---------- Assessments, Morning CBDs and the batch page (js/portal/) ---------- */
+.bm-demobar{border:1px dashed var(--app-line-strong)}
+.bm-demobar .app-segmented{margin:var(--app-s2) 0}
+.bm-demobar .bm-demomo{display:block}
+.bm-steps{margin:0;padding-left:22px}
+.bm-steps li{margin:0 0 var(--app-s2);line-height:1.5}
+.bm-either{margin:var(--app-s3) 0 var(--app-s2);font-weight:600}
+.bm-nopt{margin:var(--app-s3) 0 0}
+.bm-item{padding:var(--app-s3) 0;border-bottom:1px solid var(--app-line)}
+.bm-item:first-child{padding-top:0}
+.bm-item:last-child{border-bottom:0;padding-bottom:0}
+.bm-item .app-segmented{margin:var(--app-s2) 0 0}
+.bm-q{margin:0;line-height:1.5}
+.bm-toggles{display:flex;gap:var(--app-s2);margin-top:var(--app-s2)}
+.bm-scores{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--app-s2)}
+.bm-toggle{flex:1;min-width:0;min-height:44px;padding:4px;border:0;border-radius:var(--app-r-md);background:var(--app-fill);color:var(--app-ink);font:inherit;font-size:var(--app-t-subhead);line-height:1.2;cursor:pointer}
+.bm-toggle[aria-pressed=true]{background:var(--app-wine);color:var(--app-ivory);font-weight:600}
+.bm-before{margin:0 0 var(--app-s3)}
+.bm-fig{margin:var(--app-s2) 0 0}
+.bm-fig img{display:block;width:100%;max-width:360px;height:auto;background:#fff;border-radius:8px}
+.bm-hint{display:block;margin:0 0 var(--app-s1)}
+#questions h2:focus{outline:none}
+#questions [data-part]{scroll-margin:calc(64px + env(safe-area-inset-top)) 0 96px}
+.bm-levels{margin:0;padding-left:0;list-style:none}
+.is-missing{outline:2px solid var(--app-bad);outline-offset:2px;border-radius:var(--app-r-md)}
+.bm-check{cursor:pointer}
+.bm-check input{width:22px;height:22px;flex:none;accent-color:var(--app-wine)}
+.bm-qrcard{text-align:center}
+.bm-qr{width:100%;max-width:300px;margin:0 auto;background:#fff;border-radius:var(--app-r-md);aspect-ratio:1;color:#000}
+.bm-qr svg{display:block;width:100%;height:100%}
+.bm-qr path{fill:#000}
+.bm-url{overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;margin:0}
+.ui-screen textarea.app-input{resize:vertical}
+/* the kit's hover on a primary button leaves wine text on wine inside an accent card */
+#donext .app-btn--primary:hover{background:var(--app-ivory);color:var(--app-wine)}
+.app-toolbar-inner>#ready{flex:2;white-space:nowrap}

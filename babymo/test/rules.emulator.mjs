@@ -1,7 +1,7 @@
 // Firestore rules checks for babymo/firestore.rules against the local emulator (fake accounts, demo project only).
 // Run with babymo/test/run-rules.sh (it starts the emulator and runs this from babymo/).
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, deleteDoc, getDocs, collection, addDoc, query, where, writeBatch } from 'firebase/firestore';
+import { doc, getDoc, setDoc, deleteDoc, updateDoc, getDocs, collection, addDoc, query, where, writeBatch, serverTimestamp, Timestamp } from 'firebase/firestore';
 import fs from 'node:fs';
 const env = await initializeTestEnvironment({ projectId: 'demo-moportal', firestore: { rules: fs.readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8085 } });
 const ADMIN = 'admin@example.com', EDITOR = 'editor@example.com', ODD = 'odd@example.com';
@@ -322,6 +322,221 @@ await t('anantf user cannot make an MO session', assertFails(setDoc(doc(cEdi, 's
 await env.withSecurityRulesDisabled(ctx => deleteDoc(doc(ctx.firestore(), 'config', 'access')));
 await t('no config/access: session refused', assertFails(setDoc(doc(anon('mo-z'), 'sessions', 'mo-z'), { name: 'Z', pass: '', at: 1 })));
 await t('no config/access: old session invalid', assertFails(getDoc(doc(anon('mo-r2'), 'config', 'test'))));
+
+// ================= Assessments and Morning CBDs =================
+await env.clearFirestore();
+const MO1 = 'mo.one@example.com', MO2 = 'mo.two@example.com', AS1 = 'senior.one@example.com', AS2 = 'senior.two@example.com', BOTH = 'mo.senior@example.com';
+const person = (email, provider = 'custom', verified = true) => env.authenticatedContext('u-' + email, { email, email_verified: verified, firebase: { sign_in_provider: provider } }).firestore();
+const m1 = person(MO1), m2 = person(MO2), a1 = person(AS1), a2 = person(AS2), both = person(BOTH), fac = person(EDITOR, 'google.com'), boss = person(ADMIN, 'google.com');
+const ago = min => Timestamp.fromMillis(Date.now() - min * 60000);
+const FORM = { kind: 'dops', order: 1, title: 'Made-up form', groups: [{ id: 'g', title: 'G', steps: [{ id: 's1', text: 'Made-up step' }] }] };
+const CASE = { procedure: 'Practice', asa: '2', complexity: '3', focus: '' };
+const tok = c => c.repeat(32);
+const request = (mo, name, extra = {}) => ({ moEmail: mo, moName: name, batch: 'b1', formId: 'f1', caseFields: CASE, status: 'open', createdAt: serverTimestamp(), ...extra });
+const marks = (extra = {}) => ({ answers: { s1: 'yes' }, choices: {}, ratings: {}, entrust: 2, score: null, feedback: {}, comment: '', ...extra });
+const sheet = (signer, extra = {}) => ({ moEmail: MO1, moName: 'Dr One', batch: 'b1', formId: 'f1', kind: 'dops', form: FORM, caseFields: CASE, ...marks(), assessorEmail: signer, assessorName: signer, signedAt: serverTimestamp(), rev: 1, ...extra });
+await env.withSecurityRulesDisabled(async ctx => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'members', ADMIN), { role: 'admin', name: 'Admin' });
+  await setDoc(doc(db, 'members', EDITOR), { role: 'editor', name: 'Editor' });
+  for (const [e, n] of [[AS1, 'Dr Senior One'], [AS2, 'Dr Senior Two'], [BOTH, 'Dr Both']]) await setDoc(doc(db, 'members', e), { role: 'assessor', name: n });
+  for (const [e, n] of [[MO1, 'Dr One'], [MO2, 'Dr Two'], [BOTH, 'Dr Both']]) await setDoc(doc(db, 'mos', e), { name: n, batch: 'b1', start: '2026-12-01' });
+  await setDoc(doc(db, 'config', 'access'), { passphrase: PASS });
+  await setDoc(doc(db, 'config', 'test'), settings(ADMIN));
+  await setDoc(doc(db, 'sessions', 'anon-mo'), { name: 'Dr One', pass: PASS, at: 1 });
+  await setDoc(doc(db, 'attempts', 'att1'), att('anon-mo'));
+  await setDoc(doc(db, 'attemptCounts', 'b__one'), { n: 1, updatedAt: 1 });
+  await setDoc(doc(db, 'forms', 'f1'), FORM);
+  await setDoc(doc(db, 'forms', 'c1'), { kind: 'cbd', order: 1, title: 'Made-up case', story: 's', questions: ['q'] });
+  await setDoc(doc(db, 'requests', tok('e')), request(MO1, 'Dr One', { createdAt: ago(16) }));       // expired
+  await setDoc(doc(db, 'requests', tok('x')), request(MO1, 'Dr One', { status: 'cancelled', createdAt: ago(1) }));
+  await setDoc(doc(db, 'requests', tok('o')), request(MO2, 'Dr Two', { createdAt: ago(1) }));       // another MO's, open
+  await setDoc(doc(db, 'requests', tok('s')), request(BOTH, 'Dr Both', { createdAt: ago(1) }));     // an assessor who is also an MO
+  await setDoc(doc(db, 'signoffs', tok('n')), sheet(AS1, { moEmail: MO2, moName: 'Dr Two', signedAt: ago(1) }));
+  await setDoc(doc(db, 'signoffs', tok('l')), sheet(AS1, { signedAt: ago(16) }));
+  await setDoc(doc(db, 'signoffs', tok('n'), 'history', '0'), sheet(AS1, { moEmail: MO2, signedAt: ago(1) }));
+  await setDoc(doc(db, 'attendance', 'c1__' + MO2), { batch: 'b1', caseId: 'c1', moEmail: MO2, leaderEmail: AS1, leaderName: AS1, at: ago(1) });
+  await setDoc(doc(db, 'cbdSessions', 'b1__c1'), { batch: 'b1', caseId: 'c1', leaderEmail: AS1, leaderName: AS1, done: true, updatedAt: ago(1) });
+});
+const newReq = (db, id, data) => setDoc(doc(db, 'requests', id), data);
+// the one write that signs: the sign-off created and the request marked used (the same shape as js/portal/cloud.js)
+const sign = (db, rid, signer, extra = {}, use = {}) => { const b = writeBatch(db); b.set(doc(db, 'signoffs', rid), sheet(signer, extra)); b.update(doc(db, 'requests', rid), { status: 'used', usedBy: signer, ...use }); return b.commit(); };
+
+// ---- an MO's own things ----
+await t('P: MO makes their own request', assertSucceeds(newReq(m1, tok('a'), request(MO1, 'Dr One'))));
+await t('P: MO reads forms', assertSucceeds(getDocs(collection(m1, 'forms'))));
+await t('P: MO reads own enrolment', assertSucceeds(getDoc(doc(m1, 'mos', MO1))));
+await t('P: MO lists own requests', assertSucceeds(getDocs(query(collection(m1, 'requests'), where('moEmail', '==', MO1)))));
+await t('P: MO lists own sign-offs', assertSucceeds(getDocs(query(collection(m1, 'signoffs'), where('moEmail', '==', MO1)))));
+await t('P: MO lists own attendance', assertSucceeds(getDocs(query(collection(m1, 'attendance'), where('moEmail', '==', MO1)))));
+await t('P: request with a short id', assertFails(newReq(m1, 'abc', request(MO1, 'Dr One'))));
+await t('P: request in another MO\'s name', assertFails(newReq(m1, tok('b'), request(MO2, 'Dr Two'))));
+await t('P: request with a typed name', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr Someone Else'))));
+await t('P: request for another batch', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr One', { batch: 'b2' }))));
+await t('P: request dated in the future (longer life)', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr One', { createdAt: Timestamp.fromMillis(Date.now() + 3600000) }))));
+await t('P: request already used', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr One', { status: 'used' }))));
+await t('P: request for a case, not an assessment', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr One', { formId: 'c1' }))));
+await t('P: request with an extra field', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr One', { patient: 'x' }))));
+await t('P: request with a bad ASA', assertFails(newReq(m1, tok('b'), request(MO1, 'Dr One', { caseFields: { ...CASE, asa: '9' } }))));
+
+// P2: an MO cannot sign, edit, mark, enrol, or read others
+await t('P2 MO cannot create a sign-off', assertFails(setDoc(doc(m1, 'signoffs', tok('a')), sheet(MO1))));
+await t('P2 MO cannot sign their own request', assertFails(sign(m1, tok('a'), MO1)));
+await t('P2 MO cannot sign another MO\'s request', assertFails(sign(m1, tok('o'), MO1, { moEmail: MO2, moName: 'Dr Two' })));
+await t('P2 MO cannot sign as a senior', assertFails(sign(m1, tok('a'), AS1)));
+await t('P2 MO cannot edit a sign-off about them', assertFails(updateDoc(doc(m1, 'signoffs', tok('l')), { comment: 'changed', rev: 2, correctedAt: serverTimestamp() })));
+await t('P2 MO cannot delete a sign-off', assertFails(deleteDoc(doc(m1, 'signoffs', tok('l')))));
+await t('P2 MO cannot mark their request used', assertFails(updateDoc(doc(m1, 'requests', tok('a')), { status: 'used', usedBy: MO1 })));
+await t('P2 MO cannot mark attendance', assertFails(setDoc(doc(m1, 'attendance', 'c1__' + MO1), { batch: 'b1', caseId: 'c1', moEmail: MO1, leaderEmail: MO1, leaderName: MO1, at: serverTimestamp() })));
+await t('P2 MO cannot remove attendance', assertFails(deleteDoc(doc(m2, 'attendance', 'c1__' + MO2))));
+await t('P2 MO cannot lead a CBD', assertFails(setDoc(doc(m1, 'cbdSessions', 'b1__c1'), { batch: 'b1', caseId: 'c1', leaderEmail: MO1, leaderName: MO1, done: true, updatedAt: serverTimestamp() })));
+await t('P2 MO cannot change their enrolment', assertFails(setDoc(doc(m1, 'mos', MO1), { name: 'Dr One', batch: 'b1', start: '2026-12-20' })));
+await t('P2 a new account cannot enrol itself', assertFails(setDoc(doc(person('new@example.com'), 'mos', 'new@example.com'), { name: 'New', batch: 'b1', start: '2026-12-01' })));
+await t('P2 MO cannot make themself an assessor', assertFails(setDoc(doc(m1, 'members', MO1), { role: 'assessor', name: 'x' })));
+await t('P2 MO cannot ask to be faculty', assertFails(setDoc(doc(m1, 'accessRequests', MO1), { email: MO1, name: 'Dr One', requestedAt: 1 })));
+await t('P2 MO cannot write a form', assertFails(setDoc(doc(m1, 'forms', 'f1'), FORM)));
+for (const [what, p] of [
+  ['another enrolment', getDoc(doc(m1, 'mos', MO2))], ['the MO list', getDocs(collection(m1, 'mos'))],
+  ['another request', getDoc(doc(m1, 'requests', tok('o')))], ['all requests', getDocs(collection(m1, 'requests'))], ['another MO\'s requests', getDocs(query(collection(m1, 'requests'), where('moEmail', '==', MO2)))],
+  ['another sign-off', getDoc(doc(m1, 'signoffs', tok('n')))], ['all sign-offs', getDocs(collection(m1, 'signoffs'))], ['another MO\'s sign-offs', getDocs(query(collection(m1, 'signoffs'), where('moEmail', '==', MO2)))],
+  ['another history', getDoc(doc(m1, 'signoffs', tok('n'), 'history', '0'))],
+  ['another attendance', getDoc(doc(m1, 'attendance', 'c1__' + MO2))], ['all attendance', getDocs(collection(m1, 'attendance'))], ['the CBD sessions', getDocs(collection(m1, 'cbdSessions'))],
+  ['MCQ results', getDocs(collection(m1, 'attempts'))], ['the members', getDocs(collection(m1, 'members'))],
+]) await t('P2 MO cannot read ' + what, assertFails(p));
+
+// P3: the passphrase session, a signed-in stranger, unverified and signed out get nothing
+const outsiders = [['passphrase session', anon('anon-mo')], ['stranger (anantf)', person('who@example.com')], ['stranger (Google)', person('who@example.com', 'google.com')], ['unverified MO email', person(MO1, 'custom', false)], ['unverified senior email', person(AS1, 'custom', false)], ['signed out', env.unauthenticatedContext().firestore()]];
+await t('P3 control: the passphrase session is a valid MCQ login', assertSucceeds(getDoc(doc(anon('anon-mo'), 'config', 'test'))));
+for (const [who, db] of outsiders) {
+  for (const [c, id] of [['mos', MO1], ['forms', 'f1'], ['requests', tok('o')], ['signoffs', tok('n')], ['cbdSessions', 'b1__c1'], ['attendance', 'c1__' + MO2]]) {
+    await t(`P3 ${who}: no get ${c}`, assertFails(getDoc(doc(db, c, id))));
+    await t(`P3 ${who}: no list ${c}`, assertFails(getDocs(collection(db, c))));
+    await t(`P3 ${who}: no write ${c}`, assertFails(setDoc(doc(db, c, tok('q')), { a: 1 })));
+  }
+  await t(`P3 ${who}: no history`, assertFails(getDoc(doc(db, 'signoffs', tok('n'), 'history', '0'))));
+  await t(`P3 ${who}: no query for an MO's sign-offs`, assertFails(getDocs(query(collection(db, 'signoffs'), where('moEmail', '==', MO1)))));
+  await t(`P3 ${who}: cannot sign`, assertFails(sign(db, tok('a'), 'who@example.com')));
+  await t(`P3 ${who}: cannot make a request`, assertFails(newReq(db, tok('c'), request(MO1, 'Dr One'))));
+}
+
+// P5: the signer is the token; an assessor manages nothing and reads no MCQ results
+await t('P5 sign as another senior', assertFails(sign(a1, tok('a'), AS2)));
+await t('P5 request marked used by someone else', assertFails(sign(a1, tok('a'), AS1, {}, { usedBy: AS2 })));
+await t('P5 typed signer name', assertFails(sign(a1, tok('a'), AS1, { assessorName: 'Prof Somebody' })));
+await t('P5 assessor cannot add a member', assertFails(setDoc(doc(a1, 'members', 'x@example.com'), { role: 'assessor', name: 'x' })));
+await t('P5 assessor cannot promote themself', assertFails(setDoc(doc(a1, 'members', AS1), { role: 'admin', name: 'x' })));
+await t('P5 assessor cannot list members', assertFails(getDocs(collection(a1, 'members'))));
+await t('P5 assessor reads own member entry', assertSucceeds(getDoc(doc(a1, 'members', AS1))));
+await t('P5 assessor cannot list access requests', assertFails(getDocs(collection(a1, 'accessRequests'))));
+await t('P5 assessor cannot delete a session', assertFails(deleteDoc(doc(a1, 'sessions', 'anon-mo'))));
+await t('P5 assessor cannot list sessions', assertFails(getDocs(collection(a1, 'sessions'))));
+await t('P5 assessor cannot read settings', assertFails(getDoc(doc(a1, 'config', 'test'))));
+await t('P5 assessor cannot save settings', assertFails(setDoc(doc(a1, 'config', 'test'), settings(AS1))));
+await t('P5 assessor cannot read the passphrase', assertFails(getDoc(doc(a1, 'config', 'access'))));
+await t('P5 assessor cannot read an MCQ result', assertFails(getDoc(doc(a1, 'attempts', 'att1'))));
+await t('P5 assessor cannot list MCQ results', assertFails(getDocs(collection(a1, 'attempts'))));
+await t('P5 assessor cannot read attempt counts', assertFails(getDocs(collection(a1, 'attemptCounts'))));
+await t('P5 assessor cannot grant attempts', assertFails(setDoc(doc(a1, 'attemptCounts', 'b__one'), { n: 0, updatedAt: 2 })));
+await t('P5 assessor cannot enrol an MO', assertFails(setDoc(doc(a1, 'mos', 'n@example.com'), { name: 'N', batch: 'b1', start: '2026-12-01' })));
+await t('P5 assessor cannot remove an MO', assertFails(deleteDoc(doc(a1, 'mos', MO1))));
+await t('P5 assessor cannot write a form', assertFails(setDoc(doc(a1, 'forms', 'f1'), FORM)));
+await t('P5 assessor cannot list others\' sign-offs', assertFails(getDocs(collection(a2, 'signoffs'))));
+await t('P5 assessor cannot read a sign-off they did not sign', assertFails(getDoc(doc(a2, 'signoffs', tok('n')))));
+await t('P5 assessor lists the MOs', assertSucceeds(getDocs(collection(a1, 'mos'))));
+
+// P4: a request works once
+await t('P4 expired request refused', assertFails(sign(a1, tok('e'), AS1)));
+await t('P4 cancelled request refused', assertFails(sign(a1, tok('x'), AS1)));
+await t('P4 self-signed refused (an assessor who is also the MO)', assertFails(sign(both, tok('s'), BOTH, { moEmail: BOTH, moName: 'Dr Both' })));
+await t('P4 a sign-off without using the request', assertFails(setDoc(doc(a1, 'signoffs', tok('a')), sheet(AS1))));
+await t('P4 using a request without a sign-off', assertFails(updateDoc(doc(a1, 'requests', tok('a')), { status: 'used', usedBy: AS1 })));
+await t('P4 a sign-off with no request at all', assertFails(setDoc(doc(a1, 'signoffs', tok('z')), sheet(AS1))));
+await t('P4 sign-off for a different MO than asked', assertFails(sign(a1, tok('a'), AS1, { moEmail: MO2, moName: 'Dr Two' })));
+await t('P4 sign-off with changed case fields', assertFails(sign(a1, tok('a'), AS1, { caseFields: { ...CASE, asa: '5' } })));
+await t('P4 sign-off dated by the phone', assertFails(sign(a1, tok('a'), AS1, { signedAt: ago(60) })));
+await t('P4 sign-off with a pass field', assertFails(sign(a1, tok('a'), AS1, { pass: true })));
+await t('P4 score out of range', assertFails(sign(a1, tok('a'), AS1, { score: 10 })));
+await t('P4 entrustment out of range', assertFails(sign(a1, tok('a'), AS1, { entrust: 4 })));
+await t('MO cancels their own request', assertSucceeds((async () => { await newReq(m1, tok('d'), request(MO1, 'Dr One')); await updateDoc(doc(m1, 'requests', tok('d')), { status: 'cancelled' }); })()));
+await t('P4 then it cannot be signed', assertFails(sign(a1, tok('d'), AS1)));
+await t('P4 a cancelled request cannot be reopened', assertFails(updateDoc(doc(m1, 'requests', tok('d')), { status: 'open' })));
+await t('a senior signs: one atomic write', assertSucceeds(sign(a1, tok('a'), AS1, { assessorName: 'Dr Senior One' })));
+await t('P4 the same senior cannot use it again', assertFails(sign(a1, tok('a'), AS1)));
+await t('P4 another senior cannot use it again', assertFails(sign(a2, tok('a'), AS2)));
+await t('P4 the MO cannot cancel a used request', assertFails(updateDoc(doc(m1, 'requests', tok('a')), { status: 'cancelled' })));
+await newReq(m1, tok('r'), request(MO1, 'Dr One'));
+const race = await Promise.allSettled([sign(a1, tok('r'), AS1), sign(a2, tok('r'), AS2)]);
+await t('P4 two seniors at once: exactly one signs', (async () => { if (race.filter(x => x.status === 'fulfilled').length !== 1) throw new Error(JSON.stringify(race.map(x => x.status))); })());
+await t('P4 and there is one sign-off, by the winner', env.withSecurityRulesDisabled(async ctx => {
+  const s = (await getDoc(doc(ctx.firestore(), 'signoffs', tok('r')))).data(), r = (await getDoc(doc(ctx.firestore(), 'requests', tok('r')))).data();
+  const winner = race[0].status === 'fulfilled' ? AS1 : AS2;
+  if (s.assessorEmail !== winner || r.usedBy !== winner) throw new Error('mixed up: ' + s.assessorEmail + ' / ' + r.usedBy);
+}));
+await t('P faculty may sign as an assessor does', assertSucceeds((async () => { await newReq(m1, tok('f'), request(MO1, 'Dr One')); await sign(fac, tok('f'), EDITOR); })()));
+await t('the signer reads it', assertSucceeds(getDoc(doc(a1, 'signoffs', tok('a')))));
+await t('the MO reads it', assertSucceeds(getDoc(doc(m1, 'signoffs', tok('a')))));
+await t('faculty read all sign-offs', assertSucceeds(getDocs(collection(fac, 'signoffs'))));
+await t('faculty read all attendance', assertSucceeds(getDocs(collection(fac, 'attendance'))));
+await t('a senior checks a sign-off that is not there yet', assertSucceeds(getDoc(doc(a2, 'signoffs', tok('y')))));
+
+// P7: corrections keep the earlier version, by the signer, within 15 minutes
+const correct = async (db, rid, { change = { comment: 'fixed' }, history, rev, noHistory = false } = {}) => {
+  let cur; await env.withSecurityRulesDisabled(async ctx => { cur = (await getDoc(doc(ctx.firestore(), 'signoffs', rid))).data(); });
+  const b = writeBatch(db);
+  if (!noHistory) b.set(doc(db, 'signoffs', rid, 'history', String(cur.rev)), history || cur);
+  b.update(doc(db, 'signoffs', rid), { ...change, rev: rev ?? cur.rev + 1, correctedAt: serverTimestamp() });
+  return b.commit();
+};
+await t('P7 correction without keeping the old version', assertFails(correct(a1, tok('a'), { noHistory: true })));
+await t('P7 correction keeping a doctored old version', assertFails(correct(a1, tok('a'), { history: sheet(AS1, { comment: 'never said', signedAt: ago(1) }) })));
+await t('P7 correction by another senior', assertFails(correct(a2, tok('a'))));
+await t('P7 correction by an admin who did not sign', assertFails(correct(boss, tok('a'))));
+await t('P7 correction by the MO', assertFails(correct(m1, tok('a'))));
+await t('P7 correction after 15 minutes', assertFails(correct(a1, tok('l'))));
+await t('P7 cannot change who it is about', assertFails(correct(a1, tok('a'), { change: { moEmail: MO2 } })));
+await t('P7 cannot change the form snapshot', assertFails(correct(a1, tok('a'), { change: { form: { ...FORM, title: 'Other' } } })));
+await t('P7 cannot move the signing time (and so the window)', assertFails(correct(a1, tok('a'), { change: { signedAt: serverTimestamp() } })));
+await t('P7 cannot skip a version number', assertFails(correct(a1, tok('a'), { rev: 5 })));
+await t('P7 the signer corrects within 15 minutes', assertSucceeds(correct(a1, tok('a'))));
+await t('P7 and again', assertSucceeds(correct(a1, tok('a'), { change: { entrust: 3 } })));
+await t('P7 both earlier versions are kept', env.withSecurityRulesDisabled(async ctx => {
+  const h = (await getDocs(collection(ctx.firestore(), 'signoffs', tok('a'), 'history'))).docs.map(d => d.data()).sort((x, y) => x.rev - y.rev);
+  if (h.length !== 2 || h[0].comment !== '' || h[1].comment !== 'fixed' || h[1].entrust !== 2) throw new Error(JSON.stringify(h.map(x => [x.rev, x.comment, x.entrust])));
+}));
+await t('P7 history cannot be rewritten', assertFails(setDoc(doc(a1, 'signoffs', tok('a'), 'history', '1'), sheet(AS1))));
+await t('P7 history cannot be deleted', assertFails(deleteDoc(doc(a1, 'signoffs', tok('a'), 'history', '1'))));
+await t('P7 the MO reads the history of their own', assertSucceeds(getDocs(query(collection(m1, 'signoffs', tok('a'), 'history'), where('moEmail', '==', MO1)))));
+await t('P13 the sign-off stands after the form is removed', assertSucceeds((async () => {
+  await env.withSecurityRulesDisabled(ctx => deleteDoc(doc(ctx.firestore(), 'forms', 'f1')));
+  const s = (await getDoc(doc(m1, 'signoffs', tok('a')))).data();
+  if (s.form.title !== FORM.title || s.form.groups[0].steps[0].text !== 'Made-up step') throw new Error('snapshot lost');
+})()));
+await env.withSecurityRulesDisabled(ctx => setDoc(doc(ctx.firestore(), 'forms', 'f1'), FORM));
+
+// P8: leading a CBD and marking who came
+const lead = (db, who, done, extra = {}) => setDoc(doc(db, 'cbdSessions', 'b1__c1'), { batch: 'b1', caseId: 'c1', leaderEmail: who, leaderName: who, done, updatedAt: serverTimestamp(), ...extra });
+const mark = (db, who, mo, extra = {}) => setDoc(doc(db, 'attendance', 'c1__' + mo), { batch: 'b1', caseId: 'c1', moEmail: mo, leaderEmail: who, leaderName: who, at: serverTimestamp(), ...extra });
+await t('P8 assessor leads', assertSucceeds(lead(a2, AS2, false)));
+await t('P8 assessor marks who came', assertSucceeds(mark(a2, AS2, MO1)));
+await t('P8 assessor marks it done', assertSucceeds(lead(a2, AS2, true)));
+await t('P8 the MO sees their own attendance', assertSucceeds(getDoc(doc(m1, 'attendance', 'c1__' + MO1))));
+await t('P8 assessor reads the batch', assertSucceeds(getDocs(query(collection(a1, 'attendance'), where('batch', '==', 'b1'), where('caseId', '==', 'c1')))));
+await t('P8 a session may carry the stamp of its write', assertSucceeds(lead(a1, AS1, false, { stamp: 'made-up-stamp' })));
+await t('P8 the stamp is short text only', assertFails(lead(a1, AS1, false, { stamp: 'x'.repeat(65) })));
+await t('P8 no score on attendance', assertFails(mark(a2, AS2, MO2, { score: 5 })));
+await t('P8 no score on a session', assertFails(lead(a2, AS2, true, { score: 5 })));
+await t('P8 cannot lead in another senior\'s name', assertFails(lead(a2, AS1, false)));
+await t('P8 cannot mark in another senior\'s name', assertFails(mark(a2, AS1, MO1)));
+await t('P8 cannot mark someone who is not in the batch', assertFails(mark(a2, AS2, 'nobody@example.com')));
+await t('P8 cannot mark yourself', assertFails(mark(both, BOTH, BOTH)));
+await t('P8 any assessor can undo', assertSucceeds((async () => { await deleteDoc(doc(a1, 'attendance', 'c1__' + MO1)); await lead(a1, AS1, false); await deleteDoc(doc(a1, 'cbdSessions', 'b1__c1')); })()));
+
+// who manages whom
+await t('admin adds an assessor', assertSucceeds(setDoc(doc(boss, 'members', 'res@example.com'), { role: 'assessor', name: 'Dr Res' })));
+await t('editor cannot add an assessor without a request', assertFails(setDoc(doc(fac, 'members', 'res2@example.com'), { role: 'assessor', name: 'Dr Res' })));
+await t('faculty enrol an MO', assertSucceeds(setDoc(doc(fac, 'mos', 'third@example.com'), { name: 'Dr Three', batch: 'b1', start: '2027-01-01' })));
+await t('enrolment needs a lower-case email', assertFails(setDoc(doc(fac, 'mos', 'Third@example.com'), { name: 'Dr Three', batch: 'b1', start: '2027-01-01' })));
+await t('enrolment with an extra field', assertFails(setDoc(doc(fac, 'mos', 'fourth@example.com'), { name: 'Dr F', batch: 'b1', start: '2027-01-01', role: 'admin' })));
 
 await env.cleanup();
 if (fail) { console.log(`${fail} of ${n} MO portal rules checks failed`); process.exit(1); }
