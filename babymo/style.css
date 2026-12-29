@@ -156,6 +156,7 @@ ul.bm-ro{list-style:none}
 .bm-fig img{display:block;width:100%;max-width:360px;height:auto;background:#fff;border-radius:8px}
 .bm-hint{display:block;margin:0 0 var(--app-s1)}
 #questions h2:focus{outline:none}
+#questions [data-part]{scroll-margin:calc(64px + env(safe-area-inset-top)) 0 96px}
 .bm-levels{margin:0;padding-left:0;list-style:none}
 .is-missing{outline:2px solid var(--app-bad);outline-offset:2px;border-radius:var(--app-r-md)}
 .bm-check{cursor:pointer}

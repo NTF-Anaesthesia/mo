@@ -296,6 +296,7 @@ try {
     assert.equal(await seen(), 1); assert.doesNotMatch(await text('#questions'), /next part|last part/);
     await S('#more').click(); assert.equal(await seen(), 2); assert.equal(await S('#more').isVisible(), true);
     assert.equal(await S('[data-part="1"] ol').getAttribute('start'), '2');
+    assert.ok(await S('[data-part="1"] h2').evaluate(h => { const r = h.getBoundingClientRect(), t = document.elementFromPoint(r.left + 8, r.top + r.height / 2); return t === h; }), 'the new part\'s heading is in view, not behind the bar');
     assert.ok(await S('.bm-fig img').evaluate(async i => { await i.decode(); return i.naturalWidth > 0; }));
     await check('case-part');
     await S('#lead').click(); await S('#who').waitFor(); assert.equal(await seen(), 2, 'the same place after a save');
