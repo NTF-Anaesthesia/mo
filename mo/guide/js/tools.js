@@ -276,7 +276,7 @@ const PADS = [
   ['activity', 'Activity', ['no movement', 'no purposeful movement', 'raises one arm on command']],
   ['breathing', 'Breathing', ['apnoea, bagged, ventilated or airway device in', 'dyspnoea, difficulty, or RR under 10 or over 25', 'deep breaths on command, coughs, no stridor']],
   ['spo2', 'Oxygen saturation', ['under 90%', '90–95%', 'over 95%']],
-  ['bp', 'Systolic BP change from baseline', ['over 50% up or down', '20–50%', 'within 20%']],
+  ['bp', 'Systolic BP change from baseline', ['over 50% up or down', 'over 20% to 50%', 'within 20%, including 20%']],
   ['hr', 'Heart rate', ['40 or less, or over 120', '41–49 or 101–120', '50–100']],
   ['ponv', 'Nausea and vomiting', ['severe', 'mild or brief, controlled by antiemetics', 'none']],
   ['pain', 'Pain score', ['7–10, or cannot assess', '4–6', '0–3']],

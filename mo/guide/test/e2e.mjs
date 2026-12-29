@@ -715,11 +715,20 @@ try {
         quiz: { 'pacu-pacu-job-review:0': { ok: true, at }, 'pacu-pacu-job-review:1': { ok: true, at } } }));
     });
     await page.reload();
+    await go('#/progress');
+    assert.match(await text('.result'), /1 right of 1 answered/);
     await go('#/learn/pacu/pacu-job');
     assert.equal(await S('[data-check="pacu-discharge-check-pads"] input:checked').count(), 0);
     assert.equal(await S('[data-check="pacu-job-check"] input:checked').count(), 1);
     const marks = await S('[data-quiz="pacu-pacu-job-review"] form').evaluateAll(f => f.map(x => /Last time/.test(x.textContent)));
     assert.deepEqual(marks, [false, true]);
+    // answering the changed question counts it once, not again for the old mark
+    await S('details[data-quiz-wrap="pacu-pacu-job-review"] > summary').first().click();
+    const changed = S('[data-quiz="pacu-pacu-job-review"] form').first();
+    await changed.locator('label.app-choice').first().click();
+    await changed.locator('button[type=submit]').click();
+    await go('#/progress');
+    assert.match(await text('.result'), /of 2 answered/);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
   });

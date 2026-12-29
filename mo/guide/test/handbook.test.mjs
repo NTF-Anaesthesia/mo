@@ -95,6 +95,11 @@ t('11 and P4 PCA rescue, separated from epidural and general rescue', () => {
   not(pca, /below `8 breaths\/min`|score `3` or RR/);
   has(crisis('opioid-overdose'), /[Ee]pidural.*`40 mcg`/, /other opioids.*`40 mcg`/i);
   has(drug('naloxone'), /[Ee]pidural/);
+  const quick = [...CRISES.find(c => c.id === 'opioid-overdose').steps.flatMap(s => s.items).filter(x => /On PCA/.test(x)),
+    CRISES.find(c => c.id === 'opioid-overdose').doses.find(d => /PCA/.test(d.label)).text,
+    DRUGS.find(d => d.id === 'naloxone').doses.find(d => d.label === 'PCA over-sedation').text];
+  assert.equal(quick.length, 3);
+  quick.forEach(x => has(x, /RR is `6` or less, give the first dose immediately/));
   has(sflat('pacu-drowsy'), /not on PCA/);
 });
 t('12 PCA presets', () => {
@@ -103,6 +108,7 @@ t('12 PCA presets', () => {
     [/Fentanyl.*standard/i, '`20 mcg`', '`5 min`', '`200 mcg`'], [/Fentanyl.*OSA/, '`20 mcg`', '`5 min`', '`120 mcg`'], [/Fentanyl.*renal/i, '`10 mcg`', '`5 min`', '`120 mcg`'], [/ketamine/i, '`1 mL`', '`5 min`', '`10 mL`']];
   assert.equal(rows.length, want.length);
   want.forEach(([re, ...nums]) => assert.ok(rows.some(r => re.test(r) && r.endsWith(nums.join(' | '))), `${re} ${nums}`));
+  assert.ok(rows.some(r => /renal function below `60 mL\/min\/m²`/.test(r)), 'renal threshold keeps body-surface-area units');
   has(drug('fentanyl'), /`200 mcg`/, /`120 mcg`/); has(drug('morphine'), /`10 mg`/, /`8 min`/);
   not(all, /`10–20 mcg`, lockout/);
 });
@@ -129,7 +135,10 @@ t('14 and P4 anaphylaxis infusion and tryptase', () => {
 });
 t('P6 First Month & OT Conduct section', () => {
   const s = topic('start/first-week');
-  has(s, /First Month & OT Conduct/, /Check with your senior/, /Double-check every drug/, /Call for help early/);
+  has(s, /First Month & OT Conduct/, /Double-check every drug/, /Call for help early/);
+  // supervision and drawing up are already covered beside the section
+  has(s, /consultant permission before starting or ending/, /Confirm drugs before drawing up/);
+  not(s, /Check with your senior\./, /or draw up drugs/);
   assert.equal(s.match(/20–30 min/g).length, 1);
 });
 t('P7 members guide link', () => {
@@ -145,6 +154,9 @@ t('P11 PADS tool matches Annex 2; no Aldrete tool', () => {
   assert.equal(C.pads({ ...full, hr: 0 }).ready, false);
   assert.equal(C.pads({ activity: 2 }).complete, false);
   assert.ok(block('tool', 'pads'));
+  // exactly 20% has one score (2)
+  has(TOOLS.pads.form('x'), /over 20% to 50%/, /within 20%, including 20%/);
+  not(TOOLS.pads.form('x'), /20–50%/);
   assert.ok(search('aldrete').every(h => h.route !== '#/tools/aldrete'));
 });
 t('P12 changed checklists and questions get new keys, others keep theirs', () => {

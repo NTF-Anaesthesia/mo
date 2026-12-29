@@ -40,7 +40,6 @@ export default {
         {
           "t": "list",
           "items": [
-            "**Check with your senior.** Agree on the plan and supervision before you start or finish a case, perform a procedure, or draw up drugs.",
             "**Double-check every drug.** Check the drug, concentration, dose, route and syringe label before giving it.",
             "**Call for help early.** Say what’s happening and what you need. Keep the theatre team informed, offer help and hand over clearly."
           ]

@@ -912,7 +912,7 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Treat apnoea immediately.** Ventilate, give naloxone `400 mcg` IV.',
-        '**On PCA** (RR `8` or less or sedation score `2` or above): stop PCA, give oxygen, call the acute pain service (APS) and give naloxone `100 mcg` IV every `5 min`.',
+        '**On PCA** (RR `8` or less or sedation score `2` or above): stop PCA, give oxygen, call the acute pain service (APS) and give naloxone `100 mcg` IV every `5 min`. If RR is `6` or less, give the first dose immediately.',
         '**After epidural opioid:** give naloxone `40 mcg` IV, repeated as needed.',
         'After **other opioids**, if breathing slowly, titrate naloxone `40 mcg` IV every `2 min` until they rouse and ventilate effectively.',
         '**Give naloxone** `400 mcg` IM without IV access.',
@@ -925,7 +925,7 @@ export const CRISES = [
       ] },
     ],
     doses: [
-      { label: 'Naloxone IV, PCA', text: '`400 mcg` (`1 mL`) plus `3 mL` saline (`100 mcg/mL`). Give `100 mcg` every `5 min` until RR is above `8` and sedation score below `2`. Call APS.', drug: 'naloxone' },
+      { label: 'Naloxone IV, PCA', text: '`400 mcg` (`1 mL`) plus `3 mL` saline (`100 mcg/mL`). Give `100 mcg` every `5 min` until RR is above `8` and sedation score below `2`. If RR is `6` or less, give the first dose immediately. Call APS.', drug: 'naloxone' },
       { label: 'Naloxone IV, epidural', text: '`40 mcg` bolus, repeated as needed.', drug: 'naloxone' },
       { label: 'Naloxone IV, other opioids', text: 'Dilute `400 mcg` to `10 mL` with saline (`40 mcg/mL`). Give `40 mcg` (`1 mL`) every `2 min`. Apnoea requires ventilation and `400 mcg` immediately.', drug: 'naloxone' },
       { label: 'Naloxone IM', text: '`400 mcg` IM. Repeat after `2–3 min` if needed.', drug: 'naloxone' },

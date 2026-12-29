@@ -956,7 +956,7 @@ export default {
               "`120 mcg`"
             ],
             [
-              "Fentanyl, renal function below `60 mL/min` (half dose)",
+              "Fentanyl, renal function below `60 mL/min/m²` (half dose)",
               "`10 mcg`",
               "`5 min`",
               "`120 mcg`"

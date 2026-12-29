@@ -10,7 +10,7 @@ import { learnKey } from './learn-upgrade.js';
 import { MODULES, GROUPS } from './content/index.js';
 import { DRUGS, DRUG_GROUPS } from './data/drugs.js';
 import { CRISES } from './data/crises.js';
-import { renderBlocks, readEditText, wire, collectQuizzes } from './render.js';
+import { renderBlocks, readEditText, wire, collectQuizzes, quizKey } from './render.js';
 import { drugById, drugCard, doseLine, labelChip, patientPanel, wirePatient, weightsNow } from './drugs-ui.js';
 import { TOOLS, TOOL_GROUPS, mountTool } from './tools.js';
 import * as PR from './practice.js';
@@ -332,7 +332,10 @@ function progressScreen() {
     const walk = bs => (bs || []).forEach(b => { if (b.t === 'check') checks.push({ m, t, b }); if (b.blocks) walk(b.blocks); });
     walk(t.blocks);
   }
-  const q = Object.values(progress().quiz), qok = q.filter(x => x.ok).length;
+  // count only questions still in the guide: a changed question has a new key, and its old mark stays stored
+  const marks = progress().quiz;
+  const q = MODULES.flatMap(m => m.topics.flatMap(t => Object.entries(collectQuizzes(t.blocks))))
+    .flatMap(([id, items]) => items.map((x, i) => marks[quizKey(id, x, i)])).filter(Boolean), qok = q.filter(x => x.ok).length;
   const sc = Object.keys(progress().scen).length;
   return `${title('Progress', 'Kept on this phone only. Nobody else sees it.')}
   <div class="app-card"><dl class="result" style="margin:0"><dt>Topics read</dt><dd><b>${read}</b> of ${tops.length}</dd><dt>Questions</dt><dd><b>${qok}</b> right of ${q.length} answered</dd><dt>Scenarios</dt><dd><b>${sc}</b> tried</dd></dl></div>

@@ -494,7 +494,7 @@ export const DRUGS_CORE = [
     conc: { value: 40, unit: 'mcg/mL' },
     doses: [
       { label: 'Too much opioid (not PCA or epidural)', text: '`40 mcg` (`1 mL` of the diluted syringe) IV every `2 min` until the patient rouses and ventilates effectively.' },
-      { label: 'PCA over-sedation', text: 'RR `8` or less or sedation score `2` or above: stop PCA, give oxygen, call APS. `400 mcg` plus `3 mL` saline (`100 mcg/mL`): give `100 mcg` IV every `5 min`.' },
+      { label: 'PCA over-sedation', text: 'RR `8` or less or sedation score `2` or above: stop PCA, give oxygen, call APS. `400 mcg` plus `3 mL` saline (`100 mcg/mL`): give `100 mcg` IV every `5 min`. If RR is `6` or less, give the first dose immediately.' },
       { label: 'Epidural opioid', text: '`40 mcg` IV, repeated as needed.' },
       { label: 'Not breathing', text: 'Ventilate first. `400 mcg` IV (or IM if there is no IV access), repeated every `2–3 min` as needed.' },
       { label: 'Itch from a spinal opioid', text: '`20–40 mcg` IV (`0.5–1 mL` of the diluted syringe).' },
