@@ -154,8 +154,8 @@ t('P11 PADS tool matches Annex 2; no Aldrete tool', () => {
   assert.equal(C.pads({ ...full, hr: 0 }).ready, false);
   assert.equal(C.pads({ activity: 2 }).complete, false);
   assert.ok(block('tool', 'pads'));
-  // exactly 20% has one score (2)
-  has(TOOLS.pads.form('x'), /over 20% to 50%/, /within 20%, including 20%/);
+  // values on a shared band edge take the lower score: 20% scores 1, 50% scores 0
+  has(TOOLS.pads.form('x'), /50% or more, up or down/, /20% to under 50%/, /under 20%/);
   not(TOOLS.pads.form('x'), /20–50%/);
   assert.ok(search('aldrete').every(h => h.route !== '#/tools/aldrete'));
 });
