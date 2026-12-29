@@ -18,6 +18,8 @@ const dops = (n, extra = {}) => ({
   ...extra,
 });
 
+const ZIGZAG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAABQAQAAAAAPMsXRAAAB3ElEQVR42u3WMW7bMBgF4CciSJfEyVYgFSAjZyjQ0eo9eoCOuYG9deQVcgyPKjIoY25QA9bYodKkQdHrQJH/owp06tZosagf1Pc/khBcEH+7HN7Kb+V/XP4pz9jIfbi+066pSrdxdiuzp69/zC73Nrs/r2fzXrzhet3a/Plk5e7qEG8vFu5wa+XnT83K7tmaXfFmZQ8obcIWx5XdYZPKc4271cs9x/TukTZA5KYUvKcNXORc6nYA3GNmzzWKFLwDiofMHkn6+HJP8imze9KCV8sDswcgBecWwLvM7oAUfK4BXNRqe1rWMQnJrmhZA/tNbG6BFHwAAHwRe66BFLwDpBPjPOVn3JsduJbS1LwzO3ClxQaKF7OVm5fER7O9BI7xz2YHLgSPq/0r2QsXgg9LonCYnXEheBc34zHao2x0vu2EcK3sxTJywpXWBxAOsxNuI7GB99H2stN23KfdYkdu2lsfy2MnnGusDwAPwU5ccbI+AHwMtnFeYgcHyrUSO5wIp1wpsYHLBnDKbST2sgfKjdJHOMxQbtr3Wj6TTjnXDPq9vQaccsWp0/LVAcg47/Xl847QVWZbaZk3dLrK+LDNPvZHOF1lbOqsfAfoKuexyZHgDxm/5uVXFv/p/5bffvEYvHghge8AAAAASUVORK5CYII=';   // a zigzag line, drawn for this sample
+
 export const SAMPLE_FORMS = [
   dops(1, {
     groups: [
@@ -34,16 +36,21 @@ export const SAMPLE_FORMS = [
   {
     id: 'sample-minicex', kind: 'minicex', order: 5, title: 'Sample Mini-CEX',
     intro: 'A made-up checklist for trying the app. It is not a real assessment form.',
-    groups: [{ id: 'talk', title: 'The practice conversation', steps: steps('t', ['Made-up step: introduces themself', 'Made-up step: explains the plan plainly', 'Made-up step: invites questions']) }],
+    groups: [],   // no checklist: a score and feedback areas only
     entrustment: { levels: LEVELS },
     // made-up limits, only to show how a form's own limits are used
     score: { bands: [{ label: 'Fail', min: 1, max: 3 }, { label: 'Borderline', min: 4, max: 4 }, { label: 'Good', min: 5, max: 7 }, { label: 'Very Good', min: 8, max: 9 }] },
-    feedback: AREAS,
+    feedback: AREAS.map((name, i) => ({ name, hint: `Made-up description of area ${i + 1}` })),
   },
   ...['The missing practice kit', 'Two bookings, one mannequin', 'The alarm that would not stop', 'A change of practice room', 'The handover nobody heard'].map((title, i) => ({
     id: `sample-cbd-${i + 1}`, kind: 'cbd', order: i + 1, title: `Sample case ${i + 1}: ${title}`,
     story: `This is a made-up story for trying the app. A practice mannequin is due for a pretend session, and something does not go to plan: ${title.toLowerCase()}. No real patient or event is described.`,
-    questions: ['What would you check first, and why?', 'Who would you tell, and what would you say?', 'What would you do differently next time?'],
+    // the first sample case unfolds in parts and has a (made-up) picture
+    questions: i ? ['What would you check first, and why?', 'Who would you tell, and what would you say?', 'What would you do differently next time?'] : [
+      'What would you check first, and why?',
+      { text: 'What does this made-up drawing show?', before: 'Made-up next part: the kit turns up with a drawing taped to it.', images: [{ src: ZIGZAG, label: 'Sample figure 1' }] },
+      { text: 'What would you do differently next time?', before: 'Made-up last part: the kit goes missing again.' },
+    ],
   })),
 ];
 

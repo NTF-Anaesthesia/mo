@@ -137,6 +137,8 @@ use: making a request needs a signal anyway).
 **Decisions.**
 - Forms and cases are data, never code: Firestore `forms/{id}`, shape at the top of `js/portal/logic.js`. Real wording
   must never be committed (this repo is public).
+- A case can unfold: a question's `before` (what happens next) stays hidden, with the questions after it, until "Show what
+  happens next". This is for the discussion, not a lock: the whole case is in the data. Pictures are small embedded images.
 - No pass or fail anywhere. A score's band comes only from the limits in the form; without them the number stands alone.
 - A request's id is 32 random characters, lasts 15 minutes and is used once. The sign-off has the same id and is
   written in one batch with the request's "used", which the rules insist on. The signer is the sign-in's email.

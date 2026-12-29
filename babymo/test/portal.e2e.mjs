@@ -175,7 +175,10 @@ try {
       await open('#/mo'); await be('MO'); await open('#/mo/form/' + form); await S('#ready').click(); await S('#as-assessor').click(); await S('#sign').waitFor();
       assert.equal(await S('#bands').count(), bands ? 1 : 0, form);
       assert.equal(await S('[data-score]').count(), 9);
-      await S('#allyes').click(); await S('[data-entrust] .app-seg').filter({ hasText: 'Level 1' }).click(); await S('[data-score="8"]').click();
+      assert.equal(await S('#allyes').count(), bands ? 0 : 1, 'no "All yes" on a form without steps');
+      assert.equal(await S('.bm-hint').count(), bands ? 10 : 0, 'descriptions show where the form has them');
+      if (!bands) await S('#allyes').click();
+      await S('[data-entrust] .app-seg').filter({ hasText: 'Level 1' }).click(); await S('[data-score="8"]').click();
       if (bands) await check('minicex', { shot: 'minicex' });
       await S('#do-sign').click(); await confirmSign(); await S('#res-signed').waitFor();
       const row = await S('#res-overall .app-row').filter({ hasText: 'Global score' }).innerText();
@@ -285,6 +288,20 @@ try {
       }
       await tab.close();
     }
+  });
+  await step('a case unfolds a part at a time, keeps its place through a save, and shows its picture', async () => {
+    await page.evaluate(() => localStorage.removeItem('bm-portal-demo-v1'));
+    await open('#/mo'); await be('Assessor'); await open('#/cbd/sample-cbd-1'); await S('#more').waitFor();
+    const seen = () => S('[data-part]:visible').count();
+    assert.equal(await seen(), 1); assert.doesNotMatch(await text('#questions'), /next part|last part/);
+    await S('#more').click(); assert.equal(await seen(), 2); assert.equal(await S('#more').isVisible(), true);
+    assert.equal(await S('[data-part="1"] ol').getAttribute('start'), '2');
+    assert.ok(await S('.bm-fig img').evaluate(async i => { await i.decode(); return i.naturalWidth > 0; }));
+    await check('case-part');
+    await S('#lead').click(); await S('#who').waitFor(); assert.equal(await seen(), 2, 'the same place after a save');
+    await S('#more').click(); assert.equal(await seen(), 3); assert.equal(await S('#more').isVisible(), false);
+    await open('#/cbd/sample-cbd-2'); await S('#questions').waitFor(); assert.equal(await seen(), 1); assert.equal(await S('#more').isVisible(), false);
+    await page.evaluate(() => localStorage.removeItem('bm-portal-demo-v1'));
   });
   await step('a CBD screen opened before someone else\'s change cannot undo it', async () => {
     const other = next => page.evaluate(async next => {

@@ -259,7 +259,7 @@ export function createPortal(ctx) {
       return section(esc(g.title) + (chosen ? `: ${esc(chosen.label)}` : ''), list.map(st => row({ title: esc(st.text), trail: `<span class="app-row-value">${word(s.answers?.[st.id])}</span>` })).join(''));
     }).join('');
     const ratings = (f.ratings || []).filter(r => s.ratings?.[r.id]).map(r => fact(esc(r.text), P.RATINGS.find(x => x[0] === s.ratings[r.id])?.[1])).join('');
-    const feedback = (f.feedback || []).map((name, i) => fact(esc(name), s.feedback?.[i])).join('');
+    const feedback = (f.feedback || []).map((a, i) => fact(esc(P.areaName(a)), s.feedback?.[i])).join('');
     return `${section('Signed', fact('Assessor', `${s.assessorName} (${s.assessorEmail})`) + fact('When', `${L.fmtDate(s.signedAt)}${s.correctedAt ? `, corrected ${L.fmtDate(s.correctedAt)}` : ''}`), { id: 'res-signed' })}
       ${section('Overall', (s.entrust != null ? fact('Entrustment', P.entrustText(f, s.entrust)) : '') + (s.score != null ? fact('Global score', P.scoreText(f, s.score)) : '') + fact('Comment', s.comment), { id: 'res-overall' })}
       ${section('The case', fact('Procedure', c.procedure) + fact('ASA', c.asa) + fact('Complexity', c.complexity) + fact('Focus for learning', c.focus))}
@@ -338,7 +338,7 @@ export function createPortal(ctx) {
   function savedScreen(v, head, rid, who, s, unsent = null) {
     const until = s.signedAt + P.CORRECT_MS;
     const can = P.correctable(s, who.email);
-    const written = unsent ? [unsent.comment && ['Comment', unsent.comment], ...(s.form.feedback || []).map((name, i) => unsent.feedback?.[i] && [name, unsent.feedback[i]])].filter(Boolean) : [];
+    const written = unsent ? [unsent.comment && ['Comment', unsent.comment], ...(s.form.feedback || []).map((a, i) => unsent.feedback?.[i] && [P.areaName(a), unsent.feedback[i]])].filter(Boolean) : [];
     if (!resultScreen(v, head, s, `${demoBar(v)}<div class="app-panel ok" id="savestate" role="status">${badge('Saved', 'app-badge--ok')} Signed and saved.${unsent ? ' <b>The correction you typed was not saved:</b> the 15 minutes are over. It is still on this phone.' : ''}${can ? ` You can correct it until ${esc(new Date(until).toLocaleTimeString('en-SG', { hour: '2-digit', minute: '2-digit', hour12: false }))}.` : ''}</div>
       ${written.length ? `<div class="app-panel warn" id="unsent"><p class="app-small" style="margin:0"><b>Typed but not saved</b></p>${written.map(([name, text]) => `<p class="app-small" style="margin:4px 0 0">${esc(name)}: ${nl(text)}</p>`).join('')}</div>` : ''}
       ${can ? '<div class="app-btn-stack"><button type="button" class="app-btn app-btn--outline app-btn--block" id="correct">Correct it</button></div>' : ''}
@@ -364,13 +364,13 @@ export function createPortal(ctx) {
     const entrust = form.entrustment ? `<section class="app-section" data-miss="entrust"><h2 class="app-section-header">Entrustment level</h2><div class="app-card">${pick('entrust', 'Entrustment level', [1, 2, 3].map(k => [k, 'Level ' + k]), marks.entrust, 'data-entrust')}<ul class="app-small bm-levels">${(form.entrustment.levels || []).map((t, i) => `<li><b>Level ${i + 1}.</b> ${esc(t)}</li>`).join('')}</ul></div></section>` : '';
     const bands = form.score?.bands || [];
     const score = form.score ? `<section class="app-section" data-miss="score"><h2 class="app-section-header">Global score (1 to 9)</h2><div class="app-card"><div class="bm-scores" role="group" aria-label="Global score, 1 to 9">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button type="button" class="bm-toggle" data-score="${k}" aria-pressed="${marks.score === k}" aria-label="${k}${P.bandOf(form, k) ? ', ' + esc(P.bandOf(form, k)) : ''}">${k}</button>`).join('')}</div>${bands.length ? `<p class="app-small app-muted" id="bands" style="margin:8px 0 0">${bands.map(b => `${b.min === b.max ? b.min : `${b.min} to ${b.max}`}: ${esc(b.label)}`).join(' · ')}</p>` : ''}</div></section>` : '';
-    const feedback = form.feedback?.length ? `<section class="app-section"><h2 class="app-section-header">Feedback areas (optional)</h2><div class="app-card">${form.feedback.map((name, i) => `<label class="app-field"><span class="app-field-label">${esc(name)}</span><textarea class="app-input" rows="1" maxlength="500" data-feedback="${i}">${esc(marks.feedback[i] || '')}</textarea></label>`).join('')}${noPatients}</div></section>` : '';
+    const feedback = form.feedback?.length ? `<section class="app-section"><h2 class="app-section-header">Feedback areas (optional)</h2><div class="app-card">${form.feedback.map((a, i) => `<label class="app-field"><span class="app-field-label">${esc(P.areaName(a))}</span>${P.areaHint(a) ? `<span class="app-small app-muted bm-hint">${esc(P.areaHint(a))}</span>` : ''}<textarea class="app-input" rows="1" maxlength="500" data-feedback="${i}">${esc(marks.feedback[i] || '')}</textarea></label>`).join('')}${noPatients}</div></section>` : '';
 
     if (!paint(v, { ...head, title: form.title, body: `${demoBar(v)}<p class="app-kicker" style="margin-top:8px">${esc(req.moName)}</p>${h1(form.title)}
       <p class="app-large-sub">${[c.procedure && 'Procedure: ' + c.procedure, c.asa && 'ASA ' + c.asa, c.complexity && 'Complexity ' + c.complexity].filter(Boolean).map(esc).join(' · ') || 'No case details entered'}${c.focus ? `<br>Focus for learning: ${esc(c.focus)}` : ''}</p>
       <p class="app-small app-muted">${fix ? 'You are correcting a signed form. The earlier version is kept.' : `Signing as ${esc(who.name || who.email)} (${esc(who.email)}).`}</p>
       ${usable ? '<div class="app-panel bm-lock" id="earlier">You typed answers for this MO and form a short while ago, and they were not saved. <button type="button" class="app-btn app-btn--secondary app-btn--compact" id="use-earlier">Use those answers</button></div>' : ''}
-      <div class="app-btn-stack bm-lock"><button type="button" class="app-btn app-btn--secondary app-btn--block" id="allyes">All yes</button></div>
+      ${P.hasSteps(form) ? '<div class="app-btn-stack bm-lock"><button type="button" class="app-btn app-btn--secondary app-btn--block" id="allyes">All yes</button></div>' : ''}
       <form id="sign" novalidate>${groups}${ratings}${entrust}${score}${feedback}
       <section class="app-section"><h2 class="app-section-header">Comment (optional)</h2><div class="app-card"><textarea class="app-input" id="comment" rows="3" maxlength="2000" aria-label="Comment">${esc(marks.comment)}</textarea>${noPatients}</div></section></form>
       <div class="app-panel" id="savestate" role="status"></div>
@@ -422,7 +422,7 @@ export function createPortal(ctx) {
       } else return;
       keep();
     });
-    v.$('#allyes').addEventListener('click', () => {
+    v.$('#allyes')?.addEventListener('click', () => {
       Object.assign(marks, P.allYes(form, marks)); show(); keep();
       const either = (form.groups || []).some(g => g.either && !marks.choices[g.id]);
       U.announce(either ? 'All yes. Choose the either-or option, then tap All yes again for its steps.' : 'All steps set to yes. You can change any of them.');
@@ -537,6 +537,7 @@ export function createPortal(ctx) {
     wireDemo(v); wireBatch(v);
   }
 
+  const shownParts = new Map();   // how far each case has been opened, until the app is closed
   async function viewCase(v, id) {
     const head = { title: 'Case', back: { to: '/cbd' } };
     const who = await identity(v, head, 'any'); if (!who) return;
@@ -549,6 +550,11 @@ export function createPortal(ctx) {
     const session = lead?.sessions.find(x => x.caseId === id), came = new Set(lead?.attendance.filter(a => a.caseId === id).map(a => a.moEmail));
     const mine = session?.leaderEmail === who.email;
     const pickKey = `bm-cbd:${who.email}:${chosenBatch}:${id}`, picked = new Set(lsJson(pickKey) || [...came]);
+    const parts = P.caseParts(c), partKey = `${who.email}:${id}`;
+    let shown = Math.min(Math.max(shownParts.get(partKey) || 1, 1), parts.length);
+    const question = q => `<li>${nl(q.text)}${q.images.map(m => `<figure class="bm-fig"><img src="${esc(m.src)}" alt="${esc(m.label || 'Picture')}"><figcaption class="app-small app-muted">${esc(m.label || '')}</figcaption></figure>`).join('')}</li>`;
+    const part = (p, i) => `<section class="app-section" data-part="${i}"${i < shown ? '' : ' hidden'}><h2 class="app-section-header" tabindex="-1">${p.before && i ? 'What happens next' : 'Questions'}</h2>
+      <div class="app-card">${p.before ? `<p class="app-text bm-before">${nl(p.before)}</p>` : ''}<ol class="bm-steps" start="${p.first}">${p.questions.map(question).join('')}</ol></div></section>`;
     let controls = '';
     if (lead) {
       if (!session) controls = '<div class="app-btn-stack"><button type="button" class="app-btn app-btn--primary app-btn--block" id="lead">I\'m leading this one</button></div>';
@@ -563,10 +569,17 @@ export function createPortal(ctx) {
     if (!paint(v, { ...head, title: c.title, body: `${demoBar(v)}${h1(c.title)}
       ${attended ? `<p>${badge('You attended', 'app-badge--ok')}</p>` : ''}
       <div class="app-card"><p class="app-text" style="margin:0">${nl(c.story)}</p></div>
-      <section class="app-section"><h2 class="app-section-header">Questions</h2><div class="app-card"><ol class="bm-steps" id="questions">${(c.questions || []).map(q => `<li>${nl(q)}</li>`).join('')}</ol></div></section>
+      <div id="questions">${parts.map(part).join('')}</div>
+      <div class="app-btn-stack" id="more-box"${shown < parts.length ? '' : ' hidden'}><button type="button" class="app-btn app-btn--secondary app-btn--block" id="more">Show what happens next</button></div>
       <p class="app-small app-muted" id="no-model">There are no official model answers yet.</p>
       ${lead ? batchPicker(lead.batches) : ''}${controls}` })) return;
     wireDemo(v); wireBatch(v);
+    v.$('#more').addEventListener('click', () => {
+      const next = v.$(`[data-part="${shown}"]`); if (!next) return;
+      next.hidden = false; shownParts.set(partKey, ++shown);
+      v.$('#more-box').hidden = shown >= parts.length;
+      next.querySelector('h2').focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
+    });
     const ticked = () => v.$$('#who input:checked').map(i => i.value);
     v.$('#who')?.addEventListener('change', () => lsSet(pickKey, JSON.stringify(ticked())));
     const before = session ? { done: session.done, mos: [...came] } : null;

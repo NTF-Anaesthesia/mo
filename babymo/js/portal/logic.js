@@ -3,8 +3,10 @@
 //   assessment { id, kind: 'dops'|'minicex', order, title, intro?,
 //     groups: [{ id, title, steps: [{ id, text }] } | { id, title, either: [{ id, label, steps }] }],
 //     ratings?: [{ id, text }], entrustment?: { levels: [text, text, text] },
-//     score?: { bands?: [{ label, min, max }] }, feedback?: [name, ...] }
-//   case { id, kind: 'cbd', order, title, story, questions: [text] }
+//     score?: { bands?: [{ label, min, max }] }, feedback?: [name | { name, hint }, ...] }
+//   case { id, kind: 'cbd', order, title, story, questions: [text | { text, before?, images?: [{ src, label }] }] }
+//     before: what happens next in the story; it and the questions after it stay hidden until asked for.
+//     src: a small PNG, JPEG or WebP as a data: URL (a Firestore document holds under 1 MB).
 // Nothing here works out a pass or a fail.
 
 import { csvCell, csvSafe } from '../logic.js';
@@ -28,6 +30,20 @@ export const isAssessment = f => f?.kind === 'dops' || f?.kind === 'minicex';
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.id).localeCompare(String(b.id));
 export const assessmentsOf = forms => forms.filter(isAssessment).sort(byOrder);
 export const casesOf = forms => forms.filter(f => f.kind === 'cbd').sort(byOrder);
+/** A case in parts: a new one starts at each question with a "before". Questions keep their number across parts. */
+export function caseParts(c) {
+  const parts = [];
+  (c.questions || []).forEach((q, i) => {
+    const o = typeof q === 'string' ? { text: q } : q;
+    if (o.before || !parts.length) parts.push({ before: o.before || '', first: i + 1, questions: [] });
+    parts.at(-1).questions.push({ text: o.text || '', images: (o.images || []).filter(m => /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(m?.src)) });
+  });
+  return parts;
+}
+export const areaName = a => (typeof a === 'string' ? a : a?.name || '');
+export const areaHint = a => (typeof a === 'string' ? '' : a?.hint || '');
+/** Is there anything for "All yes" to fill in? */
+export const hasSteps = form => (form.groups || []).some(g => g.either || g.steps?.length);
 
 export const emptyMarks = () => ({ answers: {}, choices: {}, ratings: {}, entrust: null, score: null, feedback: {}, comment: '' });
 
@@ -145,7 +161,7 @@ export function batchCSV(forms, mos, signoffs, attendance, now = new Date()) {
     const base = [mo.name, mo.email, mo.batch, dayOf(mo.start, now) ?? '', p.aDone, p.cDone];
     const items = [
       ...p.signoffs.map(s => ['Assessment', s.form?.title || title(s.formId), date(s.signedAt), s.assessorName, s.entrust ?? '', s.score ?? '', s.score == null ? '' : bandOf(s.form, s.score), s.comment || '',
-        Object.entries(s.feedback || {}).map(([i, t]) => `${s.form?.feedback?.[i] ?? i}: ${t}`).join('; ')]),
+        Object.entries(s.feedback || {}).map(([i, t]) => `${areaName(s.form?.feedback?.[i]) || i}: ${t}`).join('; ')]),
       ...attendance.filter(a => a.moEmail === mo.email).map(a => ['CBD', title(a.caseId), date(a.at), a.leaderName || a.leaderEmail, '', '', '', '', '']),
     ];
     for (const it of items.length ? items : [Array(9).fill('')]) rows.push([...base, ...it]);

@@ -241,6 +241,20 @@ t('the samples: four DOPS, one Mini-CEX, five cases, five fictional MOs with mix
   const done = d.mos.map(m => { const p = P.progress(d.forms, m, Object.values(d.signoffs), Object.values(d.attendance)); return `${p.aDone}/${p.cDone}`; });
   assert.equal(new Set(done).size, 5);
 });
+t('a case in parts: numbering runs on, plain text still works, only embedded pictures are kept', () => {
+  assert.deepEqual(P.caseParts({ questions: ['a', 'b'] }), [{ before: '', first: 1, questions: [{ text: 'a', images: [] }, { text: 'b', images: [] }] }]);
+  assert.deepEqual(P.caseParts({}), []);
+  const ok = { src: 'data:image/png;base64,AAAA', label: 'x' };
+  const p = P.caseParts({ questions: ['a', { text: 'b', before: 'then', images: [ok, { src: 'https://example.com/x.png' }, { src: 'data:image/svg+xml;base64,AAAA' }, null] }, 'c', { text: 'd', before: 'last' }] });
+  assert.deepEqual(p.map(x => [x.before, x.first, x.questions.length]), [['', 1, 1], ['then', 2, 2], ['last', 4, 1]]);
+  assert.deepEqual(p[1].questions[0].images, [ok]);
+});
+t('feedback areas: a name, or a name with a description; "All yes" only where there are steps', () => {
+  assert.deepEqual([P.areaName('n'), P.areaHint('n'), P.areaName({ name: 'n', hint: 'h' }), P.areaHint({ name: 'n', hint: 'h' }), P.areaName(undefined)], ['n', '', 'n', 'h', '']);
+  assert.deepEqual(SAMPLE_FORMS.filter(P.isAssessment).map(P.hasSteps), [true, true, true, true, false]);
+  const csv = P.batchCSV([], [{ name: 'A', email: 'a@example.com', batch: 'b', start: '2026-12-01' }], [{ formId: 'f', moEmail: 'a@example.com', form: { title: 'T', feedback: [{ name: 'Area', hint: 'h' }] }, signedAt: 1, assessorName: 'S', feedback: { 0: 'x' } }], []);
+  assert.ok(csv.includes('Area: x'));
+});
 t('do next, and needs attention is only about pace', () => {
   const d = sampleData(), mo = d.mos[1], p = P.progress(d.forms, mo, [], []);
   assert.equal(P.doNext(p, null).kind, 'assessment'); assert.equal(P.doNext(p, { id: 'r', formId: 'f' }).kind, 'request');
