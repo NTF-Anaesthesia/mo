@@ -79,7 +79,7 @@ Each topic is one screen on a phone: aim for 300–900 words. Start every topic 
 | `script` | `title`, `lines: [text]` | words to say (counselling, handover, closed-loop calls) |
 | `compare` | `cols: [{title, items: [text]}]` | 2–3 columns side by side (pros and cons, A vs B) |
 | `check` | `id`, `title`, `items: [text]` | a tickable checklist; ticks are saved on the phone. `id` unique across the app |
-| `quiz` | `id`, `items: [{q, options: [text], answer: n \| [n…], explain}]` | check-yourself questions (answer = index from 0; an array means "select all"). `id` unique across the app |
+| `quiz` | `id`, `items: [{q, options: [text], answer: n \| [n…], explain}]` | check-yourself questions (answer = index from 0; an array means "select all"). `id` unique across the app. Saved marks follow a question's position; give a question its own `id` when its meaning changes, so it starts unmarked |
 | `drug` | `id` | a drug card with doses worked out for the patient's weight |
 | `drugs` | `ids: [id]`, `title?` | a compact dose table for several drugs |
 | `tool` | `id` | a calculator inline (ids in TOOLS below) |

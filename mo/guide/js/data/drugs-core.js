@@ -179,7 +179,7 @@ export const DRUGS_CORE = [
       { label: 'Top-up during surgery', text: '`25–50 mcg` (`0.5–1 mL`) as needed for stimulation. If the patient breathes on their own, watch the breathing rate.' },
       { label: 'RSI', per: [1, 2], unit: 'mcg/kg', weight: 'TBW', note: 'Before the induction agent. Less, or none, if the patient is shocked.' },
       { label: 'PACU (severe pain)', text: '`10–25 mcg` every `5 min`, checking sedation and breathing between doses.', note: 'Read the anaesthetic chart first. If pain is not settling, tell the primary anaesthetist.' },
-      { label: 'PCA', text: 'A common setting: bolus `10–20 mcg`, lockout `5 min`, no background infusion.', note: 'The acute pain service (APS) or your consultant sets it.' },
+      { label: 'PCA', text: 'NTFGH presets, `20 mcg/mL`, lockout `5 min`, no background: standard `20 mcg` (limit `200 mcg` an hour); OSA or BMI over 30 `20 mcg` (limit `120 mcg`); renal impairment `10 mcg` (limit `120 mcg`).', note: 'The acute pain service (APS) or your consultant sets it.' },
     ],
     onset: '1–2 min (peak `3–5 min`)', duration: '30–60 min after a single dose',
     notes: [
@@ -206,14 +206,15 @@ export const DRUGS_CORE = [
     doses: [
       { label: 'During surgery', per: [0.1], unit: 'mg/kg', weight: 'TBW', note: 'In divided doses, well before the end, so it is working on waking. Use a lower dose in elderly patients and in kidney disease.' },
       { label: 'PACU titration', text: '`1–2 mg` (`1–2 mL`) every `5–10 min` until comfortable (`0.5–1 mg` in the elderly). Stop if the patient is drowsy or breathing fewer than `10` times a minute.', note: 'Read the anaesthetic chart first: how much opioid has already been given, and when.' },
-      { label: 'PCA', text: 'A common setting: bolus `1 mg`, lockout `5 min`, no background infusion.', note: 'The acute pain service (APS) or your consultant sets it.' },
+      { label: 'PCA', text: 'NTFGH presets, `1 mg/mL`, no background: standard `1 mg`, lockout `5 min` (limit `10 mg` an hour); elderly `0.5 mg`, lockout `8 min` (limit `5 mg`); OSA or BMI over 30 `0.5 mg`, lockout `5 min` (limit `5 mg`).', note: 'The acute pain service (APS) or your consultant sets it.' },
     ],
     onset: '5 min. Peak at `15–20 min`', duration: '3–4 h',
     notes: [
       'The peak effect comes late: wait between doses, or they stack up and over-sedate the patient.',
       'Releases histamine: itch, a red flare along the vein, and a fall in blood pressure.',
       'Nausea and vomiting, slow gastric emptying and urinary retention are common.',
-      'Preservative-free intrathecal morphine (`100–150 mcg` with the spinal) relieves pain for up to `24 h`. Breathing can slow many hours later, so check breathing and sedation on the ward.',
+      'Preservative-free intrathecal morphine with the spinal relieves pain for up to `24 h`. At NTFGH use `100–200 mcg` for a general-ward patient, with respiratory rate and sedation score hourly for all `24 h`, VitalScout monitoring and a standby HD or ICU bed.',
+      'Above `200 mcg`, monitoring in HD for `24 h` is recommended; as department practice, `250 mcg` or more goes to HD.',
       'Obesity: base the dose on ideal body weight, then titrate.',
     ],
     cautions: [
@@ -492,7 +493,9 @@ export const DRUGS_CORE = [
     prep: 'Dilute `400 mcg` to `10 mL` with saline',
     conc: { value: 40, unit: 'mcg/mL' },
     doses: [
-      { label: 'Too much opioid', text: '`40 mcg` (`1 mL` of the diluted syringe) IV every `2 min` until the patient rouses and ventilates effectively.' },
+      { label: 'Too much opioid (not PCA or epidural)', text: '`40 mcg` (`1 mL` of the diluted syringe) IV every `2 min` until the patient rouses and ventilates effectively.' },
+      { label: 'PCA over-sedation', text: 'RR `8` or less or sedation score `2` or above: stop PCA, give oxygen, call APS. `400 mcg` plus `3 mL` saline (`100 mcg/mL`): give `100 mcg` IV every `5 min`.' },
+      { label: 'Epidural opioid', text: '`40 mcg` IV, repeated as needed.' },
       { label: 'Not breathing', text: 'Ventilate first. `400 mcg` IV (or IM if there is no IV access), repeated every `2–3 min` as needed.' },
       { label: 'Itch from a spinal opioid', text: '`20–40 mcg` IV (`0.5–1 mL` of the diluted syringe).' },
       { label: 'Infusion', text: 'If sedation keeps coming back: two-thirds of the dose that woke the patient, every hour, by infusion.', note: 'Ask your consultant.' },

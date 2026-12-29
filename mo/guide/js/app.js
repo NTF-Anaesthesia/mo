@@ -31,6 +31,8 @@ const byId = list => Object.assign(Object.create(null), Object.fromEntries(list.
 const crisisById = byId(CRISES);
 const modById = byId(MODULES);
 const hasTool = id => id != null && Object.hasOwn(TOOLS, id);
+// old bookmarks: the Aldrete calculator's address now opens the PADS score
+const toolId = id => id === 'aldrete' ? 'pads' : id;
 
 const topicKey = (m, t) => `${m}/${t}`;
 const allTopics = () => MODULES.flatMap(m => m.topics.map(t => ({ m, t })));
@@ -165,7 +167,7 @@ function moduleList() {
     return section(name, ms.map(m => { const p = moduleProgress(m); return row({ href: `#/learn/${m.id}`, title: m.title, sub: m.summary, meta: rowmeta(p.r, p.n) }); }).join(''));
   }).join('')}
   ${section('More', row({ href: '#/progress', title: 'Progress and checklists' }) + row({ href: '#/settings', title: 'Settings', sub: 'Version and updates' }) + row({ href: '#/about', title: 'About this guide' }), 'This guide is written for the NTFGH anaesthesia department. It supports, and never replaces, your consultant: if you are unsure, ask.')}
-  <p class="app-small"><a href="https://guides.anantf.com/new-mo">Looking for rosters, leave or first-day instructions?</a></p>`;
+  <p class="app-small"><a href="https://guides.anantf.com/start">Looking for rosters, leave or first-day instructions?</a></p>`;
 }
 
 function topicList(m) {
@@ -422,7 +424,7 @@ const SCREENS = {
   },
   '/drugs/:id': { tab: 'drugs', parent: () => '/drugs', ...each(p => drugById[p.id], d => ({ title: d.name, html: () => drugScreen(d), after: root => wirePatient(root, patientChanged) })) },
   '/tools': { tab: 'tools', title: () => 'Calculators', short: () => 'Tools', html: () => toolsScreen() },
-  '/tools/:id': { tab: 'tools', parent: () => '/tools', ...each(p => hasTool(p.id) && p.id, id => ({ title: TOOLS[id].title, html: () => toolScreen(id), after: mountEmbeds })) },
+  '/tools/:id': { tab: 'tools', parent: () => '/tools', ...each(p => hasTool(toolId(p.id)) && toolId(p.id), id => ({ title: TOOLS[id].title, html: () => toolScreen(id), after: mountEmbeds })) },
   '/crisis': { tab: 'crisis', title: () => 'Crisis cards', short: () => 'Crisis', html: () => crisisList() },
   '/crisis/:id': { tab: 'crisis', parent: () => '/crisis', ...each(p => crisisById[p.id], c => ({ title: c.title, html: () => crisisScreen(c) })) },
   '/practice': { tab: 'practice', title: () => 'Practice', html: () => PR.practiceHub() },

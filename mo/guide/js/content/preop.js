@@ -78,7 +78,7 @@ export default {
                   "Discuss delaying elective surgery for BP control"
                 ],
                 [
-                  "Poorly controlled DM (HbA1c above about `8.5%`)",
+                  "Type 2 DM outside NTFGH PEC criteria: HbA1c `9%` or more, random glucose `15 mmol/L` or more, or fasting glucose `10 mmol/L` or more",
                   "Infection, poor wound healing and unstable glucose"
                 ],
                 [
@@ -580,9 +580,12 @@ export default {
           "t": "list",
           "items": [
             "Ask about **SGLT2 inhibitors** by name even without DM. Indications include heart failure and renal disease.",
-            "**Stop** dapagliflozin, empagliflozin and canagliflozin `3 days` before surgery and ertugliflozin `4 days` beforehand.",
+            "**NTFGH, minor day surgery** (eating straight away): stop the SGLT2 inhibitor on the day of surgery and check the blood glucose.",
+            "**NTFGH, moderate or major surgery:** stop dapagliflozin, empagliflozin or canagliflozin at least `48 h` before the day of surgery (`3` doses omitted, counting that day). Stop ertugliflozin at least `3 days` before.",
+            "Avoid dexamethasone around surgery and ask for an early slot on the list.",
             "**Taken too recently?** Alert your consultant. Euglycaemic ketoacidosis can occur with near-normal glucose. If unwell or fasted, check blood ketones and a blood gas.",
             "**Restart SGLT2 inhibitors** only once stable, eating and drinking normally with normal blood ketones. Confirm with your consultant.",
+            "**Check the plan for oral agents and insulin on the day with the consultant or PEC.** That plan controls. The next two points are general teaching.",
             "**For one missed meal**, follow the PEC DM plan. Usually continue DPP-4 inhibitors (e.g. sitagliptin) and metformin. Review metformin for renal impairment, planned contrast or prolonged fasting.",
             "**While fasting**, usually omit sulphonylureas (e.g. gliclazide) and mealtime insulin to prevent hypoglycaemia. Usually give `80%` of long-acting basal insulin or half the usual morning dose of premixed insulin. Confirm the regimen and monitor glucose.",
             "**Never omit basal insulin in type 1 DM.**"
@@ -592,7 +595,10 @@ export default {
           "t": "list",
           "items": [
             "Ask about GLP-1 agonists (semaglutide, liraglutide, dulaglutide) and dual agonists such as tirzepatide. Include oral and weekly preparations for weight loss.",
-            "Record dose, last dose time, recent increases, nausea and fullness. Flag [delayed gastric emptying](#/learn/preop/fasting). Your consultant decides whether to withhold the drug and whether to use a `24 h` clear fluid diet."
+            "Record dose, last dose time, recent increases, nausea and fullness. Flag [delayed gastric emptying](#/learn/preop/fasting).",
+            "**NTFGH, with DM:** omit short-acting agents (liraglutide, lixisenatide) on the day of surgery and long-acting ones (semaglutide, dulaglutide, tirzepatide) `1 week` before.",
+            "**NTFGH, weight loss without DM:** omit short-acting agents `2 days` before and long-acting ones `3 weeks` before.",
+            "**Not withheld long enough?** With severe gut symptoms, consider delaying elective surgery after discussion with the surgeon and patient. Without them, discuss full-stomach precautions or gastric ultrasound."
           ]
         },
         {
@@ -631,13 +637,14 @@ export default {
           "id": "preop-medicines-q",
           "items": [
             {
-              "q": "Your patient took empagliflozin today before surgery tomorrow. Glucose is normal. What now?",
+              "id": "sglt2-major",
+              "q": "Your patient took empagliflozin today before major surgery tomorrow. Glucose is normal. What now?",
               "options": [
                 "Proceed without review",
                 "Alert your consultant"
               ],
               "answer": 1,
-              "explain": "Normal glucose does not exclude euglycaemic ketoacidosis."
+              "explain": "Major surgery needs `3` doses omitted, counting the day of surgery. Normal glucose does not exclude euglycaemic ketoacidosis."
             },
             {
               "q": "Who reviews written instructions to stop ticagrelor after recent coronary stenting?",
@@ -673,18 +680,26 @@ export default {
             "Minimum fast before anaesthesia"
           ],
           "rowHead": true,
-          "caption": "Elective fasting at NTFGH (`6–4–2`)",
+          "caption": "Elective fasting at NTFGH",
           "rows": [
             [
-              "Heavy, fried or fatty meal",
+              "Full fatty meal, including heavy or fried food",
               "`8 h`"
             ],
             [
-              "Light meal or milk (including milk in tea)",
+              "Light meal (adults: up to 2 slices of bread or 4 biscuits, with tea or coffee without milk)",
               "`6 h`"
             ],
             [
-              "Clear fluids including water, pulp-free juice, black tea or coffee and clear carbohydrate drinks",
+              "Infant formula or non-human milk (including milk in tea)",
+              "`6 h`"
+            ],
+            [
+              "Breast milk",
+              "`4 h`"
+            ],
+            [
+              "Clear fluids: water or non-pulp fruit juice",
               "`2 h`"
             ]
           ]
@@ -705,7 +720,8 @@ export default {
           "title": "First case at `8.30 am`",
           "lines": [
             "Finish light food, milk and sweets by `2.30 am`. Finish heavy meals earlier.",
-            "You may drink water, clear apple juice or black tea or coffee without milk until `6.30 am`, then nothing.",
+            "You may drink water or clear apple juice until `6.30 am`, then nothing.",
+            "Have any tea or coffee, without milk, only with your light meal, by `2.30 am`.",
             "Take your tablets with a sip of water at `6 am`, except for those we discussed."
           ]
         },
@@ -719,7 +735,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "In **ERAS**, clear carbohydrate drinks up to the clear fluid cut-off reduce hunger, thirst and the stress response. Usually avoid them in DM unless your consultant advises otherwise."
+          "text": "In **ERAS** protocols, clear carbohydrate drinks reduce hunger, thirst and the stress response. The NTFGH fasting list names water and non-pulp juice as clear fluids, so give other drinks only when your consultant prescribes them. Usually avoid carbohydrate drinks in DM."
         },
         {
           "t": "h",
@@ -766,11 +782,12 @@ export default {
               "explain": "Toast requires `6 h`, leaving a `1½ h` shortfall. Water is fine. Your consultant may move him down the list. Medication cannot make a full stomach safe for elective surgery. Never cancel independently."
             },
             {
+              "id": "full-stomach-water",
               "q": "Who may still have a full stomach after fasting for `6 h`?",
               "options": [
                 "A man with appendicitis who has been vomiting",
                 "A woman on weekly semaglutide injections",
-                "A fit woman for a knee arthroscopy who had black coffee `3 h` ago",
+                "A fit woman for a knee arthroscopy who drank water `3 h` ago",
                 "A man with poorly controlled DM",
                 "A man with a hip fracture who required morphine"
               ],
@@ -780,7 +797,7 @@ export default {
                 3,
                 4
               ],
-              "explain": "Acute abdomen, GLP-1 agonists, poorly controlled DM, trauma and opioids may delay gastric emptying. Tell your consultant, who may choose RSI. Black coffee is clear and `3 h` exceeds `2 h`."
+              "explain": "Acute abdomen, GLP-1 agonists, poorly controlled DM, trauma and opioids may delay gastric emptying. Tell your consultant, who may choose RSI. Water is clear and `3 h` exceeds `2 h`."
             },
             {
               "q": "A healthy adult without aspiration risk is confirmed for a `2 pm` elective list. At `10 am` you find he’s been NBM since midnight. What should you do?",

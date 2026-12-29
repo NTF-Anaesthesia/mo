@@ -264,11 +264,11 @@ export function rcri(items = {}) {
   return { score, risk: [3.9, 6.0, 10.1, 15.0][Math.min(score, 3)] };
 }
 
-/** Modified Aldrete score: activity, breathing, circulation, consciousness, oxygen saturation, each 0–2. Ready at 9 or more with no 0. */
-export function aldrete(items = {}) {
-  const keys = ['activity', 'breathing', 'circulation', 'consciousness', 'spo2'];
+/** NTFGH PACU discharge score (PADS): nine items, each 0–2. Ready at 15 or more of 18 with no 0. */
+export function pads(items = {}) {
+  const keys = ['consciousness', 'activity', 'breathing', 'spo2', 'bp', 'hr', 'ponv', 'pain', 'temp'];
   const vals = keys.map(k => items[k]);
   if (vals.some(v => ![0, 1, 2].includes(v))) return { score: null, ready: false, complete: false };
   const score = vals.reduce((s, v) => s + v, 0);
-  return { score, ready: score >= 9 && !vals.includes(0), complete: true };
+  return { score, ready: score >= 15 && !vals.includes(0), complete: true };
 }

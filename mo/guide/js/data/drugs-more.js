@@ -12,7 +12,8 @@ export const DRUGS_MORE = [
     infusionConc: { value: 0.08, unit: 'mg/mL' },
     doses: [
       { label: 'Bolus for low blood pressure', text: '`10–20 mcg` IV (`1–2 mL` of 1:100,000), repeated or increased as needed', note: 'When your consultant asks, or in a crisis: severe hypotension or bradycardia that is not responding to ephedrine or phenylephrine.' },
-      { label: 'Infusion', per: [0.01, 0.2], unit: 'mcg/kg/min', infusion: true, note: 'Your consultant decides when to start it and the blood pressure target.' },
+      { label: 'Infusion for blood pressure (not anaphylaxis)', per: [0.01, 0.2], unit: 'mcg/kg/min', infusion: true, note: 'Your consultant decides when to start it and the blood pressure target.' },
+      { label: 'Anaphylaxis infusion', per: [0.05, 0.5], unit: 'mcg/kg/min', infusion: true, note: 'Start after 3 boluses, with your consultant, and titrate.' },
       { label: 'Anaphylaxis', text: '`50 mcg` IV (`0.5 mL` of 1:10,000 or `5 mL` of 1:100,000), repeated every 1–2 min as needed. No IV access: `0.5 mg` IM (`0.5 mL` of 1:1000) into the thigh, repeated after 5 min' },
       { label: 'Cardiac arrest', text: '`1 mg` IV (`10 mL` of 1:10,000) every 3–5 min', note: 'Non-shockable rhythm: as soon as you have access. Shockable rhythm: after the third shock. In local anaesthetic toxicity use smaller doses (`1 mcg/kg` or less): see [LAST](#/crisis/last).' },
     ],
@@ -30,7 +31,7 @@ export const DRUGS_MORE = [
       'Tachycardia, arrhythmias and myocardial ischaemia, especially in coronary artery disease.',
       'An infusion that leaks into the tissues damages the skin: check the cannula site.',
     ],
-    local: 'On the basic E-drug tray when your consultant wants it: bring the ampoule out but draw it up only when asked. Bolus strengths 1:10,000 (`100 mcg/mL`) and 1:100,000 (`10 mcg/mL`). Infusion `4 mg` in `50 mL` saline (`80 mcg/mL`), run at `0.01–0.2 mcg/kg/min`.',
+    local: 'On the basic E-drug tray when your consultant wants it: bring the ampoule out but draw it up only when asked. Bolus strengths 1:10,000 (`100 mcg/mL`) and 1:100,000 (`10 mcg/mL`). Infusion `4 mg` in `50 mL` saline (`80 mcg/mL`): `0.01–0.2 mcg/kg/min` for blood pressure support, `0.05–0.5 mcg/kg/min` for anaphylaxis.',
     source: 'handbook',
   },
   {
@@ -259,12 +260,12 @@ export const DRUGS_MORE = [
     prep: 'Neat',
     conc: { value: 2, unit: 'mg/mL' },
     doses: [
-      { label: 'Nausea and vomiting', text: '`4 mg` or `8 mg` IV, usually near the end of surgery' },
+      { label: 'Nausea and vomiting', text: '`4 mg` or `8 mg` IV, usually after induction' },
       { label: 'Rescue in PACU', text: 'Give `4 mg` IV only if none was given in the past 6 h. Otherwise choose a drug from another class' },
     ],
     onset: 'Within 30 min', duration: 'Several hours',
     notes: [
-      'For prevention, give it near the end of surgery.',
+      'For prevention, it works best given after induction.',
       'Pair it with [dexamethasone](#/drugs/dexamethasone) for patients at higher risk. For rescue after both, use another class: [metoclopramide](#/drugs/metoclopramide) or [haloperidol](#/drugs/haloperidol).',
     ],
     cautions: [
@@ -287,7 +288,7 @@ export const DRUGS_MORE = [
     onset: '1–3 min IV', duration: '1–2 h',
     notes: [
       'Speeds gastric emptying: also given before some emergency operations.',
-      'A modest antiemetic at `10 mg`: most useful as a rescue from a different class after ondansetron and dexamethasone.',
+      'A weak antiemetic but a good prokinetic, best used as premedication. It can be a rescue from a different class.',
     ],
     cautions: [
       'Acute dystonia (spasm of the neck, face or eyes) and akathisia (restlessness), more often in young women: stop it and call your consultant. An anticholinergic such as benzatropine treats dystonia.',
@@ -517,12 +518,12 @@ export const DRUGS_MORE = [
     conc: { value: 1, unit: 'unit/mL' },
     doses: [
       { label: 'Hyperkalaemia', text: '`10 units` IV with `25 g` glucose (`250 mL` of 10%, or `50 mL` of 50% into a large vein) over 15–30 min', note: 'Your consultant decides. If the glucose was under `7 mmol/L` before treatment, follow with a 10% dextrose infusion as your consultant decides.' },
-      { label: 'Glucose control', text: 'Variable-rate infusion (`1 unit/mL`) to keep glucose `6–10 mmol/L`: the rate follows the glucose on a scale, with glucose-containing fluid running alongside', note: 'Never start insulin on your own: your consultant decides.' },
+      { label: 'Glucose control', text: 'Variable-rate infusion (`1 unit/mL`) to keep glucose `6–12 mmol/L`: the rate follows the glucose on a scale, with glucose-containing fluid running alongside', note: 'Never start insulin on your own: your consultant decides.' },
     ],
     onset: 'Within 15 min IV', duration: 'Potassium stays lower for 4–6 h. Check glucose for 6 h',
     notes: [
       'Insulin moves potassium into cells. Plasma potassium falls by about `0.6–1.2 mmol/L` within 30–60 min, but total body potassium is unchanged. If the ECG is abnormal, give calcium first. Then give insulin and glucose and plan how to remove the potassium.',
-      'Under anaesthesia aim for glucose `6–10 mmol/L` (`4–12 mmol/L` is acceptable), and check it at least hourly while an insulin infusion runs.',
+      'Around surgery aim for glucose `6–12 mmol/L` (NTFGH), and check it at least hourly while an insulin infusion runs.',
       'Patients with type 1 diabetes always need some insulin, even when fasting, or they develop ketoacidosis: never stop it without a plan.',
     ],
     cautions: [

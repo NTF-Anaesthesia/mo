@@ -1380,7 +1380,7 @@ export default {
           "lines": [
             "“This gentleman is `30`, NKDA, ASA `2` for smoking and BMI `33`.”",
             "“He had a right ankle ORIF under GA with a size `4` i-gel and no muscle relaxant. We did a right popliteal sciatic block at `09:05` with `20 mL` of `0.375%` ropivacaine.”",
-            "“He had IV paracetamol `1 g` at `09:15`, parecoxib `40 mg` at `09:20` and morphine `5 mg` in total, last at `10:40`. We gave dexamethasone `8 mg` after induction and ondansetron `4 mg` at `10:45`.”",
+            "“He had IV paracetamol `1 g` at `09:15`, parecoxib `40 mg` at `09:20` and morphine `5 mg` in total, last at `10:40`. We gave dexamethasone `8 mg` and ondansetron `4 mg` after induction.”",
             "“He had `1.5 L` Hartmann’s with minimal blood loss and no issues.”",
             "“Protect his numb right foot and lower leg. Start oral analgesia before the block wears off tonight. He’s for the general ward. Any questions?”"
           ]

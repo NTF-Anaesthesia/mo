@@ -418,7 +418,7 @@ export default {
         {
           t: 'list',
           items: [
-            'At NTFGH, high BMI or OSA excludes nurse-led discharge. The PACU MO assesses and discharges the patient.',
+            'At NTFGH, confirmed OSA or a difficult airway, BMI above `35` with STOP-BANG `4` or more, or normal BMI with STOP-BANG `5` or more excludes nurse-led discharge. The PACU doctor or APN assesses and discharges the patient.',
           ],
         },
         {
@@ -659,7 +659,7 @@ export default {
           t: 'list',
           items: [
             '**Confirm the type of DM** and the last dose of each DM medication. Ask about home readings, frequency of hypoglycaemia and awareness of symptoms.',
-            'Flag HbA1c above about `8.5%` as this suggests poor control. Your consultant decides whether to proceed.',
+            '**NTFGH PEC criteria for type 2 DM:** HbA1c below `9%`, with random glucose below `15 mmol/L` or fasting glucose below `10 mmol/L`. Otherwise tell your consultant: the patient should be admitted a day early to optimise glucose.',
             '**Screen for silent IHD**, renal disease, foot ulcers and neuropathy.',
             '**Suspect autonomic neuropathy** if there’s postural giddiness, early satiety or vomiting of undigested food hours after a meal. Anticipate hypotension on induction and silent myocardial ischaemia.',
             '**Check the prayer sign.** If joint stiffness prevents the palms from meeting flat, anticipate difficult laryngoscopy.',
@@ -687,14 +687,16 @@ export default {
           t: 'list',
           items: [
             'Flag weekly, daily or oral preparations early, such as semaglutide, dulaglutide, liraglutide and tirzepatide. The stomach may still contain food despite withholding treatment or absent symptoms.',
-            '**Your consultant decides whether to withhold or continue.** Discuss clear fluids for `24 h`, gastric ultrasound, RA or full-stomach precautions.',
+            '**NTFGH holds with DM:** omit short-acting agents (liraglutide, lixisenatide) on the day of surgery and long-acting ones (semaglutide, dulaglutide, tirzepatide) `1 week` before.',
+            '**For weight loss without DM:** omit short-acting agents `2 days` before and long-acting ones `3 weeks` before.',
+            '**Not withheld long enough?** With severe gut symptoms, consider delaying elective surgery after discussion with the surgeon and patient. Without them, discuss full-stomach precautions or gastric ultrasound.',
           ],
         },
         {
           t: 'list',
           items: [
             '**Check capillary glucose** before induction, every `1–2 h` in long cases and in PACU. Anaesthesia may mask sweating, tremor and confusion.',
-            '**Aim for `6–10 mmol/L`.** Up to `12 mmol/L` is acceptable. Inform your consultant if higher. Check ketones in type 1 DM or if on an SGLT2 inhibitor.',
+            '**Aim for `6–12 mmol/L`** around surgery (NTFGH). Inform your consultant if outside it. Check ketones in type 1 DM or if on an SGLT2 inhibitor.',
             '**Protect insensate feet and pressure areas.** Give antibiotics on time as infection risk is higher.',
           ],
         },

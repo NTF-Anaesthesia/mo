@@ -147,11 +147,14 @@ function check(b, attrs) {
   }).join('')}</ul>${foot}</fieldset>`;
 }
 
+/** Where a question's mark is saved. A changed question gets an `id`, so it doesn't inherit the old mark. */
+export const quizKey = (qid, q, i) => `${qid}:${q?.id ?? i}`;
+
 function quiz(b, src) {
   const list = b.items || [];
   let done = 0, right = 0;
-  list.forEach((_, i) => {
-    const p = getQuiz(`${b.id}:${i}`);
+  list.forEach((q, i) => {
+    const p = getQuiz(quizKey(b.id, q, i));
     if (p) { done++; if (p.ok) right++; }
   });
   const meta = done ? `${right}/${list.length} right` : `${list.length} question${list.length === 1 ? '' : 's'}`;
@@ -162,7 +165,7 @@ export function quizItem(qid, q, i, src) {
   const attrs = (field, value) => sourceAttrs(src, `items.${i}.${field}`, value);
   const multi = Array.isArray(q.answer);
   const name = `${qid}-${i}`;
-  const prev = getQuiz(`${qid}:${i}`);
+  const prev = getQuiz(quizKey(qid, q, i));
   return `<form class="qitem" data-q="${i}" data-quizid="${esc(qid)}" novalidate><fieldset><legend><span class="qn">${i + 1}</span> <span class="qtext"${attrs('q', q.q)}>${md(q.q)}</span>${multi ? ' <span class="app-muted">(choose all that apply)</span>' : ''}</legend><div class="app-choices">${q.options.map((o, j) => `<label class="app-choice"><input type="${multi ? 'checkbox' : 'radio'}" name="${esc(name)}" value="${j}"><span class="app-choice-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span class="app-choice-text"${attrs(`options.${j}`, o)}>${md(o)}</span><span class="app-choice-tag"></span></label>`).join('')}</div></fieldset><div class="qrow"><button type="submit" class="app-btn app-btn--outline app-btn--compact">Check answer</button>${prev ? `<span class="app-muted app-small">Last time: ${prev.ok ? 'right' : 'not quite'}</span>` : ''}</div><div class="qfb" role="status" aria-live="polite"></div></form>`;
 }
 
@@ -229,13 +232,13 @@ export function wire(root, { quizzes = {}, mount, saved } = {}) {
       const ok = markQuiz(form, q);
       if (ok != null) {
         const qid = form.dataset.quizid;
-        setQuiz(`${qid}:${form.dataset.q}`, ok);
+        setQuiz(quizKey(qid, q, form.dataset.q), ok);
         saved?.();
         const meta = form.closest('.quiz-more')?.querySelector('.more-meta');
         const list = quizzes[qid] || [];
         if (meta && list.length) {
           let done = 0, right = 0;
-          list.forEach((_, idx) => { const p = getQuiz(`${qid}:${idx}`); if (p) { done++; if (p.ok) right++; } });
+          list.forEach((x, idx) => { const p = getQuiz(quizKey(qid, x, idx)); if (p) { done++; if (p.ok) right++; } });
           meta.textContent = done ? `${right}/${list.length} right` : `${list.length} question${list.length === 1 ? '' : 's'}`;
         }
       }

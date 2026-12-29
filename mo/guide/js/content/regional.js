@@ -602,7 +602,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Hand over for [recovery and day surgery discharge](#/learn/pacu/pacu-job). Allow at least `30 min` unless eligible for eye fast track. Day patients need a responsible adult escort. Advise against driving, alcohol and signing legal documents for `24 h`.',
+          text: 'Hand over for [recovery and day surgery discharge](#/learn/pacu/pacu-job). Allow at least `30 min` unless eligible for [fast track](#/learn/pacu/pacu-job) (`15 min`). Day patients need a responsible adult escort. Advise against driving, alcohol and signing legal documents for `24 h`.',
         },
         {
           t: 'scenario',

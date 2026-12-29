@@ -96,7 +96,7 @@ export const CRISES = [
         '**Start adrenaline infusion** with consultant after `3` boluses.',
         '**Insert second large IV cannula**, then arterial line when possible.',
         '**Treat [bronchospasm](#/crisis/bronchospasm)** with salbutamol and magnesium.',
-        '**Sample tryptase promptly** without delaying treatment.',
+        '**Plan serum tryptase** `1–2 h` after the reaction, without delaying treatment.',
         '**Ask consultant** about stopping versus expedited completion.',
       ] },
       { title: 'If not improving', items: [
@@ -109,7 +109,7 @@ export const CRISES = [
     doses: [
       { label: 'Adrenaline IV', text: '`50 mcg` every `1–2 min` as needed (`0.5 mL` of `1:10,000` or `5 mL` of `1:100,000`).', drug: 'adrenaline' },
       { label: 'Adrenaline IM', text: 'No IV? `0.5 mg` (`0.5 mL` of `1:1000`) outer thigh. Repeat after `5 min`.', drug: 'adrenaline' },
-      { label: 'Adrenaline infusion', text: 'IV `4 mg` to `50 mL` with saline (`80 mcg/mL`). Start `0.05–0.1 mcg/kg/min`. [Range](#/tools/infusions) `0.01–0.2 mcg/kg/min`.', drug: 'adrenaline' },
+      { label: 'Adrenaline infusion', text: 'IV `4 mg` to `50 mL` with saline (`80 mcg/mL`). Titrate `0.05–0.5 mcg/kg/min` for anaphylaxis. The [calculator](#/tools/infusions) range is for blood pressure support, not anaphylaxis.', drug: 'adrenaline' },
       { label: 'Crystalloid', text: 'Rapid `20 mL/kg` IV (`1.4 L` at `70 kg`). Repeat as needed.' },
       { label: 'Salbutamol', text: 'See [bronchospasm](#/crisis/bronchospasm).', drug: 'salbutamol' },
       { label: 'Vasopressin', text: 'Refractory shock. `1–2 units` IV bolus then consultant-directed infusion if needed.', drug: 'vasopressin' },
@@ -122,8 +122,8 @@ export const CRISES = [
       'Once the patient is stable, your consultant may give hydrocortisone for refractory bronchospasm or asthma, or a non-sedating oral antihistamine for persistent skin symptoms.',
     ],
     after: [
-      'Time-label clotted serum tryptase. First during treatment, second `1–2 h` from onset (latest `4 h`).',
-      'Baseline ≥`24 h` later or at allergy clinic. Consultant refers for testing.',
+      'Send a serum tryptase `1–2 h` after the reaction and label the time.',
+      'Your consultant refers to the allergy clinic for testing.',
       'Time preceding drugs/products in anaesthetic record. Epic entry “Suspected perioperative anaphylaxis, cause under investigation”.',
       'Avoid all suspects pending testing. Defer individual drug labels.',
       'Inform patient, provide letter, report adverse drug reaction.',
@@ -365,7 +365,7 @@ export const CRISES = [
     ],
     after: [
       'Severe/prolonged? ICU, gas, chest X-ray.',
-      'Possible [anaphylaxis](#/crisis/anaphylaxis) warrants tryptase samples.',
+      'Possible [anaphylaxis](#/crisis/anaphylaxis) warrants a tryptase sample.',
       'Document the event and discuss a review of asthma or COPD treatment.',
     ],
     related: ['anaphylaxis', 'high-airway-pressure', 'hypoxia'],
@@ -897,7 +897,7 @@ export const CRISES = [
     title: 'Opioid overdose',
     summary: 'Drowsiness and slow breathing after opioids.',
     recognise: [
-      '**Drowsy/unrousable**, shallow breathing <`8/min`, snoring or obstruction.',
+      '**Drowsy/unrousable**, shallow breathing `8/min` or less, snoring or obstruction.',
       '**Pinpoint pupils.**',
       '**CO2 rises first.** Oxygen delays desaturation.',
       '**Recovery or ward** after boluses, patient-controlled analgesia (PCA), intrathecal/epidural morphine (up to `24 h`).',
@@ -912,7 +912,9 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Treat apnoea immediately.** Ventilate, give naloxone `400 mcg` IV.',
-        'If the patient is breathing slowly, titrate naloxone `40 mcg` IV every `2 min` until they rouse and ventilate effectively.',
+        '**On PCA** (RR `8` or less or sedation score `2` or above): stop PCA, give oxygen, call the acute pain service (APS) and give naloxone `100 mcg` IV every `5 min`.',
+        '**After epidural opioid:** give naloxone `40 mcg` IV, repeated as needed.',
+        'After **other opioids**, if breathing slowly, titrate naloxone `40 mcg` IV every `2 min` until they rouse and ventilate effectively.',
         '**Give naloxone** `400 mcg` IM without IV access.',
         '**Exclude** residual paralysis, hypoglycaemia, stroke, hypercapnia, sepsis and benzodiazepines.',
       ] },
@@ -923,7 +925,9 @@ export const CRISES = [
       ] },
     ],
     doses: [
-      { label: 'Naloxone IV', text: 'Dilute `400 mcg` to `10 mL` with saline (`40 mcg/mL`). Give `40 mcg` (`1 mL`) every `2 min`. Apnoea requires ventilation and `400 mcg` immediately.', drug: 'naloxone' },
+      { label: 'Naloxone IV, PCA', text: '`400 mcg` (`1 mL`) plus `3 mL` saline (`100 mcg/mL`). Give `100 mcg` every `5 min` until RR is above `8` and sedation score below `2`. Call APS.', drug: 'naloxone' },
+      { label: 'Naloxone IV, epidural', text: '`40 mcg` bolus, repeated as needed.', drug: 'naloxone' },
+      { label: 'Naloxone IV, other opioids', text: 'Dilute `400 mcg` to `10 mL` with saline (`40 mcg/mL`). Give `40 mcg` (`1 mL`) every `2 min`. Apnoea requires ventilation and `400 mcg` immediately.', drug: 'naloxone' },
       { label: 'Naloxone IM', text: '`400 mcg` IM. Repeat after `2–3 min` if needed.', drug: 'naloxone' },
       { label: 'Naloxone infusion', text: 'Two-thirds effective cumulative dose hourly IV in saline. Titrate to breathing/sedation.', drug: 'naloxone' },
       { label: 'Flumazenil', text: 'Consultant only: `200 mcg` IV then `100 mcg` every minute to `1 mg`.', drug: 'flumazenil' },

@@ -1,6 +1,6 @@
 # MO guide status
 
-Last updated 25 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
+Last updated 29 Dec 2026. Live and unlisted at anantf.com/mo/guide/ and mo.anantf.com/guide/. No open PR.
 Pick up from "Not done yet".
 
 ## Open check
@@ -9,6 +9,7 @@ Pick up from "Not done yet".
 
 ## Recently done
 
+- 29 Dec 2026. Aligned PACU discharge (PADS, eligibility, fast track), fasting, DM drugs and targets, intrathecal morphine, PCA presets and rescue, PONV timing and anaphylaxis infusion and tryptase with current NTFGH practice. Oral agents and insulin on the day still defer to the consultant or PEC plan (owner to confirm the wording). Added First Month & OT Conduct; members' guide link is now `/start`. Changed checklists and questions start unmarked. Checks: `node mo/guide/test/handbook.test.mjs`.
 - 25 Dec 2026. Reduced Learn to 46 topics. Retired calling for help and eye cases with bookmark redirects. Kept documentation and green anaesthesia, PCA, and frailty and delirium at their existing addresses. Updated the GE Aisys CS2 checkout and NTFGH surgical antibiotic prophylaxis.
 - 25 Dec 2026. Aligned phenylephrine self-dilution, Holliday–Segar maintenance fluids, preoxygenation EtO2, aspirin and clopidogrel holds and adult extubation tidal volume with the approved guide updates.
 - 25 Dec 2026. Moved routine guidance and short accordions into readable text across all 48 Learn topics. Kept emergency callouts, short clinical warnings and reference accordions. Added the original 4th edition MO handbook author credit to About.
