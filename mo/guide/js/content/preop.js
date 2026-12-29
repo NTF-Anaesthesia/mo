@@ -699,7 +699,7 @@ export default {
               "`4 h`"
             ],
             [
-              "Clear fluids: water or non-pulp fruit juice",
+              "Clear fluids: water, non-pulp fruit juice, black tea or coffee",
               "`2 h`"
             ]
           ]
@@ -720,8 +720,7 @@ export default {
           "title": "First case at `8.30 am`",
           "lines": [
             "Finish light food, milk and sweets by `2.30 am`. Finish heavy meals earlier.",
-            "You may drink water or clear apple juice until `6.30 am`, then nothing.",
-            "Have any tea or coffee, without milk, only with your light meal, by `2.30 am`.",
+            "You may drink water, clear apple juice or black tea or coffee without milk until `6.30 am`, then nothing.",
             "Take your tablets with a sip of water at `6 am`, except for those we discussed."
           ]
         },
@@ -735,7 +734,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "In **ERAS** protocols, clear carbohydrate drinks reduce hunger, thirst and the stress response. The NTFGH fasting list names water and non-pulp juice as clear fluids, so give other drinks only when your consultant prescribes them. Usually avoid carbohydrate drinks in DM."
+          "text": "In **ERAS** protocols, clear carbohydrate drinks reduce hunger, thirst and the stress response. The NTFGH fasting list doesn’t mention them, so check with your consultant first. Usually avoid carbohydrate drinks in DM."
         },
         {
           "t": "h",
@@ -782,12 +781,11 @@ export default {
               "explain": "Toast requires `6 h`, leaving a `1½ h` shortfall. Water is fine. Your consultant may move him down the list. Medication cannot make a full stomach safe for elective surgery. Never cancel independently."
             },
             {
-              "id": "full-stomach-water",
               "q": "Who may still have a full stomach after fasting for `6 h`?",
               "options": [
                 "A man with appendicitis who has been vomiting",
                 "A woman on weekly semaglutide injections",
-                "A fit woman for a knee arthroscopy who drank water `3 h` ago",
+                "A fit woman for a knee arthroscopy who had black coffee `3 h` ago",
                 "A man with poorly controlled DM",
                 "A man with a hip fracture who required morphine"
               ],
@@ -797,7 +795,7 @@ export default {
                 3,
                 4
               ],
-              "explain": "Acute abdomen, GLP-1 agonists, poorly controlled DM, trauma and opioids may delay gastric emptying. Tell your consultant, who may choose RSI. Water is clear and `3 h` exceeds `2 h`."
+              "explain": "Acute abdomen, GLP-1 agonists, poorly controlled DM, trauma and opioids may delay gastric emptying. Tell your consultant, who may choose RSI. Black coffee is clear and `3 h` exceeds `2 h`."
             },
             {
               "q": "A healthy adult without aspiration risk is confirmed for a `2 pm` elective list. At `10 am` you find he’s been NBM since midnight. What should you do?",

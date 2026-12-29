@@ -61,8 +61,10 @@ t('4 observation and discharge physiology', () => {
 t('5 elective fasting', () => {
   const f = topic('preop/fasting');
   has(f, /non-pulp fruit juice/, /Breast milk `4 h`/, /non-human milk/, /[Ff]atty meal/);
-  not(f + card('numbers-16'), /clear fluids including water, pulp-free juice, black tea/i);
-  not(all, /water, clear apple juice or black tea|pulp, black tea or coffee|Black coffee is clear|black coffee `3 h`/);
+  // black tea and coffee stay clear fluids (owner, 29 Dec 2026)
+  has(f, /non-pulp fruit juice, black tea or coffee `2 h`/, /Black coffee is clear/);
+  has(card('numbers-16'), /black tea or coffee/);
+  not(all, /tea or coffee, without milk, only with/);
   has(card('numbers-15'), /[Bb]reast milk/, /`4 h`/, /formula/);
 });
 t('6 SGLT2 holds by surgical category', () => {
@@ -162,8 +164,8 @@ t('P11 PADS tool matches Annex 2; no Aldrete tool', () => {
 t('P12 changed checklists and questions get new keys, others keep theirs', () => {
   assert.ok(!block('check', 'pacu-discharge-check') && block('check', 'pacu-discharge-check-pads'));
   const key = (id, i) => R.quizKey(id, block('quiz', id).items[i], i);
-  for (const [id, i] of [['pacu-pacu-job-review', 0], ['preop-medicines-q', 0], ['preop-fasting-q', 1]]) assert.notEqual(key(id, i), `${id}:${i}`);
-  for (const [id, i] of [['pacu-pacu-job-review', 1], ['preop-medicines-q', 1], ['preop-fasting-q', 0], ['preop-fasting-q', 2], ['pacu-ponv-review', 2]]) assert.equal(key(id, i), `${id}:${i}`);
+  for (const [id, i] of [['pacu-pacu-job-review', 0], ['preop-medicines-q', 0]]) assert.notEqual(key(id, i), `${id}:${i}`);
+  for (const [id, i] of [['pacu-pacu-job-review', 1], ['preop-medicines-q', 1], ['preop-fasting-q', 0], ['preop-fasting-q', 1], ['preop-fasting-q', 2], ['pacu-ponv-review', 2]]) assert.equal(key(id, i), `${id}:${i}`);
 });
 t('P13 status entry', () => has(fs.readFileSync(new URL('../../STATUS.md', import.meta.url), 'utf8'), /29 Dec 2026/));
 
