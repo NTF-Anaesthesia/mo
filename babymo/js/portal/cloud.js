@@ -9,7 +9,7 @@
 //   requests/{token}                 { moEmail, moName, batch, formId, caseFields, status, createdAt, usedBy? }
 //   signoffs/{token}                 the sign-off, with a snapshot of the form as shown; same id as its request
 //   signoffs/{token}/history/{rev}   the version before each correction
-//   cbdSessions/{batch}__{caseId}    { batch, caseId, leaderEmail, leaderName, done, updatedAt }
+//   cbdSessions/{batch}__{caseId}    { batch, caseId, leaderEmail, leaderName, done, stamp, updatedAt }
 //   attendance/{caseId}__{email}     { batch, caseId, moEmail, leaderEmail, leaderName, at }
 
 import { shared } from '../cloud.js';
@@ -106,7 +106,6 @@ async function one(path, id) {
   });
 }
 export const getRequest = rid => one('requests', rid);
-const getSession = id => one('cbdSessions', id);
 export const getSignoff = rid => one('signoffs', rid);
 
 // ---- requests ----
@@ -180,24 +179,29 @@ export async function saveCbd(batchId, caseId, next, seen) {
   return guard(async () => {
     const { db, F } = await portal();
     const who = await me(), email = emailNow();
+    const session = F.doc(db, 'cbdSessions', `${batchId}__${caseId}`);
+    const lead = done => ({ batch: batchId, caseId, leaderEmail: email, leaderName: who.name, done, stamp: P.newToken() });
+    const put = s => b => b.set(session, { ...s, updatedAt: F.serverTimestamp() });
+    // a part is written only while the session is still the one expected, so nobody else's change is undone
+    const write = (expected, ops) => withTimeout(F.runTransaction(db, async t => {
+      const now = await t.get(session);
+      if (!P.sameSession(expected, now.exists() ? withId(now) : null)) throw own('changed');
+      ops.forEach(f => f(t));
+    }));
+    // A big batch takes several parts. First the session is claimed, if it is still the one the screen showed: from then
+    // on every other screen is out of date, and someone who takes over after that stops the remaining parts.
+    const claim = lead(false);
+    await write(seen, [put(claim)]);
     const had = await all(db, F, 'attendance', ['batch', batchId], ['caseId', caseId]);
     const want = next?.done ? next.mos : [];
+    const saved = next ? lead(!!next.done) : null;
     const ops = [
       ...had.filter(a => !want.includes(a.moEmail)).map(a => b => b.delete(F.doc(db, 'attendance', a.id))),
       ...want.filter(m => !had.some(a => a.moEmail === m)).map(m => b => b.set(F.doc(db, 'attendance', `${caseId}__${m}`), { batch: batchId, caseId, moEmail: m, leaderEmail: email, leaderName: who.name, at: F.serverTimestamp() })),
+      saved ? put(saved) : b => b.delete(session),   // "done" is written last, so it never shows before the names are in
     ];
-    const session = F.doc(db, 'cbdSessions', `${batchId}__${caseId}`);
-    ops.push(next ? b => b.set(session, { batch: batchId, caseId, leaderEmail: email, leaderName: who.name, done: !!next.done, updatedAt: F.serverTimestamp() }) : b => b.delete(session));
-    // each part is written only while the session is still the one the screen showed, so a screen opened before someone
-    // else's change cannot undo it
-    for (let i = 0; i < ops.length; i += CHUNK) {   // "done" is written last, so it never shows before the names are in
-      await withTimeout(F.runTransaction(db, async t => {
-        const now = await t.get(session);
-        if (!P.sameSession(seen, now.exists() ? withId(now) : null)) throw own('changed');
-        ops.slice(i, i + CHUNK).forEach(f => f(t));
-      }));
-    }
-    return next ? getSession(session.id).catch(() => undefined) : null;   // unread: an Undo is then refused, not guessed
+    for (let i = 0; i < ops.length; i += CHUNK) await write(claim, ops.slice(i, i + CHUNK));
+    return saved;   // exactly what was written, never a later read: an Undo must not take someone else's change for its own
   });
 }
 

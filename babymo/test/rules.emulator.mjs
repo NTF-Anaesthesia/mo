@@ -521,6 +521,8 @@ await t('P8 assessor marks who came', assertSucceeds(mark(a2, AS2, MO1)));
 await t('P8 assessor marks it done', assertSucceeds(lead(a2, AS2, true)));
 await t('P8 the MO sees their own attendance', assertSucceeds(getDoc(doc(m1, 'attendance', 'c1__' + MO1))));
 await t('P8 assessor reads the batch', assertSucceeds(getDocs(query(collection(a1, 'attendance'), where('batch', '==', 'b1'), where('caseId', '==', 'c1')))));
+await t('P8 a session may carry the stamp of its write', assertSucceeds(lead(a1, AS1, false, { stamp: 'made-up-stamp' })));
+await t('P8 the stamp is short text only', assertFails(lead(a1, AS1, false, { stamp: 'x'.repeat(65) })));
 await t('P8 no score on attendance', assertFails(mark(a2, AS2, MO2, { score: 5 })));
 await t('P8 no score on a session', assertFails(lead(a2, AS2, true, { score: 5 })));
 await t('P8 cannot lead in another senior\'s name', assertFails(lead(a2, AS1, false)));

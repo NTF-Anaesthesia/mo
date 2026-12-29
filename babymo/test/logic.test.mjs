@@ -223,6 +223,9 @@ t('a CBD session is the same only while nobody has changed it', () => {
   assert.equal(P.sameSession(null, undefined), true); assert.equal(P.sameSession(a, { ...a }), true);
   for (const b of [null, { ...a, done: true }, { ...a, leaderEmail: 'b@example.com' }, { ...a, updatedAt: 2 }]) assert.equal(P.sameSession(a, b), false);
   assert.equal(P.sameSession(undefined, a), false);
+  const s = { ...a, stamp: 'x' };   // the stamp names the write, so what was written can be matched before its time is known
+  assert.equal(P.sameSession({ ...s, updatedAt: undefined }, s), true);
+  assert.equal(P.sameSession(s, { ...s, stamp: 'y' }), false);
 });
 t('day N of 30', () => {
   const now = new Date(2027, 0, 1, 12);

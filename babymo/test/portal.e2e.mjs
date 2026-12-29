@@ -262,6 +262,30 @@ try {
       assert.equal((await store()).signoffs[id].comment, 'Typed after it was saved');
     }
   });
+  await step('typing in a second tab during a slow save is never replaced by older answers, or dropped', async () => {
+    for (const late of [false, true]) {
+      const id = await newForm();
+      await page.evaluate(() => localStorage.setItem('T_SLOW', '2500'));
+      await S('#do-sign').click(); await confirmSign();
+      const tab = await ctx.newPage(), T = s => tab.locator('.ui-screen.is-top ' + s);
+      await tab.goto(page.url()); await T('#sign').waitFor();
+      await T('#comment').fill('Edited during the save');
+      await S('#savestate:has-text("Correction not saved yet")').waitFor();
+      await T('#comment').fill('Newest comment after the save');
+      await page.evaluate(() => localStorage.removeItem('T_SLOW'));
+      if (late) await page.evaluate(id => { const d = JSON.parse(localStorage.getItem('bm-portal-demo-v1')); d.signoffs[id].signedAt -= 16 * 60 * 1000; localStorage.setItem('bm-portal-demo-v1', JSON.stringify(d)); }, id);
+      for (const again of [false, true]) {
+        await tab.reload(); await T('#sign, #res-signed').first().waitFor();
+        if (late) assert.match(await T('#unsent').innerText(), /Newest comment after the save/, `still there, reload ${again ? 2 : 1}`);
+        else assert.equal(await T('#comment').inputValue(), 'Newest comment after the save');
+      }
+      if (!late) {
+        await T('#do-sign').click(); await T('#res-signed').waitFor();
+        assert.equal((await store()).signoffs[id].comment, 'Newest comment after the save');
+      }
+      await tab.close();
+    }
+  });
   await step('a CBD screen opened before someone else\'s change cannot undo it', async () => {
     const other = next => page.evaluate(async next => {
       const B = await import('/babymo/js/portal/local.js'), d = JSON.parse(localStorage.getItem('bm-portal-demo-v1'));
@@ -295,7 +319,7 @@ try {
     await check('cbd-leading');
     await S('#done').click(); await S('#came').waitFor(); assert.equal(await S('#came li').count(), 2);
     const d = await store(); assert.equal(d.attendance['sample-cbd-2__sample.panda@example.com'].leaderEmail, 'sample.senior@example.com');
-    assert.deepEqual(Object.keys(d.sessions['sample-batch__sample-cbd-2']).sort(), ['batch', 'caseId', 'done', 'leaderEmail', 'leaderName', 'updatedAt'], 'no scores');
+    assert.deepEqual(Object.keys(d.sessions['sample-batch__sample-cbd-2']).sort(), ['batch', 'caseId', 'done', 'leaderEmail', 'leaderName', 'stamp', 'updatedAt'], 'no scores');
     await check('cbd-done');
     await S('#undo').click(); await S('#who').waitFor();
     assert.equal((await store()).attendance['sample-cbd-2__sample.panda@example.com'], undefined);

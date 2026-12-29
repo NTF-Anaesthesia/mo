@@ -328,10 +328,11 @@ service cloud.firestore {
     match /cbdSessions/{id} {
       allow read: if assessor();
       allow create, update: if assessor()
-        && request.resource.data.keys().hasOnly(['batch', 'caseId', 'leaderEmail', 'leaderName', 'done', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['batch', 'caseId', 'leaderEmail', 'leaderName', 'done', 'stamp', 'updatedAt'])
         && id == request.resource.data.batch + '__' + request.resource.data.caseId
         && request.resource.data.leaderEmail == email() && ownName(request.resource.data.leaderName)
         && request.resource.data.done is bool
+        && shortText(request.resource.data.get('stamp', ''), 64)   // a random mark: which write this was
         && request.resource.data.updatedAt == request.time
         && formKind(request.resource.data.caseId) == 'cbd';
       allow delete: if assessor();

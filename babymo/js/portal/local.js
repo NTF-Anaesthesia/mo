@@ -118,7 +118,7 @@ export async function saveCbd(batch, caseId, next, seen) {
   for (const [k, a] of Object.entries(d.attendance)) if (a.batch === batch && a.caseId === caseId) delete d.attendance[k];
   if (!next) delete d.sessions[key];
   else {
-    d.sessions[key] = { batch, caseId, leaderEmail: i.email, leaderName: i.name, done: !!next.done, updatedAt: Date.now() };
+    d.sessions[key] = { batch, caseId, leaderEmail: i.email, leaderName: i.name, done: !!next.done, stamp: P.newToken(), updatedAt: Date.now() };
     if (next.done) for (const email of next.mos) {
       if (d.mos.find(m => m.email === email)?.batch !== batch) throw fail('permission');
       d.attendance[`${caseId}__${email}`] = { batch, caseId, moEmail: email, leaderEmail: i.email, leaderName: i.name, at: Date.now() };

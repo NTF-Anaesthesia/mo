@@ -281,6 +281,9 @@ export function createPortal(ctx) {
   // nothing. It is only called saved once the server says so.
   const draftKey = (rid, email, fix) => `bm-draft:${email}:${rid}${fix ? ':fix' : ''}`;
   const lastKey = (email, req) => `bm-last:${email}:${req.moEmail}:${req.formId}`;
+  // The form may be open in two tabs, so either draft of a request can hold the latest typing: the newer one counts.
+  const newestDraft = (rid, email) => [false, true].map(fix => lsJson(draftKey(rid, email, fix))).filter(Boolean).sort((a, b) => b.at - a.at)[0] || null;
+  const dropDrafts = (rid, email) => { lsDel(draftKey(rid, email, false)); lsDel(draftKey(rid, email, true)); };
 
   async function viewSign(v, rid, fix = false) {
     const head = { title: 'Sign off', back: { to: '/lead', label: 'Back' } };
@@ -289,9 +292,8 @@ export function createPortal(ctx) {
     catch (e) { if (e.code !== 'offline') throw e; who = { email: await B.emailOnly(), name: '', assessor: true, offline: true }; }
     if (!who) return;
     // a correction half typed is carried on after a reload (the address doesn't say which of the two this was)
-    const fixing = lsJson(draftKey(rid, who.email, true));
-    fix ||= !!fixing;
-    const kept = fix ? fixing : lsJson(draftKey(rid, who.email, false));
+    fix ||= !!lsJson(draftKey(rid, who.email, true));
+    const kept = newestDraft(rid, who.email);
     let req = null, signoff = null, forms = null, offline = false;
     try {
       req = await B.getRequest(rid);
@@ -314,11 +316,13 @@ export function createPortal(ctx) {
       // typed after the save that arrived: while the 15 minutes last it carries on as a correction, never dropped
       const unsent = !!kept && !P.sameMarks(signoff, P.cleanMarks(signoff.form, kept.marks));
       if ((fix || unsent) && P.correctable(signoff, who.email)) {
-        if (!fix && lsSet(draftKey(rid, who.email, true), JSON.stringify(kept))) lsDel(draftKey(rid, who.email, false));
+        if (kept && lsSet(draftKey(rid, who.email, true), JSON.stringify(kept))) lsDel(draftKey(rid, who.email, false));
         return signForm(v, head, { rid, who, req, form: signoff.form, start: kept?.marks || signoff, fix: true });
       }
-      lsDel(draftKey(rid, who.email, false));
-      return savedScreen(v, head, rid, who, signoff, unsent);
+      // what was never saved stays on the phone; it is only no longer offered for this MO's next request
+      if (!unsent) dropDrafts(rid, who.email);
+      else if (lsJson(lastKey(who.email, req))?.rid === rid) lsDel(lastKey(who.email, req));
+      return savedScreen(v, head, rid, who, signoff, unsent ? kept.marks : null);
     }
     const state = P.requestState(req, who.email);
     if (state !== 'open') {
@@ -330,10 +334,13 @@ export function createPortal(ctx) {
     signForm(v, head, { rid, who, req, form, start: kept?.marks, fix: false });
   }
 
-  function savedScreen(v, head, rid, who, s, unsent = false) {
+  // unsent: answers typed on this phone that the signed form does not have, and now cannot
+  function savedScreen(v, head, rid, who, s, unsent = null) {
     const until = s.signedAt + P.CORRECT_MS;
     const can = P.correctable(s, who.email);
-    if (!resultScreen(v, head, s, `${demoBar(v)}<div class="app-panel ok" id="savestate" role="status">${badge('Saved', 'app-badge--ok')} Signed and saved.${unsent ? ' <b>The correction you typed was not saved:</b> the 15 minutes are over.' : ''}${can ? ` You can correct it until ${esc(new Date(until).toLocaleTimeString('en-SG', { hour: '2-digit', minute: '2-digit', hour12: false }))}.` : ''}</div>
+    const written = unsent ? [unsent.comment && ['Comment', unsent.comment], ...(s.form.feedback || []).map((name, i) => unsent.feedback?.[i] && [name, unsent.feedback[i]])].filter(Boolean) : [];
+    if (!resultScreen(v, head, s, `${demoBar(v)}<div class="app-panel ok" id="savestate" role="status">${badge('Saved', 'app-badge--ok')} Signed and saved.${unsent ? ' <b>The correction you typed was not saved:</b> the 15 minutes are over. It is still on this phone.' : ''}${can ? ` You can correct it until ${esc(new Date(until).toLocaleTimeString('en-SG', { hour: '2-digit', minute: '2-digit', hour12: false }))}.` : ''}</div>
+      ${written.length ? `<div class="app-panel warn" id="unsent"><p class="app-small" style="margin:0"><b>Typed but not saved</b></p>${written.map(([name, text]) => `<p class="app-small" style="margin:4px 0 0">${esc(name)}: ${nl(text)}</p>`).join('')}</div>` : ''}
       ${can ? '<div class="app-btn-stack"><button type="button" class="app-btn app-btn--outline app-btn--block" id="correct">Correct it</button></div>' : ''}
       ${demo ? '<div class="app-btn-stack"><button type="button" class="app-btn app-btn--secondary app-btn--block" id="as-mo">Demo: back to the MO</button></div>' : ''}`)) return;
     wireDemo(v);
@@ -421,7 +428,7 @@ export function createPortal(ctx) {
       U.announce(either ? 'All yes. Choose the either-or option, then tap All yes again for its steps.' : 'All steps set to yes. You can change any of them.');
       if (either) toast('Now choose the either-or option, then tap All yes again for its steps.');
     });
-    v.$('#stop-fix')?.addEventListener('click', () => { lsDel(dkey); again(v); });
+    v.$('#stop-fix')?.addEventListener('click', () => { dropDrafts(rid, who.email); again(v); });
     v.$('#use-earlier')?.addEventListener('click', () => {
       lsSet(dkey, JSON.stringify({ marks: usable.marks, req, form, at: Date.now() }));
       again(v);
@@ -430,8 +437,9 @@ export function createPortal(ctx) {
     let sending = false, unsure = false;
     // nothing can be typed while a save is on its way: it would not be in it
     const lock = on => root.querySelectorAll('#sign, .bm-lock').forEach(el => { el.inert = on; });
-    const finished = async (saved, unsent = false) => {
-      lsDel(dkey); if (!fix) lsDel(lastKey(who.email, req));
+    const finished = async (saved, unsent = null) => {
+      if (!unsent) dropDrafts(rid, who.email);
+      if (!fix) lsDel(lastKey(who.email, req));
       v.screen.querySelectorAll('textarea').forEach(t => { t.defaultValue = t.value; });   // nothing left unsaved: an update may switch
       ctx.bump();
       savedScreen(v, head, rid, who, saved, unsent);
@@ -440,11 +448,10 @@ export function createPortal(ctx) {
     // What the server holds differs from the newest answers on this phone: an earlier try got there first, or they were
     // typed on this form opened again during the save. They become a correction (still to save), never dropped.
     const landed = async saved => {
-      const latest = (stored && lsJson(dkey)?.marks) || marks;
+      const latest = (stored && newestDraft(rid, who.email)?.marks) || marks;
       const same = P.sameMarks(saved, P.cleanMarks(form, latest));
-      if (same || !P.correctable(saved, who.email)) return finished(saved, !same);
-      lsSet(draftKey(rid, who.email, true), JSON.stringify({ marks: latest, req, form, at: Date.now() }));
-      if (!fix) lsDel(dkey);
+      if (same || !P.correctable(saved, who.email)) return finished(saved, same ? null : latest);
+      if (lsSet(draftKey(rid, who.email, true), JSON.stringify({ marks: latest, req, form, at: Date.now() }))) lsDel(draftKey(rid, who.email, false));
       toast('An earlier try had already saved. Your later changes are not in it yet: save the correction.', { ms: 10000 });
       ctx.bump(); again(v);
     };

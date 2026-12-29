@@ -634,6 +634,55 @@ try {
     assert.equal(await came(), 12);
     const s = await getD('cbdSessions', 'b1__c2'); assert.equal(s.done, true); assert.equal(s.leaderEmail, SEN);
   });
+  // holds one of a page's writes: before it reaches the server, or (after) before the page hears it arrived
+  const hold = async (p, match, { after = false } = {}) => {
+    let release, reached; const gate = new Promise(r => { release = r; }), held = new Promise(r => { reached = r; });
+    let done = false;
+    await p.route(/documents:commit/, async route => {
+      if (done || !match(route.request().postData() || '')) return route.fallback();
+      done = true;
+      const response = after ? await route.fetch() : null;
+      reached(); await gate;
+      return response ? route.fulfill({ response }) : route.fallback();
+    });
+    return { held, release: async () => { release(); await p.unrouteAll({ behavior: 'wait' }); } };
+  };
+  const newCase = id => admin(db => setDoc(doc(db, 'forms', id), { kind: 'cbd', order: 3, title: 'Made-up case ' + id, story: 'A made-up story.', questions: ['A made-up question?'] }));
+  const cameTo = async id => (await docs('attendance')).filter(a => a.caseId === id).length;
+  const toasted = p => p.locator('.ui-toast:has-text("Someone else has just changed")').waitFor();
+  const clearToasts = p => p.evaluate(() => document.querySelector('.ui-toasts')?.replaceChildren());   // one left from an earlier step would pass for a new one
+  await step('cloud: a stale "leading instead" during a save in parts cannot erase who came', async () => {
+    await newCase('c3');
+    await sp.goto(URL_ON + '#/cbd/c3'); await sp.locator('#lead').waitFor(); await sp.click('#lead'); await sp.locator('#who').waitFor();
+    await sp2.goto(URL_ON + '#/cbd/c3'); await sp2.locator('#lead').waitFor();
+    for (const box of await sp.locator('#who input').all()) await box.check();
+    let parts = 0;
+    const part = await hold(sp, body => body.includes('/attendance/') && ++parts === 2);
+    try {
+    await sp.click('#done'); await part.held;
+    const sofar = await cameTo('c3'); assert.ok(sofar > 0 && sofar < 12, 'held between two parts');
+    await clearToasts(sp2); await sp2.click('#lead'); await toasted(sp2);
+    assert.equal(await cameTo('c3'), sofar);
+    } finally { await part.release(); }
+    await sp.locator('#came').waitFor();
+    assert.equal(await cameTo('c3'), 12);
+  });
+  await step('cloud: an Undo offered after a slow reply cannot undo what someone else did since', async () => {
+    await newCase('c4');
+    await sp.goto(URL_ON + '#/cbd/c4'); await sp.locator('#lead').waitFor();
+    // the last write of "I'm leading": the second of the session's
+    let writes = 0;
+    const reply = await hold(sp, body => body.includes('/cbdSessions/') && body.includes('updatedAt') && ++writes === 2, { after: true });
+    try {
+    await clearToasts(sp); await sp.click('#lead'); await reply.held;
+    await sp2.goto(URL_ON + '#/cbd/c4'); await sp2.locator('#lead').waitFor(); await sp2.click('#lead'); await sp2.locator('#who').waitFor();
+    await sp2.locator('#who li').filter({ hasText: 'Dr Alpha' }).locator('input').check();
+    await sp2.click('#done'); await sp2.locator('#came').waitFor();
+    } finally { await reply.release(); }
+    await sp.locator('.ui-toast').getByRole('button', { name: 'Undo' }).click(); await toasted(sp);
+    assert.equal(await cameTo('c4'), 1);
+    assert.equal((await getD('cbdSessions', 'b1__c4')).done, true);
+  });
   await step('cloud: a senior added with a blank name signs and leads under their email', async () => {
     const BLANK = 'senior.blank@example.com', token = 'b'.repeat(32);
     await admin(async db => {

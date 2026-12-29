@@ -142,8 +142,10 @@ use: making a request needs a signal anyway).
   written in one batch with the request's "used", which the rules insist on. The signer is the sign-in's email.
 - Each sign-off holds a snapshot of the form as shown, so editing or removing a form never changes a past result.
 - The signer may correct for 15 minutes; each earlier version is kept in `signoffs/{id}/history`.
-- What an assessor types is kept on their phone until the server confirms the save.
-- CBDs store who led and who came, nothing else. Any assessor can undo.
+- What an assessor types is kept on their phone until the server confirms the save. Two tabs can hold the same form, so
+  the newest draft counts; one too late to save stays on the phone and its written comments are shown.
+- CBDs store who led and who came, nothing else. Any assessor can undo. A save claims the case's session first, then
+  writes in parts; each session write has a random `stamp`, so an out-of-date screen or Undo is refused.
 - "Needs attention" on the batch page means behind an even pace (5 assessments and 5 CBDs over 30 days), nothing about
   quality. Change `needsAttention` in `logic.js` if the faculty want something else.
 - MOs and seniors sign in on a second Firebase app instance, so it never disturbs the MCQ passphrase login or the
