@@ -3,7 +3,7 @@ import { md, esc } from './md.js';
 import { SCENARIOS } from './data/scenarios.js';
 import { DECKS, CARDS } from './data/cards.js';
 import { MODULES } from './content/index.js';
-import { quizItem, markQuiz, clearQuizMark, collectQuizzes } from './render.js';
+import { quizItem, markQuiz, clearQuizMark, collectQuizzes, quizKey } from './render.js';
 import { title, row, section, choices } from './ui.js';
 import { setQuiz, getScenario, setScenario, gradeCard, isDue, getCard } from './store.js';
 
@@ -120,7 +120,7 @@ export function wireQuizScreen(root, moduleId) {
     f.addEventListener('submit', e => {
       e.preventDefault();
       const q = all[f.dataset.quizid]?.[+f.dataset.q]; if (!q) return;
-      const ok = markQuiz(f, q); if (ok != null) setQuiz(`${f.dataset.quizid}:${f.dataset.q}`, ok);
+      const ok = markQuiz(f, q); if (ok != null) setQuiz(quizKey(f.dataset.quizid, q, f.dataset.q), ok);
     });
   });
 }

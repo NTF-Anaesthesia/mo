@@ -110,7 +110,7 @@ try {
     assert.equal(await S('.app-card .app-kicker').textContent(), 'Your progress');
     assert.equal(await text('.app-card-title'), '0 of 46 topics read');
     assert.deepEqual(await S('.app-section-header').allTextContents(), [...Object.values(GROUPS), 'More']);
-    assert.equal(await S('a[href="https://guides.anantf.com/new-mo"]').count(), 1);
+    assert.equal(await S('a[href="https://guides.anantf.com/start"]').count(), 1);
     assert.equal(await page.locator('.ui-tab').count(), 5);
     assert.equal(await page.getAttribute('.ui-tab[aria-current=page]', 'href'), '#/learn');
     await oneRow('.ui-tabbar'); await noSideScroll('home');
@@ -695,8 +695,42 @@ try {
     await go('#/tools/stopbang');
     for (const i of [0, 1, 2]) await S('form.tool label.app-row').nth(i).click();
     assert.match(await text('.tool-out'), /3 of 8/);
-    await go('#/tools/aldrete'); await axe('aldrete');
+    // the old Aldrete address opens the PADS score; 15 of 18 with no zero passes, any zero fails
+    await go('#/tools/aldrete'); await axe('pads');
+    assert.equal(await text('h1'), 'PACU discharge score (PADS)');
+    assert.equal(await S('form.tool fieldset.ticks').count(), 9);
+    for (let i = 0; i < 9; i++) await S('form.tool fieldset.ticks').nth(i).locator('label.app-row').nth(i < 3 ? 1 : 2).click();
+    assert.match(await text('.tool-out'), /15 of 18.*meets the PADS score/);
+    await S('form.tool fieldset.ticks').nth(3).locator('label.app-row').nth(0).click();
+    assert.match(await text('.tool-out'), /not ready/);
     await noClip('.app-row-title');
+  });
+
+  await step('saved marks: changed checklists and questions start fresh, others stay', async () => {
+    await go('');
+    await page.evaluate(() => {
+      const at = '2026-12-01';
+      localStorage.setItem('mo-guide:v1', JSON.stringify({ learnVersion: 3, read: {}, cards: {}, scen: {},
+        checks: { 'pacu-discharge-check': [0, 1], 'pacu-job-check': [0] },
+        quiz: { 'pacu-pacu-job-review:0': { ok: true, at }, 'pacu-pacu-job-review:1': { ok: true, at } } }));
+    });
+    await page.reload();
+    await go('#/progress');
+    assert.match(await text('.result'), /1 right of 1 answered/);
+    await go('#/learn/pacu/pacu-job');
+    assert.equal(await S('[data-check="pacu-discharge-check-pads"] input:checked').count(), 0);
+    assert.equal(await S('[data-check="pacu-job-check"] input:checked').count(), 1);
+    const marks = await S('[data-quiz="pacu-pacu-job-review"] form').evaluateAll(f => f.map(x => /Last time/.test(x.textContent)));
+    assert.deepEqual(marks, [false, true]);
+    // answering the changed question counts it once, not again for the old mark
+    await S('details[data-quiz-wrap="pacu-pacu-job-review"] > summary').first().click();
+    const changed = S('[data-quiz="pacu-pacu-job-review"] form').first();
+    await changed.locator('label.app-choice').first().click();
+    await changed.locator('button[type=submit]').click();
+    await go('#/progress');
+    assert.match(await text('.result'), /of 2 answered/);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
   });
 
   await step('crisis cards', async () => {

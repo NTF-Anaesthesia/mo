@@ -35,6 +35,17 @@ export default {
         },
         {
           "t": "h",
+          "text": "First Month & OT Conduct"
+        },
+        {
+          "t": "list",
+          "items": [
+            "**Double-check every drug.** Check the drug, concentration, dose, route and syringe label before giving it.",
+            "**Call for help early.** Say what’s happening and what you need. Keep the theatre team informed, offer help and hand over clearly."
+          ]
+        },
+        {
+          "t": "h",
           "text": "Before the first case"
         },
         {

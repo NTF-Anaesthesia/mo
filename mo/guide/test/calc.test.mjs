@@ -176,10 +176,10 @@ t('RCRI', () => {
   assert.deepEqual(C.rcri({ ihd: true }), { score: 1, risk: 6.0 });
   assert.deepEqual(C.rcri({ ihd: 1, hf: 1, cvd: 1, insulin: 1 }), { score: 4, risk: 15.0 });
 });
-t('Aldrete', () => {
-  assert.deepEqual(C.aldrete({ activity: 2, breathing: 2, circulation: 2, consciousness: 2, spo2: 2 }), { score: 10, ready: true, complete: true });
-  assert.equal(C.aldrete({ activity: 2, breathing: 2, circulation: 2, consciousness: 1, spo2: 2 }).ready, true);
-  assert.equal(C.aldrete({ activity: 2, breathing: 2, circulation: 2, consciousness: 2, spo2: 0 }).ready, false);
-  assert.equal(C.aldrete({ activity: 2 }).complete, false);
+t('PADS', () => {
+  const full = { consciousness: 2, activity: 2, breathing: 2, spo2: 2, bp: 2, hr: 2, ponv: 2, pain: 2, temp: 2 };
+  assert.deepEqual(C.pads(full), { score: 18, ready: true, complete: true });
+  assert.equal(C.pads({ ...full, spo2: 0 }).ready, false);
+  assert.equal(C.pads({ activity: 2 }).complete, false);
 });
 console.log(process.exitCode ? '' : `ok   calc (${n} tests)`);

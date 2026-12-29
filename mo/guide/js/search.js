@@ -35,7 +35,7 @@ const TOOL_KW = {
   stopbang: 'stop-bang osa obstructive sleep apnoea snoring',
   apfel: 'ponv nausea vomiting risk score',
   rcri: 'revised cardiac risk index lee heart',
-  aldrete: 'pacu discharge score recovery',
+  pads: 'pacu discharge score recovery aldrete post anaesthetic',
   premed: 'pre-op summary builder consultant update',
   handover: 'pacu handover builder recovery',
 };

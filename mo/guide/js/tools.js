@@ -161,7 +161,7 @@ export const TOOLS = {
       if (h.dataset.from === 'rate') { const r = num(rate.value), x = r == null ? null : C.infusionDose({ ...args, rate: r }); dose.value = x == null ? '' : C.nice(x); }
       else if (h.dataset.from === 'dose') { const d0 = num(dose.value), x = d0 == null ? null : C.infusionRate({ ...args, dose: d0 }); rate.value = x == null ? '' : C.nice(x); }
       const lo = C.infusionRate({ ...args, dose: spec.range[0] }), hi = C.infusionRate({ ...args, dose: spec.range[1] });
-      return `<p>Usual range <span class="v">${spec.range[0]}–${spec.range[1]} ${esc(spec.unit)}</span> = <b>${range(lo, hi)} mL/h</b>${spec.unit.includes('/kg/') ? ` for ${fmt(weight)} kg` : ''}.</p>${spec.note ? `<p class="app-muted app-small">${md(spec.note)}</p>` : ''}`;
+      return `<p>${spec.rangeLabel || 'Usual range'} <span class="v">${spec.range[0]}–${spec.range[1]} ${esc(spec.unit)}</span> = <b>${range(lo, hi)} mL/h</b>${spec.unit.includes('/kg/') ? ` for ${fmt(weight)} kg` : ''}.</p>${spec.note ? `<p class="app-muted app-small">${md(spec.note)}</p>` : ''}`;
     },
   },
 
@@ -243,14 +243,14 @@ export const TOOLS = {
     },
   },
 
-  aldrete: {
-    title: 'PACU discharge score (modified Aldrete)', group: 'scores',
-    summary: 'Five signs scored 0–2; ready for the ward at 9 or more.',
-    form: p => ALDRETE.map(([k, t, o]) => seg(`${p}${k}`, t, o.map((x, i) => [i, `${i}: ${x}`]), null, true)).join(''),
+  pads: {
+    title: 'PACU discharge score (PADS)', group: 'scores',
+    summary: 'Nine signs scored 0–2; NTFGH needs 15 or more with no 0.',
+    form: p => PADS.map(([k, t, o]) => seg(`${p}${k}`, t, o.map((x, i) => [i, `${i}: ${x}`]), null, true)).join(''),
     calc: (h, p) => {
-      const r = C.aldrete(Object.fromEntries(ALDRETE.map(([k]) => [k, val(h, `${p}${k}`) == null ? null : +val(h, `${p}${k}`)])));
-      if (!r.complete) return '<p class="app-muted">Score all five.</p>';
-      return `<p class="score-line"><b>${r.score} of 10</b>: ${r.ready ? '<span class="band low">meets the score for discharge</span>' : '<span class="band high">not ready</span>'}</p><p class="app-muted app-small">Also needed: pain and nausea controlled, no bleeding, the anaesthetic chart and orders complete, and at least 30 minutes in PACU. The score is one part of the decision, not all of it.</p>`;
+      const r = C.pads(Object.fromEntries(PADS.map(([k]) => [k, val(h, `${p}${k}`) == null ? null : +val(h, `${p}${k}`)])));
+      if (!r.complete) return '<p class="app-muted">Score all nine.</p>';
+      return `<p class="score-line"><b>${r.score} of 18</b>: ${r.ready ? '<span class="band low">meets the PADS score for discharge</span>' : '<span class="band high">not ready</span>'}</p><p class="app-muted app-small">The score is one part of the decision. Check the observation times, oxygen, temperature, block and wound criteria in ${md('[PACU discharge](#/learn/pacu/pacu-job)')}.</p>`;
     },
   },
 
@@ -271,18 +271,22 @@ export const TOOLS = {
   },
 };
 
-const ALDRETE = [
-  ['activity', 'Activity', ['moves no limbs', 'moves 2 limbs', 'moves 4 limbs']],
-  ['breathing', 'Breathing', ['apnoeic', 'shallow or limited', 'deep breaths and coughs']],
-  ['circulation', 'Blood pressure', ['over 50% from baseline', '20–50% from baseline', 'within 20% of baseline']],
-  ['consciousness', 'Consciousness', ['not responding', 'rousable to voice', 'fully awake']],
-  ['spo2', 'Oxygen saturation', ['under 90% with oxygen', 'over 90% with oxygen', 'over 92% on room air']],
+const PADS = [
+  ['consciousness', 'Consciousness', ['not responding', 'rousable to voice', 'fully awake or at baseline']],
+  ['activity', 'Activity', ['no movement', 'no purposeful movement', 'raises one arm on command']],
+  ['breathing', 'Breathing', ['apnoea, bagged, ventilated or airway device in', 'dyspnoea, difficulty, or RR under 10 or over 25', 'deep breaths on command, coughs, no stridor']],
+  ['spo2', 'Oxygen saturation', ['under 90%', '90–95%', 'over 95%']],
+  ['bp', 'Systolic BP change from baseline', ['50% or more, up or down', '20% to under 50%', 'under 20%']],
+  ['hr', 'Heart rate', ['40 or less, or over 120', '41–49 or 101–120', '50–100']],
+  ['ponv', 'Nausea and vomiting', ['severe', 'mild or brief, controlled by antiemetics', 'none']],
+  ['pain', 'Pain score', ['7–10, or cannot assess', '4–6', '0–3']],
+  ['temp', 'Temperature', ['35.0 °C or below', 'over 35.0 to 35.9 °C', 'over 35.9 °C']],
 ];
 
 /** Infusions offered by the infusion tool: the drug's `infusionConc` (or `conc`) in drugs.js is the standard strength. */
 export const INFUSIONS = [
   { id: 'noradrenaline', unit: 'mcg/kg/min', range: [0.01, 0.2] },
-  { id: 'adrenaline', unit: 'mcg/kg/min', range: [0.01, 0.2] },
+  { id: 'adrenaline', unit: 'mcg/kg/min', range: [0.01, 0.2], rangeLabel: 'Blood pressure support range (not anaphylaxis)', note: 'Anaphylaxis infusion: `0.05–0.5 mcg/kg/min`.' },
   { id: 'vasopressin', unit: 'units/h', range: [0.6, 2.4] },
   { id: 'dexmedetomidine', unit: 'mcg/kg/h', range: [0.2, 0.7] },
   { id: 'phenylephrine', unit: 'mcg/min', range: [10, 100], note: 'Phenylephrine infusions are made up by pharmacy or as your consultant asks: check the strength on the syringe.' },

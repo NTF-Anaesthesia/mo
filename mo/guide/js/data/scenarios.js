@@ -349,8 +349,8 @@ export const SCENARIOS = [
         text: 'Fifteen minutes later he is stable: BP `108/64`, heart rate `102`, the wheeze gone. Surgery has not started. Your consultant asks: “What now?”',
         vitals: { HR: 102, BP: '108/64', SpO2: 98, EtCO2: 35 },
         choices: [
-          { text: 'Take blood for mast cell tryptase now, and plan repeat samples at 1–2 hours and after 24 hours. With the surgeon, postpone the operation (your consultant decides) and plan where he goes next.', next: 'e', good: true, feedback: 'Tryptase confirms anaphylaxis afterwards. Take the first sample once he is stable enough, without delaying treatment, then repeat. Postponing a non-urgent operation is usual.' },
-          { text: 'Tryptase can wait for tomorrow’s blood tests.', next: 'd', good: false, feedback: 'Tryptase peaks within 1–2 hours and then falls. Take the first sample as soon as he is stable, then repeat.' },
+          { text: 'Time a serum tryptase for `1–2 h` after the reaction. With the surgeon, postpone the operation (your consultant decides) and plan where he goes next.', next: 'e', good: true, feedback: 'Tryptase helps confirm anaphylaxis afterwards. At NTFGH send it `1–2 h` after the reaction, and record the time.' },
+          { text: 'Tryptase can wait for tomorrow’s blood tests.', next: 'd', good: false, feedback: 'Tryptase rises and then falls. Send it `1–2 h` after the reaction: tomorrow is too late.' },
           { text: 'Carry on with the surgery now he is stable.', next: 'd', good: false, feedback: 'He may rebound, and the operation isn’t urgent. Postponing is usual. Your consultant and the surgeon decide.' },
         ],
       },
@@ -392,7 +392,7 @@ export const SCENARIOS = [
       'Say it, call for help, stop the trigger, `100%` oxygen, then adrenaline `50 mcg` IV (`0.5 mL` of 1:10,000), repeated every 1–2 minutes. `1 mg` is only for cardiac arrest.',
       'Start chest compressions if the systolic BP falls below `50 mmHg`, even if there is a pulse.',
       'Then fluids, salbutamol for wheeze, and an adrenaline infusion if boluses keep being needed (or vasopressin/noradrenaline for refractory shock). Steroids and IV antihistamines are no longer routine acute treatments.',
-      'Tryptase as soon as he is stable, at 1–2 hours and after 24 hours. Refer to the allergy clinic and list every suspect drug. See the [anaphylaxis card](#/crisis/anaphylaxis).',
+      'Serum tryptase `1–2 h` after the reaction. Refer to the allergy clinic and list every suspect drug. See the [anaphylaxis card](#/crisis/anaphylaxis).',
     ],
   },
 
@@ -495,12 +495,12 @@ export const SCENARIOS = [
         choices: [
           { text: 'Go now. Check airway, breathing and circulation and the vitals, then read the anaesthetic chart (what she was given, when, and any allergies) before giving anything.', next: 'b', good: true, feedback: 'The handbook rule for PACU: see the patient, then check the anaesthetic chart before giving any drug. It prevents double doses and drug errors.' },
           { text: 'Give morphine `5 mg` IV straight away: she is clearly in pain.', next: 'a', good: false, feedback: 'The nurse stops you: “She had morphine `5 mg` 40 minutes ago.” The handbook rule: check the anaesthetic chart before giving any drug in PACU.' },
-          { text: 'Give ondansetron `4 mg` IV for the nausea.', next: 'a', good: false, feedback: 'Check the chart first: she had ondansetron at the end of surgery. Another dose of the same drug within 6 hours adds little.' },
+          { text: 'Give ondansetron `4 mg` IV for the nausea.', next: 'a', good: false, feedback: 'Check the chart first: she had ondansetron in theatre. Another dose of the same drug within 6 hours adds little.' },
           { text: 'Phone the primary anaesthetist.', next: 'b', good: 'ok', feedback: 'Not wrong, but pain and nausea are the PACU MO’s job. The primary anaesthetist hears about problems that persist or are severe. See her and read the chart first.' },
         ],
       },
       b: {
-        text: 'The chart: fentanyl `100 mcg` at induction. Morphine `5 mg` 40 minutes ago. Paracetamol `1 g` and parecoxib `40 mg` IV. Dexamethasone `8 mg` at induction. Ondansetron `4 mg` at the end. Local anaesthetic at the port sites. No allergies. She is alert, breathing `20` a minute. The pain is in her right shoulder and around the wounds.',
+        text: 'The chart: fentanyl `100 mcg` at induction. Morphine `5 mg` 40 minutes ago. Paracetamol `1 g` and parecoxib `40 mg` IV. Dexamethasone `8 mg` at induction. Ondansetron `4 mg` after induction. Local anaesthetic at the port sites. No allergies. She is alert, breathing `20` a minute. The pain is in her right shoulder and around the wounds.',
         vitals: { HR: 102, BP: '150/86', SpO2: 97, RR: 20, T: 36.4 },
         choices: [
           { text: 'Give morphine `1–2 mg` IV every 5–10 minutes. Check pain, sedation and breathing between doses. Stop if she becomes drowsy or her breathing rate falls below `10`. If she still hurts after about `0.1 mg/kg` (about `6 mg` for her) in PACU, call the primary anaesthetist.', next: 'c', good: true, feedback: 'Check between small doses to find the dose she needs without overshooting. Morphine peaks 15–20 minutes after each dose. Doses stack up if given too fast, especially in elderly patients and those with kidney impairment or sleep apnoea.' },
@@ -513,7 +513,7 @@ export const SCENARIOS = [
         text: 'Ten minutes after the morphine `10 mg` she is very drowsy and snoring, breathing `8` a minute, SpO2 `89%` on `2 L/min` nasal oxygen.',
         vitals: { HR: 82, BP: '118/70', SpO2: 89, RR: 8, T: 36.4 },
         choices: [
-          { text: 'Wake her with a loud voice and a shake. Use jaw thrust and give face-mask oxygen. Ask the nurse to call the primary anaesthetist and get naloxone. If her breathing stays slow, give naloxone in `40 mcg` IV steps.', next: 'c', good: true, feedback: 'Stimulate, open the airway, oxygen, help, and small doses of naloxone if needed: enough to restore breathing without taking away all her pain relief. If naloxone is given, she must stay monitored for at least 2 hours after the last dose because naloxone wears off before morphine.' },
+          { text: 'Wake her with a loud voice and a shake. Use jaw thrust and give face-mask oxygen. Ask the nurse to call the primary anaesthetist and get naloxone. If her breathing stays slow, give naloxone in `40 mcg` IV steps (she isn’t on PCA).', next: 'c', good: true, feedback: 'Stimulate, open the airway, oxygen, help, and small doses of naloxone if needed: enough to restore breathing without taking away all her pain relief. If naloxone is given, she must stay monitored for at least 2 hours after the last dose because naloxone wears off before morphine.' },
           { text: 'Leave her to sleep: at least she is comfortable now.', next: 'bad', good: false, feedback: 'A snoring patient breathing 8 a minute with falling saturation is not comfortable: she is in danger.' },
           { text: 'Give naloxone `400 mcg` IV at once.', next: 'b', good: false, feedback: 'She wakes, but a full dose takes away all her pain relief: she is back to pain `8/10` and retching, and now you start again. Small steps of `40 mcg` restore breathing without that.' },
         ],
@@ -522,18 +522,18 @@ export const SCENARIOS = [
         text: 'Twenty minutes on she is awake and breathing well. Her pain is `4/10`, mostly shoulder-tip pain from the gas under her diaphragm. But she still feels sick and has vomited once.',
         vitals: { HR: 92, BP: '134/80', SpO2: 97, RR: 16, T: 36.5 },
         choices: [
-          { text: 'Check for other causes such as low BP, low oxygen or pain. Then give metoclopramide `10 mg` IV slowly, as it is from a different class.', next: 'd', good: true, feedback: 'Rescue with a drug from a class she hasn’t had: she had dexamethasone and ondansetron, so metoclopramide (a dopamine blocker) is a good choice. Avoid it in Parkinson’s disease and bowel obstruction.' },
-          { text: 'Ondansetron `4 mg` again.', next: 'c', good: false, feedback: 'She had ondansetron less than an hour ago. Repeating the same class within 6 hours adds little. Choose a different class.' },
+          { text: 'Check for other causes such as low BP, low oxygen or pain. Then give metoclopramide `10 mg` IV slowly, as it is from a different class.', next: 'd', good: true, feedback: 'Rescue with a drug from a class she hasn’t had: she had dexamethasone and ondansetron, so metoclopramide (a dopamine blocker) is reasonable. It is a weak antiemetic, so reassess. Avoid it in Parkinson’s disease and bowel obstruction.' },
+          { text: 'Ondansetron `4 mg` again.', next: 'c', good: false, feedback: 'She had ondansetron within the past 6 hours. Repeating the same class within 6 hours adds little. Choose a different class.' },
           { text: 'Dexamethasone `8 mg` again.', next: 'c', good: false, feedback: 'Dexamethasone works slowly and is for prevention. She had it at induction.' },
-          { text: 'Haloperidol `0.5–1 mg` IV.', next: 'd', good: 'ok', feedback: 'This is a rescue from another class. It lengthens the QT interval, as does the ondansetron she has had, so check the ECG first. Never give it in Parkinson’s disease. Metoclopramide is the usual first choice here.' },
+          { text: 'Haloperidol `0.5–1 mg` IV.', next: 'd', good: 'ok', feedback: 'This is a rescue from a class she hasn’t had. It lengthens the QT interval, as does the ondansetron she has had, so check the ECG and ask your senior first. Never give it in Parkinson’s disease.' },
         ],
       },
       d: {
         text: 'Thirty minutes later she is comfortable (pain `3/10`), no longer nauseated, and keen to go back to the ward.',
         vitals: { HR: 84, BP: '128/76', SpO2: 97, RR: 14, T: 36.6 },
         choices: [
-          { text: 'Record each drug, dose and time. Check she has been watched long enough after her last IV morphine. Write a ward plan with regular paracetamol, an NSAID if suitable, an oral opioid if needed and antiemetics from different classes if needed.', next: 'good', good: true, feedback: 'A clear record and a plan stop the ward repeating doses or leaving her in pain. IV morphine has its biggest effect on breathing about 15–20 minutes after a dose, so watch her past that.' },
-          { text: 'Send her now: she is comfortable.', next: 'd', good: false, feedback: 'Allow enough time to see the full effect of her last IV morphine on breathing (about 15–20 minutes). Check she has spent at least 30 minutes in PACU and record what you gave.' },
+          { text: 'Record each drug, dose and time. Check she has been watched long enough after her last IV morphine. Write a ward plan with regular paracetamol, an NSAID if suitable, an oral opioid if needed and antiemetics from different classes if needed.', next: 'good', good: true, feedback: 'A clear record and a plan stop the ward repeating doses or leaving her in pain. IV morphine has its biggest effect on breathing about 15–20 minutes after a dose. At NTFGH, observe at least `30 min` after the last IV opioid bolus.' },
+          { text: 'Send her now: she is comfortable.', next: 'd', good: false, feedback: 'At NTFGH, observe at least `30 min` after the last IV opioid bolus, and record what you gave.' },
           { text: 'No need to write anything: the nurse records the drugs.', next: 'd', good: false, feedback: 'Drugs you give are your responsibility to record, with the dose and time. The ward also needs a plan.' },
         ],
       },
@@ -551,7 +551,7 @@ export const SCENARIOS = [
     debrief: [
       'In PACU, see the patient first (airway, breathing, circulation, vitals), then read the anaesthetic chart before giving anything: what, how much, when, and allergies.',
       'Titrate IV morphine `1–2 mg` every 5–10 minutes (peak at 15–20 minutes) or fentanyl `10–25 mcg` every 5 minutes. Check sedation and breathing between doses. Stop if she is drowsy or breathing below `10` a minute. After about `0.1 mg/kg` of morphine in PACU, call the primary anaesthetist before giving more.',
-      'Rescue antiemetic from a different class: metoclopramide `10 mg` after dexamethasone and ondansetron. Rule out low BP, low oxygen and pain first. Metoclopramide and haloperidol are never for patients with Parkinson’s disease.',
+      'Rescue antiemetic from a class not already given: after dexamethasone and ondansetron, for example metoclopramide `10 mg` or haloperidol. Rule out low BP, low oxygen and pain first. Metoclopramide and haloperidol are never for patients with Parkinson’s disease.',
       'Shoulder-tip pain after laparoscopy is from gas under the diaphragm: it settles with time and simple analgesia.',
       'Persistent or severe problems go to the primary anaesthetist. Read [Postoperative analgesia and APS](#/learn/pacu/analgesics) and [PONV](#/learn/pacu/ponv).',
     ],
@@ -594,7 +594,7 @@ export const SCENARIOS = [
         ],
       },
       c: {
-        text: 'How much naloxone do you give?',
+        text: 'He is not on PCA or an epidural. How much naloxone do you give?',
         vitals: { HR: 60, BP: '128/72', SpO2: 93, RR: 7, T: 36.0 },
         choices: [
           { text: 'Give naloxone `40 mcg` IV (dilute `400 mcg` to `10 mL` and give `1 mL`). Repeat every 2 minutes until he breathes over `10` a minute and is rousable.', next: 'd', good: true, feedback: 'Small steps restore breathing without stripping away all his pain relief. The aim is breathing, not wide awake.' },
@@ -648,7 +648,7 @@ export const SCENARIOS = [
     debrief: [
       'Drowsy, breathing slowly, pinpoint pupils: opioid until proven otherwise. Go at once: stimulate, open the airway, give oxygen, call for help.',
       'Read the chart before giving a new drug. Morphine’s breakdown products build up in kidney disease (handbook).',
-      'Naloxone in small steps: `40 mcg` IV every 2 minutes, to restore breathing, not to wake him fully. A big dose brings back severe pain and a high BP, and rarely fluid on the lungs.',
+      'For opioid given in theatre or as boluses, give naloxone in small steps: `40 mcg` IV every 2 minutes (on PCA use `100 mcg` every 5 minutes; after epidural opioid `40 mcg`, repeated as needed), to restore breathing, not to wake him fully. A big dose brings back severe pain and a high BP, and rarely fluid on the lungs.',
       'Naloxone wears off before morphine: keep the patient monitored for at least 2 hours after the last dose, longer after morphine in kidney disease.',
       'Shallow, jerky breathing and a weak head lift after reversal mean residual block: check the quantitative TOF ratio (it must be over `0.9`). Neostigmine needs a TOF count of 4 (ideally a TOF ratio of `0.4` or more). Further reversal is the primary anaesthetist’s decision. See the [opioid overdose card](#/crisis/opioid-overdose) and [Other PACU problems](#/learn/pacu/pacu-problems).',
     ],
@@ -664,7 +664,7 @@ export const SCENARIOS = [
     start: 'a',
     nodes: {
       a: {
-        text: 'A 64-year-old man, `98 kg`, `170 cm` (BMI 34), is first on tomorrow’s list for a left total knee replacement. The pre-op clinic notes: type 2 diabetes (HbA1c `8.2%`) on metformin and empagliflozin. Atrial fibrillation on apixaban. Hypertension. “Told to stop apixaban 2 days and empagliflozin 3 days before surgery.” He tells you he took both this morning: no one told him to stop.',
+        text: 'A 64-year-old man, `98 kg`, `170 cm` (BMI 34), is first on tomorrow’s list for a left total knee replacement. The pre-op clinic notes: type 2 diabetes (HbA1c `8.2%`) on metformin and empagliflozin. Atrial fibrillation on apixaban. Hypertension. “Told to stop apixaban 2 days and empagliflozin 2 days before the day of surgery.” He tells you he took both this morning: no one told him to stop.',
         vitals: { HR: 82, BP: '148/86', SpO2: 95, RR: 16, T: 36.7 },
         choices: [
           { text: 'Pin down the facts: the exact drugs, doses and time of the last doses (ask him, check the ward chart), and his kidney function. Then plan to call your consultant today.', next: 'b', good: true, feedback: 'Facts first. Your consultant will want the exact time of the last doses and his kidney function before deciding anything.' },
@@ -685,7 +685,7 @@ export const SCENARIOS = [
         text: 'The empagliflozin: he took it this morning. His glucose today is `7.8 mmol/L`.',
         vitals: { HR: 82, BP: '148/86', SpO2: 95, RR: 16, T: 36.7 },
         choices: [
-          { text: 'Flag it. Stop SGLT2 inhibitors (the “-gliflozins”) 3 days before surgery because of euglycaemic diabetic ketoacidosis (DKA). Omit it now and ask for ketones and glucose to be checked in the morning. Your consultant decides whether the case proceeds.', next: 'd', good: true, feedback: 'Right. These drugs can cause ketoacidosis with a normal glucose, especially when fasting and stressed by surgery. Ketones, not glucose, show it.' },
+          { text: 'Flag it. For moderate or major surgery, SGLT2 inhibitors (the “-gliflozins”) stop at least `48 h` before the day of surgery because of euglycaemic diabetic ketoacidosis (DKA). Omit it now and ask for ketones and glucose to be checked in the morning. Your consultant decides whether the case proceeds.', next: 'd', good: true, feedback: 'Right. These drugs can cause ketoacidosis with a normal glucose, especially when fasting and stressed by surgery. Ketones, not glucose, show it. Avoid dexamethasone too.' },
           { text: 'No problem: his glucose is normal.', next: 'c', good: false, feedback: 'That is the trap: euglycaemic DKA happens with a normal glucose. Ketones show it, not glucose.' },
           { text: 'Stop his metformin too and start an insulin infusion tonight.', next: 'c', good: false, feedback: 'Diabetes medicine plans follow the department guideline and your consultant. An overnight insulin infusion isn’t needed for this. Flag it rather than improvising.' },
         ],
@@ -728,7 +728,7 @@ export const SCENARIOS = [
     },
     debrief: [
       'Always check the last dose of every anticoagulant and antiplatelet, not just what the clinic wrote. The surgeon and consultant decide when to stop. Spinals and epidurals have their own, longer intervals ([spinal page](../../spinal/#tq-anticoag)).',
-      'SGLT2 inhibitors (the “-gliflozins”) stop 3 days before surgery (ertugliflozin 4). Euglycaemic DKA happens with a normal glucose: check ketones.',
+      'SGLT2 inhibitors (the “-gliflozins”): minor day surgery, stop on the day of surgery; moderate or major surgery, at least `48 h` before the day of surgery (`3` doses omitted), ertugliflozin at least `3 days`. Euglycaemic DKA happens with a normal glucose: check ketones.',
       'OSA: score STOP-BANG, ask them to bring their CPAP, plan opioid-sparing analgesia, and let the consultant decide on monitoring afterwards.',
       'Loose teeth: document, counsel and tell your consultant.',
       'Never cancel or refer on your own: get the facts, then call with a short, numbered summary. Try the [premed builder](#/tools/premed) and read [Preoperative medications](#/learn/preop/medicines).',
@@ -945,14 +945,14 @@ export const SCENARIOS = [
     title: 'Who can leave PACU?',
     setting: 'PACU, 16:30',
     level: 'core',
-    summary: 'Three patients, three decisions: apply the nurse-led discharge criteria, the Aldrete score and the fast-track rule.',
+    summary: 'Three patients, three decisions: apply the nurse-led discharge criteria, the PADS score and the fast-track rule.',
     start: 'a',
     nodes: {
       a: {
         text: 'The PACU nurse asks you about three patients. The first is a 34-year-old woman, ASA 1, after knee arthroscopy under GA with a supraglottic airway. She has been in PACU for 35 minutes. She is awake and chatty, moves all four limbs, breathes deeply and coughs when asked. SpO2 is `97%` on air and BP is within 10% of her pre-op value. Pain is `2/10`. She has no nausea and there were no problems in theatre.',
         vitals: { HR: 76, BP: '118/72', SpO2: 97, RR: 14, T: 36.6 },
         choices: [
-          { text: 'She meets the nurse-led discharge criteria (ASA 1–2, minor surgery, no airway or surgical problems). Her Aldrete score is `10`, so the nurse can discharge her.', next: 'b', good: true, feedback: 'Right. ASA 1 or 2 patients after GA, regional or MAC who meet the criteria can be discharged by the nurse. Aldrete scores activity, breathing, circulation, consciousness and saturation, 0–2 each: she scores 10.' },
+          { text: 'She meets the nurse-led discharge criteria (ASA 1–2, minor surgery, no airway or surgical problems). Her PADS score is `18` of `18`, so with a nurse discharge order the nurse can discharge her.', next: 'b', good: true, feedback: 'Right. ASA 1 or 2 patients after GA, regional or MAC who meet the criteria can be discharged by the nurse. At NTFGH, PADS scores nine items from 0–2 and needs at least `15` of `18` with no `0`.' },
           { text: 'Only a doctor can discharge anyone after a GA.', next: 'a', good: false, feedback: 'At NTFGH, patients who meet the nurse-led discharge criteria can be discharged by the PACU nurse. The criteria list is in PACU.' },
           { text: 'Keep her another hour to be safe.', next: 'a', good: false, feedback: 'She has done her 30 minutes and meets the criteria. Keeping well patients fills PACU beds that sicker patients need.' },
         ],
@@ -961,8 +961,8 @@ export const SCENARIOS = [
         text: 'Second: a 58-year-old man, ASA 3 (obstructive sleep apnoea on CPAP, BMI 41), after a laparoscopic inguinal hernia repair, in PACU for 40 minutes. Awake, his SpO2 is `94%` on air. When he dozes off he snores and the SpO2 falls to `88%`. Pain `3/10`.',
         vitals: { HR: 84, BP: '146/88', SpO2: 94, RR: 12, T: 36.5 },
         choices: [
-          { text: 'He isn’t for nurse-led discharge (ASA 3, OSA, high BMI). Keep him in PACU. Sit him up, give oxygen and put on his own CPAP. Ask the primary anaesthetist whether he needs a monitored bed.', next: 'c', good: true, feedback: 'OSA and a high BMI are on the exclusion list. Obstruction when asleep is exactly the risk: CPAP and sitting up treat it, and a monitored bed is a senior’s decision.' },
-          { text: 'Nurse-led discharge: he is awake and comfortable.', next: 'b', good: false, feedback: 'He is excluded: ASA 3, OSA and a high BMI. And awake isn’t the test: he desaturates when asleep, which is what he will do on the ward.' },
+          { text: 'He isn’t for nurse-led discharge (ASA 3, confirmed OSA). Keep him in PACU. Sit him up, give oxygen and put on his own CPAP. Ask the primary anaesthetist whether he needs a monitored bed.', next: 'c', good: true, feedback: 'ASA 3 (this is not eye surgery) and confirmed OSA are on the exclusion list. Obstruction when asleep is exactly the risk: CPAP and sitting up treat it, and a monitored bed is a senior’s decision.' },
+          { text: 'Nurse-led discharge: he is awake and comfortable.', next: 'b', good: false, feedback: 'He is excluded: ASA 3 and confirmed OSA. And awake isn’t the test: he desaturates when asleep, which is what he will do on the ward.' },
           { text: 'Send him to the ward with nasal oxygen.', next: 'b', good: false, feedback: 'Oxygen can keep the saturation number up while he obstructs and his CO2 rises. He needs CPAP, and a senior to decide where he goes.' },
         ],
       },
@@ -979,16 +979,16 @@ export const SCENARIOS = [
         text: 'Third: a 71-year-old woman, ASA 3, after cataract surgery under topical local anaesthetic with monitoring only (MAC), given no sedation or other drugs. She has been in PACU for 10 minutes, comfortable, with normal vitals.',
         vitals: { HR: 72, BP: '138/80', SpO2: 97, RR: 14, T: 36.6 },
         choices: [
-          { text: 'A stable MAC eye patient who had no drugs may be fast-tracked before 30 minutes. ASA 3 cataract patients are the only ASA 3 group eligible for nurse-led discharge. The primary anaesthetist decides if she can be fast-tracked.', next: 'e', good: true, feedback: 'Right on both counts. Fast track is only for stable MAC eye cases with no medication, and the primary anaesthetist decides.' },
-          { text: 'ASA 3, so no nurse-led discharge.', next: 'd', good: false, feedback: 'Cataract patients are the exception: ASA 3 cataract patients can have nurse-led discharge.' },
-          { text: 'She must stay 30 minutes like everyone else.', next: 'e', good: 'ok', feedback: 'Safe, but not needed. Stable MAC eye cases who had no drugs can be fast-tracked before 30 minutes if the primary anaesthetist agrees.' },
+          { text: 'She fits fast track: cataract surgery under MAC without any sedation. Observe to `15 min`, check the PADS criteria, and the nurse judges her suitable as the anaesthetist directs.', next: 'e', good: true, feedback: 'Right. Fast track covers cataract surgery and pain interventions under MAC without any sedation, after `15 min`. As ASA 3 eye surgery under MAC, she could also have nurse-led discharge if the primary anaesthetist orders it.' },
+          { text: 'ASA 3, so no nurse-led discharge.', next: 'd', good: false, feedback: 'Eye surgery under MAC is the exception: ASA 3 patients may have nurse-led discharge at the primary anaesthetist’s discretion.' },
+          { text: 'She must stay 30 minutes like everyone else.', next: 'e', good: 'ok', feedback: 'Safe, but not needed. A fast-track patient can leave after `15 min` if the PADS criteria are met.' },
         ],
       },
       e: {
         text: 'As the first patient stands up to leave, she says she feels faint. She is pale and sweaty.',
         vitals: { HR: 52, BP: '86/50', SpO2: 97, RR: 16, T: 36.6 },
         choices: [
-          { text: 'Stop the discharge. Lie her flat with her legs raised, recheck the BP, look at the chart and at her knee for bleeding, and give a fluid bolus. She goes only when she is stable and scores well again.', next: 'good', good: true, feedback: 'A patient who met the criteria a minute ago can change. Reassess from the start: it is probably a simple faint, but rule out bleeding and drug effects first.' },
+          { text: 'Stop the discharge. Lie her flat with her legs raised, recheck the BP, look at the chart and at her knee for bleeding, and give a fluid bolus. She goes only when she is stable and meets the PADS criteria again.', next: 'good', good: true, feedback: 'A patient who met the criteria a minute ago can change. Reassess from the start: it is probably a simple faint, but rule out bleeding and drug effects first.' },
           { text: 'It’s only a faint on standing: let her go.', next: 'okEnd', good: false, feedback: 'She no longer meets the discharge criteria: her BP is well below her pre-op value and she has symptoms.' },
           { text: 'Give ephedrine `5 mg` and let her go once the BP is up.', next: 'e', good: false, feedback: 'Treating the number and sending her off skips the question of why. Lie her down, find the cause, and discharge only when she is stable without drugs.' },
         ],
@@ -1004,9 +1004,10 @@ export const SCENARIOS = [
       },
     },
     debrief: [
-      'Everyone stays at least 30 minutes after GA or regional anaesthesia. Stable MAC eye cases who had no drugs may be fast-tracked if the primary anaesthetist says so.',
-      'Nurse-led discharge: ASA 1–2 after GA, regional or MAC. ASA 3 patients are excluded, except ASA 3 cataract patients. ASA 4 never. Also excluded: OSA, high BMI, ENT, major abdominal, chest or vascular surgery, a difficult airway, or any complication during or expected after surgery. The full list is in PACU.',
-      'Aldrete scores activity, breathing, circulation, consciousness and oxygen saturation from 0–2 each. Discharge requires `9` or more with no `0`. Try the [Aldrete tool](#/tools/aldrete).',
+      'At NTFGH, stay at least `30 min` in PACU. Fast track (`15 min`, PADS met) covers cataract surgery or pain interventions under MAC without any sedation, with the nurse judging suitability as the anaesthetist directs.',
+      'Nurse-led discharge: ASA 1–2 after GA, regional or MAC, elective or emergency. ASA 3 and above are excluded, except ASA 3 eye surgery under MAC at the primary anaesthetist’s discretion.',
+      'Also excluded at any ASA: brain neurosurgery, C1–C6 cervical surgery, confirmed OSA or difficult airway, BMI above `35` with STOP-BANG `4` or more, normal BMI with STOP-BANG `5` or more, going to HD, a significant event in OT when the team opts out, and nose, mouth, throat, front-of-neck or chest surgery (wisdom teeth and thoracic spine surgery excepted). Unsuitable patients are discharged by the PACU doctor or APN.',
+      'PADS scores consciousness, activity, respiration, SpO2, BP, heart rate, nausea and vomiting, pain and temperature from 0–2 each. Discharge needs at least `15` of `18` with no item scoring `0`. Try the [PADS tool](#/tools/pads).',
       'Patients going to HD are taken by the primary anaesthetic MO, with a PACU discharge note. The PACU MO stays in PACU, and HD or ICU decisions belong to a senior.',
       'A patient who was ready to go can change: reassess whenever something new happens. Read [PACU duties, discharge and day surgery](#/learn/pacu/pacu-job).',
     ],

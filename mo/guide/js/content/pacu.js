@@ -88,18 +88,18 @@ export default {
           "rows": [
             [
               "Fast track",
-              "Stable MAC eye cases, topical drops only, no sedation or systemic drugs",
-              "Primary anaesthetist"
+              "Cataract surgery or pain interventions under MAC without any sedation. Observe `15 min` and meet the PADS criteria",
+              "The nurse judges suitability, as the anaesthetist directs"
             ],
             [
               "Nurse-led",
-              "ASA I–II after GA, RA or MAC, with the cataract exception below",
-              "PACU nurse using the full criteria list"
+              "ASA I–II, or ASA III eye surgery under MAC (not GA) at the primary anaesthetist’s discretion. Elective or emergency; MAC, RA or GA; inpatient, SDA or day surgery",
+              "Primary anaesthetist or PACU MO orders it. PACU nurse discharges when PADS is met"
             ],
             [
-              "MO discharge",
-              "All other stable patients",
-              "PACU MO"
+              "Doctor or APN",
+              "Not suitable for nurse-led discharge, including planned nurse-led patients with complications",
+              "PACU doctor or PACU APN"
             ],
             [
               "HD or ICU",
@@ -115,36 +115,46 @@ export default {
         {
           "t": "list",
           "items": [
-            "ASA III or IV (except ASA III cataract patients under MAC)",
-            "OSA",
-            "High BMI",
-            "ENT, major intra-abdominal, intrathoracic or vascular surgery",
-            "Difficult airway",
-            "Intraoperative or anticipated complications",
+            "ASA III and above, except ASA III eye surgery under MAC",
+            "Whatever the ASA: brain neurosurgery or C1–C6 cervical surgery",
+            "Confirmed OSA or a difficult airway",
+            "BMI above `35` with STOP-BANG `4` or more",
+            "Normal BMI with STOP-BANG `5` or more",
+            "Going to HD after surgery",
+            "A significant surgical or anaesthetic event in OT, when the primary team opts against nurse discharge",
+            "Nose, mouth, throat, front-of-neck or chest surgery. Wisdom tooth extraction and thoracic spine surgery are exceptions",
             "Refer to the full list in PACU if unsure."
           ]
         },
         {
+          "t": "p",
+          "text": "At NTFGH, a planned nurse-led patient goes to the PACU doctor or APN after complications such as `3` or more doses of vasopressor or inotrope, antihypertensive or IV opioid, an arrhythmia needing treatment or delirium."
+        },
+        {
           "t": "check",
-          "id": "pacu-discharge-check",
-          "title": "Before a patient leaves PACU",
+          "id": "pacu-discharge-check-pads",
+          "title": "Before a patient leaves PACU (NTFGH)",
           "items": [
-            "Observe for at least `30 min` unless fast-tracked. Allow for peak IV opioid effect (`15–20 min` for morphine).",
-            "Check that the patient is awake or easily roused and breathing comfortably with a patent airway.",
-            "Confirm that SpO2 is at baseline on air or the planned ward O2.",
+            "Observe at least `30 min`, or `15 min` if fast-tracked. The anaesthetist may extend the stay.",
+            "Also observe `30 min` after an IV opioid bolus, `15 min` after a non-opioid IV analgesic bolus and `30 min` after the last IV sedation dose.",
+            "Check the patient is oriented as at baseline, not distressed or delirious, answers appropriately and protects the airway.",
+            "SpO2 is above `94%` on air or O2 (home oxygen users: match their home flow and SpO2).",
+            "Going out on air: stop O2 and keep SpO2 above `94%` for at least `15 min`. Going out on O2: get a doctor’s approval and continue it in transfer.",
             "Check that BP and HR are stable and close to pre-op values.",
-            "Ensure pain and PONV are controlled.",
-            "Check that the temperature is at least `36 °C`.",
-            "Confirm there is no bleeding from the wound or drains.",
-            "Check that the spinal or block is regressing as expected. Write the post-spinal or post-block instructions.",
-            "Confirm that the Aldrete score is at least `9`.",
-            "Prescribe ward analgesia, antiemetics, fluids and O2.",
-            "Complete the PACU discharge note."
+            "Control pain and nausea to the patient’s satisfaction. They can breathe deeply and cough.",
+            "After active warming, take the temperature within `15 min` before discharge: `36.0–37.5 °C` or the pre-op baseline.",
+            "Dressing dry and intact, drains patent. Report excess drainage, redness or swelling to the surgeon.",
+            "With a urinary catheter, output is at least `30 mL/h` (`0.5–1 mL/kg/h`) or the anaesthetist’s target. Not applicable with bladder irrigation.",
+            "After a spinal with no significant pain needs: block regressed to at least T10, stable circulation (head up without a significant BP drop, unless contraindicated) and airway protected. The anaesthetist has the final say.",
+            "Agree the epidural level with the anaesthetist. Sling after a brachial plexus block; crutches and no weight bearing after femoral, popliteal, sciatic or ankle blocks.",
+            "Confirm PADS is at least `15` of `18`, with no item scoring `0`.",
+            "Flush the IV cannula. Prescribe ward analgesia, antiemetics, fluids and O2.",
+            "Complete the PACU discharge note and check the records."
           ]
         },
         {
           "t": "tool",
-          "id": "aldrete"
+          "id": "pads"
         },
         {
           "t": "h",
@@ -203,14 +213,15 @@ export default {
           "id": "pacu-pacu-job-review",
           "items": [
             {
-              "q": "A stable ASA III cataract patient had topical drops only. Who approves fast tracking?",
+              "id": "fast-track-pads",
+              "q": "A patient had cataract surgery under MAC without any sedation. When can they leave on the fast track?",
               "options": [
-                "Primary anaesthetist",
-                "PACU nurse",
-                "Surgeon"
+                "After `15 min`, if PADS criteria are met and the nurse judges them suitable as the anaesthetist directs",
+                "Immediately on arrival",
+                "Only after `30 min` and a doctor’s review"
               ],
               "answer": 0,
-              "explain": "Nurse-led discharge uses separate criteria."
+              "explain": "NTFGH fast track covers cataract surgery and pain interventions under MAC without any sedation, after `15 min` of observation."
             },
             {
               "q": "After a spinal, your patient walks steadily but has discomfort and cannot void. What next?",
@@ -277,7 +288,7 @@ export default {
               "Ondansetron",
               "5-HT3 antagonist",
               "`4 mg` IV (handbook `4 mg` or `8 mg`)",
-              "Near the end of surgery"
+              "After induction"
             ]
           ]
         },
@@ -290,6 +301,7 @@ export default {
           "items": [
             "Antiemetics are in the top drawer. Use dexamethasone (`4 mg/mL`) and metoclopramide (`5 mg/mL`) neat. Clarify “dual antiemetics” at handover.",
             "For higher-risk patients, your consultant may add a third agent or use propofol TIVA to avoid volatile agents.",
+            "With SGLT2 inhibitors, avoid dexamethasone and use another class.",
             "You can also avoid N2O and reduce opioid requirements with blocks or LA."
           ]
         },
@@ -329,7 +341,7 @@ export default {
             [
               "Metoclopramide",
               "`10 mg` IV over at least `3 min`",
-              "Dystonia and restlessness, especially in young women. Avoid in bowel obstruction"
+              "A weak antiemetic, better as premedication. Dystonia and restlessness, especially in young women. Avoid in bowel obstruction"
             ],
             [
               "Haloperidol",
@@ -342,7 +354,7 @@ export default {
               "Only if none was given in the past `6 h`"
             ]
           ],
-          "caption": "Repeating the same class within `6 h` adds little. Dexamethasone acts too slowly for rescue. Use it for prophylaxis."
+          "caption": "Choose a class not already given, especially within `6 h` of that dose. Never repeat dexamethasone for rescue."
         },
         {
           "t": "callout",
@@ -466,7 +478,8 @@ export default {
             "For **obstruction** (snoring, paradoxical chest movement), apply jaw thrust and chin lift. Sit the patient up and use an oral airway if tolerated.",
             "Ask your consultant about a nasal airway unless the patient had nasal or skull base surgery. For OSA, use the patient’s own CPAP machine.",
             "For **opioid excess** (bradypnoea, pinpoint pupils), call for help, stop opioids, rouse the patient, open the airway and give O2. Bag-mask ventilate immediately for apnoea or very slow breathing.",
-            "For **bradypnoea**, titrate naloxone `40 mcg` IV every `2 min` until the patient rouses and ventilates effectively. For **apnoea**, ventilate and give `400 mcg` IV immediately. Watch for recurrent sedation.",
+            "For **bradypnoea** after opioid boluses (not PCA or epidural), titrate naloxone `40 mcg` IV every `2 min` until the patient rouses and ventilates effectively. For **apnoea**, ventilate and give `400 mcg` IV immediately. Watch for recurrent sedation.",
+            "**On PCA**, follow the [PCA rescue](#/learn/pacu/pca-opioids): `100 mcg` every `5 min`. **After epidural opioid**, give `40 mcg` IV, repeated as needed.",
             "With **residual NMB**, patients may be awake but frightened with shallow jerky breaths, poor grip or weak head lift. Sit them up, give O2, reassure and bag-mask ventilate if needed.",
             "Check TOFR with [quantitative monitoring](#/learn/maintenance/nmb-reversal). The primary anaesthetist decides on further reversal.",
             "For **atelectasis**, sit the patient up and encourage deep breathing and coughing.",
@@ -775,7 +788,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Observe for at least `20–30 min` after the last dose."
+          "text": "Observe for at least `30 min` after the last IV opioid bolus."
         },
         {
           "t": "callout",
@@ -904,31 +917,63 @@ export default {
         {
           "t": "table",
           "head": [
-            "Drug",
-            "Bolus",
+            "Programme",
+            "Dose",
             "Lockout",
-            "Background"
+            "1-hour limit"
           ],
           "rowHead": true,
-          "caption": "Usual initial IV PCA settings",
+          "caption": "NTFGH PCA presets (no background infusion)",
           "rows": [
             [
-              "Morphine",
+              "Morphine `1 mg/mL`, standard",
               "`1 mg`",
               "`5 min`",
-              "None"
+              "`10 mg`"
             ],
             [
-              "Fentanyl",
-              "`10–20 mcg`",
+              "Morphine, elderly (half dose)",
+              "`0.5 mg`",
+              "`8 min`",
+              "`5 mg`"
+            ],
+            [
+              "Morphine, OSA or BMI over 30 (half dose)",
+              "`0.5 mg`",
               "`5 min`",
-              "None"
+              "`5 mg`"
+            ],
+            [
+              "Fentanyl `20 mcg/mL`, standard",
+              "`20 mcg`",
+              "`5 min`",
+              "`200 mcg`"
+            ],
+            [
+              "Fentanyl, OSA or BMI over 30",
+              "`20 mcg`",
+              "`5 min`",
+              "`120 mcg`"
+            ],
+            [
+              "Fentanyl, renal function below `60 mL/min/m²` (half dose)",
+              "`10 mcg`",
+              "`5 min`",
+              "`120 mcg`"
+            ],
+            [
+              "Morphine `1 mg/mL` with ketamine `1 mg/mL`",
+              "`1 mL`",
+              "`5 min`",
+              "`10 mL`"
             ]
           ]
         },
         {
           "t": "list",
           "items": [
+            "**Background infusions** are not routine. A consultant must prescribe one; consider HD monitoring.",
+            "Other drugs or combinations are a consultant’s decision.",
             "The APS consultant must prescribe any **additional opioids or sedatives**, regardless of route.",
             "**Always prescribe** PRN naloxone and an antiemetic.",
             "**Constipation** is common. Prescribe regular laxatives with regular opioids unless contraindicated.",
@@ -973,17 +1018,19 @@ export default {
             [
               "`3`",
               "Hard to rouse",
-              "Call for emergency help and follow the overdose card"
+              "Stop PCA, call for emergency help and follow the steps below"
             ]
           ]
         },
         {
           "t": "callout",
           "kind": "stop",
-          "title": "Suspected overdose",
+          "title": "Suspected over-sedation on PCA (NTFGH)",
           "items": [
-            "At score `2` or RR below `10 breaths/min`, stop PCA, remove the handset and give O2. Stay with the patient and call a senior.",
-            "At score `3` or RR below `8 breaths/min`, call for help immediately, support the airway and give [emergency naloxone](#/crisis/opioid-overdose). Ventilate for apnoea and start resuscitation if pulseless.",
+            "If RR is `10` or less, check the patient more often.",
+            "If RR is `8` or less or sedation score is `2` or above, stop PCA, remove the handset, give O2 by nasal cannulae or mask and call APS. Stay with the patient.",
+            "Give naloxone `100 mcg` IV every `5 min` (`400 mcg` in `1 mL` plus `3 mL` saline makes `100 mcg/mL`) until RR is above `8` and sedation score is below `2`. Give it immediately if RR is `6` or less.",
+            "Ventilate for apnoea and start resuscitation if pulseless. See the [opioid overdose card](#/crisis/opioid-overdose). If RR stays low, get more medical advice and consider other causes.",
             "Monitor for at least `2 h` after the last naloxone dose as sedation can recur."
           ]
         },
@@ -1122,7 +1169,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Check BP and bladder function after spinal anaesthesia. After intrathecal morphine, monitor sedation and respiration for `24 h`, initially hourly."
+          "text": "Check BP and bladder function after spinal anaesthesia. After intrathecal morphine, record respiratory rate and sedation score hourly for the full `24 h`. At NTFGH the general-ward dose is `100–200 mcg`. Higher doses should be monitored in HD; as department practice, `250 mcg` or more goes to HD."
         },
         {
           "t": "callout",
