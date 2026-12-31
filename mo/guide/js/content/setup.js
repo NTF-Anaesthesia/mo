@@ -606,7 +606,7 @@ export default {
         },
         {
           t: 'p',
-          text: '**Your consultant sets the targets.** The handbook quotes `0.5–5 ng/mL` for remifentanil. For propofol maintenance, aim for about `2.5–4 mcg/mL` at the effect site, titrated to EEG, with lower targets in elderly or frail patients.',
+          text: '**Your consultant sets the targets.** The handbook quotes `0.5–5 ng/mL` for remifentanil. For propofol maintenance, aim for about `2.5–4 mcg/mL` at the effect site with an opioid, or `3–6 mcg/mL` without one, titrated to EEG, with lower targets in elderly or frail patients.',
         },
         { t: 'drugs', ids: ['propofol', 'remifentanil'], title: 'TIVA drugs' },
         {

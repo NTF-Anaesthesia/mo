@@ -319,7 +319,7 @@ export default {
           "t": "list",
           "items": [
             "In **stable patients**, the usual transfusion threshold is a haemoglobin of about `7 g/dL`, or `8 g/dL` for cardiovascular disease or orthopaedic surgery.",
-            "With **rapid bleeding or acute myocardial ischaemia**, use point-of-care haemoglobin and trends to decide if earlier transfusion is needed.",
+            "With **rapid bleeding**, go by haemodynamics, blood lost and the rate of loss, as haemoglobin lags. With **acute myocardial ischaemia**, use point-of-care haemoglobin and trends to decide if earlier transfusion is needed.",
             "For **massive haemorrhage**, call early and follow the [haemorrhage card](#/crisis/haemorrhage)."
           ]
         },
@@ -590,7 +590,7 @@ export default {
             ],
             [
               "TOF `4`, TOFR `0.4` to below `0.9` (minimal)",
-              "`0.05 mg/kg` with an anticholinergic (`0.02–0.04 mg/kg` may suffice)",
+              "`0.02–0.04 mg/kg` with an anticholinergic (no more than `0.04 mg/kg`)",
               "`2 mg/kg`"
             ],
             [

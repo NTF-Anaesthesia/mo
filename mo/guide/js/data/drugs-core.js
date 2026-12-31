@@ -15,7 +15,7 @@ export const DRUGS_CORE = [
     conc: { value: 10, unit: 'mg/mL' },
     doses: [
       { label: 'Induction', per: [1, 2], unit: 'mg/kg', weight: 'TBW', note: 'Give it slowly and watch the effect. Less (often `0.5–1 mg/kg`) for the elderly, frail or shocked. More for the young and anxious.' },
-      { label: 'TIVA (TCI pump)', text: 'Induce at an effect-site target of `3–6 mcg/mL` (start at `2–4 mcg/mL` in elderly or frail patients). Maintain at about `2.5–4 mcg/mL`. Adjust to keep BIS at `40–60` or SedLine patient state index at `25–50`.', note: "Schnider or Eleveld model, with the patient's real age, sex, weight and height entered. Your consultant chooses the model and the target." },
+      { label: 'TIVA (TCI pump)', text: 'Induce at an effect-site target of `3–6 mcg/mL` (start at `2–4 mcg/mL` in elderly or frail patients). Maintain at about `2.5–4 mcg/mL` with an opioid, or `3–6 mcg/mL` without one. Adjust to keep BIS at `40–60` or SedLine patient state index at `25–50`.', note: "Schnider or Eleveld model, with the patient's real age, sex, weight and height entered. Your consultant chooses the model and the target." },
       { label: 'RSI', per: [1, 2], unit: 'mg/kg', weight: 'TBW', note: 'Worked out beforehand and given straight after the opioid, then the muscle relaxant at once. Cut the dose, or ask about ketamine or etomidate, if the patient is shocked.' },
       { label: 'Sedation', text: 'Give boluses of `10–20 mg` (`1–2 mL`), a minute or more apart, or use a TCI effect-site target of `0.5–1.5 mcg/mL`.', note: 'Ask your senior the sedation plan before drawing up.' },
       { label: 'Manual infusion', per: [4, 10], unit: 'mg/kg/h', weight: 'TBW', infusion: true, note: 'Without a TCI pump: after a `1 mg/kg` bolus, about `10`, then `8`, then `6 mg/kg/h` for 10 minutes each, then adjust. Most TIVA here runs on TCI pumps. Your consultant decides.' },
@@ -128,7 +128,7 @@ export const DRUGS_CORE = [
       { label: 'Hypnotic dose', per: [0.05, 0.15], unit: 'mg/kg', weight: 'TBW', note: 'The department range is for a hypnotic dose, not sedation. The top end puts most adults to sleep over `2–3 min` and lasts a long time. It is rarely used alone to induce. Give it in small steps with your consultant.' },
       { label: 'Seizure', text: '`2–5 mg` IV, repeated after `5 min` if needed. `10 mg` IM or buccal if there is no IV access.' },
     ],
-    onset: '1–3 min IV (peak `3–5 min`)', duration: '30–60 min (longer in the elderly, the obese, and in liver or kidney failure)',
+    onset: '1–3 min IV (peak `5–10 min`, later in the elderly)', duration: '30–60 min (longer in the elderly, the obese, and in liver or kidney failure)',
     notes: [
       'Calms, sedates and causes amnesia. It gives no pain relief.',
       'With opioids the effect on breathing multiplies: give oxygen and watch the saturation and breathing.',
@@ -422,7 +422,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 2.5, unit: 'mg/mL' },
     doses: [
-      { label: 'Reversal', per: [0.05], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'The maximum is `5 mg`, and the usual department dose for an average adult is `2.5 mg`. Always give it with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Wait for a train-of-four (TOF) count of 4, ideally with a quantitative TOF ratio of `0.4` or more. Give it only when your consultant says so.' },
+      { label: 'Reversal', per: [0.02, 0.04], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'Give no more than `0.04 mg/kg` at minimal block (TOF ratio `0.4` or more), and never more than `5 mg`. The usual department dose for an average adult is `2.5 mg`: give less if under about `63 kg`. Always give it with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Wait for a train-of-four (TOF) count of 4, ideally with a quantitative TOF ratio of `0.4` or more. Give it only when your consultant says so.' },
     ],
     onset: '1–2 min. Peak at `7–10 min`', duration: '45–60 min',
     notes: [
