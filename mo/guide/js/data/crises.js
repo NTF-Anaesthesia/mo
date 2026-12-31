@@ -1,6 +1,6 @@
 // Crisis cards: the first things to do while help comes. Format: CONTENT.md, "Crisis cards".
 // Adults. Department doses and dilutions from the MO handbook (4th edition, 2026) where it gives them; the rest follows
-// current UK, European and US practice (Association of Anaesthetists, Difficult Airway Society, Resuscitation Council
+// current practice (Singapore ACLS Guidelines 2026 for cardiac arrest shocks and drugs, then UK, European and US: Association of Anaesthetists, Difficult Airway Society, Resuscitation Council
 // UK and ERC, European MH Group, ASRA), written for this guide. The app shows "Call for help. Say the problem out loud.
 // Note the time." above every card, so no card repeats it.
 
@@ -26,9 +26,9 @@ export const CRISES = [
       ] },
       { title: 'Shockable: VF or pulseless VT', items: [
         '**Shock** biphasic `150–200 J` initially.',
-        'The team leader may use ≤`3` stacked shocks for monitored VF with pads attached.',
+        '**Give one shock per cycle.** Stacked shocks are not recommended.',
         '**Resume compressions immediately** `2 min` without pulse check.',
-        '**Give adrenaline** `1 mg` IV after shock `3`, then every `3–5 min` (alternate cycles).',
+        '**Give adrenaline** `1 mg` IV after shock `2`, then every `3–5 min` (alternate cycles).',
         '**Give amiodarone** `300 mg` IV after shock `3`, `150 mg` after shock `5`.',
       ] },
       { title: 'Non-shockable: PEA or asystole', items: [

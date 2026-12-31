@@ -15,7 +15,7 @@ export const DRUGS_MORE = [
       { label: 'Infusion for blood pressure (not anaphylaxis)', per: [0.01, 0.2], unit: 'mcg/kg/min', infusion: true, note: 'Your consultant decides when to start it and the blood pressure target.' },
       { label: 'Anaphylaxis infusion', per: [0.05, 0.5], unit: 'mcg/kg/min', infusion: true, note: 'Start after 3 boluses, with your consultant, and titrate.' },
       { label: 'Anaphylaxis', text: '`50 mcg` IV (`0.5 mL` of 1:10,000 or `5 mL` of 1:100,000), repeated every 1–2 min as needed. No IV access: `0.5 mg` IM (`0.5 mL` of 1:1000) into the thigh, repeated after 5 min' },
-      { label: 'Cardiac arrest', text: '`1 mg` IV (`10 mL` of 1:10,000) every 3–5 min', note: 'Non-shockable rhythm: as soon as you have access. Shockable rhythm: after the third shock. In local anaesthetic toxicity use smaller doses (`1 mcg/kg` or less): see [LAST](#/crisis/last).' },
+      { label: 'Cardiac arrest', text: '`1 mg` IV (`10 mL` of 1:10,000) every 3–5 min', note: 'Non-shockable rhythm: as soon as you have access. Shockable rhythm: after the second shock. In local anaesthetic toxicity use smaller doses (`1 mcg/kg` or less): see [LAST](#/crisis/last).' },
     ],
     onset: 'Within 1 min IV', duration: '2–5 min after a bolus',
     notes: [
