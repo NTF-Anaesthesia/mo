@@ -124,7 +124,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat at `1 mg/mL`. From a stronger ampoule, dilute to `1 mg/mL` with saline.',
     conc: { value: 1, unit: 'mg/mL' },
     doses: [
-      { label: 'Sedation or co-induction', text: '`1–2 mg` to start (`0.5–1 mg` in the elderly), then `0.5–1 mg` every `3–5 min` as needed. Most adults need `2–5 mg` in all.', note: 'Ask your senior the sedation plan before drawing up.' },
+      { label: 'Sedation or co-induction', text: '`1–2 mg` to start (`0.5–1 mg` in the elderly), then `0.5–1 mg` as needed, waiting at least `5 min` between doses (longer in the elderly). Most adults need `2–5 mg` in all.', note: 'Ask your senior the sedation plan before drawing up.' },
       { label: 'Hypnotic dose', per: [0.05, 0.15], unit: 'mg/kg', weight: 'TBW', note: 'The department range is for a hypnotic dose, not sedation. The top end puts most adults to sleep over `2–3 min` and lasts a long time. It is rarely used alone to induce. Give it in small steps with your consultant.' },
       { label: 'Seizure', text: '`2–5 mg` IV, repeated after `5 min` if needed. `10 mg` IM or buccal if there is no IV access.' },
     ],
@@ -422,7 +422,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 2.5, unit: 'mg/mL' },
     doses: [
-      { label: 'Reversal', per: [0.02, 0.04], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'Give no more than `0.04 mg/kg` at minimal block (TOF ratio `0.4` or more), and never more than `5 mg`. The usual department dose for an average adult is `2.5 mg`: give less if under about `63 kg`. Always give it with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Wait for a train-of-four (TOF) count of 4, ideally with a quantitative TOF ratio of `0.4` or more. Give it only when your consultant says so.' },
+      { label: 'Reversal', per: [0.02, 0.04], unit: 'mg/kg', weight: 'TBW', max: { value: 5, unit: 'mg' }, note: 'Give no more than `0.04 mg/kg` at minimal block (TOF ratio `0.4` to below `0.9`), and never more than `5 mg`. The usual department dose for an average adult is `2.5 mg`: give less if under about `63 kg`. Always give it with [atropine](#/drugs/atropine) `0.9 mg` or [glycopyrrolate](#/drugs/glycopyrrolate) `0.4 mg`. Wait for a train-of-four (TOF) count of 4, ideally with a quantitative TOF ratio of `0.4` or more. Give it only when your consultant says so.' },
     ],
     onset: '1–2 min. Peak at `7–10 min`', duration: '45–60 min',
     notes: [
@@ -674,8 +674,8 @@ export const DRUGS_CORE = [
     prep: 'Use it neat. Draw the boluses into `50 mL` syringes. Run the infusion through a giving set or pump.',
     conc: { value: 200, unit: 'mg/mL' },
     doses: [
-      { label: 'Whole regimen', text: 'Give a bolus of `1.5 mL/kg` over `1 min` and start the infusion at `15 mL/kg/h`. If circulation is still poor after `5 min`, repeat the bolus up to twice, `5 min` apart, and double the infusion to `30 mL/kg/h`. Carry on until stable, to no more than `12 mL/kg` in all.' },
-      { label: 'Bolus', per: [1.5], unit: 'mL/kg', weight: 'TBW', note: 'Over `1 min`. Can be repeated twice.' },
+      { label: 'Whole regimen', text: 'Give a bolus of `1.5 mL/kg` over `2–3 min` (`1 min` in cardiac arrest) and start the infusion at `15 mL/kg/h`. If circulation is still poor after `5 min`, repeat the bolus up to twice, `5 min` apart, and double the infusion to `30 mL/kg/h`. Carry on until stable, to no more than `12 mL/kg` in all.' },
+      { label: 'Bolus', per: [1.5], unit: 'mL/kg', weight: 'TBW', note: 'Over `2–3 min`, or `1 min` in cardiac arrest. Can be repeated twice.' },
       { label: 'Infusion', per: [15, 30], unit: 'mL/kg/h', weight: 'TBW', infusion: true, note: 'Start at `15 mL/kg/h`. Double to `30 mL/kg/h` if still unstable after `5 min`.' },
       { label: 'Maximum in total', per: [12], unit: 'mL/kg', weight: 'TBW' },
     ],
@@ -770,7 +770,7 @@ export const DRUGS_CORE = [
     doses: [
       { label: 'Steroid cover', text: 'Give `100 mg` IV at induction. After major surgery, give `200 mg` a day by infusion or `50 mg` every `6 h` until the patient is eating and drinking. Then double the usual dose for `48 h`.', note: 'For patients on long-term steroids or with adrenal insufficiency. Ask your consultant for minor surgery.' },
       { label: 'Adrenal crisis', text: '`100 mg` IV now, then `200 mg` over `24 h` (by infusion, or `50 mg` every `6 h`), with IV fluids.' },
-      { label: 'Anaphylaxis (refractory bronchospasm)', text: 'No longer routine in acute anaphylaxis. Your consultant may give `200 mg` IV for refractory bronchospasm or known severe asthma.', note: 'Never delay adrenaline.' },
+      { label: 'Anaphylaxis (after the crisis)', text: '`2–4 mg/kg` IV once adrenaline and fluids have been given, especially if the reaction is prolonged. Your consultant decides.', note: 'Never delay adrenaline.' },
       { label: 'Severe asthma', text: '`100 mg` IV every `6 h`.' },
     ],
     onset: 'Hours (the anti-inflammatory effect)', duration: '8–12 h',

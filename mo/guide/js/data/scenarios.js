@@ -323,7 +323,7 @@ export const SCENARIOS = [
         choices: [
           { text: 'Call it anaphylaxis, call for help, `100%` oxygen, stop the drugs, and give adrenaline `50 mcg` IV now.', next: 'c', good: true, feedback: 'The right treatment, a minute late. Adrenaline in `50 mcg` steps, repeated every 1–2 minutes, until the BP responds.' },
           { text: 'More phenylephrine.', next: 'arrest', good: false, feedback: 'Phenylephrine can’t keep up with the mediators flooding out of his mast cells. His circulation fails.' },
-          { text: 'Hydrocortisone `200 mg` and chlorphenamine `10 mg` IV.', next: 'arrest', good: false, feedback: 'Neither raises the BP or opens the airways, and they are no longer routine acute treatments (IV chlorphenamine can drop BP further). Without adrenaline his circulation fails.' },
+          { text: 'Hydrocortisone `200 mg` and chlorphenamine `10 mg` IV.', next: 'arrest', good: false, feedback: 'Neither raises the BP or opens the airways quickly (IV chlorphenamine can drop BP further). They come later, once adrenaline and fluids have worked. Without adrenaline his circulation fails.' },
         ],
       },
       b: {
@@ -333,7 +333,7 @@ export const SCENARIOS = [
           { text: 'Adrenaline `50 mcg` IV (`0.5 mL` of 1:10,000), repeated every 1–2 minutes as needed.', next: 'c', good: true, feedback: 'IV adrenaline in `50 mcg` steps is the treatment in theatre, where there is IV access and full monitoring.' },
           { text: 'Adrenaline `1 mg` IV.', next: 'b', good: false, feedback: 'That is the cardiac arrest dose. In a patient with a pulse it can cause severe hypertension, dangerous arrhythmias and heart damage. Your consultant stops you: `50 mcg` IV.' },
           { text: 'Adrenaline `0.5 mg` IM into the thigh.', next: 'c', good: 'ok', feedback: 'The right drug at the right IM dose, and the choice when there is no IV. In theatre, with a drip and monitoring, your consultant switches straight to small IV boluses (`50 mcg`) which act faster and are easier to control.' },
-          { text: 'Hydrocortisone `200 mg` IV and an antihistamine first.', next: 'a2', good: false, feedback: 'These are not acute treatments for anaphylaxis and never replace adrenaline (IV antihistamines can even worsen hypotension). Adrenaline first.' },
+          { text: 'Hydrocortisone `200 mg` IV and an antihistamine first.', next: 'a2', good: false, feedback: 'These come later in anaphylaxis and never replace adrenaline (IV antihistamines can even worsen hypotension). Adrenaline first.' },
         ],
       },
       c: {
@@ -391,7 +391,7 @@ export const SCENARIOS = [
       'Under GA, suspect anaphylaxis with low BP, a fast heart rate, flushing or hives, high airway pressure or wheeze. It often starts within minutes of an antibiotic or muscle relaxant. Skin signs may be absent.',
       'Say it, call for help, stop the trigger, `100%` oxygen, then adrenaline `50 mcg` IV (`0.5 mL` of 1:10,000), repeated every 1–2 minutes. `1 mg` is only for cardiac arrest.',
       'Start chest compressions if the systolic BP falls below `50 mmHg`, even if there is a pulse.',
-      'Then fluids, salbutamol for wheeze, and an adrenaline infusion if boluses keep being needed (or vasopressin/noradrenaline for refractory shock). Steroids and IV antihistamines are no longer routine acute treatments.',
+      'Then fluids, salbutamol for wheeze, and an adrenaline infusion if boluses keep being needed (or vasopressin/noradrenaline for refractory shock). Steroids and antihistamines come later, once the crisis is controlled, and never delay adrenaline.',
       'Serum tryptase `1–2 h` after the reaction. Refer to the allergy clinic and list every suspect drug. See the [anaphylaxis card](#/crisis/anaphylaxis).',
     ],
   },
@@ -1053,7 +1053,7 @@ export const SCENARIOS = [
         text: 'The seizure has stopped. Now the heart rate is `46`, the BP `74/40`, and the QRS complexes are getting wider. The Intralipid 20% arrives. How much do you give?',
         vitals: { HR: 46, BP: '74/40', SpO2: 96 },
         choices: [
-          { text: 'A bolus of `90 mL` (`1.5 mL/kg`) IV over 1 minute, then an infusion at `900 mL/h` (`15 mL/kg/h`).', next: 'd', good: true, feedback: 'The handbook regimen worked out for `60 kg`. Write down the times and amounts: the total must not go over `12 mL/kg` (`720 mL` for her).' },
+          { text: 'A bolus of `90 mL` (`1.5 mL/kg`) IV over 2–3 minutes, then an infusion at `900 mL/h` (`15 mL/kg/h`).', next: 'd', good: true, feedback: 'The handbook regimen worked out for `60 kg`. Write down the times and amounts: the total must not go over `12 mL/kg` (`720 mL` for her).' },
           { text: '`500 mL` as fast as it will run.', next: 'c', good: false, feedback: 'Dose by weight: a bolus of `1.5 mL/kg`, then `15 mL/kg/h`, with a ceiling of `12 mL/kg` in total. Try again.' },
           { text: 'Atropine, and wait to see if she recovers on her own.', next: 'arrest', good: false, feedback: 'Atropine won’t reverse a heart poisoned by local anaesthetic, and every minute of waiting matters.' },
         ],

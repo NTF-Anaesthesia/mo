@@ -250,7 +250,7 @@ export default {
             {
               title: 'Discuss with your consultant before proceeding',
               items: [
-                'Antiplatelets, anticoagulants or mildly abnormal clotting (platelets `80–100 × 10⁹/L` or INR `1.2–1.5`)',
+                'Antiplatelets, prophylactic or recently stopped anticoagulants, or mildly abnormal clotting (platelets `80–100 × 10⁹/L` or INR `1.2–1.5`)',
                 'Sepsis or fever (risk of abscess or meningitis with a spinal or epidural)',
                 'Existing nerve damage or neurological disease',
                 'Severe AS (BP may fall abruptly with a spinal)',
