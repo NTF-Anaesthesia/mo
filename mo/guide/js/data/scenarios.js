@@ -265,7 +265,7 @@ export const SCENARIOS = [
         text: 'Your consultant: “What do you think caused it?”',
         vitals: { HR: 66, BP: '94/54', SpO2: 99, EtCO2: 34, RR: 14 },
         choices: [
-          { text: 'Mostly drugs: propofol and too much sevoflurane for her age, on top of losartan and amlodipine, plus lithotomy and fasting. But check the rarer causes: anaphylaxis (skin, wheeze) and arrhythmia (ECG).', next: 'e', good: true, feedback: 'Good. Think drugs, volume, position and surgery, and then deliberately rule out the dangerous rarer causes.' },
+          { text: 'Mostly drugs: propofol and too much sevoflurane for her age, on top of losartan, amlodipine and fasting. But check the rarer causes: anaphylaxis (skin, wheeze) and arrhythmia (ECG).', next: 'e', good: true, feedback: 'Good. Think drugs, volume, position and surgery, and then deliberately rule out the dangerous rarer causes. Raising the legs returns blood to the heart, so expect the lithotomy drop later, when the legs come down.' },
           { text: 'Anaphylaxis: give adrenaline.', next: 'd', good: false, feedback: 'Possible in theory, so look for it, but there is no rash or wheeze and a clear drug explanation. Adrenaline for the wrong reason is risky in a 78-year-old.' },
           { text: 'Her heart must be failing: get an urgent echo.', next: 'd', good: false, feedback: 'Nothing points to heart failure, and she responded to a vasopressor. Start with the common causes.' },
         ],

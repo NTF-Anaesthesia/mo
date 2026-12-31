@@ -529,7 +529,7 @@ export default {
         },
         {
           t: 'p',
-          text: 'Start small and wait for peak effect. Allow `1 min` for ketamine, `90 s` for alfentanil and `1–2 min` for propofol. Allow `3–5 min` for midazolam or fentanyl and `10–20 min` for dexmedetomidine.',
+          text: 'Start small and wait for peak effect. Allow `1 min` for ketamine, `90 s` for alfentanil and `1–2 min` for propofol. Allow `3–5 min` for fentanyl, `5–10 min` for midazolam (longer in older patients) and `10–20 min` for dexmedetomidine.',
         },
         {
           t: 'list',
