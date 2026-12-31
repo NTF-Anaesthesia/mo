@@ -851,7 +851,7 @@ export default {
             '**Antibiotics** are the commonest trigger in many countries. Give them slowly under monitoring and watch for anaphylaxis.',
             '**Muscle relaxants** such as rocuronium and suxamethonium are common triggers.',
             'Check for chlorhexidine in skin prep, catheter gel, coated central lines and mouthwash. Mention the allergy at sign-in. Use povidone-iodine and chlorhexidine-free equipment.',
-            '**Patent blue dye** used in breast surgery can cause a reaction `15–30 min` later.',
+            '**Patent blue dye** used in breast surgery can cause a delayed reaction, often `30–60 min` later.',
             '**Latex allergy** is now rare with latex-free equipment. Risk is higher with spina bifida, repeated surgery or allergy to bananas, kiwi or avocado.',
             '**Arrange a latex-safe OT** for patients with latex allergy. List them first if possible.',
             '**You can give propofol in egg or soya allergy.** Seafood allergy is unrelated to reactions to iodine skin prep or contrast.',
@@ -864,8 +864,8 @@ export default {
         {
           t: 'list',
           items: [
-            '**With a mild rash, vomiting or a vague remote history**, you can usually give standard cefazolin prophylaxis.',
-            '**If there was anaphylaxis or blistering**, your consultant selects the antibiotic. Common alternatives are clindamycin or vancomycin (infuse over at least `1 h`).',
+            '**With a mild rash (not hives), vomiting or a vague remote history**, cefazolin is usually suitable. Check with your consultant first.',
+            '**If there was anaphylaxis, hives, wheeze, swelling or blistering**, do not give cefazolin. Your consultant selects the antibiotic. Common alternatives are clindamycin or vancomycin (infuse over at least `1 h`).',
           ],
         },
         {

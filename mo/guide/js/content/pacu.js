@@ -165,7 +165,7 @@ export default {
           "items": [
             "Review the patient again after syncope on sitting up, fresh bleeding or new pain.",
             "**Naloxone** wears off in `30–60 min`, before morphine. Sedation may recur.",
-            "Observe ≥ `2 h` after the last naloxone dose, longer for intrathecal or sustained-release opioids. The primary anaesthetist decides timing and destination."
+            "Observe ≥ `4 h` after the last naloxone dose, longer for intrathecal or sustained-release opioids. The primary anaesthetist decides timing and destination."
           ]
         },
         {
@@ -978,7 +978,7 @@ export default {
             "**Always prescribe** PRN naloxone and an antiemetic.",
             "**Constipation** is common. Prescribe regular laxatives with regular opioids unless contraindicated.",
             "**Two people** must check the syringe contents, concentration and pump settings against the prescription at setup and every change.",
-            "Use a **dedicated line or one-way valve** to prevent backflow and sudden delivery of accumulated doses.",
+            "Use a **dedicated IV line** and a set with **anti-reflux and anti-syphon valves** to prevent backflow and sudden delivery of accumulated doses.",
             "In **renal impairment**, APS usually prefers fentanyl."
           ]
         },
@@ -1031,7 +1031,7 @@ export default {
             "If RR is `8` or less or sedation score is `2` or above, stop PCA, remove the handset, give O2 by nasal cannulae or mask and call APS. Stay with the patient.",
             "Give naloxone `100 mcg` IV every `5 min` (`400 mcg` in `1 mL` plus `3 mL` saline makes `100 mcg/mL`) until RR is above `8` and sedation score is below `2`. Give it immediately if RR is `6` or less.",
             "Ventilate for apnoea and start resuscitation if pulseless. See the [opioid overdose card](#/crisis/opioid-overdose). If RR stays low, get more medical advice and consider other causes.",
-            "Monitor for at least `2 h` after the last naloxone dose as sedation can recur."
+            "Monitor for at least `4 h` after the last naloxone dose as sedation can recur."
           ]
         },
         {
@@ -1243,7 +1243,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "For hypotension, call for help and assess block height, bleeding and sepsis. For high block or opioid depression, stop the infusion and support ventilation."
+          "text": "For hypotension, high block or opioid depression, stop the infusion and call for help. Assess block height, bleeding and sepsis, and support ventilation if needed."
         },
         {
           "t": "h",
@@ -1251,7 +1251,7 @@ export default {
         },
         {
           "t": "p",
-          "text": "Agree on analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with APS. Check regimen, last dose and renal function. Use insertion precautions."
+          "text": "Agree on analgesia and [neuraxial anticoagulant intervals](../../spinal/#tq-anticoag) for removal and restart with the APS consultant. Check regimen, last dose and renal function. Use insertion precautions."
         },
         {
           "t": "steps",

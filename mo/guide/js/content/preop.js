@@ -492,7 +492,7 @@ export default {
             "Continue **calcium channel blockers** such as amlodipine with the medications above.",
             "For **hypertension**, we often withhold ACE inhibitors (lisinopril) and ARBs (losartan) as they worsen post-induction hypotension.",
             "For **heart failure with reduced EF**, we often continue them. Follow the PEC or consultant’s plan.",
-            "We often withhold **diuretics** to avoid dehydration and hypokalaemia."
+            "Serve **thiazides** at `0600h` on the day of surgery unless the patient is hypotensive (PEC hypertension guideline). We often withhold other **diuretics** to avoid dehydration and hypokalaemia."
           ]
         },
         {
@@ -585,9 +585,9 @@ export default {
             "Avoid dexamethasone around surgery and ask for an early slot on the list.",
             "**Taken too recently?** Alert your consultant. Euglycaemic ketoacidosis can occur with near-normal glucose. If unwell or fasted, check blood ketones and a blood gas.",
             "**Restart SGLT2 inhibitors** only once stable, eating and drinking normally with normal blood ketones. Confirm with your consultant.",
-            "**Check the plan for oral agents and insulin on the day with the consultant or PEC.** That plan controls. The next two points are general teaching.",
-            "**For one missed meal**, follow the PEC DM plan. Usually continue DPP-4 inhibitors (e.g. sitagliptin) and metformin. Review metformin for renal impairment, planned contrast or prolonged fasting.",
-            "**While fasting**, usually omit sulphonylureas (e.g. gliclazide) and mealtime insulin to prevent hypoglycaemia. Usually give `80%` of long-acting basal insulin or half the usual morning dose of premixed insulin. Confirm the regimen and monitor glucose.",
+            "**Check the plan for oral agents and insulin on the day with the consultant or PEC.** That plan controls. The next two points follow the NTFGH DM guideline.",
+            "**Oral agents:** omit all of them on the day of surgery, including metformin and DPP-4 inhibitors (e.g. sitagliptin). Sulphonylureas (e.g. gliclazide) cause hypoglycaemia while fasting.",
+            "**Insulin on the morning of surgery:** give half the usual dose of long-acting, intermediate-acting or premixed insulin. Omit short-acting insulin. Confirm the regimen and monitor glucose.",
             "**Never omit basal insulin in type 1 DM.**"
           ]
         },

@@ -67,7 +67,7 @@ export const CRISES = [
     ],
     after: [
       'Scribe immediately. Time arrest, shocks, drugs, recovery.',
-      'ICU. Prevent fever >`37.7 °C` for ≥`72 h`. Normalise glucose/CO2.',
+      'ICU. Keep temperature `32–37.5 °C` for ≥`36 h`. Normalise glucose/CO2.',
       'Consultant informs family. Debrief, file hospital incident report, restock defibrillator/trolley.',
     ],
     related: ['anaphylaxis', 'hyperkalaemia', 'last', 'haemorrhage', 'hypoxia'],
@@ -252,7 +252,7 @@ export const CRISES = [
       { title: 'Plan C: facemask', items: [
         'Make one final two-person mask attempt. Use oral or nasal adjuncts and `100%` oxygen. Ensure the patient is deep enough and fully paralysed.',
         '**Wake if successful.** Reverse rocuronium fully with sugammadex.',
-        '**Declare [CICO](#/crisis/cico)** (cannot intubate or oxygenate) if mask fails and SpO2 falls. Proceed immediately to Plan D.',
+        '**Declare [CICO](#/crisis/cico)** (cannot intubate or oxygenate) as soon as mask ventilation fails. Never wait for SpO2 to fall. Proceed immediately to Plan D.',
       ] },
     ],
     doses: [
@@ -541,7 +541,7 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Start red cells and plasma** approximately `1:1`. Limit clear fluids.',
-        '**Use emergency uncrossmatched group O red cells** if needed: RhD-negative for women of childbearing potential (<`50`), RhD-positive acceptable for men.',
+        '**Use emergency uncrossmatched group O red cells** if needed. RhD-negative is for women under `50` of Indian, Caucasian, Middle Eastern or African origin, if readily available. Everyone else gets RhD-positive. Never delay blood to find RhD-negative.',
         '**Use Hotline fluid warmer and forced air.** Maintain >`36 °C`.',
         '**Give tranexamic acid** `1 g` IV within `3 h` of bleeding onset.',
         '**Replace calcium** to maintain ionised calcium >`1.1 mmol/L`.',
@@ -646,29 +646,30 @@ export const CRISES = [
       ] },
       { title: 'Danger signs: unstable', items: [
         '**Synchronise consultant-led shocks** (maximum `3`). Sedate/anaesthetise awake patients first.',
+        '**Polymorphic VT or torsades:** immediate unsynchronised shock. Do not wait to synchronise.',
         '**Give amiodarone** `300 mg` IV over `10–20 min` after failed shocks. Shock again.',
       ] },
       { title: 'No danger signs: stable', items: [
         '**Try vagal manoeuvre** for regular narrow rhythm if awake.',
         '**Give rapid IV adenosine** next for regular narrow rhythm. `6 mg`, `12 mg` then `18 mg` with flushes.',
         '**Ask consultant** to slow irregular narrow atrial fibrillation with beta-blocker, or amiodarone if heart failure.',
-        '**Treat regular broad VT** with amiodarone `300 mg` IV over `10–60 min`.',
+        '**Treat regular broad VT** with amiodarone `150 mg` IV over `15 min`. Repeat once if needed.',
         '**Treat torsades de pointes** with magnesium `2 g` IV over `10 min`.',
         '**Check and correct** potassium (target `4–5 mmol/L`), magnesium, calcium. Potassium chloride via pumped bag only. Never bolus.',
       ] },
     ],
     doses: [
       { label: 'Adenosine', text: 'Rapid large-vein IV `6 mg`, `12 mg`, `18 mg` sequentially. Flush `20 mL` saline.', drug: 'adenosine' },
-      { label: 'Amiodarone', text: '`300 mg` IV in `5%` glucose over `10–60 min` if stable, `10–20 min` after failed shocks. Then `900 mg` over `24 h`.', drug: 'amiodarone' },
+      { label: 'Amiodarone', text: 'Stable VT: `150 mg` IV in `100 mL` of `5%` glucose over `15 min`, repeated once. After failed shocks: `300 mg` over `10–20 min`, then `900 mg` over `24 h`.', drug: 'amiodarone' },
       { label: 'Esmolol', text: '`0.5 mg/kg` IV over `1 min` or `10–20 mg` boluses (`10 mg/mL`).', drug: 'esmolol' },
       { label: 'Magnesium', text: 'Torsades/hypomagnesaemia. `2 g` IV over `10 min`. Dilute (e.g. `100 mL` saline). Never neat `50%`.', drug: 'magnesium' },
       { label: 'Synchronised shock', text: 'Biphasic broad `120–150 J`, flutter/regular narrow `70–120 J`, atrial fibrillation start high (up to maximum). Maximum `3`.' },
     ],
     pitfalls: [
       'Usually sinus intraoperatively. Identify cause before beta-blockade. Assume regular broad VT until disproved.',
-      'Adenosine causes brief distress. Warn awake patients. Avoid in severe asthma. Reduce doses after heart transplant.',
+      'Adenosine causes brief distress. Warn awake patients. It can cause bronchospasm: caution in any asthma or COPD. Reduce doses after heart transplant.',
       'Never give adenosine for irregular broad rhythms. Pre-excited atrial fibrillation (Wolff–Parkinson–White) risks ventricular fibrillation.',
-      'Verify synchronisation before every shock to avoid T-wave discharge.',
+      'Verify synchronisation before every synchronised shock to avoid T-wave discharge.',
     ],
     after: [
       '12-lead ECG during and afterwards.',
@@ -829,7 +830,7 @@ export const CRISES = [
       'Alert consultant immediately for post-suxamethonium jaw rigidity. Possible MH requires TIVA if continuing.',
     ],
     after: [
-      'ICU ≥`24 h`. Redose dantrolene for recurrence.',
+      'ICU/HD ≥`24 h`. Continue dantrolene `1 mg/kg` every `4–6 h`, or `0.25 mg/kg/h`, for ≥`24 h`. Redose for recurrence.',
       'Check CK, potassium, renal function, coagulation and urine myoglobin.',
       'Consultant decides on 24-hour MH expert hotline (MHAUS).',
       'Consultant refers patient then family for MH testing. Record “MH susceptible” in Epic pending testing.',
@@ -870,7 +871,7 @@ export const CRISES = [
     ],
     doses: [
       { label: 'Calcium chloride 10%', text: '`10 mL` IV over `5–10 min` via large vein (rapid in arrest). Repeat for persistent ECG changes.', drug: 'calcium-chloride' },
-      { label: 'Calcium gluconate 10%', text: '`30 mL` IV over `5–10 min` equals `10 mL` calcium chloride.', drug: 'calcium-gluconate' },
+      { label: 'Calcium gluconate 10%', text: '`30 mL` IV over `10 min` equals `10 mL` calcium chloride.', drug: 'calcium-gluconate' },
       { label: 'Insulin and glucose', text: 'Soluble insulin `10 units` with glucose `25 g` IV (`250 mL` of `10%` over `15 min` or `50 mL` of `50%` via large vein).', drug: 'insulin' },
       { label: 'Dextrose infusion', text: 'If baseline glucose <`7 mmol/L`, consultant decides on a follow-up `10%` dextrose infusion.', drug: 'dextrose' },
       { label: 'Salbutamol', text: 'Awake `10–20 mg` nebulised.', drug: 'salbutamol' },
@@ -881,7 +882,7 @@ export const CRISES = [
       'Calcium and bicarbonate precipitate together. Flush between or separate lines.',
       'Insulin is high alert. Use an insulin syringe and vial. Write “units” in full and have a second person check the dose.',
       '`10 units` equals only `0.1 mL`.',
-      'Hypoglycaemia risk. Check glucose before insulin then every `30–60 min` for ≥`6 h`.',
+      'Hypoglycaemia risk. Check glucose before insulin, every `30 min` for `2 h`, then hourly to ≥`6 h`.',
       '**No suxamethonium** in hyperkalaemia or after burns, crush injury, immobility or neuromuscular disease. Consultant intubates with rocuronium.',
     ],
     after: [
@@ -939,7 +940,7 @@ export const CRISES = [
       'Chronic opioids? Use smaller increments to limit withdrawal. Flumazenil risks seizures, especially with chronic benzodiazepines.',
     ],
     after: [
-      'Monitor ≥`2 h` after last naloxone, longer after slow-release, intrathecal or epidural opioids.',
+      'Monitor ≥`4 h` after last naloxone, longer after slow-release, intrathecal or epidural opioids.',
       'Review with acute pain service. Reduce/stop PCA and add non-opioid analgesia.',
       'Document. Report contributing drug errors via hospital incident system.',
     ],

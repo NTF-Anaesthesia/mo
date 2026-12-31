@@ -330,7 +330,7 @@ export default {
           kind: 'stop',
           title: 'No sustained exhaled CO2 after intubation',
           items: [
-            'Assume oesophageal intubation even with chest rise and high SpO2. Call your consultant immediately and prepare to remove the ETT and bag by mask. See [ETT confirmation](#/learn/induction/intubation).',
+            'Assume oesophageal intubation even with chest rise and high SpO2. Remove the ETT and bag by mask while you call your consultant, unless they judge removal dangerous. See [ETT confirmation](#/learn/induction/intubation).',
           ],
         },
         {

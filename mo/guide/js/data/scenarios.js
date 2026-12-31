@@ -513,7 +513,7 @@ export const SCENARIOS = [
         text: 'Ten minutes after the morphine `10 mg` she is very drowsy and snoring, breathing `8` a minute, SpO2 `89%` on `2 L/min` nasal oxygen.',
         vitals: { HR: 82, BP: '118/70', SpO2: 89, RR: 8, T: 36.4 },
         choices: [
-          { text: 'Wake her with a loud voice and a shake. Use jaw thrust and give face-mask oxygen. Ask the nurse to call the primary anaesthetist and get naloxone. If her breathing stays slow, give naloxone in `40 mcg` IV steps (she isn’t on PCA).', next: 'c', good: true, feedback: 'Stimulate, open the airway, oxygen, help, and small doses of naloxone if needed: enough to restore breathing without taking away all her pain relief. If naloxone is given, she must stay monitored for at least 2 hours after the last dose because naloxone wears off before morphine.' },
+          { text: 'Wake her with a loud voice and a shake. Use jaw thrust and give face-mask oxygen. Ask the nurse to call the primary anaesthetist and get naloxone. If her breathing stays slow, give naloxone in `40 mcg` IV steps (she isn’t on PCA).', next: 'c', good: true, feedback: 'Stimulate, open the airway, oxygen, help, and small doses of naloxone if needed: enough to restore breathing without taking away all her pain relief. If naloxone is given, she must stay monitored for at least 4 hours after the last dose because naloxone wears off before morphine.' },
           { text: 'Leave her to sleep: at least she is comfortable now.', next: 'bad', good: false, feedback: 'A snoring patient breathing 8 a minute with falling saturation is not comfortable: she is in danger.' },
           { text: 'Give naloxone `400 mcg` IV at once.', next: 'b', good: false, feedback: 'She wakes, but a full dose takes away all her pain relief: she is back to pain `8/10` and retching, and now you start again. Small steps of `40 mcg` restore breathing without that.' },
         ],
@@ -624,9 +624,9 @@ export const SCENARIOS = [
         text: 'The TOF ratio is `0.6`. It needs to be over `0.9`. The primary anaesthetist arrives and gives sugammadex `2 mg/kg` (about `140 mg`). Within 2 minutes he lifts his head, grips strongly and breathes deeply. The nurse asks whether he can go to the ward.',
         vitals: { HR: 76, BP: '136/80', SpO2: 97, RR: 14, T: 36.2 },
         choices: [
-          { text: 'Keep him in PACU. Naloxone wears off in 30–60 minutes, before morphine does. Monitor for at least 2 hours after the last naloxone dose. Longer is safer with morphine and poor kidneys. Ask the primary anaesthetist to decide whether he needs a monitored bed. Avoid more morphine and record everything.', next: 'good', good: true, feedback: 'The danger is the naloxone wearing off while the morphine is still working. Watch him long enough, and leave the monitored-bed decision to a senior.' },
+          { text: 'Keep him in PACU. Naloxone wears off in 30–60 minutes, before morphine does. Monitor for at least 4 hours after the last naloxone dose. Longer is safer with morphine and poor kidneys. Ask the primary anaesthetist to decide whether he needs a monitored bed. Avoid more morphine and record everything.', next: 'good', good: true, feedback: 'The danger is the naloxone wearing off while the morphine is still working. Watch him long enough, and leave the monitored-bed decision to a senior.' },
           { text: 'Yes: he is awake and strong now.', next: 'wardBad', good: false, feedback: 'Naloxone lasts less than an hour. In kidney disease morphine’s effects last much longer.' },
-          { text: 'Send him to the ward with a dose of naloxone written up in case.', next: 'wardBad', good: false, feedback: 'A dose written up only helps if someone notices in time. He needs watching where staff can see him, for at least 2 hours after his last naloxone.' },
+          { text: 'Send him to the ward with a dose of naloxone written up in case.', next: 'wardBad', good: false, feedback: 'A dose written up only helps if someone notices in time. He needs watching where staff can see him, for at least 4 hours after his last naloxone.' },
         ],
       },
       good: {
@@ -649,7 +649,7 @@ export const SCENARIOS = [
       'Drowsy, breathing slowly, pinpoint pupils: opioid until proven otherwise. Go at once: stimulate, open the airway, give oxygen, call for help.',
       'Read the chart before giving a new drug. Morphine’s breakdown products build up in kidney disease (handbook).',
       'For opioid given in theatre or as boluses, give naloxone in small steps: `40 mcg` IV every 2 minutes (on PCA use `100 mcg` every 5 minutes; after epidural opioid `40 mcg`, repeated as needed), to restore breathing, not to wake him fully. A big dose brings back severe pain and a high BP, and rarely fluid on the lungs.',
-      'Naloxone wears off before morphine: keep the patient monitored for at least 2 hours after the last dose, longer after morphine in kidney disease.',
+      'Naloxone wears off before morphine: keep the patient monitored for at least 4 hours after the last dose, longer after morphine in kidney disease.',
       'Shallow, jerky breathing and a weak head lift after reversal mean residual block: check the quantitative TOF ratio (it must be over `0.9`). Neostigmine needs a TOF count of 4 (ideally a TOF ratio of `0.4` or more). Further reversal is the primary anaesthetist’s decision. See the [opioid overdose card](#/crisis/opioid-overdose) and [Other PACU problems](#/learn/pacu/pacu-problems).',
     ],
   },
@@ -793,16 +793,16 @@ export const SCENARIOS = [
         text: 'That attempt and the apnoea before it have gone on for over two minutes. SpO2 `88%`, heart rate `124`. Your consultant takes the laryngoscope: “Stop. What now?”',
         vitals: { HR: 124, BP: '130/80', SpO2: 88, RR: 0, T: 38.1 },
         choices: [
-          { text: 'Oxygenate first with gentle mask ventilation and cricoid pressure, as your consultant directs. If that fails, use a supraglottic airway and ease cricoid pressure to insert it. Your consultant makes the next attempt with the video laryngoscope and bougie.', next: 'f', good: true, feedback: 'Oxygen first, then a better attempt with better kit by the more experienced person.' },
+          { text: 'Oxygenate first: release cricoid pressure and give gentle mask ventilation, as your consultant directs. If that fails, use a supraglottic airway. Your consultant makes the next attempt with the video laryngoscope and bougie.', next: 'f', good: true, feedback: 'Oxygen first, then a better attempt with better kit by the more experienced person. Once laryngoscopy is difficult, cricoid pressure comes off because it can hinder both the view and mask ventilation.' },
           { text: '“Let me have one more go.”', next: 'bad', good: false, feedback: 'More attempts by the same person with the same kit, while desaturating, cause swelling and increase the risk of vomiting and aspiration.' },
-          { text: 'Keep the cricoid on and wait for the saturation to recover.', next: 'e2', good: false, feedback: 'He isn’t breathing, so the saturation won’t recover unless oxygen goes in. Gentle mask ventilation with the cricoid on, as your consultant directs.' },
+          { text: 'Keep the cricoid on and wait for the saturation to recover.', next: 'e2', good: false, feedback: 'He isn’t breathing, so the saturation won’t recover unless oxygen goes in. Release the cricoid and give gentle mask ventilation, as your consultant directs.' },
         ],
       },
       f: {
         text: 'Your consultant passes a bougie using the video laryngoscope and slides a size 8.0 tube over it. The cuff is inflated.',
         vitals: { HR: 104, BP: '122/74', SpO2: 97, EtCO2: 38, T: 38.1 },
         choices: [
-          { text: 'Confirm with a sustained capnography trace, chest rise and listening on both sides. Cricoid pressure comes off only after that.', next: 'g', good: true, feedback: 'Right. The cricoid stays on until the cuff is up and the tube is confirmed in the trachea.' },
+          { text: 'Confirm with a sustained capnography trace, chest rise and listening on both sides. If cricoid pressure is still on, it comes off only after that.', next: 'g', good: true, feedback: 'Right. If the cricoid did not have to come off for a difficult view or mask ventilation, it stays on until the cuff is up and the tube is confirmed in the trachea.' },
           { text: 'Release the cricoid as soon as the tube passes the cords.', next: 'f', good: false, feedback: 'Keep it on until the cuff is inflated and capnography confirms the tube is in the trachea.' },
           { text: 'The SpO2 is rising, so it’s in: release the cricoid.', next: 'f', good: false, feedback: 'Saturation can rise briefly even with a misplaced tube. Sustained capnography first, then release.' },
         ],

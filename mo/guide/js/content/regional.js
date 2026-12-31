@@ -244,12 +244,13 @@ export default {
                 'True LA allergy (very rare)',
                 'Raised ICP if planning a spinal or epidural',
                 'Uncorrected severe bleeding or dehydration if planning a spinal or epidural',
+                'Platelets below `80 × 10⁹/L`, INR above `1.5` or therapeutic anticoagulation if planning a spinal or epidural',
               ],
             },
             {
               title: 'Discuss with your consultant before proceeding',
               items: [
-                'Antiplatelets, anticoagulants, coagulopathy or thrombocytopenia',
+                'Antiplatelets, anticoagulants or mildly abnormal clotting (platelets `80–100 × 10⁹/L` or INR `1.2–1.5`)',
                 'Sepsis or fever (risk of abscess or meningitis with a spinal or epidural)',
                 'Existing nerve damage or neurological disease',
                 'Severe AS (BP may fall abruptly with a spinal)',
@@ -593,7 +594,7 @@ export default {
           t: 'list',
           items: [
             'Naloxone (`30–60 min`) and flumazenil (`45–90 min`) wear off before many opioids and sedatives.',
-            'Usually monitor for at least `2 h` after the last dose. Your consultant decides when the patient can leave PACU.',
+            'Monitor for at least `4 h` after the last naloxone dose and `2 h` after the last flumazenil dose. Your consultant decides when the patient can leave PACU.',
           ],
         },
         {

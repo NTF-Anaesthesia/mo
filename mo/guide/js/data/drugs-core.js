@@ -503,7 +503,7 @@ export const DRUGS_CORE = [
     onset: '1–2 min IV, `3–5 min` IM', duration: '30–60 min: shorter than most opioids, so sedation can come back',
     notes: [
       'Reverses slow breathing, sedation and pain relief. Give small doses and stop when the patient ventilates effectively.',
-      'Watch the patient for at least `2 h` after the last dose (longer after morphine, oxycodone, slow-release or intrathecal opioids).',
+      'Watch the patient for at least `4 h` after the last dose (longer after morphine, oxycodone, slow-release or intrathecal opioids).',
       'Reverses opioids only: think of other causes too (benzodiazepines, leftover muscle relaxant, carbon dioxide build-up, low glucose).',
     ],
     cautions: [
@@ -703,7 +703,7 @@ export const DRUGS_CORE = [
       { label: 'Repeat', per: [1], unit: 'mg/kg', weight: 'TBW', note: 'Every `5 min` until the heart rate, end-tidal carbon dioxide and temperature come down.' },
       { label: 'Usual maximum in total', per: [10], unit: 'mg/kg', weight: 'TBW', note: 'No response by `10 mg/kg`: think again about the diagnosis. More can be given if MH is settling: a consultant decision.' },
     ],
-    onset: 'Minutes', duration: 'MH can come back within `24 h`: more doses may be needed in intensive care.',
+    onset: 'Minutes', duration: 'MH can come back within `24 h`: NTFGH continues `1 mg/kg` every `4–6 h`, or `0.25 mg/kg/h`, for at least `24 h`.',
     notes: [
       'MH is a rare inherited reaction to volatile agents and suxamethonium: a rising end-tidal carbon dioxide, tachycardia and rigidity, then a rising temperature.',
       'Dantrolene stops calcium release inside the muscle cell. Everything else (stop the volatile, high fresh gas flow, cool, treat potassium and acidosis) supports it: the full drill is on the [malignant hyperthermia](#/crisis/mh) card.',
@@ -791,7 +791,7 @@ export const DRUGS_CORE = [
     prep: 'In cardiac arrest: `300 mg` as a bolus (neat, or made up to `20 mL` with 5% glucose). Otherwise dilute in 5% glucose only (not saline), e.g. `300 mg` in `250 mL`, through a large or central vein.',
     doses: [
       { label: 'Cardiac arrest (VF or pulseless VT)', text: '`300 mg` IV after the third shock. `150 mg` after the fifth.' },
-      { label: 'Fast arrhythmia with a pulse', text: '`300 mg` IV over `10–60 min` (over `10–20 min` after failed shocks), then `900 mg` over `24 h`.', note: 'Your consultant decides. An unstable patient (shock, fainting, chest pain, heart failure) needs synchronised cardioversion first.' },
+      { label: 'Fast arrhythmia with a pulse', text: 'Stable VT: `150 mg` IV over `15 min`, repeated once. After failed shocks: `300 mg` over `10–20 min`, then `900 mg` over `24 h`. Stable atrial fibrillation: `300 mg` over `60 min`.', note: 'Your consultant decides. An unstable patient (shock, fainting, chest pain, heart failure) needs synchronised cardioversion first.' },
     ],
     notes: [
       'VF is ventricular fibrillation. VT is ventricular tachycardia.',
@@ -858,7 +858,7 @@ export const DRUGS_CORE = [
     prep: 'Draw up neat',
     conc: { value: 100, unit: 'mg/mL' },
     doses: [
-      { label: 'High potassium with ECG changes', text: '`30 mL` of 10% IV over `5–10 min`. Repeat if the ECG does not improve.' },
+      { label: 'High potassium with ECG changes', text: '`30 mL` of 10% IV over `10 min`. Repeat if the ECG does not improve.' },
       { label: 'Low calcium or magnesium toxicity', text: '`10–20 mL` of 10% IV over `10 min`.' },
     ],
     onset: 'Immediate', duration: '30–60 min',
@@ -878,7 +878,7 @@ export const DRUGS_CORE = [
     prep: 'Prefer 10% (from the bag by drip, pump or `50 mL` syringe) or 20% if stocked. Use 50% only if 10% and 20% are unavailable, into a large free-running vein, and flush well afterwards.',
     doses: [
       { label: 'Low glucose (under 4 mmol/L)', text: '`15–20 g` IV: `150–200 mL` of 10% (or `75–100 mL` of 20%) over `15 min`. If neither is available, `30–40 mL` of 50% into a large vein. Recheck the glucose after `10–15 min`.' },
-      { label: 'High potassium (with insulin)', text: '`25 g` glucose (`250 mL` of 10%, or `50 mL` of 50% into a large vein) with soluble insulin `10 units`, over `15–30 min`. Check the glucose hourly for `6 h`: low glucose afterwards is common.' },
+      { label: 'High potassium (with insulin)', text: '`25 g` glucose (`250 mL` of 10%, or `50 mL` of 50% into a large vein) with soluble insulin `10 units`, over `15–30 min`. Check the glucose every `30 min` for `2 h`, then hourly to `6 h`: low glucose afterwards is common.' },
     ],
     onset: 'Minutes',
     notes: [

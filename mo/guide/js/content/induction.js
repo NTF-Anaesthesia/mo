@@ -557,7 +557,7 @@ export default {
               q: 'You hear breath sounds but see two small waves then a flat trace. What next?',
               options: [
                 'Wait for desaturation',
-                'Announce possible oesophageal intubation and prepare to remove the ETT',
+                'Announce possible oesophageal intubation, remove the ETT and bag by mask while your consultant is called',
                 'Advance the ETT',
               ],
               answer: 1,
@@ -693,7 +693,7 @@ export default {
             '**Your consultant decides** as the benefit is debated. The AU nurse presses the cricoid towards the spine to occlude the oesophagus.',
             'Feel for the **cricoid**, the complete ring just below the thyroid cartilage.',
             'Apply about `10 N` (`1 kg`) during induction, then `30 N` (`3 kg`) once unconscious.',
-            '**Release** at the intubator’s request after confirmation, or earlier if pressure impedes mask ventilation, laryngoscopy or ETT passage.',
+            '**Release** at the intubator’s request after confirmation, or as soon as mask ventilation, laryngoscopy or ETT passage is difficult.',
             '**Release before rescue SGA insertion** and if the patient actively vomits. Maintaining pressure during vomiting risks an oesophageal tear.',
           ],
         },
