@@ -628,7 +628,7 @@ export const DRUGS_MORE = [
       'Inactivates vitamin B12 with long or repeated exposure: avoid in B12 deficiency.',
       'A greenhouse gas that lasts about 109 years in the atmosphere, and damages the ozone layer.',
     ],
-    local: 'The handbook lists three benefits: low cost, less cardiac depression and lower volatile requirements. It expands gas-filled spaces, raises pulmonary vascular resistance, causes sickness and lowers inspired oxygen. It lasts about 109 years in the atmosphere.',
+    local: 'The nitrous oxide pipeline in our OTs has been disconnected. The handbook lists three benefits: low cost, less cardiac depression and lower volatile requirements. It expands gas-filled spaces, raises pulmonary vascular resistance, causes sickness and lowers inspired oxygen. It lasts about 109 years in the atmosphere.',
     source: 'handbook',
   },
 ];

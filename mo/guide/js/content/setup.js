@@ -32,7 +32,7 @@ export default {
           items: [
             'Connect to mains, switch on and select Full Test in the Checkout menu. Follow the prompts and confirm the auto-check passes. Practise with your senior or AU nurse in your first week.',
             'Tug each hose. Check pipeline pressures are near `4 bar` (`400 kPa`). Open the backup O2 cylinder, check its contents and close it.',
-            'Check for smooth flows and O2 readings near `21%` on air and `100%` on O2. Test the hypoxic guard with nitrous oxide.',
+            'Check for smooth flows and O2 readings near `21%` on air and `100%` on O2.',
             'Check the vaporiser is seated, locked and filled between the marks. Ensure the port is sealed and the dial turns freely. Request desflurane separately.',
             '**Test for leaks** with no patient attached. Close the APL valve, occlude the patient end and fill the bag with the O2 flush. Squeeze to `30 cmH2O`. Pressure should hold for `10 s` and fall on opening the APL valve.',
             'Do the two-bag test below. Stop fresh gas flow and switch each vaporiser on and off. Both bags should retain volume.',
@@ -168,7 +168,8 @@ export default {
         {
           t: 'list',
           items: [
-            'If your consultant is away, call first. They decide the drug and dose.',
+            '**Low BP:** if your consultant is away, call them as you treat, and look for the cause.',
+            '**Slow HR:** if your consultant is away, call first. They decide the drug and dose.',
           ],
         },
         {
