@@ -525,7 +525,7 @@ export const SCENARIOS = [
           { text: 'Check for other causes such as low BP, low oxygen or pain. Then give metoclopramide `10 mg` IV slowly, as it is from a different class.', next: 'd', good: true, feedback: 'Rescue with a drug from a class she hasn’t had: she had dexamethasone and ondansetron, so metoclopramide (a dopamine blocker) is reasonable. It is a weak antiemetic, so reassess. Avoid it in Parkinson’s disease and bowel obstruction.' },
           { text: 'Ondansetron `4 mg` again.', next: 'c', good: false, feedback: 'She had ondansetron within the past 6 hours. Repeating the same class within 6 hours adds little. Choose a different class.' },
           { text: 'Dexamethasone `8 mg` again.', next: 'c', good: false, feedback: 'Dexamethasone works slowly and is for prevention. She had it at induction.' },
-          { text: 'Haloperidol `0.5–1 mg` IV.', next: 'd', good: 'ok', feedback: 'This is a rescue from a class she hasn’t had. It lengthens the QT interval, as does the ondansetron she has had, so check the ECG and ask your senior first. Never give it in Parkinson’s disease.' },
+          { text: 'Haloperidol `0.5–1 mg` IV.', next: 'd', good: 'ok', feedback: 'This is a rescue from a class she hasn’t had. It lengthens the QT interval, as does the ondansetron she has had, so give it only if your senior asks for it and the QT on the ECG is normal. Never give it in Parkinson’s disease.' },
         ],
       },
       d: {
@@ -551,7 +551,7 @@ export const SCENARIOS = [
     debrief: [
       'In PACU, see the patient first (airway, breathing, circulation, vitals), then read the anaesthetic chart before giving anything: what, how much, when, and allergies.',
       'Titrate IV morphine `1–2 mg` every 5–10 minutes (peak at 15–20 minutes) or fentanyl `10–25 mcg` every 5 minutes. Check sedation and breathing between doses. Stop if she is drowsy or breathing below `10` a minute. After about `0.1 mg/kg` of morphine in PACU, call the primary anaesthetist before giving more.',
-      'Rescue antiemetic from a class not already given: after dexamethasone and ondansetron, for example metoclopramide `10 mg` or haloperidol. Rule out low BP, low oxygen and pain first. Metoclopramide and haloperidol are never for patients with Parkinson’s disease.',
+      'Rescue antiemetic from a class not already given: after dexamethasone and ondansetron, for example metoclopramide `10 mg`. Haloperidol is only if your senior asks for it and the QT is normal. Rule out low BP, low oxygen and pain first. Metoclopramide and haloperidol are never for patients with Parkinson’s disease.',
       'Shoulder-tip pain after laparoscopy is from gas under the diaphragm: it settles with time and simple analgesia.',
       'Persistent or severe problems go to the primary anaesthetist. Read [Postoperative analgesia and APS](#/learn/pacu/analgesics) and [PONV](#/learn/pacu/ponv).',
     ],

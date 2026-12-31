@@ -436,7 +436,7 @@ export const CRISES = [
         '**Suction mouth and pharynx** with wide-bore sucker.',
         '**Maintain existing cricoid pressure.** Release during active vomiting to prevent oesophageal tear.',
         '**Give `100%` oxygen.**',
-        '**Leave supraglottic airway in place.** Suction down the device and gastric drain port head-down. Consultant decides on intubation.',
+        '**Leave supraglottic airway in place** at first. Suction down the device and gastric drain port head-down. If vomitus keeps filling the tube or you cannot ventilate, remove it, suction and bag by mask. Consultant decides on intubation.',
       ] },
       { title: 'Then', items: [
         '**Intubate with consultant.** Suction tube before ventilation if possible.',
