@@ -357,7 +357,7 @@ export const DRUGS_MORE = [
     prep: '`40 mg` dissolved in `2 mL` saline',
     conc: { value: 20, unit: 'mg/mL' },
     doses: [
-      { label: 'Dose', text: '`40 mg` IV (`2 mL`). Then `20–40 mg` every 6–12 h if needed, max `80 mg` a day' },
+      { label: 'Dose', text: '`40 mg` IV (`2 mL`). Then `20 mg` every 6–12 h if needed, max `60 mg` a day' },
       { label: 'Over 65 and under 50 kg', text: '`20 mg` IV, max `40 mg` a day' },
     ],
     onset: 'About 10 min', duration: '6–12 h',
@@ -391,11 +391,11 @@ export const DRUGS_MORE = [
     notes: [
       'The usual choice for clean surgery: covers skin bacteria (staphylococci and streptococci).',
       'Give it before the tourniquet goes up.',
-      'Use vancomycin instead for patients with MRSA colonisation or a history of MRSA infection.',
+      'For patients with MRSA colonisation or a history of MRSA infection, use vancomycin instead. For cardiac or implant orthopaedic surgery, give both.',
     ],
     cautions: [
       'Antibiotics are a leading cause of anaphylaxis under anaesthesia: give it slowly and watch the blood pressure, airway pressure and skin.',
-      'A penicillin allergy label is usually not a reason to avoid cefazolin (its side chain is different). After anaphylaxis or a severe skin reaction to any beta-lactam, ask your consultant.',
+      'After anaphylaxis, hives, wheeze, swelling or a severe skin reaction to penicillin or any beta-lactam, do not give it: ask your consultant for the alternative. A milder or vague penicillin history is usually not a reason to avoid it (its side chain is different), but check first.',
     ],
     local: "Antibiotics are in the second drawer of the drug trolley. The surgical team's protocol decides the drug. You give it on time and redose in long cases.",
     source: 'beyond',
@@ -473,7 +473,7 @@ export const DRUGS_MORE = [
       { label: 'Redose', text: 'Every `8–12 h` during surgery, and after blood loss over `1500 mL`. Adjust in renal impairment.' },
     ],
     notes: [
-      'Use in place of cefazolin for patients with MRSA colonisation or a history of MRSA infection. It is also an option for severe beta-lactam allergy.',
+      'Use in place of cefazolin for patients with MRSA colonisation or a history of MRSA infection, but together with it for cardiac or implant orthopaedic surgery. It is also an option for severe beta-lactam allergy.',
       'Confirm with your consultant if the operation needs additional antibiotic cover.',
     ],
     cautions: [
@@ -527,7 +527,7 @@ export const DRUGS_MORE = [
       'Patients with type 1 diabetes always need some insulin, even when fasting, or they develop ketoacidosis: never stop it without a plan.',
     ],
     cautions: [
-      'Check glucose before giving insulin and glucose, then every 30–60 min for at least 6 h to detect hypoglycaemia. Check more often if the patient has kidney failure, a low starting glucose or low body weight.',
+      'Check glucose before giving insulin and glucose, then every 30 min for 2 h and hourly to at least 6 h, to detect hypoglycaemia. Check more often if the patient has kidney failure, a low starting glucose or low body weight.',
       'Insulin is high alert. Write “units” in full because the abbreviation can be mistaken for zero. Have a second person check the dose.',
       'Tenfold overdoses happen when insulin goes into an ordinary syringe: `10 units` is only `0.1 mL` of the `100 units/mL` vial.',
       'Insulin sticks to plastic: prime the infusion line before you connect it.',
@@ -555,7 +555,7 @@ export const DRUGS_MORE = [
       'Give it slowly (no faster than about `100 mg/min`): a fast push drops the blood pressure.',
       'Wrong-route danger: tranexamic acid injected into the spinal space by mistake has caused seizures and death. Keep it away from the spinal tray and read every ampoule.',
       'Seizures with high doses, especially in kidney impairment (lower the dose) and after cardiac surgery.',
-      'Care with an active clot (deep vein thrombosis, pulmonary embolism) or a history of clots.',
+      'Do not give with an active clot (deep vein thrombosis, pulmonary embolism). Take care with a history of clots.',
     ],
     source: 'beyond',
   },

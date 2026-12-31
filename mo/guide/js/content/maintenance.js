@@ -233,12 +233,12 @@ export default {
             {
               "q": "After NMB you notice tearing, a rising HR and low end-tidal agent levels. What comes first?",
               "options": [
-                "Call for help and check anaesthetic delivery",
+                "Call for help, deepen the anaesthetic and check its delivery",
                 "Give more muscle relaxant",
                 "Silence alarms"
               ],
               "answer": 0,
-              "explain": "Paralysis can conceal awareness."
+              "explain": "Paralysis can conceal awareness. Reassure the patient aloud, as they may hear you."
             },
             {
               "q": "In pressure control, what can indicate worsening compliance?",
@@ -770,7 +770,7 @@ export default {
           "items": [
             "Give a single IV prophylactic dose within `60 min` before incision. Complete it before tourniquet inflation.",
             "Start vancomycin `1–2 h` before incision to allow for infusion. Infuse over at least `60 min` and no faster than `10 mg/min`. Plan the timing with your consultant if a larger dose needs longer.",
-            "Use vancomycin in place of cefazolin for patients with MRSA colonisation or a history of MRSA infection. Confirm any additional cover needed for the operation with your consultant.",
+            "For patients with MRSA colonisation or a history of MRSA infection, use vancomycin in place of cefazolin. For cardiac or implant orthopaedic surgery, give both. Confirm any additional cover needed for the operation with your consultant.",
             "Plan intraoperative redosing if surgery exceeds `3 h` or two half-lives of the antibiotic. Use the drug-specific interval from the start of the first dose. Redose after blood loss over `1500 mL`, except for gentamicin.",
             "The table is for adults with normal renal function. Ask your consultant to adjust the regimen in renal impairment."
           ]
@@ -808,7 +808,7 @@ export default {
               "t": "list",
               "items": [
                 "If the history is of **nausea, diarrhoea or a remote non-pruritic rash**, inform your consultant. Cefazolin is usually suitable as its different side chains make cross-reactivity rare.",
-                "If there was **penicillin anaphylaxis** with swelling, wheeze or collapse, inform your consultant before dosing. They may still choose cefazolin.",
+                "If the reaction to penicillin was **anaphylaxis, hives, wheeze, swelling or blistering**, do not give cefazolin. Your consultant chooses the alternative.",
                 "For **blistering, desquamation, oral ulcers or any cephalosporin reaction**, withhold cefazolin until your consultant decides. Protocol alternatives include clindamycin or vancomycin."
               ]
             },
@@ -1196,7 +1196,7 @@ export default {
             "Confirm the plan with your consultant, who must be present during your first month.",
             "Check that the agent is off, O2 is at `100%` and flow is set for washout.",
             "Confirm quantitative TOFR `> 0.9` after reversal or spontaneous recovery.",
-            "Check for regular spontaneous breathing with RR above `10` and below `30` per minute and an adult tidal volume of `≥ 200 mL`.",
+            "Check for regular spontaneous breathing with RR above `10` and below `30` per minute and a tidal volume of about `6 mL/kg` or more (ideal body weight).",
             "Confirm haemodynamic stability and SpO2 above `98%` on O2, or your consultant’s target if baseline SpO2 is lower.",
             "Have suction on and in hand, with a face mask and oral airway ready.",
             "Ensure the bite block is in, the throat pack is out and the AU nurse is present.",

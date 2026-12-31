@@ -344,7 +344,7 @@ export default {
             "In PEC, discuss referrals and cancellations with the consultant first. Call if absent.",
             "In PACU, involve a senior in HD or ICU decisions.",
             "In APS, follow the consultant’s plan for top-ups and changes to epidurals and infusions.",
-            "**Before removing epidural or nerve block catheters**, check the last and next anticoagulant doses against [these intervals](../../spinal/#tq-anticoag). If unsafe or unsure, leave the catheter in and ask."
+            "**Before removing epidural or nerve block catheters**, check the last and next anticoagulant doses against [these intervals](../../spinal/#tq-anticoag). For any patient on DVT prophylaxis or treatment, or with possible abnormal clotting, consult the APS consultant first even if the interval is met. If unsure, leave the catheter in."
           ]
         },
         {
@@ -368,7 +368,7 @@ export default {
                 "Leave it in and ask"
               ],
               "answer": 1,
-              "explain": "Confirm both dose times against the neuraxial intervals."
+              "explain": "Confirm both dose times against the neuraxial intervals and consult the APS consultant before removal."
             }
           ]
         }
@@ -546,7 +546,7 @@ export default {
           "t": "callout",
           "kind": "stop",
           "title": "Muscle relaxant given to an awake patient",
-          "text": "Announce the error and call for help to anaesthetise and ventilate immediately."
+          "text": "Announce the error and call for help to anaesthetise and ventilate immediately. Reassure the patient aloud, as they can hear and feel everything."
         },
         {
           "t": "p",
