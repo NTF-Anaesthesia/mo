@@ -586,8 +586,8 @@ export default {
             "**Taken too recently?** Alert your consultant. Euglycaemic ketoacidosis can occur with near-normal glucose. If unwell or fasted, check blood ketones and a blood gas.",
             "**Restart SGLT2 inhibitors** only once stable, eating and drinking normally with normal blood ketones. Confirm with your consultant.",
             "**Check the plan for oral agents and insulin on the day with the consultant or PEC.** That plan controls. The next two points follow the NTFGH DM guideline.",
-            "**Oral agents:** omit all of them on the day of surgery, including metformin and DPP-4 inhibitors (e.g. sitagliptin). Sulphonylureas (e.g. gliclazide) cause hypoglycaemia while fasting.",
-            "**Insulin on the morning of surgery:** give half the usual dose of long-acting, intermediate-acting or premixed insulin. Omit short-acting insulin. Confirm the regimen and monitor glucose.",
+            "**Oral agents:** omit all of them on the day of surgery, including metformin and DPP-4 inhibitors (e.g. sitagliptin). SGLT2 inhibitors often stop earlier, as above. Sulphonylureas (e.g. gliclazide) cause hypoglycaemia while fasting.",
+            "**Insulin on the morning of surgery:** give half the usual morning dose of long-acting, intermediate-acting or premixed insulin. Omit short-acting insulin. Evening long-acting or intermediate-acting doses usually need no change. Confirm the regimen and monitor glucose.",
             "**Never omit basal insulin in type 1 DM.**"
           ]
         },

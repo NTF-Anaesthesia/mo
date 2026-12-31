@@ -103,7 +103,7 @@ export const CRISES = [
         '**Discuss with consultant** adding noradrenaline infusion or vasopressin `1–2 units` IV then infusion if needed.',
         '**Give glucagon** `1 mg` IV if beta-blocked. Repeat as needed.',
         '**Exclude** bleeding, tension pneumothorax, high spinal, embolism, blocked tube.',
-        '**Avoid routine steroids and antihistamines.** IV chlorphenamine can worsen hypotension.',
+        '**Leave steroids and antihistamines for later.** Adrenaline and fluids come first. IV chlorphenamine can worsen hypotension.',
       ] },
     ],
     doses: [
@@ -119,7 +119,7 @@ export const CRISES = [
       'Never delay adrenaline. Announce dose and strength (three strengths). Never `1 mg` IV with pulse.',
       'Drapes hide rash. Sugammadex cannot treat rocuronium anaphylaxis.',
       'Monitor in high dependency/ICU for recurrence hours later.',
-      'Once the patient is stable, your consultant may give hydrocortisone for refractory bronchospasm or asthma, or a non-sedating oral antihistamine for persistent skin symptoms.',
+      'Once the crisis is controlled, your consultant may give hydrocortisone `2–4 mg/kg` or dexamethasone `0.1–0.4 mg/kg` IV, especially if the reaction is prolonged. An antihistamine can relieve urticaria, angioedema and itch.',
     ],
     after: [
       'Send a serum tryptase `1–2 h` after the reaction and label the time.',
@@ -541,7 +541,7 @@ export const CRISES = [
       ] },
       { title: 'Then', items: [
         '**Start red cells and plasma** approximately `1:1`. Limit clear fluids.',
-        '**Use emergency uncrossmatched group O red cells** if needed. RhD-negative is for women under `50` of Indian, Caucasian, Middle Eastern or African origin, if readily available. Everyone else gets RhD-positive. Never delay blood to find RhD-negative.',
+        '**Use emergency uncrossmatched group O red cells** if needed. If the group is unknown, RhD-negative is for non-Chinese females of childbearing age and everyone else gets RhD-positive. Never delay blood to find RhD-negative.',
         '**Use Hotline fluid warmer and forced air.** Maintain >`36 °C`.',
         '**Give tranexamic acid** `1 g` IV within `3 h` of bleeding onset.',
         '**Replace calcium** to maintain ionised calcium >`1.1 mmol/L`.',
@@ -667,7 +667,7 @@ export const CRISES = [
     ],
     pitfalls: [
       'Usually sinus intraoperatively. Identify cause before beta-blockade. Assume regular broad VT until disproved.',
-      'Adenosine causes brief distress. Warn awake patients. It can cause bronchospasm: caution in any asthma or COPD. Reduce doses after heart transplant.',
+      'Adenosine causes brief distress. Warn awake patients. It can cause bronchospasm: avoid in asthma or active bronchospasm and ask your consultant for another drug. Caution in other COPD. Reduce doses after heart transplant.',
       'Never give adenosine for irregular broad rhythms. Pre-excited atrial fibrillation (Wolff–Parkinson–White) risks ventricular fibrillation.',
       'Verify synchronisation before every synchronised shock to avoid T-wave discharge.',
     ],
@@ -699,7 +699,7 @@ export const CRISES = [
         '**Treat seizures.** Midazolam `2–5 mg` IV or, only if BP stable, propofol `20–50 mg` IV.',
       ] },
       { title: 'Give lipid', items: [
-        '**Give lipid** `1.5 mL/kg` IV over `1 min`.',
+        '**Give lipid** `1.5 mL/kg` IV over `2–3 min` (over `1 min` in cardiac arrest).',
         '**Infuse** `15 mL/kg/h` IV.',
         '**Repeat bolus** if unstable after `5 min` (up to twice, `5 min` apart). Double infusion to `30 mL/kg/h`.',
         '**Limit total lipid** to `12 mL/kg`.',
@@ -713,7 +713,7 @@ export const CRISES = [
       ] },
     ],
     doses: [
-      { label: 'Lipid emulsion 20%', text: '`1.5 mL/kg` IV over `1 min` (`105 mL` at `70 kg`). Repeat up to twice `5 min` apart.', drug: 'intralipid' },
+      { label: 'Lipid emulsion 20%', text: '`1.5 mL/kg` IV over `2–3 min`, or `1 min` in cardiac arrest (`105 mL` at `70 kg`). Repeat up to twice `5 min` apart.', drug: 'intralipid' },
       { label: 'Lipid infusion', text: 'IV `15 mL/kg/h` (`1050 mL/h` at `70 kg`), double to `30 mL/kg/h` if unstable. Total limit `12 mL/kg` (`840 mL` at `70 kg`).', drug: 'intralipid' },
       { label: 'Midazolam', text: 'Seizures `2–5 mg` IV. Repeat as needed.', drug: 'midazolam' },
       { label: 'Propofol', text: 'Seizures with stable BP only `20–50 mg` IV.', drug: 'propofol' },

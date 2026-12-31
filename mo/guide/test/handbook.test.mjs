@@ -73,7 +73,7 @@ t('6 SGLT2 holds by surgical category', () => {
 });
 t('7 consultant or PEC plan controls; doses and type 1 warning unchanged', () => {
   const m = topic('preop/medicines');
-  has(m, /oral agents and insulin.*consultant or PEC/i, /follow the NTFGH DM guideline/i, /omit all of them on the day of surgery, including metformin/, /half the usual dose of long-acting, intermediate-acting or premixed insulin/, /Never omit basal insulin in type 1 DM/);
+  has(m, /oral agents and insulin.*consultant or PEC/i, /follow the NTFGH DM guideline/i, /omit all of them on the day of surgery, including metformin/, /half the usual morning dose of long-acting, intermediate-acting or premixed insulin/, /Never omit basal insulin in type 1 DM/);
   has(flat(MODULES), /Never stop basal insulin in type 1 DM/);
 });
 t('8 HbA1c criterion and perioperative target', () => {

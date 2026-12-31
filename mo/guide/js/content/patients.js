@@ -528,7 +528,7 @@ export default {
           t: 'list',
           items: [
             'If BP is high, repeat it and compare with previous readings. Inform the PEC consultant if BP is `≥ 180/110 mmHg`. Do not refer or cancel cases on your own.',
-            'Report stent date and indication. Avoid elective surgery within `30 days`. Wait at least `6 months` after elective stenting for stable angina (`3 months` only if surgery is time-sensitive) or `12 months` after ACS. Involve cardiology if sooner.',
+            'Report stent date and indication. Avoid elective surgery within `30 days`. Wait at least `6 months` after elective stenting for stable angina (`3 months` only if surgery is time-sensitive and waiting is riskier) or `12 months` after ACS. Involve cardiology if sooner.',
             'Dyspnoea at rest, crepitations or new oedema suggest decompensated CHF. Optimise before elective surgery. Induce slowly, avoid fluid overload and prepare a vasopressor.',
             'Ask about an echo for a new murmur or unexplained dyspnoea. In AS, maintain sinus rhythm, avoid tachycardia and treat hypotension early. BP can drop abruptly after a spinal.',
             'In AF, continue rate control and flag a resting HR above `100 beats/min`. If on warfarin, check INR on the day of surgery.',
@@ -865,7 +865,7 @@ export default {
           t: 'list',
           items: [
             '**With a mild rash (not hives), vomiting or a vague remote history**, cefazolin is usually suitable. Check with your consultant first.',
-            '**If there was anaphylaxis, hives, wheeze, swelling or blistering**, do not give cefazolin. Your consultant selects the antibiotic. Common alternatives are clindamycin or vancomycin (infuse over at least `1 h`).',
+            '**If there was anaphylaxis, hives, wheeze, swelling or blistering**, do not give cefazolin. Your consultant selects the antibiotic. Common alternatives are clindamycin or vancomycin (infuse over at least `1 h` and no faster than `10 mg/min`, so `1 g` takes about `100 min`).',
           ],
         },
         {
