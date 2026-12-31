@@ -636,7 +636,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "We usually use sevoflurane. Request desflurane if needed as OT doesn’t stock it. Use nitrous oxide only when clearly indicated.",
+            "We usually use sevoflurane. Request desflurane if needed as OT doesn’t stock it. The nitrous oxide pipeline has been disconnected.",
             "Once stable, reduce flows as directed. Monitor FiO2 and end-tidal agent concentration. Stop gas on disconnection. Switch off unused warmers.",
             "Open only what you need. Ask the AU nurse for drug bins. Never pour drugs down sinks."
           ]
