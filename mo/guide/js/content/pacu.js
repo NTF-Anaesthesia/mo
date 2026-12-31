@@ -346,7 +346,7 @@ export default {
             [
               "Haloperidol",
               "`0.5–1 mg` IV",
-              "Check for QT prolongation and ask your senior first"
+              "Only if your senior asks for it. Check the ECG first and avoid if the QT is long, especially after ondansetron. It is not in the NTFGH PONV guideline"
             ],
             [
               "Ondansetron",

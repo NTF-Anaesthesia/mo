@@ -287,7 +287,7 @@ export default {
         {
           "t": "list",
           "items": [
-            "For **modest blood loss**, start at about `1:1.5` (`1.5 mL` balanced crystalloid per `1 mL` lost) and reassess.",
+            "For **modest blood loss**, the NTFGH ratio is about `1:3` (`3 mL` balanced crystalloid per `1 mL` lost). Give it in steps of about `250 mL` and reassess after each one, as less may be enough.",
             "Your consultant may give a further bolus of about `250 mL` for hypotension with tachycardia, ongoing bleeding or oliguria with other signs of hypovolaemia. Reassess afterwards.",
             "Aim for **urine output** of `0.5 mL/kg/h` if catheterised. Stress hormones can cause oliguria, so avoid fluid for oliguria alone."
           ]

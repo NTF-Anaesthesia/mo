@@ -314,7 +314,7 @@ export const DRUGS_MORE = [
       'Larger doses treat agitated delirium. In PACU give them only with your consultant.',
     ],
     cautions: [
-      'Prolongs the QT interval: avoid in known long QT syndrome, and take care with ondansetron and other QT-prolonging drugs.',
+      'Prolongs the QT interval: avoid in known long QT syndrome, and give it after ondansetron or other QT-prolonging drugs only if your senior agrees and the ECG is normal.',
       "Avoid in Parkinson's disease and Lewy body dementia: severe stiffness and confusion.",
       'Extrapyramidal effects: dystonia and akathisia.',
       'Never give the depot form (haloperidol decanoate, an oily injection) IV: read the ampoule.',
