@@ -323,7 +323,7 @@ export const SCENARIOS = [
         choices: [
           { text: 'Call it anaphylaxis, call for help, `100%` oxygen, stop the drugs, and give adrenaline `50 mcg` IV now.', next: 'c', good: true, feedback: 'The right treatment, a minute late. Adrenaline in `50 mcg` steps, repeated every 1–2 minutes, until the BP responds.' },
           { text: 'More phenylephrine.', next: 'arrest', good: false, feedback: 'Phenylephrine can’t keep up with the mediators flooding out of his mast cells. His circulation fails.' },
-          { text: 'Hydrocortisone `200 mg` and chlorphenamine `10 mg` IV.', next: 'arrest', good: false, feedback: 'Neither raises the BP or opens the airways quickly (IV chlorphenamine can drop BP further). They come later, once adrenaline and fluids have worked. Without adrenaline his circulation fails.' },
+          { text: 'Hydrocortisone `200 mg` and chlorphenamine `10 mg` IV.', next: 'arrest', good: false, feedback: 'Neither raises the BP or opens the airways quickly (IV chlorphenamine can drop BP further). They come after adrenaline and fluids, especially if the reaction is prolonged. Without adrenaline his circulation fails.' },
         ],
       },
       b: {

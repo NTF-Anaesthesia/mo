@@ -333,7 +333,7 @@ export const DRUGS_MORE = [
       { label: 'IV, 50 kg and over', text: '`1 g` (`100 mL`) every 6 h, max `4 g` a day' },
       { label: 'IV, under 50 kg', per: [15], unit: 'mg/kg', weight: 'TBW', max: { value: 1000, unit: 'mg' }, note: 'Every 6 h, max `60 mg/kg` a day and no more than `3 g`.' },
       { label: 'Oral', text: '`1 g` every 4–6 h, no more than 4 doses (`4 g`) a day. Under 50 kg: `15 mg/kg` a dose, max `60 mg/kg` a day' },
-      { label: 'Liver risk', text: 'Max `3 g` a day in liver disease, malnutrition or dehydration. Max `2 g` a day in chronic heavy drinking, or in alcohol-related cirrhosis if they no longer drink. Avoid it in advanced alcohol-related liver disease if they still drink' },
+      { label: 'Liver risk', text: 'Max `3 g` a day in liver disease, malnutrition or dehydration. Max `2 g` a day in chronic heavy drinking, or in alcohol-related cirrhosis if they no longer drink. Avoid it in severe liver failure, or in advanced alcohol-related liver disease if they still drink' },
     ],
     onset: 'IV: 5–10 min (peak about 1 h). Oral: 30–60 min', duration: '4–6 h',
     notes: [
@@ -343,7 +343,7 @@ export const DRUGS_MORE = [
     ],
     cautions: [
       'Liver damage in overdose: check the drug chart and the anaesthetic chart before you give it.',
-      'Lower the daily maximum: `60 mg/kg` and never above `3 g` under 50 kg, and `3 g` in liver disease, malnutrition or dehydration. In chronic heavy drinking, or alcohol-related cirrhosis if they no longer drink, the maximum is `2 g`. Avoid it in advanced alcohol-related liver disease if they still drink.',
+      'Lower the daily maximum: `60 mg/kg` and never above `3 g` under 50 kg, and `3 g` in liver disease, malnutrition or dehydration. In chronic heavy drinking, or alcohol-related cirrhosis if they no longer drink, the maximum is `2 g`. Avoid it in severe liver failure, or in advanced alcohol-related liver disease if they still drink.',
       'In severe kidney impairment, space IV doses at least 6 h apart.',
       'Mixing up mL and mg causes IV overdoses in small patients: the bottle is `10 mg/mL`, so `15 mg/kg` is `1.5 mL/kg`.',
     ],
